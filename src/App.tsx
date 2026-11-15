@@ -74,6 +74,7 @@ export default function App() {
   const [evaluating, setEvaluating] = useState(false);
   const [evalError, setEvalError] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<SpeakingFeedback | null>(null);
+  const [practiceTargetText, setPracticeTargetText] = useState<string | null>(null);
 
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const timerRef = useRef<number | null>(null);
@@ -227,6 +228,7 @@ export default function App() {
           promptEn: currentDay.outputChallenge.promptEn,
           grammarTargetEs: currentDay.outputChallenge.grammarTargetEs,
           requiredChunks: currentDay.outputChallenge.requiredChunks,
+          ...(practiceTargetText ? { targetText: practiceTargetText } : {}),
         }),
       });
       const data = await res.json();
@@ -701,7 +703,53 @@ export default function App() {
                 <div>
                   <strong>Versión B2 natural:</strong>
                   <p style={{ margin: '4px 0 0', color: '#34d399' }}>“{feedback.naturalVersion}”</p>
+                  <div className="btn-row" style={{ marginTop: 8 }}>
+                    {isSpeechSupported() && (
+                      <button
+                        type="button"
+                        className="btn btn-sm"
+                        onClick={() => handleSpeak('b2-natural', feedback.naturalVersion)}
+                      >
+                        <Volume2 size={14} />
+                        {speakingId === 'b2-natural' ? 'Detener' : 'Oír versión B2'}
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-primary"
+                      onClick={() => {
+                        setPracticeTargetText(feedback.naturalVersion);
+                        setAudioUrl(null);
+                        setAudioPayload(null);
+                        setEvalError(null);
+                      }}
+                    >
+                      <Mic size={14} />
+                      Pulir pronunciación leyendo esta B2
+                    </button>
+                  </div>
                 </div>
+              </div>
+            )}
+
+            {practiceTargetText && (
+              <div className="feedback-card" style={{ borderColor: '#fbbf24' }}>
+                <div className="hero-top">
+                  <strong style={{ color: '#fbbf24' }}>Modo Pulido de Pronunciación</strong>
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    onClick={() => setPracticeTargetText(null)}
+                  >
+                    Salir
+                  </button>
+                </div>
+                <p style={{ margin: 0, fontSize: '0.92rem' }}>
+                  Lee esto en voz alta, grábate arriba y vuelve a evaluar:
+                </p>
+                <p style={{ margin: 0, color: '#34d399', fontWeight: 600 }}>
+                  “{practiceTargetText}”
+                </p>
               </div>
             )}
           </div>

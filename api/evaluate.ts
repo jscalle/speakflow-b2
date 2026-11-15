@@ -7,6 +7,7 @@ interface EvaluateRequestBody {
   promptEn?: string;
   grammarTargetEs?: string;
   requiredChunks?: string[];
+  targetText?: string;
 }
 
 function safeEqual(a: string, b: string): boolean {
@@ -47,7 +48,26 @@ export default async function handler(req: any, res: any) {
     return res.status(413).json({ error: 'El audio supera el límite permitido (intenta máx 2 min)' });
   }
 
-  const prompt = `You are a direct, caring Senior English Coach evaluating a Spanish-speaking software developer aiming for B2.
+  const targetText = String(body.targetText || '').trim();
+  const prompt = targetText
+    ? `You are a direct, caring Senior English Pronunciation Coach.
+The learner is reading aloud this exact B2 target text to polish pronunciation and connected speech:
+"${targetText}"
+
+Listen carefully to the attached audio recording. Compare their pronunciation, word stress, -ed/-s endings, and linking against the target text.
+Return ONLY valid JSON with this exact schema:
+{
+  "transcript": "What you actually heard them pronounce.",
+  "levelEstimate": "Pronunciation clarity rating (e.g. 75% claro / B1+ -> B2)",
+  "pronunciationTips": [
+    "Specific word-by-word pronunciation or linking tip in Spanish based on what you heard."
+  ],
+  "grammarFixes": [
+    "Any skipped, added, or misread words compared to the target text (in Spanish)."
+  ],
+  "naturalVersion": "${targetText.replace(/"/g, '\\"')}"
+}`
+    : `You are a direct, caring Senior English Coach evaluating a Spanish-speaking software developer aiming for B2.
 Context of the 2-minute speaking challenge:
 - Prompt: "${body.promptEn || 'Speak about your day or a technical/travel situation'}"
 - Grammar target: "${body.grammarTargetEs || 'Past tense consistency and mandatory subjects (I, It)'}"
