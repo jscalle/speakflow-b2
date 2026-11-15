@@ -35,6 +35,13 @@ const TABS: { key: TabKey; label: string; icon: typeof Headphones }[] = [
   { key: 'output', label: 'Bitácora', icon: Camera },
 ];
 
+function formatTimestamp(sec?: number): string {
+  if (!sec || sec < 0) return '0:00';
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${s.toString().padStart(2, '0')}`;
+}
+
 export default function App() {
   const [days, setDays] = useState<DayPlan[]>([]);
   const [selectedDayId, setSelectedDayId] = useState<string>('');
@@ -249,12 +256,17 @@ export default function App() {
               <h3><Headphones size={18} /> {currentDay.listening.title}</h3>
               <span className="badge">{currentDay.listening.durationLabel}</span>
             </div>
-            <p className="muted">{currentDay.listening.channelOrShow}</p>
+            <p className="muted">
+              {currentDay.listening.channelOrShow}
+              {currentDay.listening.clipStartSec !== undefined && currentDay.listening.clipEndSec !== undefined
+                ? ` · Segmento exacto: ${formatTimestamp(currentDay.listening.clipStartSec)} – ${formatTimestamp(currentDay.listening.clipEndSec)}`
+                : ''}
+            </p>
 
             {currentDay.listening.sourceType === 'youtube' && currentDay.listening.embedId ? (
               <div className="video-wrap">
                 <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${currentDay.listening.embedId}`}
+                  src={`https://www.youtube-nocookie.com/embed/${currentDay.listening.embedId}?start=${currentDay.listening.clipStartSec ?? 0}`}
                   title={currentDay.listening.title}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
@@ -265,7 +277,11 @@ export default function App() {
             <div className="btn-row">
               <a
                 className="btn btn-primary"
-                href={currentDay.listening.url}
+                href={
+                  currentDay.listening.embedId && currentDay.listening.clipStartSec
+                    ? `https://www.youtube.com/watch?v=${currentDay.listening.embedId}&t=${currentDay.listening.clipStartSec}s`
+                    : currentDay.listening.url
+                }
                 target="_blank"
                 rel="noopener noreferrer"
               >

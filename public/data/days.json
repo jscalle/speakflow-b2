@@ -4,110 +4,113 @@
     "date": "2026-11-14",
     "dayNumber": 1,
     "category": "Tech",
-    "theme": "Daily Standup: Explaining a Production Blocker",
+    "theme": "Why Writing Less Code Is the Ultimate Senior Dev Skill",
     "listening": {
-      "title": "Handling Production Incidents and Standup Communication",
+      "title": "10 regrets of experienced programmers",
       "sourceType": "youtube",
-      "url": "https://www.youtube.com/results?search_query=daily+standup+software+developer+blocker",
-      "channelOrShow": "Tech Lead Coaching",
-      "durationLabel": "4-5 min",
-      "transcriptSnippet": "Yesterday I got started on the authentication refactor, but then I ran into an unexpected blocker with the database migration. It turned out that the API was dropping requests because of an unhandled timeout. I spent a couple of hours trying to resolve it, and I managed to push a hotfix right before leaving. Today I'm going to monitor the error logs to make sure everything's running smoothly.",
+      "url": "https://www.youtube.com/watch?v=ehTIhQpj9ys",
+      "embedId": "ehTIhQpj9ys",
+      "clipStartSec": 36,
+      "clipEndSec": 86,
+      "channelOrShow": "Fireship",
+      "durationLabel": "50s focus (00:36 - 01:26)",
+      "transcriptSnippet": "In this section, the speaker shares his first big regret: \"I wish I would have written less code.\" He argues that every line created creates maintenance debt, explaining that \"code is not an asset, it's a liability.\" While juniors write very little and intermediate devs churn out hundreds of lines daily, experienced engineers discover that \"less is more.\" Ultimately, reaching the \"genius level 10x engineer\" stage means deleting unnecessary code to maximize productivity and system stability.",
       "linkingPatterns": [
         {
-          "written": "got started on",
-          "spoken": "got-star-di-don",
-          "tipEs": "La 't' de 'started' y la 'd' final suenan como una 'r' suave española (flap T), uniendo 'started' con 'on' en una sola palabra fluida."
+          "written": "not an asset",
+          "spoken": "nah-tuh-NA-set",
+          "tipEs": "La 't' de 'not' se convierte en 'flap T' (sonido de 'r' suave en español) y se une directamente a 'an' y luego a 'asset': 'nah-tuh-na-set'."
         },
         {
-          "written": "ran into an",
-          "spoken": "ra-nin-tew-an",
-          "tipEs": "La consonante 'n' de 'ran' salta a la vocal de 'into', y el sonido 'u' se conecta con una semivocal 'w' hacia 'an'."
+          "written": "a lot of code",
+          "spoken": "uh-LAH-duhv-kohd",
+          "tipEs": "'Lot of' nunca se pronuncia separado; la 't' final se suaviza y se fusiona con 'of', sonando idéntico a 'lah-duhv'."
         },
         {
-          "written": "trying to resolve it",
-          "spoken": "tryin-tə-re-zol-vit",
-          "tipEs": "La preposición 'to' se reduce a /tə/ (schwa) y la 've' sonora de 'resolve' se engancha directamente a 'it'."
+          "written": "would have written",
+          "spoken": "WUD-uhv-rih-tn",
+          "tipEs": "'Would have' se contrae oralmente a 'would've' (/wʊdəv/). La 'h' desaparece por completo al hablar a ritmo natural."
         }
       ],
       "comprehension": [
         {
-          "question": "What caused the API to drop requests during the database migration?",
-          "answerHint": "An unhandled timeout."
+          "question": "Why does the speaker argue that code is a liability rather than an asset?",
+          "answerHint": "Because every block of code requires future maintenance and introduces potential points of failure that can break the application."
         },
         {
-          "question": "What is the developer's main task for today?",
-          "answerHint": "To monitor the error logs to ensure stability."
+          "question": "According to the speaker's bell curve, what happens to lines of code as an engineer becomes truly senior?",
+          "answerHint": "The lines of code decrease or even turn negative because the engineer achieves more productivity by writing less and deleting excess code."
         }
       ]
     },
     "shadowing": {
-      "goalEs": "Imita el ritmo continuo uniendo consonantes finales con vocales iniciales sin pausar y marcando claramente el sujeto 'I'.",
+      "goalEs": "Imita el ritmo pausado pero conectado del hablante, enfatizando las palabras clave ('liability', 'asset', 'less') sin pausar entre palabras enlazadas.",
       "sentences": [
         {
-          "text": "Yesterday I ran into an unexpected issue while deploying the service.",
-          "linkingGuide": "Yes-ter-day I-ra-nin-to-an un-ex-pec-ted-is-sue while-de-ploy-ing the-ser-vice",
-          "focusEs": "Mantener el sujeto 'I' explícito y sostener el tiempo pasado simple ('ran into', no 'run into')."
+          "text": "It's extremely important to understand that code is not an asset; it's a liability.",
+          "linkingGuide": "its-ik-STREEM-lee im-POR-tnt-tuh-un-dr-STAND tht-KOHD-iz-nah-tuh-NA-set... its-uh-ly-uh-BIL-uh-tee",
+          "focusEs": "Evita meter una 'e' antes de 'understand' (/ʌndərstænd/, no 'e-understand') y une 'code is' -> 'kohd-iz'."
         },
         {
-          "text": "I spent two hours trying to resolve the memory leak.",
-          "linkingGuide": "I-spent-two-hours try-in-tə-re-zolv the-me-mo-ry-leak",
-          "focusEs": "Usar infinitivo de propósito ('to resolve') en lugar de la traducción literal incorrecta ('for resolve')."
+          "text": "Beginners don't write a lot of code, but as they gain more experience, they start writing more.",
+          "linkingGuide": "bi-GIN-erz dohnt-RY-tuh-LAH-duhv-KOHD, bt-uz-they-GAYN-mor-ik-SPEER-ee-ns, they-START-RY-ting-MOR",
+          "focusEs": "No separes 'write a lot of'; di 'ry-tuh-lah-duhv' de corrido en una sola exhalación."
         },
         {
-          "text": "It turned out that the staging database had a corrupted index.",
-          "linkingGuide": "It-turn-dou-that the-sta-ging-da-ta-base ha-da cor-rup-ted-in-dex",
-          "focusEs": "Colocar el sujeto impersonal obligatorio 'It' ('It turned out', nunca 'Turned out' solo) y conectar 'd' con 'out'."
+          "text": "Eventually, everybody realizes that less is more, and the total lines of code decrease.",
+          "linkingGuide": "ee-VEN-chuh-lee, EV-ree-bah-dee REE-uh-ly-ziz tht-LES-iz-MOR, n-th-TOH-tl-lynz-uhv-KOHD di-KREES",
+          "focusEs": "Asegura la 's' sonora en 'realizes' (/ziz/) y une 'less is' en 'les-iz'."
         }
       ]
     },
     "chunks": [
       {
-        "phrase": "run into an issue / blocker",
-        "meaningEs": "Toparse con un problema o impedimento inesperado",
-        "replacesLiteral": "Have an encounter with a problem / omitir sujeto ('happened a problem')",
-        "example": "I ran into an issue with the payment gateway yesterday afternoon.",
+        "phrase": "in the long run",
+        "meaningEs": "a la larga / con el paso del tiempo",
+        "replacesLiteral": "'in the long time' o 'for the future long'",
+        "example": "Refactoring this messy module will save us dozens of hours in the long run.",
         "alternatives": [
-          "hit a roadblock",
-          "encounter an unexpected bug"
+          "down the road",
+          "over time"
         ]
       },
       {
-        "phrase": "to resolve [an issue]",
-        "meaningEs": "Para solucionar / con el objetivo de resolver",
-        "replacesLiteral": "for resolve / for to resolve",
-        "example": "We deployed a quick patch to resolve the latency spike.",
+        "phrase": "less is more",
+        "meaningEs": "menos es más (la simplicidad supera a la complejidad)",
+        "replacesLiteral": "'minor is better' o 'less quantity is more'",
+        "example": "When designing an API contract, remember that less is more.",
         "alternatives": [
-          "in order to fix",
-          "so as to address"
+          "keep it simple",
+          "simplicity wins"
         ]
       },
       {
-        "phrase": "wait for [someone/something]",
-        "meaningEs": "Esperar a alguien o a algo",
-        "replacesLiteral": "wait me / wait the pipeline",
-        "example": "I couldn't merge the pull request because I had to wait for the CI pipeline to finish.",
+        "phrase": "to look back on [something]",
+        "meaningEs": "mirar hacia atrás / recordar en retrospectiva",
+        "replacesLiteral": "'to remember back' o 'looking back to'",
+        "example": "When I look back on my early pull requests, I realize how overcomplicated they were.",
         "alternatives": [
-          "hold off until",
-          "await (formal)"
+          "in retrospect",
+          "looking back"
         ]
       },
       {
-        "phrase": "it turned out that",
-        "meaningEs": "Resultó que / al final descubrimos que",
-        "replacesLiteral": "resulted that / omitir el sujeto ('turned out that')",
-        "example": "It turned out that the credentials had expired overnight.",
+        "phrase": "to turn out to be",
+        "meaningEs": "resultar ser",
+        "replacesLiteral": "'to result to be' o 'result being'",
+        "example": "What looked like a clever design pattern turned out to be a maintenance nightmare.",
         "alternatives": [
-          "we discovered that",
-          "in the end it was"
+          "to end up being",
+          "to prove to be"
         ]
       }
     ],
     "outputChallenge": {
-      "promptEn": "Record a 2-minute audio simulating your turn in a daily standup. Describe a real or fictional blocker you had to deal with recently: explain what happened, what you did to investigate it, and how you fixed it.",
-      "grammarTargetEs": "Mantener toda la historia estrictamente en pasado simple (evitar saltar al presente), usar el pronombre 'I' o 'It' en cada cláusula y evitar decir 'for resolve'.",
+      "promptEn": "Talk about a project where you or your team wrote way too much code or created an overengineered solution. What was the problem, how did you solve it at first, and what did it turn out to be later on?",
+      "grammarTargetEs": "Mantén todos los verbos de tu anécdota en pasado simple consistente (evita saltar a presente) y coloca siempre el sujeto explícito ('I designed', 'it failed', 'we realized', nunca 'designed' o 'was difficult' sin pronombre).",
       "requiredChunks": [
-        "run into an issue / blocker",
-        "to resolve [an issue]"
+        "in the long run",
+        "less is more"
       ]
     }
   }

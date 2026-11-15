@@ -34,6 +34,8 @@ export interface DayPlan {
     sourceType: 'youtube' | 'spotify';
     url: string;
     embedId?: string;
+    clipStartSec?: number;
+    clipEndSec?: number;
     channelOrShow: string;
     durationLabel: string;
     transcriptSnippet: string;

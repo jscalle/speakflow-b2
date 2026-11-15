@@ -3,56 +3,72 @@ import path from 'node:path';
 
 const DATA_PATH = path.resolve(process.cwd(), 'public/data/days.json');
 
-// Verified real resources across Tech, Travel, and Everyday English as a safety net
-// whenever an LLM-suggested YouTube URL fails oEmbed verification.
-const VERIFIED_RESOURCES = {
+// Verified specific YouTube videos across Tech, Travel, and Everyday English.
+const CURATED_VIDEOS = {
   Tech: [
     {
-      title: 'How Senior Engineers Communicate Effectively',
-      sourceType: 'youtube',
-      url: 'https://www.youtube.com/watch?v=1X2v6fA2k-E',
-      embedId: '1X2v6fA2k-E',
-      channelOrShow: 'Tech & Engineering Talks',
-      durationLabel: '4-5 min clip',
+      url: 'https://www.youtube.com/watch?v=ehTIhQpj9ys',
+      title: '10 regrets of experienced programmers',
+      channel: 'Fireship',
     },
     {
-      title: 'Syntax.fm — Web Development & Daily Engineering Podcast',
-      sourceType: 'spotify',
-      url: 'https://open.spotify.com/show/4kYCRYJ3yK5DQbP5tbfZby',
-      channelOrShow: 'Syntax - Tasty Web Development Treats',
-      durationLabel: '5 min segment',
+      url: 'https://www.youtube.com/watch?v=1BfCnjr_Vjg',
+      title: 'WebSockets in 100 Seconds & Beyond with Socket.io',
+      channel: 'Fireship',
+    },
+    {
+      url: 'https://www.youtube.com/watch?v=UMwQjFzTQXw',
+      title: 'HTTP 1 Vs HTTP 2 Vs HTTP 3!',
+      channel: 'ByteByteGo',
+    },
+    {
+      url: 'https://www.youtube.com/watch?v=yWzKJPw_VzM',
+      title: 'What Is GraphQL? REST vs. GraphQL',
+      channel: 'TechWorld with Nana',
     },
   ],
   Travel: [
     {
-      title: 'All Ears English — Real Travel & Everyday Conversations',
-      sourceType: 'spotify',
-      url: 'https://open.spotify.com/show/09C45hD5uN35h40W2X2b9q',
-      channelOrShow: 'All Ears English Podcast',
-      durationLabel: '5 min episode',
+      url: 'https://www.youtube.com/watch?v=DUqdQjkvElo',
+      title: 'Airport English - At the Airport - Spoken English Lesson',
+      channel: 'English Lesson',
     },
     {
-      title: 'Real English at the Airport & Hotel',
-      sourceType: 'youtube',
-      url: 'https://www.youtube.com/results?search_query=real+english+airport+conversation+connected+speech',
-      channelOrShow: 'YouTube Curated Search',
-      durationLabel: '5 min clip',
+      url: 'https://www.youtube.com/watch?v=jy88ejZrPWw',
+      title: 'At the Airport Conversation',
+      channel: 'English Conversation Practice',
+    },
+    {
+      url: 'https://www.youtube.com/watch?v=PEvi3np6ncc',
+      title: 'Travel English: How to go through customs at the airport',
+      channel: 'engVid',
+    },
+    {
+      url: 'https://www.youtube.com/watch?v=43xsHPFMMOU',
+      title: "Let's Learn English at the Airport!",
+      channel: 'VOA Learning English',
     },
   ],
   Everyday: [
     {
-      title: "Luke's English Podcast — Natural Spoken English",
-      sourceType: 'spotify',
-      url: 'https://open.spotify.com/show/0198045562291168',
-      channelOrShow: "Luke's English Podcast",
-      durationLabel: '5 min segment',
+      url: 'https://www.youtube.com/watch?v=ZZTV0Gwyo_Q',
+      title: 'The 4 Secrets to Speaking Quickly & Fluently - CONNECTED SPEECH',
+      channel: 'English with Lucy',
     },
     {
-      title: 'English Connected Speech & Everyday Chunks',
-      sourceType: 'youtube',
-      url: 'https://www.youtube.com/results?search_query=english+connected+speech+linking+everyday+conversation',
-      channelOrShow: 'YouTube Curated Search',
-      durationLabel: '5 min clip',
+      url: 'https://www.youtube.com/watch?v=pAhZeLytIk0',
+      title: '4 Secrets to Having an American English Accent',
+      channel: 'Speak English With Vanessa',
+    },
+    {
+      url: 'https://www.youtube.com/watch?v=6ziKkSig0jM',
+      title: 'Linking Consonant to Consonant -- American English Pronunciation',
+      channel: "Rachel's English",
+    },
+    {
+      url: 'https://www.youtube.com/watch?v=7tsljuK4f2E',
+      title: 'English Pronunciation - Linking: Consonant to Vowel',
+      channel: "Rachel's English",
     },
   ],
 };
@@ -63,16 +79,102 @@ function extractYouTubeId(url) {
   return match ? match[1] : null;
 }
 
-async function verifyYouTubeOEmbed(url) {
+async function fetchYouTubeOEmbed(url) {
   try {
     const res = await fetch(
       `https://www.youtube.com/oembed?url=${encodeURIComponent(url)}&format=json`,
       { signal: AbortSignal.timeout(5000) }
     );
-    return res.ok;
+    if (!res.ok) return null;
+    return await res.json();
   } catch {
-    return false;
+    return null;
   }
+}
+
+async function discoverVideoWithGemini(apiKey, category, usedUrls) {
+  const topicByCategory = {
+    Tech: 'software engineering, system design, or developer communication (3 to 10 minutes long)',
+    Travel: 'airport, hotel, travel vlog, or restaurant English conversation (3 to 10 minutes long)',
+    Everyday: 'natural spoken English, connected speech, or everyday American English conversation (3 to 10 minutes long)',
+  };
+
+  const res = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${apiKey}`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        tools: [{ google_search: {} }],
+        contents: [
+          {
+            parts: [
+              {
+                text: `Find 5 real YouTube video URLs (https://www.youtube.com/watch?v=...) in English about ${topicByCategory[category]}. Do NOT include any of these URLs: ${[...usedUrls].join(', ')}. Return ONLY a JSON array of { "url": string, "title": string }.`,
+              },
+            ],
+          },
+        ],
+      }),
+    }
+  );
+
+  if (!res.ok) return null;
+  const data = await res.json();
+  const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text).filter(Boolean).join('\n') || '';
+  const match = text.match(/\[[\s\S]*\]/);
+  if (!match) return null;
+
+  const candidates = JSON.parse(match[0]);
+  for (const c of candidates) {
+    if (!c?.url || usedUrls.has(c.url)) continue;
+    const meta = await fetchYouTubeOEmbed(c.url);
+    if (meta) {
+      return {
+        url: c.url,
+        title: meta.title || c.title,
+        channel: meta.author_name || 'YouTube',
+      };
+    }
+  }
+  return null;
+}
+
+async function pickVerifiedVideo(apiKey, category, existingDays) {
+  const usedIds = new Set(
+    existingDays.map((d) => d.listening?.embedId || extractYouTubeId(d.listening?.url)).filter(Boolean)
+  );
+  const usedUrls = new Set(existingDays.map((d) => d.listening?.url).filter(Boolean));
+
+  for (const candidate of CURATED_VIDEOS[category] || []) {
+    const id = extractYouTubeId(candidate.url);
+    if (id && !usedIds.has(id)) {
+      const meta = await fetchYouTubeOEmbed(candidate.url);
+      if (meta) {
+        return {
+          url: candidate.url,
+          embedId: id,
+          title: meta.title || candidate.title,
+          channel: meta.author_name || candidate.channel,
+        };
+      }
+    }
+  }
+
+  const discovered = await discoverVideoWithGemini(apiKey, category, usedUrls);
+  if (discovered) {
+    return {
+      ...discovered,
+      embedId: extractYouTubeId(discovered.url),
+    };
+  }
+
+  // Final safety fallback if everything was already used
+  const fallback = CURATED_VIDEOS[category][0];
+  return {
+    ...fallback,
+    embedId: extractYouTubeId(fallback.url),
+  };
 }
 
 function getTodayDateString() {
@@ -94,76 +196,84 @@ async function loadExistingDays() {
   }
 }
 
-async function generateWithGemini(apiKey, nextDayNumber, dateStr, category, recentThemes) {
+async function generateFromVideoWithGemini(apiKey, video, nextDayNumber, dateStr, category) {
   const prompt = `You are an expert English coach helping a Spanish-speaking software developer move from A2+/B1- to functional B2.
-Specific learner profile & gaps to target:
+Specific learner gaps to target:
 - Weakest skill: Listening at native speed because words blend together (connected speech / linking).
-- Speaking/Grammar gaps: Mixing present and past tense in stories, dropping mandatory English subjects ("got started" instead of "I got started"), and literal Spanish-to-English translations ("for resolve" instead of "to resolve", "wait me" instead of "wait for me", "destiny" instead of "destination").
+- Speaking/Grammar gaps: Mixing present and past tense in stories, dropping mandatory English subjects ("got started" instead of "I got started"), and literal Spanish-to-English translations ("for resolve" instead of "to resolve", "wait me" instead of "wait for me").
 
-Generate Day ${nextDayNumber} (${dateStr}) focused on category "${category}".
-Avoid repeating these recent themes: ${recentThemes.join(', ') || 'None'}.
+Watch and listen carefully to this exact YouTube video ("${video.title}" by ${video.channel}).
+1. Pick ONE clear, engaging 45 to 60 second spoken segment from this video (for example starting around 0:15, or wherever the main explanation begins).
+2. Set "clipStartSec" and "clipEndSec" (integers in seconds) to match that exact segment in the video.
+3. For "transcriptSnippet", write a concise listening study summary of what the speaker says in that exact 45-60s segment, weaving in 3-4 short exact spoken quotes in quotation marks (keep total length around 60-85 words so it serves as a clear Paso B check without reproducing a full verbatim transcript).
+4. Extract 3 real "linkingPatterns" that occur in the speaker's actual phrasing in that segment.
+5. Create 2 "comprehension" questions about what the speaker explains in that exact segment.
+6. Create 3 "shadowing" sentences based directly on the key ideas and phrasing from that exact segment.
+7. Create 4 high-frequency "chunks" (comodines) related to the video's topic and useful in Tech/Travel/Everyday life, highlighting what literal Spanish mistake each replaces.
+8. Create 1 "outputChallenge" speaking prompt related to the video's topic, targeting past tense + mandatory subjects.
 
 Return ONLY valid JSON matching this exact schema:
 {
-  "theme": "Concise engaging theme title in Spanish/English (e.g. 'Daily Standup: Explaining Blockers')",
-  "listening": {
-    "title": "Realistic title for a 4-5 min clip/podcast",
-    "sourceType": "youtube" or "spotify",
-    "url": "If youtube, use a real well-known educational/tech YouTube video URL if certain, or a https://www.youtube.com/results?search_query=... URL. If spotify, use a real podcast show URL.",
-    "channelOrShow": "Channel or podcast name",
-    "durationLabel": "4-5 min",
-    "transcriptSnippet": "A realistic 65-90 word natural spoken English excerpt (B1+/B2 level) with natural contractions and linking.",
-    "linkingPatterns": [
-      {
-        "written": "want to / going to / let you know",
-        "spoken": "wanna / gonna / lecha know",
-        "tipEs": "Short explanation in Spanish of how the sounds blend."
-      }
-    ],
-    "comprehension": [
-      {
-        "question": "Short comprehension question in English about the snippet",
-        "answerHint": "Short clear answer in English"
-      }
-    ]
-  },
+  "theme": "Concise engaging theme title for Day ${nextDayNumber} based on the video",
+  "clipStartSec": 15,
+  "clipEndSec": 70,
+  "durationLabel": "45-60s focus",
+  "transcriptSnippet": "Exact verbatim transcript of the selected 45-60s segment from this video.",
+  "linkingPatterns": [
+    {
+      "written": "exact words from transcriptSnippet",
+      "spoken": "phonetic linked pronunciation",
+      "tipEs": "Short explanation in Spanish of how those sounds blend."
+    }
+  ],
+  "comprehension": [
+    {
+      "question": "Question in English about this exact segment",
+      "answerHint": "Short answer in English"
+    }
+  ],
   "shadowing": {
-    "goalEs": "1-sentence instruction in Spanish focused on rhythm and linking.",
+    "goalEs": "1-sentence instruction in Spanish focused on rhythm and linking in this clip.",
     "sentences": [
       {
-        "text": "Natural B2 sentence from or related to the snippet",
-        "linkingGuide": "Phonetic rhythm guide showing linked words with hyphens (e.g. I-ran-into-an-issue)",
-        "focusEs": "What Spanish-speaker habit this sentence fixes (e.g. mandatory subject + past tense)"
+        "text": "Sentence from or tightly based on this video segment",
+        "linkingGuide": "Phonetic rhythm guide with hyphens",
+        "focusEs": "What Spanish-speaker habit this fixes"
       }
     ]
   },
   "chunks": [
     {
-      "phrase": "High-frequency conversational chunk / comodín",
+      "phrase": "High-frequency conversational chunk",
       "meaningEs": "Natural meaning in Spanish",
-      "replacesLiteral": "Literal Spanish-to-English mistake to avoid",
-      "example": "Natural example sentence in context",
+      "replacesLiteral": "Literal Spanish-to-English trap to avoid",
+      "example": "Natural example sentence",
       "alternatives": ["Alternative 1", "Alternative 2"]
     }
   ],
   "outputChallenge": {
-    "promptEn": "2-minute speaking prompt in English requiring past tense + 2 chunks",
-    "grammarTargetEs": "Specific grammar focus in Spanish (e.g. Mantener todo en pasado simple y usar sujeto explícito en cada cláusula)",
+    "promptEn": "2-minute speaking prompt in English connected to the video topic",
+    "grammarTargetEs": "Specific grammar focus in Spanish (e.g. Mantener pasado simple y sujeto explícito en cada cláusula)",
     "requiredChunks": ["Chunk 1", "Chunk 2"]
   }
-}
-
-Provide exactly 3 linkingPatterns, 2 comprehension questions, 3 shadowing sentences, and 4 chunks.`;
+}`;
 
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${apiKey}`;
   const res = await fetch(endpoint, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
+      contents: [
+        {
+          parts: [
+            { fileData: { fileUri: video.url } },
+            { text: prompt },
+          ],
+        },
+      ],
       generationConfig: {
         responseMimeType: 'application/json',
-        temperature: 0.7,
+        temperature: 0.4,
       },
     }),
   });
@@ -176,10 +286,35 @@ Provide exactly 3 linkingPatterns, 2 comprehension questions, 3 shadowing senten
   const data = await res.json();
   const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
   if (!rawText) {
-    throw new Error('Gemini returned empty content');
+    const reason = data?.candidates?.[0]?.finishReason || JSON.stringify(data?.promptFeedback || data);
+    throw new Error(`Gemini returned empty content (reason: ${reason})`);
   }
 
-  return JSON.parse(rawText);
+  const g = JSON.parse(rawText);
+
+  return {
+    id: `day-${nextDayNumber}-${dateStr}`,
+    date: dateStr,
+    dayNumber: nextDayNumber,
+    category,
+    theme: g.theme,
+    listening: {
+      title: video.title,
+      sourceType: 'youtube',
+      url: video.url,
+      embedId: video.embedId,
+      clipStartSec: Number.isFinite(g.clipStartSec) ? g.clipStartSec : 0,
+      clipEndSec: Number.isFinite(g.clipEndSec) ? g.clipEndSec : 60,
+      channelOrShow: video.channel,
+      durationLabel: g.durationLabel || '45-60s focus',
+      transcriptSnippet: g.transcriptSnippet,
+      linkingPatterns: g.linkingPatterns,
+      comprehension: g.comprehension,
+    },
+    shadowing: g.shadowing,
+    chunks: g.chunks,
+    outputChallenge: g.outputChallenge,
+  };
 }
 
 async function main() {
@@ -188,10 +323,12 @@ async function main() {
     throw new Error('Missing GEMINI_API_KEY environment variable');
   }
 
-  const existing = await loadExistingDays();
+  let existing = await loadExistingDays();
   const todayStr = getTodayDateString();
 
-  if (existing.some((d) => d.date === todayStr) && process.env.FORCE_GENERATE !== 'true') {
+  if (process.env.RESET_TODAY === 'true') {
+    existing = existing.filter((d) => d.date !== todayStr);
+  } else if (existing.some((d) => d.date === todayStr)) {
     console.log(`Day for ${todayStr} already exists. Skipping.`);
     return;
   }
@@ -200,56 +337,16 @@ async function main() {
     existing.length > 0 ? Math.max(...existing.map((d) => d.dayNumber || 0)) + 1 : 1;
   const categories = ['Tech', 'Travel', 'Everyday'];
   const category = categories[(nextDayNumber - 1) % categories.length];
-  const recentThemes = existing.slice(-5).map((d) => d.theme);
 
-  const generated = await generateWithGemini(
-    apiKey,
-    nextDayNumber,
-    todayStr,
-    category,
-    recentThemes
-  );
+  const video = await pickVerifiedVideo(apiKey, category, existing);
+  console.log(`Selected video for Day ${nextDayNumber} (${category}): ${video.title} (${video.url})`);
 
-  // Verify YouTube embed URL if present; otherwise keep search URL or safe fallback
-  let embedId;
-  if (generated.listening?.sourceType === 'youtube') {
-    const candidateId = extractYouTubeId(generated.listening.url);
-    if (candidateId) {
-      const ok = await verifyYouTubeOEmbed(generated.listening.url);
-      if (ok) {
-        embedId = candidateId;
-      } else {
-        const fallback = VERIFIED_RESOURCES[category][0];
-        generated.listening.url =
-          fallback.sourceType === 'youtube'
-            ? fallback.url
-            : `https://www.youtube.com/results?search_query=${encodeURIComponent(
-                generated.listening.title + ' english'
-              )}`;
-        embedId = extractYouTubeId(generated.listening.url) ?? undefined;
-      }
-    }
-  }
-
-  const newDay = {
-    id: `day-${nextDayNumber}-${todayStr}`,
-    date: todayStr,
-    dayNumber: nextDayNumber,
-    category,
-    theme: generated.theme,
-    listening: {
-      ...generated.listening,
-      ...(embedId ? { embedId } : {}),
-    },
-    shadowing: generated.shadowing,
-    chunks: generated.chunks,
-    outputChallenge: generated.outputChallenge,
-  };
-
+  const newDay = await generateFromVideoWithGemini(apiKey, video, nextDayNumber, todayStr, category);
   const updated = [...existing, newDay].slice(-30);
+
   await fs.mkdir(path.dirname(DATA_PATH), { recursive: true });
   await fs.writeFile(DATA_PATH, JSON.stringify(updated, null, 2) + '\n', 'utf8');
-  console.log(`Generated Day ${nextDayNumber} (${category} - ${todayStr})`);
+  console.log(`Generated Day ${nextDayNumber} (${category} - ${todayStr}) from exact video ${video.embedId}`);
 }
 
 main().catch((err) => {
