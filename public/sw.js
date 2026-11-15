@@ -1,4 +1,4 @@
-const CACHE_NAME = 'speakflow-b2-v1';
+const CACHE_NAME = 'speakflow-b2-v2';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -23,13 +23,20 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first for daily JSON so fresh cron content appears immediately
-  if (url.pathname.startsWith('/data/')) {
+  // Network-first for HTML navigations and daily JSON so new deploys & cron updates appear immediately
+  if (
+    event.request.mode === 'navigate' ||
+    url.pathname === '/' ||
+    url.pathname === '/index.html' ||
+    url.pathname.startsWith('/data/')
+  ) {
     event.respondWith(
       fetch(event.request)
         .then((res) => {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          if (res.ok) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
           return res;
         })
         .catch(() => caches.match(event.request))
@@ -37,7 +44,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first for app shell
+  // Cache-first for hashed static assets (/assets/*, icons)
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;

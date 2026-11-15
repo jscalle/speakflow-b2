@@ -266,7 +266,10 @@ export default function App() {
             {currentDay.listening.sourceType === 'youtube' && currentDay.listening.embedId ? (
               <div className="video-wrap">
                 <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${currentDay.listening.embedId}?start=${currentDay.listening.clipStartSec ?? 0}`}
+                  key={`${currentDay.id}-${currentDay.listening.embedId}`}
+                  src={`https://www.youtube-nocookie.com/embed/${currentDay.listening.embedId}?start=${currentDay.listening.clipStartSec ?? 0}${
+                    currentDay.listening.clipEndSec ? `&end=${currentDay.listening.clipEndSec}` : ''
+                  }&rel=0`}
                   title={currentDay.listening.title}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
@@ -279,7 +282,7 @@ export default function App() {
                 className="btn btn-primary"
                 href={
                   currentDay.listening.embedId && currentDay.listening.clipStartSec
-                    ? `https://www.youtube.com/watch?v=${currentDay.listening.embedId}&t=${currentDay.listening.clipStartSec}s`
+                    ? `https://youtu.be/${currentDay.listening.embedId}?t=${currentDay.listening.clipStartSec}`
                     : currentDay.listening.url
                 }
                 target="_blank"
