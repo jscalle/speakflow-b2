@@ -113,5 +113,121 @@
         "less is more"
       ]
     }
+  },
+  {
+    "id": "day-2-2026-11-15",
+    "date": "2026-11-15",
+    "dayNumber": 2,
+    "category": "Travel",
+    "theme": "Smooth Airport Check-In & Flight Requests",
+    "listening": {
+      "title": "Airport English - At the Airport - Spoken English Lesson",
+      "sourceType": "youtube",
+      "url": "https://www.youtube.com/watch?v=DUqdQjkvElo",
+      "embedId": "DUqdQjkvElo",
+      "clipStartSec": 31,
+      "clipEndSec": 80,
+      "channelOrShow": "Oxford Online English",
+      "durationLabel": "49s focus (0:31 - 1:20)",
+      "transcriptSnippet": "The passenger greets the agent and confirms he is \"going to London\". After acknowledging he already checked in, he politely asks, \"can I change my seat?\" requesting a window seat instead of his assigned aisle seat. The agent verifies seat availability with his passport, confirms \"we can do that\", and asks whether he has any \"bags to check in\" before tagging his carry-on bag and wishing him a pleasant trip.",
+      "linkingPatterns": [
+        {
+          "written": "checked in online already",
+          "spoken": "tʃek-tɪ-nɒn-laɪ-nɔːl-redi",
+          "tipEs": "La 'd' sorda suena /t/ y se une con 'in', cuya 'n' final se encadena inmediatamente con la vocal de 'online'."
+        },
+        {
+          "written": "can I have your",
+          "spoken": "kə-naɪ-hæv-jər",
+          "tipEs": "La 'n' de 'can' se enlaza suavemente con 'I', y 'can' se reduce a vocal débil /kən/ en habla rápida."
+        },
+        {
+          "written": "put this tag on it",
+          "spoken": "pʊt-ðɪs-tæ-ɡɒ-nɪt",
+          "tipEs": "La 'g' sonora de 'tag' se pega directamente a 'on' (/tæ-ɡɒn/), y la 'n' se fusiona con 'it' (/nɪt/)."
+        }
+      ],
+      "comprehension": [
+        {
+          "question": "What type of seat does the traveler have, and what does he want to switch to?",
+          "answerHint": "He has an aisle seat and wants to change to a window seat."
+        },
+        {
+          "question": "Why does the traveler decline a printed paper copy of his boarding pass?",
+          "answerHint": "He already has his boarding pass saved on his mobile phone."
+        }
+      ]
+    },
+    "shadowing": {
+      "goalEs": "Imita el ritmo natural del diálogo, uniendo consonantes finales con vocales iniciales sin pausar entre palabras auxiliares.",
+      "sentences": [
+        {
+          "text": "I have an aisle seat, but I'd really like a window seat if that's possible.",
+          "linkingGuide": "aɪ-hæ-və-naɪl-siːt | bə-taɪd-rɪə-li-laɪk-ə-wɪn-dəʊ-siːt | ɪf-ðæts-pɒ-sə-bl",
+          "focusEs": "Evita pronunciar la 's' muda en 'aisle' (/aɪl/) y practica la contracción 'I'd' con su sujeto obligatorio."
+        },
+        {
+          "text": "Do you need a paper copy of your boarding pass?",
+          "linkingGuide": "dʒuː-niː-də-peɪ-pə-kɒ-pi-əv-jər-bɔː-dɪŋ-pɑːs",
+          "focusEs": "Fluidez en 'need a' (/niː-də/) y 'copy of' (/kɒ-pi-əv/) sin cortar el flujo entre palabras."
+        },
+        {
+          "text": "No thanks, I have it on my phone.",
+          "linkingGuide": "nəʊ-θæŋks | aɪ-hæ-vɪ-tɒn-maɪ-fəʊn",
+          "focusEs": "Encadenamiento 'have it on' (/hæ-vɪ-tɒn/) en un solo golpe de voz continuo."
+        }
+      ]
+    },
+    "chunks": [
+      {
+        "phrase": "I was wondering if...",
+        "meaningEs": "Me preguntaba si... / Quería saber si...",
+        "replacesLiteral": "Evita decir 'I wanted to know if can I...' o traducir 'querría saber si'.",
+        "example": "I was wondering if there are any seats with extra legroom available.",
+        "alternatives": [
+          "Could you tell me if...",
+          "Would it be possible to..."
+        ]
+      },
+      {
+        "phrase": "if that's possible",
+        "meaningEs": "si es posible / si se pudiera",
+        "replacesLiteral": "Evita decir 'if is possible' (olvidando el pronombre 'that' o 'it').",
+        "example": "I would like to reschedule my connecting flight if that's possible.",
+        "alternatives": [
+          "if possible",
+          "if that works"
+        ]
+      },
+      {
+        "phrase": "bags to check in",
+        "meaningEs": "maletas para documentar / facturar",
+        "replacesLiteral": "Evita decir 'bags for check' o 'bags for document'.",
+        "example": "I only have one carry-on backpack, so I don't have any bags to check in.",
+        "alternatives": [
+          "checked luggage",
+          "bags to drop off"
+        ]
+      },
+      {
+        "phrase": "ready to go",
+        "meaningEs": "listo para salir / todo en orden",
+        "replacesLiteral": "Evita decir 'you are ready for go' usando gerundio o infinitivo incorrecto.",
+        "example": "Your boarding pass is confirmed, so you're completely ready to go.",
+        "alternatives": [
+          "all set",
+          "good to go"
+        ]
+      }
+    ],
+    "outputChallenge": {
+      "promptEn": "Describe a past trip where you had to ask for assistance at the airport or deal with luggage and boarding. Talk for 90-120 seconds explaining what happened, what questions you asked, and how the airline staff helped you.",
+      "grammarTargetEs": "Mantén el tiempo en pasado simple consistente (evita saltar al presente) e incluye siempre el sujeto explícito ('I asked...', 'She told me...'). Usa conectores como 'after that', 'then' y 'eventually'.",
+      "requiredChunks": [
+        "I was wondering if...",
+        "if that's possible",
+        "ready to go"
+      ]
+    }
   }
 ]
