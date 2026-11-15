@@ -1,0 +1,111 @@
+import crypto from 'node:crypto';
+
+interface EvaluateRequestBody {
+  pin?: string;
+  audioBase64?: string;
+  mimeType?: string;
+  promptEn?: string;
+  grammarTargetEs?: string;
+  requiredChunks?: string[];
+}
+
+function safeEqual(a: string, b: string): boolean {
+  const bufA = Buffer.from(a);
+  const bufB = Buffer.from(b);
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
+
+export default async function handler(req: any, res: any) {
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  const expectedPin = process.env.APP_ACCESS_PIN?.trim();
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+
+  if (!expectedPin || !apiKey) {
+    return res.status(500).json({ error: 'Server environment is not configured' });
+  }
+
+  const body: EvaluateRequestBody =
+    typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {};
+
+  const providedPin = String(body.pin || '').trim();
+  if (!providedPin || !safeEqual(providedPin, expectedPin)) {
+    return res.status(401).json({ error: 'PIN incorrecto' });
+  }
+
+  const audioBase64 = String(body.audioBase64 || '').trim();
+  const mimeType = String(body.mimeType || 'audio/webm').split(';')[0].trim();
+
+  if (!audioBase64) {
+    return res.status(400).json({ error: 'No se recibió audio para evaluar' });
+  }
+
+  if (audioBase64.length > 4_000_000) {
+    return res.status(413).json({ error: 'El audio supera el límite permitido (intenta máx 2 min)' });
+  }
+
+  const prompt = `You are a direct, caring Senior English Coach evaluating a Spanish-speaking software developer aiming for B2.
+Context of the 2-minute speaking challenge:
+- Prompt: "${body.promptEn || 'Speak about your day or a technical/travel situation'}"
+- Grammar target: "${body.grammarTargetEs || 'Past tense consistency and mandatory subjects (I, It)'}"
+- Target chunks to use: ${(body.requiredChunks || []).join(', ') || 'None specified'}
+
+Listen carefully to the attached audio recording of the learner speaking English.
+Evaluate honestly and specifically (do NOT flatter if there are errors; cite the exact words they mispronounced or grammar mistakes they made).
+
+Return ONLY valid JSON with this exact schema:
+{
+  "transcript": "Faithful transcription of what the learner actually said in English.",
+  "levelEstimate": "e.g. B1- / B1 sólido / B1+ / B2-",
+  "pronunciationTips": [
+    "Specific pronunciation or connected-speech/linking tip in Spanish based on what you heard in this audio."
+  ],
+  "grammarFixes": [
+    "Specific grammar/vocabulary fix in Spanish (e.g. Dijiste 'I was work' -> debe ser 'I was working'; recuerda no omitir 'I'/'It' ni traducir literal)."
+  ],
+  "naturalVersion": "A polished B2-level version of what they tried to say, keeping their same ideas."
+}`;
+
+  try {
+    const geminiRes = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${apiKey}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [
+            {
+              parts: [
+                { inlineData: { mimeType, data: audioBase64 } },
+                { text: prompt },
+              ],
+            },
+          ],
+          generationConfig: {
+            responseMimeType: 'application/json',
+            temperature: 0.3,
+          },
+        }),
+      }
+    );
+
+    if (!geminiRes.ok) {
+      const errText = await geminiRes.text();
+      return res.status(502).json({ error: `Gemini error (${geminiRes.status}): ${errText}` });
+    }
+
+    const data = await geminiRes.json();
+    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (!rawText) {
+      return res.status(502).json({ error: 'Gemini no devolvió evaluación para el audio' });
+    }
+
+    const parsed = JSON.parse(rawText);
+    return res.status(200).json(parsed);
+  } catch (err: any) {
+    return res.status(500).json({ error: err?.message || 'Error interno evaluando el audio' });
+  }
+}

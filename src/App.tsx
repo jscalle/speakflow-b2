@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookOpen,
   Camera,
@@ -6,15 +6,17 @@ import {
   ExternalLink,
   Flame,
   Headphones,
+  KeyRound,
   MessageSquareQuote,
   Mic,
   Pause,
   Play,
   Sparkles,
+  Square,
   Trash2,
   Volume2,
 } from 'lucide-react';
-import type { DayPlan, DayProgress, ExerciseLog } from './types';
+import type { DayPlan, DayProgress, ExerciseLog, SpeakingFeedback } from './types';
 import {
   calculateStreak,
   compressImageFile,
@@ -63,6 +65,18 @@ export default function App() {
   const [draftImage, setDraftImage] = useState<string | undefined>(undefined);
   const [savingLog, setSavingLog] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
+
+  const [pin, setPin] = useState<string>(() => localStorage.getItem('speakflow_pin') || '');
+  const [recording, setRecording] = useState(false);
+  const [recordSeconds, setRecordSeconds] = useState(0);
+  const [audioUrl, setAudioUrl] = useState<string | null>(null);
+  const [audioPayload, setAudioPayload] = useState<{ base64: string; mimeType: string } | null>(null);
+  const [evaluating, setEvaluating] = useState(false);
+  const [evalError, setEvalError] = useState<string | null>(null);
+  const [feedback, setFeedback] = useState<SpeakingFeedback | null>(null);
+
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const timerRef = useRef<number | null>(null);
 
   useEffect(() => {
     fetch('/data/days.json', { cache: 'no-store' })
@@ -130,8 +144,108 @@ export default function App() {
     setDraftImage(compressed);
   }
 
+  function handlePinChange(val: string) {
+    setPin(val);
+    localStorage.setItem('speakflow_pin', val);
+  }
+
+  async function startRecording() {
+    setEvalError(null);
+    setFeedback(null);
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const preferredMime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'].find((m) =>
+        MediaRecorder.isTypeSupported(m)
+      );
+      const recorder = preferredMime
+        ? new MediaRecorder(stream, { mimeType: preferredMime, audioBitsPerSecond: 32000 })
+        : new MediaRecorder(stream);
+
+      const chunks: Blob[] = [];
+      recorder.ondataavailable = (e) => {
+        if (e.data.size > 0) chunks.push(e.data);
+      };
+
+      recorder.onstop = () => {
+        stream.getTracks().forEach((t) => t.stop());
+        if (timerRef.current) window.clearInterval(timerRef.current);
+        const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
+        setAudioUrl(URL.createObjectURL(blob));
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const dataUrl = String(reader.result || '');
+          const base64 = dataUrl.split(',')[1] || '';
+          setAudioPayload({ base64, mimeType: blob.type || 'audio/webm' });
+        };
+        reader.readAsDataURL(blob);
+      };
+
+      mediaRecorderRef.current = recorder;
+      setRecordSeconds(0);
+      setRecording(true);
+      recorder.start();
+
+      timerRef.current = window.setInterval(() => {
+        setRecordSeconds((prev) => {
+          if (prev + 1 >= 120) {
+            recorder.stop();
+            setRecording(false);
+            return 120;
+          }
+          return prev + 1;
+        });
+      }, 1000);
+    } catch {
+      setEvalError('No se pudo acceder al micrófono. Revisa los permisos del navegador.');
+    }
+  }
+
+  function stopRecording() {
+    if (mediaRecorderRef.current && mediaRecorderRef.current.state !== 'inactive') {
+      mediaRecorderRef.current.stop();
+    }
+    if (timerRef.current) window.clearInterval(timerRef.current);
+    setRecording(false);
+  }
+
+  async function handleEvaluateAudio() {
+    if (!currentDay || !audioPayload) return;
+    if (!pin.trim()) {
+      setEvalError('Ingresa tu PIN personal antes de evaluar.');
+      return;
+    }
+    setEvaluating(true);
+    setEvalError(null);
+    try {
+      const res = await fetch('/api/evaluate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          pin: pin.trim(),
+          audioBase64: audioPayload.base64,
+          mimeType: audioPayload.mimeType,
+          promptEn: currentDay.outputChallenge.promptEn,
+          grammarTargetEs: currentDay.outputChallenge.grammarTargetEs,
+          requiredChunks: currentDay.outputChallenge.requiredChunks,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data?.error || 'Error evaluando el audio');
+      }
+      setFeedback(data as SpeakingFeedback);
+      if (!progress.outputDone) {
+        toggleProgress('outputDone');
+      }
+    } catch (err: any) {
+      setEvalError(err?.message || 'No se pudo evaluar el audio');
+    } finally {
+      setEvaluating(false);
+    }
+  }
+
   async function handleSaveLog() {
-    if (!currentDay || (!noteText.trim() && !draftImage)) return;
+    if (!currentDay || (!noteText.trim() && !draftImage && !feedback)) return;
     setSavingLog(true);
     try {
       const entry: ExerciseLog = {
@@ -140,6 +254,7 @@ export default function App() {
         date: currentDay.date,
         note: noteText.trim(),
         imageDataUrl: draftImage,
+        ...(feedback ? { feedback } : {}),
         createdAt: new Date().toISOString(),
       };
       await saveExerciseLog(entry);
@@ -147,6 +262,9 @@ export default function App() {
       setLogs(updated);
       setNoteText('');
       setDraftImage(undefined);
+      setFeedback(null);
+      setAudioUrl(null);
+      setAudioPayload(null);
       if (!progress.outputDone) {
         toggleProgress('outputDone');
       }
@@ -499,7 +617,7 @@ export default function App() {
       >
         <div className="panel-body">
           <div className="card">
-            <h3>Reto hablado de 2 minutos</h3>
+            <h3>Reto hablado de 2 minutos (con Feedback IA)</h3>
             <p style={{ margin: 0, fontWeight: 600 }}>{currentDay.outputChallenge.promptEn}</p>
             <span className="badge badge-warn" style={{ alignSelf: 'flex-start' }}>
               Foco gramatical: {currentDay.outputChallenge.grammarTargetEs}
@@ -507,12 +625,91 @@ export default function App() {
             <p className="muted">
               Intenta incluir: {currentDay.outputChallenge.requiredChunks.join(' · ')}
             </p>
+
+            <div className="btn-row" style={{ marginTop: 4 }}>
+              <KeyRound size={16} color="#94a3b8" />
+              <input
+                type="password"
+                inputMode="numeric"
+                className="input-field"
+                style={{ flex: 1 }}
+                placeholder="PIN personal (solo se pide una vez)"
+                value={pin}
+                onChange={(e) => handlePinChange(e.target.value)}
+              />
+            </div>
+
+            <div className="btn-row">
+              {!recording ? (
+                <button type="button" className="btn btn-primary" onClick={startRecording}>
+                  <Mic size={16} />
+                  Grabar reto (máx 2 min)
+                </button>
+              ) : (
+                <button type="button" className="btn btn-record" onClick={stopRecording}>
+                  <Square size={16} />
+                  Detener ({formatTimestamp(recordSeconds)} / 2:00)
+                </button>
+              )}
+
+              {audioPayload && !recording && (
+                <button
+                  type="button"
+                  className="btn"
+                  disabled={evaluating}
+                  onClick={handleEvaluateAudio}
+                >
+                  <Sparkles size={16} color="#34d399" />
+                  {evaluating ? 'Evaluando audio...' : 'Evaluar pronunciación y gramática'}
+                </button>
+              )}
+            </div>
+
+            {audioUrl && <audio controls src={audioUrl} className="audio-player" />}
+            {evalError && <p style={{ margin: 0, color: '#f87171', fontSize: '0.86rem' }}>{evalError}</p>}
+
+            {feedback && (
+              <div className="feedback-card">
+                <div className="hero-top">
+                  <strong>Evaluación de tu audio</strong>
+                  <span className="badge">{feedback.levelEstimate}</span>
+                </div>
+                <div>
+                  <span className="muted">Lo que dijiste:</span>
+                  <p style={{ margin: '4px 0 0', fontStyle: 'italic' }}>“{feedback.transcript}”</p>
+                </div>
+                {feedback.pronunciationTips?.length > 0 && (
+                  <div>
+                    <strong>Pronunciación y Linking:</strong>
+                    <ul className="feedback-list">
+                      {feedback.pronunciationTips.map((tip, i) => (
+                        <li key={i}>{tip}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {feedback.grammarFixes?.length > 0 && (
+                  <div>
+                    <strong>Pasado y Sujetos:</strong>
+                    <ul className="feedback-list">
+                      {feedback.grammarFixes.map((fix, i) => (
+                        <li key={i}>{fix}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                <div>
+                  <strong>Versión B2 natural:</strong>
+                  <p style={{ margin: '4px 0 0', color: '#34d399' }}>“{feedback.naturalVersion}”</p>
+                </div>
+              </div>
+            )}
           </div>
 
           <div className="card">
             <h3>Guardar evidencia / foto del Listening</h3>
             <p className="muted">
-              Sube una foto de tus apuntes del audio de 5 min o anota las frases que se te escaparon (se guarda localmente en tu celular).
+              Sube una foto de tus apuntes del audio o anota las frases que se te escaparon (se guarda localmente en tu celular).
             </p>
             <textarea
               className="textarea"
@@ -536,7 +733,7 @@ export default function App() {
             <button
               type="button"
               className="btn btn-primary"
-              disabled={savingLog || (!noteText.trim() && !draftImage)}
+              disabled={savingLog || (!noteText.trim() && !draftImage && !feedback)}
               onClick={handleSaveLog}
             >
               {savingLog ? 'Guardando...' : 'Guardar en Bitácora'}
@@ -560,6 +757,17 @@ export default function App() {
                     </button>
                   </div>
                   {log.note && <p style={{ margin: 0, fontSize: '0.9rem' }}>{log.note}</p>}
+                  {log.feedback && (
+                    <div className="feedback-card" style={{ padding: 10 }}>
+                      <div className="hero-top">
+                        <strong>Feedback IA</strong>
+                        <span className="badge">{log.feedback.levelEstimate}</span>
+                      </div>
+                      <p style={{ margin: 0, color: '#34d399', fontSize: '0.84rem' }}>
+                        “{log.feedback.naturalVersion}”
+                      </p>
+                    </div>
+                  )}
                   {log.imageDataUrl && (
                     <img src={log.imageDataUrl} alt="Apuntes de listening" className="log-preview" />
                   )}

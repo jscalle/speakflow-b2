@@ -61,11 +61,20 @@ export interface DayProgress {
   outputDone: boolean;
 }
 
+export interface SpeakingFeedback {
+  transcript: string;
+  levelEstimate: string;
+  pronunciationTips: string[];
+  grammarFixes: string[];
+  naturalVersion: string;
+}
+
 export interface ExerciseLog {
   id: string;
   dayId: string;
   date: string;
   note: string;
   imageDataUrl?: string;
+  feedback?: SpeakingFeedback;
   createdAt: string;
 }
