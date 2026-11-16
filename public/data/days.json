@@ -229,5 +229,121 @@
         "ready to go"
       ]
     }
+  },
+  {
+    "id": "day-3-2026-11-16",
+    "date": "2026-11-16",
+    "dayNumber": 3,
+    "category": "Everyday",
+    "theme": "Mastering Catenation: Linking Consonants to Vowels for Natural Flow",
+    "listening": {
+      "title": "The 4 Secrets to Speaking Quickly & Fluently - CONNECTED SPEECH",
+      "sourceType": "youtube",
+      "url": "https://www.youtube.com/watch?v=ZZTV0Gwyo_Q",
+      "embedId": "ZZTV0Gwyo_Q",
+      "clipStartSec": 142,
+      "clipEndSec": 198,
+      "channelOrShow": "English with Lucy",
+      "durationLabel": "56s focus (02:22 - 03:18)",
+      "transcriptSnippet": "In this segment, Lucy introduces the first core feature of connected speech: catenation, \"also referred to as linking.\" She explains that a consonant sound at the end of a word is \"carried over to connect with the vowel sound\" of the subsequent word, using the phrase \"an apple\" to demonstrate how separate units merge. Lucy stresses that mastering this habit is crucial if you \"don't want to sound like a robot\" while speaking.",
+      "linkingPatterns": [
+        {
+          "written": "an apple",
+          "spoken": "ə-ˈnæp-əl",
+          "tipEs": "La consonante final /n/ salta al inicio de la vocal siguiente, formando una sola unidad rítmica ('a-napple')."
+        },
+        {
+          "written": "sound at the end",
+          "spoken": "ˈsaʊn-dət-ði-ˈend",
+          "tipEs": "La /d/ de 'sound' se une directamente con 'at', y la 't' conecta con 'the', eliminando pausas artificiales."
+        },
+        {
+          "written": "lot of",
+          "spoken": "ˈlɒ-təv",
+          "tipEs": "La /t/ final de 'lot' se une con la vocal débil de 'of', sonando como si fuera una sola palabra continua."
+        }
+      ],
+      "comprehension": [
+        {
+          "question": "According to Lucy, what happens to the consonant sound at the end of a word during catenation?",
+          "answerHint": "It is carried over to connect with the vowel sound at the start of the next word."
+        },
+        {
+          "question": "What common speaking problem does Lucy warn against when students fail to use catenation?",
+          "answerHint": "They end up sounding rigid and unnatural, like a robot."
+        }
+      ]
+    },
+    "shadowing": {
+      "goalEs": "Imita el ritmo británico de Lucy conectando cada consonante final con la vocal siguiente sin frenar entre palabras.",
+      "sentences": [
+        {
+          "text": "This is when a consonant sound is carried over to connect with the next vowel sound.",
+          "linkingGuide": "ðɪ-sɪz-wen-ə-ˈkɒn-sə-nənt-saʊnd-ɪz-ˈkæ-ri-dəʊ-və-tə-kə-ˈnekt",
+          "focusEs": "Evita cortar cada palabra; enlaza 'this is' (/ðɪ-sɪz/) y 'carried over' (/ˈkæ-ri-dəʊ-və/)."
+        },
+        {
+          "text": "Catenation is really important if you don't want to sound like a robot.",
+          "linkingGuide": "kæ-tə-ˈneɪ-ʃə-nɪz-ˈrɪə-li-ɪm-ˈpɔː-tənt-ɪf-ju-dəʊnt-wɒn-tə-saʊnd-laɪ-kə-ˈrəʊ-bɒt",
+          "focusEs": "Enlaza 'catenation is' (/kæ-tə-ˈneɪ-ʃə-nɪz/) e 'important if' (/ɪm-ˈpɔː-tənt-ɪf/) con fluidez continua."
+        },
+        {
+          "text": "Quite a lot of developers speak too rigidly because they avoid linking.",
+          "linkingGuide": "kwaɪ-tə-ˈlɒ-təv-dɪ-ˈve-lə-pəz-spiːk-tuː-ˈrɪ-dʒɪd-li-bɪ-kəz-ðeɪ-ə-ˈvɔɪd-ˈlɪŋ-kɪŋ",
+          "focusEs": "Pronuncia 'quite a lot of' en un solo golpe de voz (/kwaɪ-tə-ˈlɒ-təv/) sin pausas intermedias."
+        }
+      ]
+    },
+    "chunks": [
+      {
+        "phrase": "carried over",
+        "meaningEs": "trasladado o transferido (al siguiente paso, palabra o sprint)",
+        "replacesLiteral": "Evita traducir literalmente 'passed for' o 'brought to' al hablar de transiciones.",
+        "example": "In our agile retrospective, unfinished backlog tasks were carried over to the next sprint.",
+        "alternatives": [
+          "transferred over",
+          "moved forward"
+        ]
+      },
+      {
+        "phrase": "referred to as",
+        "meaningEs": "conocido comúnmente como / denominado",
+        "replacesLiteral": "Evita decir 'called like' o 'named as' para definir conceptos técnicos.",
+        "example": "This architectural pattern is often referred to as event-driven architecture.",
+        "alternatives": [
+          "known as",
+          "described as"
+        ]
+      },
+      {
+        "phrase": "sound like",
+        "meaningEs": "sonar a / dar la impresión de",
+        "replacesLiteral": "Evita decir 'sound as' o 'sound to' cuando describes semejanzas.",
+        "example": "Without proper linking, your spoken English will sound like automated robot speech.",
+        "alternatives": [
+          "come across as",
+          "seem like"
+        ]
+      },
+      {
+        "phrase": "quite a lot of",
+        "meaningEs": "bastante / una cantidad considerable de",
+        "replacesLiteral": "Evita construcciones incorrectas como 'quite much' o 'a lot of times of'.",
+        "example": "We spent quite a lot of time debugging that caching issue yesterday.",
+        "alternatives": [
+          "a good deal of",
+          "a considerable amount of"
+        ]
+      }
+    ],
+    "outputChallenge": {
+      "promptEn": "Describe a past tech presentation, demo, or stand-up where you felt your English sounded hesitant or robotic. Explain what happened, how you felt at that moment, and how applying catenation and linking can help you sound more natural in your next team meeting.",
+      "grammarTargetEs": "Mantén el pasado simple riguroso (usaste 'spoke', 'prepared', 'noticed', sin saltar al presente) e incluye siempre el sujeto obligatorio en inglés ('I prepared', 'it was difficult', nunca omitas 'I' ni 'it').",
+      "requiredChunks": [
+        "sound like",
+        "carried over",
+        "quite a lot of"
+      ]
+    }
   }
 ]
