@@ -345,5 +345,120 @@
         "quite a lot of"
       ]
     }
+  },
+  {
+    "id": "day-4-2026-11-17",
+    "date": "2026-11-17",
+    "dayNumber": 4,
+    "category": "Tech",
+    "theme": "Demystifying WebSockets: How Real-Time Handshakes Work",
+    "listening": {
+      "title": "WebSockets in 100 Seconds & Beyond with Socket.io",
+      "sourceType": "youtube",
+      "url": "https://www.youtube.com/watch?v=1BfCnjr_Vjg",
+      "embedId": "1BfCnjr_Vjg",
+      "clipStartSec": 15,
+      "clipEndSec": 70,
+      "channelOrShow": "Fireship",
+      "durationLabel": "55s focus (0:15 - 1:10)",
+      "transcriptSnippet": "Instead of having clients refresh or use polling, the speaker notes that \"these options aren't ideal for real-time data.\" To solve this, WebSockets establish a persistent link: first, the client sends an HTTP request \"asking to open a connection.\" Once the server agrees with a 101 response, \"the handshake is complete.\" Afterward, \"the TCP/IP connection is left open,\" allowing low-latency bidirectional messages to flow seamlessly between both parties.",
+      "linkingPatterns": [
+        {
+          "written": "aren't ideal",
+          "spoken": "ɑːrnt-aɪˈdiːəl",
+          "tipEs": "La 't' final se une directamente con la vocal de 'ideal', evitando pausar entre palabras."
+        },
+        {
+          "written": "open a connection",
+          "spoken": "ˈoʊ-pə-nə kə-ˈnɛk-ʃən",
+          "tipEs": "La 'n' de 'open' se conecta fluidamente con el artículo 'a' sonando como una sola palabra ('open-a')."
+        },
+        {
+          "written": "left open",
+          "spoken": "lɛf-ˈtoʊ-pən",
+          "tipEs": "La consonante 't' de 'left' se transfiere como inicio de la vocal de 'open' (/t-oʊpən/)."
+        }
+      ],
+      "comprehension": [
+        {
+          "question": "Why does the speaker argue that polling and manual refreshing are insufficient?",
+          "answerHint": "Because they are not ideal for real-time data updates."
+        },
+        {
+          "question": "What happens after the server sends the 101 Switching Protocols response?",
+          "answerHint": "The handshake is complete and the TCP/IP connection remains open."
+        }
+      ]
+    },
+    "shadowing": {
+      "goalEs": "Imita el ritmo ágil del presentador enlazando las consonantes finales con las vocales siguientes sin cortar el flujo de aire.",
+      "sentences": [
+        {
+          "text": "These options aren't ideal for real-time data.",
+          "linkingGuide": "ðiz ˈɑp-ʃənz ɑːrnt-aɪˈdiːəl fər ˈriːəl-taɪm ˈdeɪ-tə",
+          "focusEs": "Evita frenar antes de 'ideal'; pronuncia 'aren't-ideal' de corrido."
+        },
+        {
+          "text": "The first step is to open a connection.",
+          "linkingGuide": "ðə fɜːrst ˈstɛ-pɪz tu ˈoʊ-pə-nə kə-ˈnɛk-ʃən",
+          "focusEs": "Une 'step is' (/stɛpɪz/) y 'open a' (/oʊpənə/) en lugar de articular palabras aisladas."
+        },
+        {
+          "text": "The TCP connection is left open for low-latency messages.",
+          "linkingGuide": "ðə ti-si-pi kə-ˈnɛk-ʃən ɪz lɛf-ˈtoʊ-pən fər loʊ-ˈleɪ-tən-si ˈmɛ-sɪ-ʤɪz",
+          "focusEs": "Enlaza 'left open' como /lɛf-toʊpən/ sin soltar aire de más en la 't'."
+        }
+      ]
+    },
+    "chunks": [
+      {
+        "phrase": "aren't ideal for",
+        "meaningEs": "no son ideales para / no convienen para",
+        "replacesLiteral": "no son los mejores para (evita traducir 'are not the best option to')",
+        "example": "HTTP polling intervals aren't ideal for high-frequency chat apps.",
+        "alternatives": [
+          "are not well suited for",
+          "fall short for"
+        ]
+      },
+      {
+        "phrase": "to open a connection",
+        "meaningEs": "abrir o iniciar una conexión",
+        "replacesLiteral": "for open connection (error común: 'for + infinitivo' en vez de 'to + base form')",
+        "example": "The client sends a handshake request to open a connection.",
+        "alternatives": [
+          "to establish a connection",
+          "to initiate a link"
+        ]
+      },
+      {
+        "phrase": "at which point",
+        "meaningEs": "momento en el cual / punto en el que",
+        "replacesLiteral": "in this moment / in that point (calcos literales del español)",
+        "example": "The server sends status 101, at which point the handshake is complete.",
+        "alternatives": [
+          "whereupon",
+          "and then"
+        ]
+      },
+      {
+        "phrase": "left open",
+        "meaningEs": "se mantiene abierta / se deja abierta",
+        "replacesLiteral": "stays opened (error común de mezclar adjetivo y participio)",
+        "example": "The socket is left open so data can stream bidirectionally.",
+        "alternatives": [
+          "kept open",
+          "remains active"
+        ]
+      }
+    ],
+    "outputChallenge": {
+      "promptEn": "Describe a past project or technical task where you had to choose between standard HTTP requests and a real-time solution (like WebSockets or Server-Sent Events). Explain what happened, why you chose it, and how it performed.",
+      "grammarTargetEs": "Mantén todos los verbos en pasado simple ('I noticed', 'we decided', 'it worked') y usa un sujeto explícito en cada oración ('I had to', 'we chose', jamás omitas 'it' o 'I').",
+      "requiredChunks": [
+        "aren't ideal for",
+        "left open"
+      ]
+    }
   }
 ]
