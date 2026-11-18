@@ -460,5 +460,121 @@
         "left open"
       ]
     }
+  },
+  {
+    "id": "day-5-2026-11-18",
+    "date": "2026-11-18",
+    "dayNumber": 5,
+    "category": "Travel",
+    "theme": "Navigating the Airport: Check-in, Luggage, and Boarding",
+    "listening": {
+      "title": "At the Airport Conversation",
+      "sourceType": "youtube",
+      "url": "https://www.youtube.com/watch?v=jy88ejZrPWw",
+      "embedId": "jy88ejZrPWw",
+      "clipStartSec": 80,
+      "clipEndSec": 130,
+      "channelOrShow": "Easy English",
+      "durationLabel": "50s focus (01:20 - 02:10)",
+      "transcriptSnippet": "Sarah asks her mother what they must do first at the airport. Her mother explains that \"First we need to go to the check-in counter\" where they will \"check in our bags and get our boarding passes.\" Seeing a large queue of passengers, the father reassures her that \"We won't have to wait long.\" At the counter, the airline agent asks, \"Can I see your tickets and passports, please?\" before asking them to place their bags on the scale.",
+      "linkingPatterns": [
+        {
+          "written": "check in our bags",
+          "spoken": "che-ki-nour-bagz",
+          "tipEs": "La 'k' final de 'check' se une a la vocal 'in' (/tʃɛ.kɪn/), y la 'n' se enlaza directamente con 'our' (/tʃɛ.kɪ.naʊər/)."
+        },
+        {
+          "written": "Can I see",
+          "spoken": "ca-nye-see",
+          "tipEs": "La consonante 'n' de 'Can' se pega a la vocal 'I' sonando como una sola palabra fluida: /kæ-naɪ/."
+        },
+        {
+          "written": "put them on",
+          "spoken": "poot-em-on",
+          "tipEs": "El pronombre 'them' pierde su sonido 'th' en habla rápida (/əm/) y la 't' de 'put' se conecta suavemente creando /pʊ.təm.ɒn/."
+        }
+      ],
+      "comprehension": [
+        {
+          "question": "What two main tasks does the mother say they need to complete at the check-in counter?",
+          "answerHint": "They need to check in their luggage and collect their boarding passes."
+        },
+        {
+          "question": "What documents does the airline agent ask the family to show upon arrival at the desk?",
+          "answerHint": "She asks to see their tickets and passports."
+        }
+      ]
+    },
+    "shadowing": {
+      "goalEs": "Imita el ritmo natural enlazando verbos con preposiciones sin pausar entre palabras individuales.",
+      "sentences": [
+        {
+          "text": "We're going to check in our bags and get our boarding passes.",
+          "linkingGuide": "weer-gun-nuh-che-ki-nour-bagz-an-ge-dour-bor-ding-pass-iz",
+          "focusEs": "Evita cortar entre 'check', 'in' y 'our'; pronúncialos como un bloque continuo de sonido."
+        },
+        {
+          "text": "Don't worry, we won't have to wait long.",
+          "linkingGuide": "dohn-wur-ree-we-wohnt-haf-tuh-wayt-long",
+          "focusEs": "Corrige el error hispanohablante de decir 'wait a lot'; en inglés natural para tiempo se usa 'wait long'."
+        },
+        {
+          "text": "Can you put them on the scale, please?",
+          "linkingGuide": "can-yoo-poo-tuh-mon-the-skayl-pleez",
+          "focusEs": "Reduce 'them' a 'em' y únelo a 'on' (/pʊ-təm-ɑːn/) para sonar fluido en lugar de rígido."
+        }
+      ]
+    },
+    "chunks": [
+      {
+        "phrase": "check in our bags",
+        "meaningEs": "Facturar / despachar el equipaje",
+        "replacesLiteral": "'register our bags' o 'make check-in of luggage'",
+        "example": "We arrived two hours early to check in our bags before the flight.",
+        "alternatives": [
+          "drop off our luggage",
+          "check our luggage"
+        ]
+      },
+      {
+        "phrase": "wait long",
+        "meaningEs": "Esperar mucho tiempo",
+        "replacesLiteral": "'wait a lot' o 'wait so much time'",
+        "example": "The line was moving quickly, so we didn't have to wait long.",
+        "alternatives": [
+          "wait for ages",
+          "take a long time"
+        ]
+      },
+      {
+        "phrase": "here they are",
+        "meaningEs": "Aquí tiene / aquí están (al entregar documentos)",
+        "replacesLiteral": "'here have' o 'here are them'",
+        "example": "When the agent asked for our boarding passes, I said: 'Here they are.'",
+        "alternatives": [
+          "here you go",
+          "here you are"
+        ]
+      },
+      {
+        "phrase": "put (something) on the scale",
+        "meaningEs": "Poner algo en la báscula / balanza",
+        "replacesLiteral": "'put in the balance' o 'weigh in the scale'",
+        "example": "The airline staff asked me to put my heavy suitcase on the scale.",
+        "alternatives": [
+          "place it on the scale",
+          "weigh your luggage"
+        ]
+      }
+    ],
+    "outputChallenge": {
+      "promptEn": "Talk for 2 minutes about a past trip or tech conference journey. Describe the moment you arrived at the airport, checked your bags, interacted with airport staff, and went to the boarding gate.",
+      "grammarTargetEs": "Mantén la narración estrictamente en Past Simple (arrived, showed, checked, asked) e incluye siempre el sujeto explícito ('I arrived', 'The agent asked', nunca omitas 'I' o 'It').",
+      "requiredChunks": [
+        "check in our bags",
+        "wait long",
+        "here they are"
+      ]
+    }
   }
 ]
