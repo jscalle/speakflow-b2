@@ -576,5 +576,120 @@
         "here they are"
       ]
     }
+  },
+  {
+    "id": "day-6-2026-11-19",
+    "date": "2026-11-19",
+    "dayNumber": 6,
+    "category": "Everyday",
+    "theme": "Cracking the General American Accent & Native Sound Blends",
+    "listening": {
+      "title": "4 Secrets to Having an American English Accent: Advanced Pronunciation Lesson",
+      "sourceType": "youtube",
+      "url": "https://www.youtube.com/watch?v=pAhZeLytIk0",
+      "embedId": "pAhZeLytIk0",
+      "clipStartSec": 15,
+      "clipEndSec": 72,
+      "channelOrShow": "Speak English With Vanessa",
+      "durationLabel": "0:15 - 1:12 (57s)",
+      "transcriptSnippet": "Vanessa asks if you have ever thought \"it would be great if I could sound like Tom Cruise\" while watching a movie. She promises practical tips to help learners sound \"more like an American\", clarifying that she refers to the United States. Before diving into specifics, she asks \"what in the world is an American accent?\" and explains that she will focus on \"the most general American accent\", commonly heard from news reporters and Hollywood actors.",
+      "linkingPatterns": [
+        {
+          "written": "thought it would be",
+          "spoken": "thaw-dit-wud-bee (/θɔː-dɪt-wʊd-biː/)",
+          "tipEs": "La 't' al final de 'thought' queda entre vocales y se convierte en flap T (suena como una 'r' suave en español: 'thaw-dit'), enlazando sin pausa."
+        },
+        {
+          "written": "sound like an American",
+          "spoken": "sown-lye-kuh-neh-MEH-rih-k'n (/saʊnd-laɪ-kə-nə-mɛr-ɪ-kən/)",
+          "tipEs": "La 'k' final de 'like' se engancha directamente a 'an', y la 'n' de 'an' se une a 'American'. No cortes el aire entre palabras."
+        },
+        {
+          "written": "lot of people",
+          "spoken": "lah-duh-PEE-p'l (/lɑː-də-piː-pəl/)",
+          "tipEs": "La 't' de 'lot' se convierte en flap T suave y 'of' se reduce a una schwa (/ə/). Nunca digas 'lot... of...'; debe sonar como una sola palabra de tres sílabas."
+        }
+      ],
+      "comprehension": [
+        {
+          "question": "Which specific accent does Vanessa focus on teaching in this lesson?",
+          "answerHint": "The general American accent commonly used by news reporters and Hollywood actors."
+        },
+        {
+          "question": "Why does Vanessa pause to define what an American accent is?",
+          "answerHint": "Because people in different regions of the United States speak with many distinct local styles and accents."
+        }
+      ]
+    },
+    "shadowing": {
+      "goalEs": "Imita el ritmo ascendente y descendente de Vanessa sin frenar el flujo entre consonantes finales y vocales iniciales.",
+      "sentences": [
+        {
+          "text": "It would be great if I could sound like Tom Cruise.",
+          "linkingGuide": "It-wud-bee-GRAYT | if-I-cud-SOWN-lye-k'm-CRUISE",
+          "focusEs": "Evita meter una 'e' antes de 'sound' (*esound*) y une 'if I' como 'if-eye'."
+        },
+        {
+          "text": "There are a couple things that we need to talk about first.",
+          "linkingGuide": "There-ar-uh-CUP-p'l-things | thut-we-NEED-tuh-talk-uh-bowt-FIRST",
+          "focusEs": "Reduce 'that we need to' a un ritmo rápido de apoyo; 'talk about' se une como 'tal-kuh-bowt'."
+        },
+        {
+          "text": "This is the accent that I'm talking about.",
+          "linkingGuide": "THIS-iz-thee-AK-s'nt | thut-I'm-TAWK-ing-uh-bowt",
+          "focusEs": "Pronuncia el sujeto 'I'm' con claridad y une 'talking about' sin hacer una pausa tras el gerundio."
+        }
+      ]
+    },
+    "chunks": [
+      {
+        "phrase": "What in the world...?",
+        "meaningEs": "¿Qué demonios...? / ¿Pero qué en el mundo...?",
+        "replacesLiteral": "Evita traducir literalmente 'What is this that is happening?' o 'What devil is...?' para expresar asombro.",
+        "example": "What in the world happened to the production database last night?",
+        "alternatives": [
+          "How on earth...?",
+          "What on earth...?"
+        ]
+      },
+      {
+        "phrase": "sound like",
+        "meaningEs": "sonar como / parecer por el tono o acento",
+        "replacesLiteral": "Evita decir 'sound as' o 'listen like' (*You listen like an American*). Con verbos de percepción sensorial se usa 'sound like + sustantivo'.",
+        "example": "After practicing shadowing every day, you will sound like a native speaker.",
+        "alternatives": [
+          "come across as",
+          "resemble"
+        ]
+      },
+      {
+        "phrase": "a couple of things",
+        "meaningEs": "un par de cosas / un par de detalles",
+        "replacesLiteral": "Evita traducir 'a pair of things' (*a pair* se reserva para cosas que van juntas como zapatos o gafas).",
+        "example": "Before we push the release, there are a couple of things we must verify.",
+        "alternatives": [
+          "a few points",
+          "two quick items"
+        ]
+      },
+      {
+        "phrase": "talk about",
+        "meaningEs": "hablar de / discutir sobre",
+        "replacesLiteral": "Evita decir 'speak about of' o el error común de usar 'discuss about' (*Let's discuss about the issue* es incorrecto; usa 'talk about' o 'discuss' a secas).",
+        "example": "In our daily standup, I talked about the API refactor that we finished yesterday.",
+        "alternatives": [
+          "discuss",
+          "go over"
+        ]
+      }
+    ],
+    "outputChallenge": {
+      "promptEn": "Tell a 90-second story about a movie, podcast, or tech presentation where you found it hard to understand native speakers. What happened, why was it difficult, and what did you realize about their accent?",
+      "grammarTargetEs": "Mantén el tiempo en pasado simple (I watched, I realized, it sounded) sin saltar al presente a mitad del relato. Cada verbo debe llevar su sujeto explícito obligatorio ('I decided', 'it seemed', nunca 'decided' o 'seemed' solos).",
+      "requiredChunks": [
+        "sound like",
+        "a couple of things"
+      ]
+    }
   }
 ]
