@@ -691,5 +691,120 @@
         "a couple of things"
       ]
     }
+  },
+  {
+    "id": "day-7-2026-11-20",
+    "date": "2026-11-20",
+    "dayNumber": 7,
+    "category": "Tech",
+    "theme": "The Evolution of HTTP: From Static Documents to Multiplexing",
+    "listening": {
+      "title": "HTTP 1 Vs HTTP 2 Vs HTTP 3!",
+      "sourceType": "youtube",
+      "url": "https://www.youtube.com/watch?v=UMwQjFzTQXw",
+      "embedId": "UMwQjFzTQXw",
+      "clipStartSec": 37,
+      "clipEndSec": 93,
+      "channelOrShow": "ByteByteGo",
+      "durationLabel": "56s focus (00:37 - 01:33)",
+      "transcriptSnippet": "The speaker takes us back to 1996 when \"HTTP/1 was introduced\" following the rudimentary HTTP/0.9. Unlike earlier versions, \"HTTP/1.0 added headers, status codes\" and new methods like POST and HEAD. However, the architecture faced severe limitations because \"each request needed its own connection.\" This created constant latency and overhead with repetitive TCP and TLS handshakes, resulting in \"a lot of back and forth\" before any web asset like an image or stylesheet could be transferred.",
+      "linkingPatterns": [
+        {
+          "written": "needed its own",
+          "spoken": "nee-dih-dits-own",
+          "tipEs": "La 'd' final de 'needed' se enlaza directamente con la vocal de 'its', y la 's' de 'its' se une a 'own'. Suena como una sola palabra corrida en vez de tres separadas."
+        },
+        {
+          "written": "a lot of",
+          "spoken": "uh-lah-tuv",
+          "tipEs": "En inglés americano fluido, la 't' entre vocales se convierte en flap T (suena como una 'r' suave en español) y se pega a 'of', produciendo 'lah-duv'."
+        },
+        {
+          "written": "ask for a",
+          "spoken": "ask-fer-uh",
+          "tipEs": "La preposición 'for' se reduce a /fər/ y enlaza sin pausa con el artículo 'a', sonando fluido y ágil."
+        }
+      ],
+      "comprehension": [
+        {
+          "question": "What key capabilities did HTTP/1.0 introduce that HTTP/0.9 lacked?",
+          "answerHint": "Headers, status codes, and new request methods such as POST and HEAD."
+        },
+        {
+          "question": "Why did HTTP/1.0 cause performance bottlenecks when fetching multiple assets?",
+          "answerHint": "Because every single request required establishing a separate TCP connection with its own handshake."
+        }
+      ]
+    },
+    "shadowing": {
+      "goalEs": "Imita el ritmo natural del narrador uniendo las consonantes finales con las vocales siguientes sin cortar el flujo de aire.",
+      "sentences": [
+        {
+          "text": "Each request needed its own connection.",
+          "linkingGuide": "Each re-quest nee-dih-dit-sown con-nec-tion.",
+          "focusEs": "Evita pausar entre 'needed' e 'its'; haz sonar la 'd' unida a la vocal."
+        },
+        {
+          "text": "This means a lot of back and forth; it wasn't very efficient.",
+          "linkingGuide": "This mean-suh-lah-duv back-an-forth; it wah-znt veh-ree uh-fi-shent.",
+          "focusEs": "Pronuncia 'a lot of' como 'uh-lah-duv' y reduce 'and' a 'an' pegado a 'forth'."
+        },
+        {
+          "text": "This happened for every resource, every image, and every file.",
+          "linkingGuide": "Thi-sha-pend fer ev-ree ree-zors, ev-ree ih-midge, an ev-ree fyl.",
+          "focusEs": "Mantén el sujeto claro ('This') y pronuncia la terminación del pasado '-ed' en 'happened' como una 'd' suave."
+        }
+      ]
+    },
+    "chunks": [
+      {
+        "phrase": "back and forth",
+        "meaningEs": "Idas y vueltas / comunicación constante de un lado a otro",
+        "replacesLiteral": "Evita decir 'come and go' o 'trips of data' cuando hables de intercambio de mensajes.",
+        "example": "There was too much back and forth between the microservices before responding.",
+        "alternatives": [
+          "round trips",
+          "two-way exchange"
+        ]
+      },
+      {
+        "phrase": "wait for",
+        "meaningEs": "Esperar a (algo o a alguien)",
+        "replacesLiteral": "Evita el error común 'wait me' o 'wait the server'; en inglés siempre requieres 'wait for'.",
+        "example": "The client had to wait for each request to complete before sending the next one.",
+        "alternatives": [
+          "await",
+          "hold on for"
+        ]
+      },
+      {
+        "phrase": "in order to resolve",
+        "meaningEs": "Para resolver / con el fin de solucionar",
+        "replacesLiteral": "Evita 'for resolve' o 'for fix' (nunca uses 'for + infinitivo' para expresar propósito).",
+        "example": "The team enabled persistent connections in order to resolve connection timeouts.",
+        "alternatives": [
+          "to solve",
+          "so we could fix"
+        ]
+      },
+      {
+        "phrase": "get rid of",
+        "meaningEs": "Deshacerse de / eliminar",
+        "replacesLiteral": "Evita traducciones literales como 'quit the overhead' o 'delete of'.",
+        "example": "HTTP/1.1 introduced pipelining to get rid of unnecessary connection setup overhead.",
+        "alternatives": [
+          "eliminate",
+          "do away with"
+        ]
+      }
+    ],
+    "outputChallenge": {
+      "promptEn": "Explain a performance issue you previously experienced in an application or API. Describe what caused the bottleneck, how the client and server communicated, and what change your team implemented to improve response times.",
+      "grammarTargetEs": "Mantén la narrativa consistentemente en pasado simple (e.g., 'we noticed', 'it caused', 'we decided') y usa sujetos obligatorios explícitos en cada cláusula (no omitas 'it' o 'I').",
+      "requiredChunks": [
+        "back and forth",
+        "in order to resolve"
+      ]
+    }
   }
 ]
