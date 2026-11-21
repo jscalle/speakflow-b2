@@ -7,16 +7,25 @@ import {
   Flame,
   Headphones,
   KeyRound,
+  Lock,
   MessageSquareQuote,
   Mic,
   Pause,
   Play,
+  ShieldCheck,
   Sparkles,
   Square,
   Trash2,
+  Unlock,
   Volume2,
 } from 'lucide-react';
-import type { DayPlan, DayProgress, ExerciseLog, SpeakingFeedback } from './types';
+import type {
+  DayPlan,
+  DayProgress,
+  ExerciseLog,
+  ListeningPillar,
+  SpeakingFeedback,
+} from './types';
 import {
   calculateInputOutputBalance,
   calculateStreak,
@@ -39,11 +48,34 @@ const RESCUE_CONNECTORS = [
 type TabKey = 'listening' | 'shadowing' | 'chunks' | 'output';
 
 const TABS: { key: TabKey; label: string; icon: typeof Headphones }[] = [
-  { key: 'listening', label: 'Listening', icon: Headphones },
-  { key: 'shadowing', label: 'Shadowing', icon: Mic },
-  { key: 'chunks', label: 'Comodines', icon: MessageSquareQuote },
-  { key: 'output', label: 'Bitácora', icon: Camera },
+  { key: 'listening', label: '1. Extraction', icon: Headphones },
+  { key: 'shadowing', label: '2. Shadowing', icon: Mic },
+  { key: 'chunks', label: '3. Bloques', icon: MessageSquareQuote },
+  { key: 'output', label: '4. Voz + QA', icon: Camera },
 ];
+
+const LISTENING_PILLARS: { key: ListeningPillar; label: string }[] = [
+  { key: 'linking', label: 'Linking / Velocidad' },
+  { key: 'contractions', label: 'Contracción / Auxiliar' },
+  { key: 'structure', label: 'Estructura en pasado' },
+  { key: 'vocabulary', label: 'Vocabulario nuevo' },
+];
+
+const AUX_REGEX =
+  /\b([A-Za-z]+(?:'ve|'d|'ll|'re|'m|'s|n't)|was|were|would|could|should|had|did|will|won't)\b/gi;
+
+function renderHighlightedStructures(text: string) {
+  const parts = text.split(AUX_REGEX);
+  return parts.map((part, idx) =>
+    idx % 2 === 1 ? (
+      <mark key={idx} className="aux-highlight">
+        {part}
+      </mark>
+    ) : (
+      part
+    )
+  );
+}
 
 function formatTimestamp(sec?: number): string {
   if (!sec || sec < 0) return '0:00';
@@ -84,6 +116,8 @@ export default function App() {
   const [feedback, setFeedback] = useState<SpeakingFeedback | null>(null);
   const [practiceTargetText, setPracticeTargetText] = useState<string | null>(null);
   const [followUpPrompt, setFollowUpPrompt] = useState<string | null>(null);
+  const [extractionDraft, setExtractionDraft] = useState('');
+  const [retellMode, setRetellMode] = useState(false);
 
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const timerRef = useRef<number | null>(null);
@@ -114,7 +148,9 @@ export default function App() {
 
   useEffect(() => {
     if (!currentDay) return;
-    setProgress(getDayProgress(currentDay.id));
+    const dayProg = getDayProgress(currentDay.id);
+    setProgress(dayProg);
+    setExtractionDraft(dayProg.extractionNote || '');
     setShowTranscript(false);
     setRevealedAnswers({});
     setShadowRounds([false, false, false, false]);
@@ -122,6 +158,7 @@ export default function App() {
     setSpeakingId(null);
     setFollowUpPrompt(null);
     setPracticeTargetText(null);
+    setRetellMode(false);
   }, [currentDay?.id]);
 
   const streak = useMemo(() => calculateStreak(days), [days, progress]);
@@ -136,11 +173,23 @@ export default function App() {
     progress.outputDone,
   ].filter(Boolean).length;
 
-  function toggleProgress(field: keyof DayProgress) {
+  function updateProgress(patch: Partial<DayProgress>) {
     if (!currentDay) return;
-    const next = { ...progress, [field]: !progress[field] };
+    const next = { ...progress, ...patch };
     setProgress(next);
     saveDayProgress(currentDay.id, next);
+  }
+
+  function toggleProgress(field: 'listeningDone' | 'shadowingDone' | 'chunksDone' | 'outputDone') {
+    updateProgress({ [field]: !progress[field] });
+  }
+
+  function unlockExtraction(withNote: boolean) {
+    updateProgress({
+      extractionUnlocked: true,
+      ...(withNote ? { extractionNote: extractionDraft.trim() } : {}),
+    });
+    setShowTranscript(true);
   }
 
   function handleSpeak(id: string, text: string) {
@@ -239,7 +288,11 @@ export default function App() {
           pin: pin.trim(),
           audioBase64: audioPayload.base64,
           mimeType: audioPayload.mimeType,
-          promptEn: followUpPrompt || currentDay.outputChallenge.promptEn,
+          promptEn:
+            followUpPrompt ||
+            (retellMode
+              ? `Explain in your own words what you understood from "${currentDay.listening.title}" without translating word-by-word.`
+              : currentDay.outputChallenge.promptEn),
           grammarTargetEs: currentDay.outputChallenge.grammarTargetEs,
           requiredChunks: currentDay.outputChallenge.requiredChunks,
           ...(practiceTargetText ? { targetText: practiceTargetText } : {}),
@@ -323,7 +376,7 @@ export default function App() {
           <h1>
             <Sparkles size={20} color="#34d399" /> SpeakFlow B2
           </h1>
-          <span>B1- → B2 · Sin fricción, 30 min/día</span>
+          <span>Método Anti-Traducción · Entiende ideas, no palabras</span>
         </div>
         <div className="streak-pill" title="Días completados seguidos">
           <Flame size={16} />
@@ -419,6 +472,10 @@ export default function App() {
               </div>
             ) : null}
 
+            <div className="anti-translate-banner">
+              <strong>Regla de esta pasada:</strong> Prohibido traducir al español en vivo. Si pierdes una palabra, déjala ir y sigue el hilo general.
+            </div>
+
             <div className="btn-row">
               <a
                 className="btn btn-primary"
@@ -433,65 +490,138 @@ export default function App() {
                 <ExternalLink size={16} />
                 Abrir en {currentDay.listening.sourceType === 'spotify' ? 'Spotify' : 'YouTube'}
               </a>
-              <button
-                type="button"
-                className="btn"
-                onClick={() => setShowTranscript((v) => !v)}
-              >
-                <BookOpen size={16} />
-                {showTranscript ? 'Ocultar texto' : 'Ver texto (Paso B)'}
-              </button>
+              {progress.extractionUnlocked && (
+                <button
+                  type="button"
+                  className="btn"
+                  onClick={() => setShowTranscript((v) => !v)}
+                >
+                  <BookOpen size={16} />
+                  {showTranscript ? 'Ocultar desglose' : 'Ver desglose'}
+                </button>
+              )}
             </div>
 
-            {showTranscript && (
-              <div className="transcript-box">{currentDay.listening.transcriptSnippet}</div>
+            {!progress.extractionUnlocked ? (
+              <div className="linking-item" style={{ gap: 10 }}>
+                <div className="hero-top">
+                  <strong>
+                    <Lock size={15} style={{ verticalAlign: 'text-bottom', marginRight: 6 }} />
+                    Paso 1: Extraction a ciegas
+                  </strong>
+                </div>
+                <p className="muted">
+                  Escucha el segmento completo 1–2 veces sin texto. Escribe en 1 frase de qué trata la idea general (no traduzcas palabras sueltas):
+                </p>
+                <textarea
+                  className="textarea"
+                  style={{ minHeight: 68 }}
+                  placeholder="Ej: Habla de que escribir menos código evita bugs y deuda técnica..."
+                  value={extractionDraft}
+                  onChange={(e) => setExtractionDraft(e.target.value)}
+                />
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  disabled={!extractionDraft.trim()}
+                  onClick={() => unlockExtraction(true)}
+                >
+                  <Unlock size={16} />
+                  Guardar extracción y desbloquear Paso 2
+                </button>
+                <button
+                  type="button"
+                  className="link-subtle"
+                  onClick={() => unlockExtraction(false)}
+                >
+                  Ya lo escuché / Desbloquear desglose
+                </button>
+              </div>
+            ) : (
+              showTranscript && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                  {progress.extractionNote && (
+                    <span className="muted">
+                      <strong>Tu extracción:</strong> {progress.extractionNote}
+                    </span>
+                  )}
+                  <div className="transcript-box">
+                    {renderHighlightedStructures(currentDay.listening.transcriptSnippet)}
+                  </div>
+                  <span className="muted" style={{ fontSize: '0.78rem' }}>
+                    Resaltado: contracciones y auxiliares rápidos que suelen perderse al escuchar.
+                  </span>
+                </div>
+              )
             )}
           </div>
 
-          <div className="card">
-            <h3>Radar de Linking (Palabras "pegadas")</h3>
-            <p className="muted">Escucha cómo se reducen estas uniones en el audio real:</p>
-            {currentDay.listening.linkingPatterns.map((lp, idx) => (
-              <div key={idx} className="linking-item">
-                <div className="linking-pair">
-                  <span>{lp.written}</span>
-                  <span>→</span>
-                  <span className="linking-spoken">{lp.spoken}</span>
+          {progress.extractionUnlocked && (
+            <>
+              <div className="card">
+                <h3>Paso 2: Radar de Linking y Contracciones</h3>
+                <p className="muted">Escucha de nuevo y caza exactamente dónde se unieron las palabras:</p>
+                {currentDay.listening.linkingPatterns.map((lp, idx) => (
+                  <div key={idx} className="linking-item">
+                    <div className="linking-pair">
+                      <span>{lp.written}</span>
+                      <span>→</span>
+                      <span className="linking-spoken">{lp.spoken}</span>
+                    </div>
+                    <span className="muted">{lp.tipEs}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="card">
+                <h3>Diagnóstico rápido: ¿Qué te frenó hoy?</h3>
+                <p className="muted">Marca tu cuello de botella principal en este audio (los 4 pilares):</p>
+                <div className="pillar-grid">
+                  {LISTENING_PILLARS.map((pillar) => (
+                    <button
+                      key={pillar.key}
+                      type="button"
+                      className="pillar-btn"
+                      aria-pressed={progress.listeningPillar === pillar.key}
+                      onClick={() => updateProgress({ listeningPillar: pillar.key })}
+                    >
+                      {pillar.label}
+                    </button>
+                  ))}
                 </div>
-                <span className="muted">{lp.tipEs}</span>
               </div>
-            ))}
-          </div>
 
-          <div className="card">
-            <h3>Chequeo rápido</h3>
-            {currentDay.listening.comprehension.map((q, idx) => (
-              <div key={idx} className="linking-item">
-                <strong>{q.question}</strong>
-                {revealedAnswers[idx] ? (
-                  <span className="muted" style={{ color: '#34d399' }}>{q.answerHint}</span>
-                ) : (
-                  <button
-                    type="button"
-                    className="btn btn-sm"
-                    style={{ alignSelf: 'flex-start', marginTop: 6 }}
-                    onClick={() => setRevealedAnswers((r) => ({ ...r, [idx]: true }))}
-                  >
-                    Ver respuesta guía
-                  </button>
-                )}
+              <div className="card">
+                <h3>Chequeo de sentido (sin traducir)</h3>
+                {currentDay.listening.comprehension.map((q, idx) => (
+                  <div key={idx} className="linking-item">
+                    <strong>{q.question}</strong>
+                    {revealedAnswers[idx] ? (
+                      <span className="muted" style={{ color: '#34d399' }}>{q.answerHint}</span>
+                    ) : (
+                      <button
+                        type="button"
+                        className="btn btn-sm"
+                        style={{ alignSelf: 'flex-start', marginTop: 6 }}
+                        onClick={() => setRevealedAnswers((r) => ({ ...r, [idx]: true }))}
+                      >
+                        Ver respuesta guía
+                      </button>
+                    )}
+                  </div>
+                ))}
+
+                <button
+                  type="button"
+                  className={`btn ${progress.listeningDone ? 'btn-done' : 'btn-primary'}`}
+                  onClick={() => toggleProgress('listeningDone')}
+                >
+                  <CheckCircle2 size={18} />
+                  {progress.listeningDone ? 'Extraction + Desglose completado ✓' : 'Marcar Listening completado'}
+                </button>
               </div>
-            ))}
-
-            <button
-              type="button"
-              className={`btn ${progress.listeningDone ? 'btn-done' : 'btn-primary'}`}
-              onClick={() => toggleProgress('listeningDone')}
-            >
-              <CheckCircle2 size={18} />
-              {progress.listeningDone ? 'Listening completado ✓' : 'Marcar Listening completado'}
-            </button>
-          </div>
+            </>
+          )}
         </div>
       </section>
 
@@ -548,7 +678,9 @@ export default function App() {
             const active = speakingId === id;
             return (
               <div key={idx} className="card">
-                <p style={{ margin: 0, fontSize: '1.02rem', fontWeight: 600 }}>{s.text}</p>
+                <p style={{ margin: 0, fontSize: '1.02rem', fontWeight: 600 }}>
+                  {renderHighlightedStructures(s.text)}
+                </p>
                 <span className="linking-spoken" style={{ fontSize: '0.88rem' }}>
                   Ritmo: {s.linkingGuide}
                 </span>
@@ -586,7 +718,7 @@ export default function App() {
         hidden={activeTab !== 'chunks'}
       >
         <div className="panel-body">
-          <p className="section-label">Foco obligatorio de hoy (domina estos 2)</p>
+          <p className="section-label">Piensa directo en estos 2 bloques (cero traducción literal)</p>
           {currentDay.chunks.map((c, idx) => {
             const id = `chunk-${idx}`;
             const active = speakingId === id;
@@ -654,8 +786,10 @@ export default function App() {
         <div className="panel-body">
           <div className="card">
             <div className="hero-top">
-              <h3>Reto hablado de 2 minutos (No-Stop + QA)</h3>
-              {followUpPrompt && (
+              <h3>
+                <ShieldCheck size={18} color="#34d399" /> Salida Oral (No-Stop + QA)
+              </h3>
+              {followUpPrompt ? (
                 <button
                   type="button"
                   className="btn btn-sm"
@@ -663,10 +797,21 @@ export default function App() {
                 >
                   Volver al reto
                 </button>
+              ) : (
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => setRetellMode((v) => !v)}
+                >
+                  {retellMode ? 'Usar reto del día' : 'Parafrasear el video'}
+                </button>
               )}
             </div>
             <p style={{ margin: 0, fontWeight: 600 }}>
-              {followUpPrompt || currentDay.outputChallenge.promptEn}
+              {followUpPrompt ||
+                (retellMode
+                  ? `Explain in your own words what you understood from "${currentDay.listening.title}" without translating word-by-word.`
+                  : currentDay.outputChallenge.promptEn)}
             </p>
             <span className="badge badge-warn" style={{ alignSelf: 'flex-start' }}>
               Foco gramatical: {currentDay.outputChallenge.grammarTargetEs}

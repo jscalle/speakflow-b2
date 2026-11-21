@@ -197,20 +197,21 @@ async function loadExistingDays() {
 }
 
 async function generateFromVideoWithGemini(apiKey, video, nextDayNumber, dateStr, category) {
-  const prompt = `You are an expert English coach helping a Spanish-speaking software developer move from A2+/B1- to functional B2.
+  const prompt = `You are an expert English coach applying an **Anti-Translation Listening & Speaking Method** for a Spanish-speaking software developer moving from A2+/B1- to functional B2.
 Specific learner gaps to target:
-- Weakest skill: Listening at native speed because words blend together (connected speech / linking).
+- Root bottleneck: Simultaneous mental translation into Spanish while listening causes cognitive overload and makes fast native speech feel "blended together" (connected speech / linking).
+- Weakest listening triggers: Opaque contractions and fast auxiliaries ("won't", "would've", "didn't", "it's") plus consonant-vowel linking ("not okay" -> "na-do-key").
 - Speaking/Grammar gaps: Mixing present and past tense in stories, dropping mandatory English subjects ("got started" instead of "I got started"), and literal Spanish-to-English translations ("for resolve" instead of "to resolve", "wait me" instead of "wait for me").
 
 Watch and listen carefully to this exact YouTube video ("${video.title}" by ${video.channel}).
 1. Pick ONE clear, engaging 45 to 60 second spoken segment from this video (for example starting around 0:15, or wherever the main explanation begins).
 2. Set "clipStartSec" and "clipEndSec" (integers in seconds) to match that exact segment in the video.
-3. For "transcriptSnippet", write a concise listening study summary of what the speaker says in that exact 45-60s segment, weaving in 3-4 short exact spoken quotes in quotation marks (keep total length around 60-85 words so it serves as a clear Paso B check without reproducing a full verbatim transcript).
-4. Extract 3 real "linkingPatterns" that occur in the speaker's actual phrasing in that segment.
-5. Create 2 "comprehension" questions about what the speaker explains in that exact segment.
-6. Create 3 "shadowing" sentences based directly on the key ideas and phrasing from that exact segment.
-7. Create 4 high-frequency "chunks" (comodines) related to the video's topic and useful in Tech/Travel/Everyday life, highlighting what literal Spanish mistake each replaces.
-8. Create 1 "outputChallenge" speaking prompt related to the video's topic, targeting past tense + mandatory subjects.
+3. For "transcriptSnippet", write a concise listening study summary of what the speaker says in that exact 45-60s segment, weaving in 3-4 short exact spoken quotes (including real contractions/auxiliaries used by the speaker; keep total length around 60-85 words).
+4. Extract 3 real "linkingPatterns" that occur in the speaker's actual phrasing in that segment — include at least 1 contraction or auxiliary reduction (e.g., "would've", "won't", "isn't", "asked me to").
+5. Create 2 "comprehension" questions focused on global meaning/gist (so the learner extracts the core idea without translating word-by-word).
+6. Create 3 "shadowing" sentences based directly on the key ideas and phrasing from that exact segment, emphasizing rhythm, contractions, and mandatory subjects.
+7. Create 4 high-frequency "chunks" (direct English thought-blocks / reported-past structures like "thought it would", "asked me to", "turned out that") related to the video's topic, explicitly showing what literal Spanish translation trap each replaces. Put the 2 most essential blocks first.
+8. Create 1 "outputChallenge" speaking prompt asking the learner to paraphrase or apply the video's idea to their own experience in past tense without translating.
 
 Return ONLY valid JSON matching this exact schema:
 {

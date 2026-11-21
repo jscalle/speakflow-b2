@@ -54,11 +54,16 @@ export interface DayPlan {
   };
 }
 
+export type ListeningPillar = 'linking' | 'contractions' | 'structure' | 'vocabulary';
+
 export interface DayProgress {
   listeningDone: boolean;
   shadowingDone: boolean;
   chunksDone: boolean;
   outputDone: boolean;
+  extractionNote?: string;
+  extractionUnlocked?: boolean;
+  listeningPillar?: ListeningPillar;
 }
 
 export interface SpeakingFeedback {
