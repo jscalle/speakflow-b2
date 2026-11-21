@@ -806,5 +806,119 @@
         "in order to resolve"
       ]
     }
+  },
+  {
+    "id": "day-8-2026-11-21",
+    "date": "2026-11-21",
+    "dayNumber": 8,
+    "category": "Travel",
+    "theme": "Airport Customs & Border Control: Handling Routine Official Questions Calmly",
+    "listening": {
+      "title": "Travel English: How to go through customs at the airport",
+      "sourceType": "youtube",
+      "url": "https://www.youtube.com/watch?v=PEvi3np6ncc",
+      "embedId": "PEvi3np6ncc",
+      "clipStartSec": 15,
+      "clipEndSec": 65,
+      "channelOrShow": "Adam’s English Lessons · engVid",
+      "durationLabel": "0:15 - 1:05 (50s)",
+      "transcriptSnippet": "Adam explains \"why am I doing this lesson\" by recounting a recent trip where he had to travel through the United States. While waiting in line at airport customs after he \"flew through Detroit\", he noticed an anxious couple ahead of him and \"could see the panic on their faces\" when the officer began asking routine questions. Noticing that \"the more nervous they became, the more questions they got\", Adam shares practical advice to make passing customs stress-free.",
+      "linkingPatterns": [
+        {
+          "written": "out of town",
+          "spoken": "ow-duh-town",
+          "tipEs": "La 't' de 'out' se convierte en flap T (suena como 'r' suave en español) y se une a 'of', que reduce su vocal a schwa: /ˌaʊ.dəvˈtaʊn/."
+        },
+        {
+          "written": "ahead of me",
+          "spoken": "uh-HEH-duhv-me",
+          "tipEs": "La 'd' final de 'ahead' se enlaza directamente con la vocal corta de 'of', formando una sola unidad rítmica sin pausa."
+        },
+        {
+          "written": "as easy as possible",
+          "spoken": "az-EE-zee-yaz-PAH-sih-bl",
+          "tipEs": "La 's' con sonido /z/ al final de 'as' salta a la vocal de 'easy', y la 'y' final inserta una suave semivocal /j/ hacia el segundo 'as'."
+        }
+      ],
+      "comprehension": [
+        {
+          "question": "Why did Adam decide to create this lesson about going through airport customs?",
+          "answerHint": "He watched a traveling couple panic and freeze when a border officer questioned them at Detroit airport."
+        },
+        {
+          "question": "What consequence did the travelers face when they appeared visibly nervous?",
+          "answerHint": "The more nervous they acted, the more questions the customs officer asked them."
+        }
+      ]
+    },
+    "shadowing": {
+      "goalEs": "Imita el ritmo de narración en pasado continuo y conecta preposiciones con sustantivos sin cortar el aire.",
+      "sentences": [
+        {
+          "text": "I had to go out of town and I had to fly through the States.",
+          "linkingGuide": "I-had-tə-go-OW-duh-town... an-I-had-tə-fly-through-the-States",
+          "focusEs": "Evita omitir el sujeto 'I' en la segunda cláusula coordinada ('and I had to', no 'and had to')."
+        },
+        {
+          "text": "I could see the panic on their faces when the customs guy started speaking to them.",
+          "linkingGuide": "I-kəd-see-the-PA-ni-kahn-their-faces... when-the-CUS-təmz-guy-STAR-did-SPEAK-ing-tə-them",
+          "focusEs": "Enlaza 'panic on' (/k/ + vocal) y usa flap T en 'started'."
+        },
+        {
+          "text": "The more nervous they became, the more questions they got.",
+          "linkingGuide": "the-MORE-NER-vəs-they-bih-CAME... the-MORE-QUES-tshənz-they-GOT",
+          "focusEs": "Marca el paralelismo comparativo sin traducir 'mientras más... más' literalmente con 'while more'."
+        }
+      ]
+    },
+    "chunks": [
+      {
+        "phrase": "go through customs",
+        "meaningEs": "pasar por aduana / control fronterizo",
+        "replacesLiteral": "'pass the custom' o 'cross customs'",
+        "example": "It took us almost forty minutes to go through customs in Atlanta.",
+        "alternatives": [
+          "clear customs",
+          "pass border control"
+        ]
+      },
+      {
+        "phrase": "out of town",
+        "meaningEs": "fuera de la ciudad / de viaje",
+        "replacesLiteral": "'outside town' o 'away of the city'",
+        "example": "I'll be out of town next week attending a cloud architecture conference.",
+        "alternatives": [
+          "away on a trip",
+          "traveling"
+        ]
+      },
+      {
+        "phrase": "the more..., the more...",
+        "meaningEs": "cuanto más... más... / mientras más... más...",
+        "replacesLiteral": "'more you wait, more it delays' (falta el artículo 'the')",
+        "example": "The more concise your answers are, the faster you get through security.",
+        "alternatives": [
+          "the better..., the easier..."
+        ]
+      },
+      {
+        "phrase": "as easy as possible",
+        "meaningEs": "lo más fácil posible",
+        "replacesLiteral": "'the most easy possible'",
+        "example": "Have your hotel booking printed to make the process as easy as possible.",
+        "alternatives": [
+          "as smooth as possible",
+          "as straightforward as possible"
+        ]
+      }
+    ],
+    "outputChallenge": {
+      "promptEn": "Speak for two minutes describing a time you traveled through an airport or crossed a checkpoint (or had an intimidating first interview). Explain where you were going, who questioned you, and how you answered.",
+      "grammarTargetEs": "Mantén todos los verbos principales en pasado simple y coloca obligatoriamente el sujeto explícito ('I flew', 'They asked', 'The agent looked', nunca 'was asking me questions' sin sujeto).",
+      "requiredChunks": [
+        "go through customs",
+        "as easy as possible"
+      ]
+    }
   }
 ]
