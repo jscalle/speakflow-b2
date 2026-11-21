@@ -66,6 +66,8 @@ export interface SpeakingFeedback {
   levelEstimate: string;
   pronunciationTips: string[];
   grammarFixes: string[];
+  clarityFeedback?: string[];
+  followUpQuestion?: string;
   naturalVersion: string;
 }
 

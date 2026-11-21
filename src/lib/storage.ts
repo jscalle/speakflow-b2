@@ -47,6 +47,22 @@ export function calculateStreak(days: { id: string }[]): number {
   return streak;
 }
 
+export function calculateInputOutputBalance(days: { id: string }[]): {
+  inputCount: number;
+  outputCount: number;
+} {
+  const all = loadAllProgress();
+  let inputCount = 0;
+  let outputCount = 0;
+  for (const day of days.slice(0, 7)) {
+    const p = all[day.id];
+    if (!p) continue;
+    if (p.listeningDone) inputCount += 1;
+    if (p.outputDone) outputCount += 1;
+  }
+  return { inputCount, outputCount };
+}
+
 function openDB(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     const req = indexedDB.open(DB_NAME, DB_VERSION);

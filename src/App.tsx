@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import type { DayPlan, DayProgress, ExerciseLog, SpeakingFeedback } from './types';
 import {
+  calculateInputOutputBalance,
   calculateStreak,
   compressImageFile,
   deleteExerciseLog,
@@ -27,6 +28,13 @@ import {
   saveExerciseLog,
 } from './lib/storage';
 import { isSpeechSupported, speakEnglish, stopSpeaking } from './lib/speech';
+
+const RESCUE_CONNECTORS = [
+  'What I mean is...',
+  'The thing is...',
+  'How can I put this...',
+  'Basically, what happened was...',
+];
 
 type TabKey = 'listening' | 'shadowing' | 'chunks' | 'output';
 
@@ -75,6 +83,7 @@ export default function App() {
   const [evalError, setEvalError] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<SpeakingFeedback | null>(null);
   const [practiceTargetText, setPracticeTargetText] = useState<string | null>(null);
+  const [followUpPrompt, setFollowUpPrompt] = useState<string | null>(null);
 
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const timerRef = useRef<number | null>(null);
@@ -111,9 +120,14 @@ export default function App() {
     setShadowRounds([false, false, false, false]);
     stopSpeaking();
     setSpeakingId(null);
+    setFollowUpPrompt(null);
+    setPracticeTargetText(null);
   }, [currentDay?.id]);
 
   const streak = useMemo(() => calculateStreak(days), [days, progress]);
+  const ioBalance = useMemo(() => calculateInputOutputBalance(days), [days, progress]);
+  const lowOutputWarning =
+    ioBalance.inputCount >= 2 && ioBalance.outputCount < Math.ceil(ioBalance.inputCount * 0.5);
 
   const completedCount = [
     progress.listeningDone,
@@ -225,7 +239,7 @@ export default function App() {
           pin: pin.trim(),
           audioBase64: audioPayload.base64,
           mimeType: audioPayload.mimeType,
-          promptEn: currentDay.outputChallenge.promptEn,
+          promptEn: followUpPrompt || currentDay.outputChallenge.promptEn,
           grammarTargetEs: currentDay.outputChallenge.grammarTargetEs,
           requiredChunks: currentDay.outputChallenge.requiredChunks,
           ...(practiceTargetText ? { targetText: practiceTargetText } : {}),
@@ -344,6 +358,14 @@ export default function App() {
         <h2>{currentDay.theme}</h2>
         <div className="progress-track" aria-hidden="true">
           <div className="progress-fill" style={{ width: `${(completedCount / 4) * 100}%` }} />
+        </div>
+        <div className="hero-top" style={{ marginTop: 2 }}>
+          <span className="muted">
+            Balance 7d: {ioBalance.inputCount} Oído · {ioBalance.outputCount} Voz
+          </span>
+          {lowOutputWarning && (
+            <span className="badge badge-warn">Mucho input, poco output: graba hoy</span>
+          )}
         </div>
       </section>
 
@@ -564,39 +586,51 @@ export default function App() {
         hidden={activeTab !== 'chunks'}
       >
         <div className="panel-body">
+          <p className="section-label">Foco obligatorio de hoy (domina estos 2)</p>
           {currentDay.chunks.map((c, idx) => {
             const id = `chunk-${idx}`;
             const active = speakingId === id;
+            const isFocus = idx < 2;
             return (
-              <article key={idx} className="chunk-card">
-                <div className="hero-top">
-                  <span className="chunk-phrase">{c.phrase}</span>
-                  {isSpeechSupported() && (
-                    <button
-                      type="button"
-                      className="btn btn-sm"
-                      onClick={() => handleSpeak(id, c.example)}
-                      aria-label={`Escuchar ejemplo de ${c.phrase}`}
-                    >
-                      <Volume2 size={15} />
-                      {active ? 'Detener' : 'Oír'}
-                    </button>
-                  )}
-                </div>
-                <p style={{ margin: 0, fontSize: '0.92rem' }}>{c.meaningEs}</p>
-                <span className="badge badge-warn" style={{ alignSelf: 'flex-start' }}>
-                  Evita el literal: {c.replacesLiteral}
-                </span>
-                <p className="muted" style={{ fontStyle: 'italic', color: '#e2e8f0' }}>
-                  “{c.example}”
-                </p>
-                <div className="alt-list">
-                  <strong style={{ color: '#cbd5e1', fontSize: '0.8rem' }}>Alternativas:</strong>
-                  {c.alternatives.map((alt, i) => (
-                    <span key={i}>• {alt}</span>
-                  ))}
-                </div>
-              </article>
+              <div key={idx} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                {idx === 2 && (
+                  <p className="section-label" style={{ marginTop: 6 }}>
+                    Alternativas de referencia (opcional)
+                  </p>
+                )}
+                <article className={`chunk-card ${isFocus ? 'chunk-focus' : ''}`}>
+                  <div className="hero-top">
+                    <span className="chunk-phrase">{c.phrase}</span>
+                    <div className="btn-row">
+                      {isFocus && <span className="badge">Foco #{idx + 1}</span>}
+                      {isSpeechSupported() && (
+                        <button
+                          type="button"
+                          className="btn btn-sm"
+                          onClick={() => handleSpeak(id, c.example)}
+                          aria-label={`Escuchar ejemplo de ${c.phrase}`}
+                        >
+                          <Volume2 size={15} />
+                          {active ? 'Detener' : 'Oír'}
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                  <p style={{ margin: 0, fontSize: '0.92rem' }}>{c.meaningEs}</p>
+                  <span className="badge badge-warn" style={{ alignSelf: 'flex-start' }}>
+                    Evita el literal: {c.replacesLiteral}
+                  </span>
+                  <p className="muted" style={{ fontStyle: 'italic', color: '#e2e8f0' }}>
+                    “{c.example}”
+                  </p>
+                  <div className="alt-list">
+                    <strong style={{ color: '#cbd5e1', fontSize: '0.8rem' }}>Alternativas:</strong>
+                    {c.alternatives.map((alt, i) => (
+                      <span key={i}>• {alt}</span>
+                    ))}
+                  </div>
+                </article>
+              </div>
             );
           })}
 
@@ -619,13 +653,26 @@ export default function App() {
       >
         <div className="panel-body">
           <div className="card">
-            <h3>Reto hablado de 2 minutos (con Feedback IA)</h3>
-            <p style={{ margin: 0, fontWeight: 600 }}>{currentDay.outputChallenge.promptEn}</p>
+            <div className="hero-top">
+              <h3>Reto hablado de 2 minutos (No-Stop + QA)</h3>
+              {followUpPrompt && (
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => setFollowUpPrompt(null)}
+                >
+                  Volver al reto
+                </button>
+              )}
+            </div>
+            <p style={{ margin: 0, fontWeight: 600 }}>
+              {followUpPrompt || currentDay.outputChallenge.promptEn}
+            </p>
             <span className="badge badge-warn" style={{ alignSelf: 'flex-start' }}>
               Foco gramatical: {currentDay.outputChallenge.grammarTargetEs}
             </span>
             <p className="muted">
-              Intenta incluir: {currentDay.outputChallenge.requiredChunks.join(' · ')}
+              Intenta incluir: {currentDay.outputChallenge.requiredChunks.slice(0, 2).join(' · ')}
             </p>
 
             <div className="btn-row" style={{ marginTop: 4 }}>
@@ -641,11 +688,26 @@ export default function App() {
               />
             </div>
 
+            {recording && (
+              <div className="rescue-box">
+                <strong style={{ fontSize: '0.84rem', color: '#fbbf24' }}>
+                  Regla No-Stop: prohibido parar o pasar a español. Si te trabas, usa un salvavidas:
+                </strong>
+                <div className="rescue-chips">
+                  {RESCUE_CONNECTORS.map((c) => (
+                    <span key={c} className="rescue-chip">
+                      {c}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div className="btn-row">
               {!recording ? (
                 <button type="button" className="btn btn-primary" onClick={startRecording}>
                   <Mic size={16} />
-                  Grabar reto (máx 2 min)
+                  {audioPayload ? 'Grabar nueva toma' : 'Grabar reto (máx 2 min)'}
                 </button>
               ) : (
                 <button type="button" className="btn btn-record" onClick={stopRecording}>
@@ -662,24 +724,41 @@ export default function App() {
                   onClick={handleEvaluateAudio}
                 >
                   <Sparkles size={16} color="#34d399" />
-                  {evaluating ? 'Evaluando audio...' : 'Evaluar pronunciación y gramática'}
+                  {evaluating ? 'Evaluando audio...' : 'Evaluar con Auditor QA'}
                 </button>
               )}
             </div>
 
-            {audioUrl && <audio controls src={audioUrl} className="audio-player" />}
+            {audioUrl && (
+              <>
+                <span className="muted">
+                  Tip QA: escúchate primero para cazar rodeos antes de pedir la evaluación.
+                </span>
+                <audio controls src={audioUrl} className="audio-player" />
+              </>
+            )}
             {evalError && <p style={{ margin: 0, color: '#f87171', fontSize: '0.86rem' }}>{evalError}</p>}
 
             {feedback && (
               <div className="feedback-card">
                 <div className="hero-top">
-                  <strong>Evaluación de tu audio</strong>
+                  <strong>Auditoría QA de tu audio</strong>
                   <span className="badge">{feedback.levelEstimate}</span>
                 </div>
                 <div>
                   <span className="muted">Lo que dijiste:</span>
                   <p style={{ margin: '4px 0 0', fontStyle: 'italic' }}>“{feedback.transcript}”</p>
                 </div>
+                {feedback.clarityFeedback && feedback.clarityFeedback.length > 0 && (
+                  <div>
+                    <strong>Claridad y Economía de palabras (QA):</strong>
+                    <ul className="feedback-list">
+                      {feedback.clarityFeedback.map((c, i) => (
+                        <li key={i}>{c}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
                 {feedback.pronunciationTips?.length > 0 && (
                   <div>
                     <strong>Pronunciación y Linking:</strong>
@@ -701,7 +780,7 @@ export default function App() {
                   </div>
                 )}
                 <div>
-                  <strong>Versión B2 natural:</strong>
+                  <strong>Versión B2 natural (concisa):</strong>
                   <p style={{ margin: '4px 0 0', color: '#34d399' }}>“{feedback.naturalVersion}”</p>
                   <div className="btn-row" style={{ marginTop: 8 }}>
                     {isSpeechSupported() && (
@@ -719,6 +798,7 @@ export default function App() {
                       className="btn btn-sm btn-primary"
                       onClick={() => {
                         setPracticeTargetText(feedback.naturalVersion);
+                        setFollowUpPrompt(null);
                         setAudioUrl(null);
                         setAudioPayload(null);
                         setEvalError(null);
@@ -729,6 +809,46 @@ export default function App() {
                     </button>
                   </div>
                 </div>
+                {feedback.followUpQuestion && (
+                  <div
+                    style={{
+                      borderTop: '1px solid var(--border)',
+                      paddingTop: 10,
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: 8,
+                    }}
+                  >
+                    <strong style={{ color: '#fbbf24' }}>Repregunta en vivo (sin guion):</strong>
+                    <p style={{ margin: 0 }}>“{feedback.followUpQuestion}”</p>
+                    <div className="btn-row">
+                      {isSpeechSupported() && (
+                        <button
+                          type="button"
+                          className="btn btn-sm"
+                          onClick={() => handleSpeak('followup-q', feedback.followUpQuestion!)}
+                        >
+                          <Volume2 size={14} />
+                          {speakingId === 'followup-q' ? 'Detener' : 'Oír pregunta'}
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        className="btn btn-sm btn-primary"
+                        onClick={() => {
+                          setFollowUpPrompt(feedback.followUpQuestion!);
+                          setPracticeTargetText(null);
+                          setAudioUrl(null);
+                          setAudioPayload(null);
+                          setEvalError(null);
+                        }}
+                      >
+                        <Mic size={14} />
+                        Responder esta repregunta
+                      </button>
+                    </div>
+                  </div>
+                )}
               </div>
             )}
 
