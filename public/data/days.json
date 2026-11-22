@@ -919,5 +919,120 @@
         "take something out of"
       ]
     }
+  },
+  {
+    "id": "day-9-2026-11-22",
+    "date": "2026-11-22",
+    "dayNumber": 9,
+    "category": "Everyday",
+    "theme": "Train Travel and Small Talk on a Journey",
+    "listening": {
+      "title": "One Way Ticket | Oxford Bookworms Stage 1 | A1/A2 Level",
+      "sourceType": "youtube",
+      "url": "https://www.youtube.com/watch?v=iYKPoxq4F9g",
+      "embedId": "iYKPoxq4F9g",
+      "clipStartSec": 20,
+      "clipEndSec": 68,
+      "channelOrShow": "Learning English with Fox",
+      "durationLabel": "48s focus",
+      "transcriptSnippet": "On the train, the young man asks his wife for agreement, but \"Julie didn't answer\" and looks bored before closing her eyes. He explains to a stranger, \"Julie's my wife,\" and mentions that \"she doesn't like trains\" because they make her feel sick. The man in the brown hat laughs and replies that his own wife dislikes buses because \"she nearly had an accident\" on one in Manchester.",
+      "linkingPatterns": [
+        {
+          "written": "didn't answer",
+          "spoken": "did-nuhn-an-ser",
+          "tipEs": "La 't' al final de 'didn't' no explota; se conecta suavemente con la vocal 'a' de 'answer' casi como 'did-nuhn-an-ser'."
+        },
+        {
+          "written": "next to him",
+          "spoken": "neks-tu-im",
+          "tipEs": "En habla rápida, el pronombre 'him' pierde la 'h', fusionándose con 'to' como 'tu-im'."
+        },
+        {
+          "written": "had an accident",
+          "spoken": "ha-duh-nak-si-duhnt",
+          "tipEs": "La 'd' de 'had' se une a 'an', y la 'n' se enlaza directo a 'accident' en una sola cadena continua de sonido."
+        }
+      ],
+      "comprehension": [
+        {
+          "question": "Why didn't Julie answer her husband when he talked to her?",
+          "answerHint": "She looked bored, closed her eyes, and doesn't like riding trains."
+        },
+        {
+          "question": "What kind of transportation does the stranger's wife dislike?",
+          "answerHint": "She dislikes buses because she almost had an accident on one."
+        }
+      ]
+    },
+    "shadowing": {
+      "goalEs": "Imita el ritmo natural en pasado simple uniendo consonantes finales con vocales iniciales sin pausar.",
+      "sentences": [
+        {
+          "text": "Julie didn't answer and closed her eyes.",
+          "linkingGuide": "Ju-lie did-nuhn-an-ser / uhn-cloz-der-eyes",
+          "focusEs": "Evita omitir el sujeto y marca la contracción 'didn't' sin traducir mentalmente."
+        },
+        {
+          "text": "She always feels ill on long train trips.",
+          "linkingGuide": "She-al-ways feel-zill / on-long train trips",
+          "focusEs": "Enlace suave de la 's' sonora en 'feels' con 'ill' (feel-zill)."
+        },
+        {
+          "text": "She nearly had an accident on a bus once.",
+          "linkingGuide": "She near-ly ha-duh-nak-si-duhnt / o-nuh bus once",
+          "focusEs": "Encadenamiento de 'had an accident on a' sin detenerse entre palabras."
+        }
+      ]
+    },
+    "chunks": [
+      {
+        "phrase": "didn't answer",
+        "meaningEs": "no respondió / no contestó",
+        "replacesLiteral": "no answered / didn't answered",
+        "example": "I asked him a question, but he didn't answer.",
+        "alternatives": [
+          "didn't reply",
+          "said nothing"
+        ]
+      },
+      {
+        "phrase": "feel ill",
+        "meaningEs": "sentirse mal / marearse",
+        "replacesLiteral": "feel me bad / feel sick myself",
+        "example": "I always feel ill when I travel by bus.",
+        "alternatives": [
+          "feel sick",
+          "get dizzy"
+        ]
+      },
+      {
+        "phrase": "next to him",
+        "meaningEs": "al lado de él / junto a él",
+        "replacesLiteral": "at his side / close to he",
+        "example": "A quiet woman was sitting next to him.",
+        "alternatives": [
+          "beside him",
+          "by his side"
+        ]
+      },
+      {
+        "phrase": "have an accident",
+        "meaningEs": "tener un accidente",
+        "replacesLiteral": "suffer an accident / make an accident",
+        "example": "She was afraid because she had an accident last year.",
+        "alternatives": [
+          "get into an accident",
+          "crash"
+        ]
+      }
+    ],
+    "outputChallenge": {
+      "promptEn": "Tell a short story about a trip you took by bus, train, or car where something slightly uncomfortable or boring happened. How did you feel?",
+      "grammarTargetEs": "Usa pasado simple con sujeto explícito en cada oración ('I felt...', 'It was...', 'We traveled...') sin omitir pronombres.",
+      "requiredChunks": [
+        "didn't answer",
+        "feel ill"
+      ]
+    }
   }
 ]
