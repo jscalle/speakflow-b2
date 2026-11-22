@@ -376,7 +376,7 @@ export default function App() {
           <h1>
             <Sparkles size={20} color="#34d399" /> SpeakFlow B2
           </h1>
-          <span>Método Anti-Traducción · Entiende ideas, no palabras</span>
+          <span>Nivel A2+ / B1 claro · Sin traducción</span>
         </div>
         <div className="streak-pill" title="Días completados seguidos">
           <Flame size={16} />
@@ -490,6 +490,26 @@ export default function App() {
                 <ExternalLink size={16} />
                 Abrir en {currentDay.listening.sourceType === 'spotify' ? 'Spotify' : 'YouTube'}
               </a>
+              {isSpeechSupported() && (
+                <button
+                  type="button"
+                  className="btn"
+                  onClick={() => {
+                    if (speakingId === 'slow-extract') {
+                      stopSpeaking();
+                      setSpeakingId(null);
+                    } else {
+                      setSpeakingId('slow-extract');
+                      speakEnglish(currentDay.listening.transcriptSnippet, 0.8, () =>
+                        setSpeakingId(null)
+                      );
+                    }
+                  }}
+                >
+                  <Volume2 size={16} />
+                  {speakingId === 'slow-extract' ? 'Detener guía' : 'Oír guía lenta (0.8x)'}
+                </button>
+              )}
               {progress.extractionUnlocked && (
                 <button
                   type="button"
