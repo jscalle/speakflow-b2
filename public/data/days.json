@@ -235,114 +235,113 @@
     "date": "2026-11-16",
     "dayNumber": 3,
     "category": "Everyday",
-    "theme": "Mastering Catenation: Linking Consonants to Vowels for Natural Flow",
+    "theme": "Emma's Morning Routine: Waking Up Early",
     "listening": {
-      "title": "The 4 Secrets to Speaking Quickly & Fluently - CONNECTED SPEECH",
+      "title": "My Daily Routine | Easy Daily English For A1-A2 Beginners",
       "sourceType": "youtube",
-      "url": "https://www.youtube.com/watch?v=ZZTV0Gwyo_Q",
-      "embedId": "ZZTV0Gwyo_Q",
-      "clipStartSec": 142,
-      "clipEndSec": 198,
-      "channelOrShow": "English with Lucy",
-      "durationLabel": "56s focus (02:22 - 03:18)",
-      "transcriptSnippet": "In this segment, Lucy introduces the first core feature of connected speech: catenation, \"also referred to as linking.\" She explains that a consonant sound at the end of a word is \"carried over to connect with the vowel sound\" of the subsequent word, using the phrase \"an apple\" to demonstrate how separate units merge. Lucy stresses that mastering this habit is crucial if you \"don't want to sound like a robot\" while speaking.",
+      "url": "https://www.youtube.com/watch?v=3lGzwnV3z90",
+      "embedId": "3lGzwnV3z90",
+      "clipStartSec": 15,
+      "clipEndSec": 65,
+      "channelOrShow": "English Daily",
+      "durationLabel": "50s focus (0:15 - 1:05)",
+      "transcriptSnippet": "Emma introduces herself and describes her regular morning routine. She explains that \"I wake up early every day\" at five thirty. After she wakes up, she says, \"I turn off the alarm\" and gets out of bed. Then she goes straight to the bathroom to get ready: \"First, I wash my face\" using cold water because \"it feels fresh\" before she brushes her teeth.",
       "linkingPatterns": [
         {
-          "written": "an apple",
-          "spoken": "ə-ˈnæp-əl",
-          "tipEs": "La consonante final /n/ salta al inicio de la vocal siguiente, formando una sola unidad rítmica ('a-napple')."
+          "written": "wake up",
+          "spoken": "way-kup",
+          "tipEs": "La 'k' final de 'wake' se une directamente con la 'u' de 'up', sonando como una sola palabra continua."
         },
         {
-          "written": "sound at the end",
-          "spoken": "ˈsaʊn-dət-ði-ˈend",
-          "tipEs": "La /d/ de 'sound' se une directamente con 'at', y la 't' conecta con 'the', eliminando pausas artificiales."
+          "written": "turn off the",
+          "spoken": "ter-nof-the",
+          "tipEs": "La 'n' de 'turn' se conecta fluidamente con 'off', sonando como 'ter-nof'."
         },
         {
-          "written": "lot of",
-          "spoken": "ˈlɒ-təv",
-          "tipEs": "La /t/ final de 'lot' se une con la vocal débil de 'of', sonando como si fuera una sola palabra continua."
+          "written": "wakes me up",
+          "spoken": "wayks-me-yup",
+          "tipEs": "Entre 'me' y 'up' se produce un enlace suave con sonido semi-vocálico 'y'."
         }
       ],
       "comprehension": [
         {
-          "question": "According to Lucy, what happens to the consonant sound at the end of a word during catenation?",
-          "answerHint": "It is carried over to connect with the vowel sound at the start of the next word."
+          "question": "What is the very first thing Emma does after sitting up?",
+          "answerHint": "She takes a deep breath before standing up and walking to the bathroom."
         },
         {
-          "question": "What common speaking problem does Lucy warn against when students fail to use catenation?",
-          "answerHint": "They end up sounding rigid and unnatural, like a robot."
+          "question": "Why does Emma wash her face with cold water?",
+          "answerHint": "Because the cold water wakes her up and feels fresh."
         }
       ]
     },
     "shadowing": {
-      "goalEs": "Imita el ritmo británico de Lucy conectando cada consonante final con la vocal siguiente sin frenar entre palabras.",
+      "goalEs": "Practicar la pronunciación fluida conectando consonantes con vocales y marcando siempre el sujeto 'I'.",
       "sentences": [
         {
-          "text": "This is when a consonant sound is carried over to connect with the next vowel sound.",
-          "linkingGuide": "ðɪ-sɪz-wen-ə-ˈkɒn-sə-nənt-saʊnd-ɪz-ˈkæ-ri-dəʊ-və-tə-kə-ˈnekt",
-          "focusEs": "Evita cortar cada palabra; enlaza 'this is' (/ðɪ-sɪz/) y 'carried over' (/ˈkæ-ri-dəʊ-və/)."
+          "text": "I wake up early every single day.",
+          "linkingGuide": "I / way-kup / early / ev-ree / sin-gl / day",
+          "focusEs": "Nunca omitas el pronombre 'I' al inicio de la oración."
         },
         {
-          "text": "Catenation is really important if you don't want to sound like a robot.",
-          "linkingGuide": "kæ-tə-ˈneɪ-ʃə-nɪz-ˈrɪə-li-ɪm-ˈpɔː-tənt-ɪf-ju-dəʊnt-wɒn-tə-saʊnd-laɪ-kə-ˈrəʊ-bɒt",
-          "focusEs": "Enlaza 'catenation is' (/kæ-tə-ˈneɪ-ʃə-nɪz/) e 'important if' (/ɪm-ˈpɔː-tənt-ɪf/) con fluidez continua."
+          "text": "I turn off the alarm and stand up.",
+          "linkingGuide": "I / ter-nof / the / uh-larm / and / stan-dup",
+          "focusEs": "Conecta 'turn off' y 'stand up' sin pausar entre palabras."
         },
         {
-          "text": "Quite a lot of developers speak too rigidly because they avoid linking.",
-          "linkingGuide": "kwaɪ-tə-ˈlɒ-təv-dɪ-ˈve-lə-pəz-spiːk-tuː-ˈrɪ-dʒɪd-li-bɪ-kəz-ðeɪ-ə-ˈvɔɪd-ˈlɪŋ-kɪŋ",
-          "focusEs": "Pronuncia 'quite a lot of' en un solo golpe de voz (/kwaɪ-tə-ˈlɒ-təv/) sin pausas intermedias."
+          "text": "The cold water wakes me up right away.",
+          "linkingGuide": "The / cold / wah-ter / wayks-mee-yup / ry-tuh-way",
+          "focusEs": "Enlaza 'me up' y 'right away' en un ritmo constante y natural."
         }
       ]
     },
     "chunks": [
       {
-        "phrase": "carried over",
-        "meaningEs": "trasladado o transferido (al siguiente paso, palabra o sprint)",
-        "replacesLiteral": "Evita traducir literalmente 'passed for' o 'brought to' al hablar de transiciones.",
-        "example": "In our agile retrospective, unfinished backlog tasks were carried over to the next sprint.",
+        "phrase": "I wake up",
+        "meaningEs": "Me despierto",
+        "replacesLiteral": "Evita decir 'I wake me' o solo 'wake up' sin el pronombre 'I'.",
+        "example": "I wake up at six every morning.",
         "alternatives": [
-          "transferred over",
-          "moved forward"
+          "I get up",
+          "I open my eyes"
         ]
       },
       {
-        "phrase": "referred to as",
-        "meaningEs": "conocido comúnmente como / denominado",
-        "replacesLiteral": "Evita decir 'called like' o 'named as' para definir conceptos técnicos.",
-        "example": "This architectural pattern is often referred to as event-driven architecture.",
+        "phrase": "turn off",
+        "meaningEs": "apagar / desactivar",
+        "replacesLiteral": "Evita decir 'close the alarm' para apagar la alarma.",
+        "example": "I turn off my alarm right away.",
         "alternatives": [
-          "known as",
-          "described as"
+          "switch off",
+          "shut off"
         ]
       },
       {
-        "phrase": "sound like",
-        "meaningEs": "sonar a / dar la impresión de",
-        "replacesLiteral": "Evita decir 'sound as' o 'sound to' cuando describes semejanzas.",
-        "example": "Without proper linking, your spoken English will sound like automated robot speech.",
+        "phrase": "take a deep breath",
+        "meaningEs": "respirar hondo / tomar aire profundamente",
+        "replacesLiteral": "Evita decir 'breathe deeply' con dificultad o traducir 'take air'.",
+        "example": "I take a deep breath before starting work.",
         "alternatives": [
-          "come across as",
-          "seem like"
+          "breathe in deeply",
+          "pause and breathe"
         ]
       },
       {
-        "phrase": "quite a lot of",
-        "meaningEs": "bastante / una cantidad considerable de",
-        "replacesLiteral": "Evita construcciones incorrectas como 'quite much' o 'a lot of times of'.",
-        "example": "We spent quite a lot of time debugging that caching issue yesterday.",
+        "phrase": "every single day",
+        "meaningEs": "todos y cada uno de los días",
+        "replacesLiteral": "Evita traducir literalmente 'all the unique days'.",
+        "example": "She walks in the park every single day.",
         "alternatives": [
-          "a good deal of",
-          "a considerable amount of"
+          "each day",
+          "without fail"
         ]
       }
     ],
     "outputChallenge": {
-      "promptEn": "Describe a past tech presentation, demo, or stand-up where you felt your English sounded hesitant or robotic. Explain what happened, how you felt at that moment, and how applying catenation and linking can help you sound more natural in your next team meeting.",
-      "grammarTargetEs": "Mantén el pasado simple riguroso (usaste 'spoke', 'prepared', 'noticed', sin saltar al presente) e incluye siempre el sujeto obligatorio en inglés ('I prepared', 'it was difficult', nunca omitas 'I' ni 'it').",
+      "promptEn": "What time do you wake up every morning, and what is the first thing you do?",
+      "grammarTargetEs": "Usa presente simple en primera persona manteniendo siempre el pronombre 'I' explícito.",
       "requiredChunks": [
-        "sound like",
-        "carried over",
-        "quite a lot of"
+        "I wake up",
+        "turn off"
       ]
     }
   },
@@ -351,113 +350,113 @@
     "date": "2026-11-17",
     "dayNumber": 4,
     "category": "Tech",
-    "theme": "Demystifying WebSockets: How Real-Time Handshakes Work",
+    "theme": "Talking About Your Daily Routine",
     "listening": {
-      "title": "WebSockets in 100 Seconds & Beyond with Socket.io",
+      "title": "How to talk about your daily routine: Easy English Conversations",
       "sourceType": "youtube",
-      "url": "https://www.youtube.com/watch?v=1BfCnjr_Vjg",
-      "embedId": "1BfCnjr_Vjg",
-      "clipStartSec": 15,
-      "clipEndSec": 70,
-      "channelOrShow": "Fireship",
-      "durationLabel": "55s focus (0:15 - 1:10)",
-      "transcriptSnippet": "Instead of having clients refresh or use polling, the speaker notes that \"these options aren't ideal for real-time data.\" To solve this, WebSockets establish a persistent link: first, the client sends an HTTP request \"asking to open a connection.\" Once the server agrees with a 101 response, \"the handshake is complete.\" Afterward, \"the TCP/IP connection is left open,\" allowing low-latency bidirectional messages to flow seamlessly between both parties.",
+      "url": "https://www.youtube.com/watch?v=bq6GBbh3uhU",
+      "embedId": "bq6GBbh3uhU",
+      "clipStartSec": 18,
+      "clipEndSec": 63,
+      "channelOrShow": "BBC Learning English",
+      "durationLabel": "45s focus (0:18 - 1:03)",
+      "transcriptSnippet": "In this clip, Sian describes her daily routine from morning to night. She explains what she does at home: \"I wake up\" and has breakfast. She stays active early: \"I go jogging.\" Then she travels to her job: \"I get the bus to work\" while reading. After a long day, she unwinds: \"I swim in the sea,\" before having dinner and going to bed.",
       "linkingPatterns": [
         {
-          "written": "aren't ideal",
-          "spoken": "ɑːrnt-aɪˈdiːəl",
-          "tipEs": "La 't' final se une directamente con la vocal de 'ideal', evitando pausar entre palabras."
+          "written": "wake up",
+          "spoken": "way-kup",
+          "tipEs": "La 'k' final de 'wake' se une directamente con la vocal de 'up'. No hagas pausa entre las dos palabras."
         },
         {
-          "written": "open a connection",
-          "spoken": "ˈoʊ-pə-nə kə-ˈnɛk-ʃən",
-          "tipEs": "La 'n' de 'open' se conecta fluidamente con el artículo 'a' sonando como una sola palabra ('open-a')."
+          "written": "read a book",
+          "spoken": "ree-duh-book",
+          "tipEs": "La 'd' de 'read' se conecta con la 'a', sonando como una suave 'da' continua: 'ree-duh-book'."
         },
         {
-          "written": "left open",
-          "spoken": "lɛf-ˈtoʊ-pən",
-          "tipEs": "La consonante 't' de 'left' se transfiere como inicio de la vocal de 'open' (/t-oʊpən/)."
+          "written": "have a shower",
+          "spoken": "ha-vuh shower",
+          "tipEs": "La 'v' de 'have' se une con 'a'. Suena 'ha-vuh' en un solo golpe de voz relajado."
         }
       ],
       "comprehension": [
         {
-          "question": "Why does the speaker argue that polling and manual refreshing are insufficient?",
-          "answerHint": "Because they are not ideal for real-time data updates."
+          "question": "How does Sian usually travel to work in this video?",
+          "answerHint": "She takes public transport (she says: 'I get the bus to work')."
         },
         {
-          "question": "What happens after the server sends the 101 Switching Protocols response?",
-          "answerHint": "The handshake is complete and the TCP/IP connection remains open."
+          "question": "What does Sian do in the evening after she finishes work?",
+          "answerHint": "She swims in the sea, eats dinner, takes a shower, and goes to sleep."
         }
       ]
     },
     "shadowing": {
-      "goalEs": "Imita el ritmo ágil del presentador enlazando las consonantes finales con las vocales siguientes sin cortar el flujo de aire.",
+      "goalEs": "Mantener siempre el sujeto 'I' visible y enlazar los verbos con las preposiciones sin traducir mentalmente.",
       "sentences": [
         {
-          "text": "These options aren't ideal for real-time data.",
-          "linkingGuide": "ðiz ˈɑp-ʃənz ɑːrnt-aɪˈdiːəl fər ˈriːəl-taɪm ˈdeɪ-tə",
-          "focusEs": "Evita frenar antes de 'ideal'; pronuncia 'aren't-ideal' de corrido."
+          "text": "I wake up and I eat breakfast.",
+          "linkingGuide": "I way-kup an-dyeet breakfast.",
+          "focusEs": "Nunca omitas el sujeto 'I'; en inglés no existe el sujeto tácito como en español."
         },
         {
-          "text": "The first step is to open a connection.",
-          "linkingGuide": "ðə fɜːrst ˈstɛ-pɪz tu ˈoʊ-pə-nə kə-ˈnɛk-ʃən",
-          "focusEs": "Une 'step is' (/stɛpɪz/) y 'open a' (/oʊpənə/) en lugar de articular palabras aisladas."
+          "text": "I get the bus to work every day.",
+          "linkingGuide": "I ge-thuh bus to work ev-ree day.",
+          "focusEs": "Usa 'get the bus' o 'take the bus' directamente sin preposiciones extrañas."
         },
         {
-          "text": "The TCP connection is left open for low-latency messages.",
-          "linkingGuide": "ðə ti-si-pi kə-ˈnɛk-ʃən ɪz lɛf-ˈtoʊ-pən fər loʊ-ˈleɪ-tən-si ˈmɛ-sɪ-ʤɪz",
-          "focusEs": "Enlaza 'left open' como /lɛf-toʊpən/ sin soltar aire de más en la 't'."
+          "text": "After I finish work, I swim in the sea.",
+          "linkingGuide": "Af-ter I fi-nish work, I swi-min the sea.",
+          "focusEs": "Di 'After I finish' (con sujeto y verbo conjugado), no 'after finish'."
         }
       ]
     },
     "chunks": [
       {
-        "phrase": "aren't ideal for",
-        "meaningEs": "no son ideales para / no convienen para",
-        "replacesLiteral": "no son los mejores para (evita traducir 'are not the best option to')",
-        "example": "HTTP polling intervals aren't ideal for high-frequency chat apps.",
+        "phrase": "I wake up at...",
+        "meaningEs": "Me despierto a las...",
+        "replacesLiteral": "Error común: olvidar el pronombre 'I' ('Wake up at 7') o inventar 'I wake myself'.",
+        "example": "I wake up at seven o'clock every morning.",
         "alternatives": [
-          "are not well suited for",
-          "fall short for"
+          "I get up at...",
+          "I usually wake up at..."
         ]
       },
       {
-        "phrase": "to open a connection",
-        "meaningEs": "abrir o iniciar una conexión",
-        "replacesLiteral": "for open connection (error común: 'for + infinitivo' en vez de 'to + base form')",
-        "example": "The client sends a handshake request to open a connection.",
+        "phrase": "I get the bus to...",
+        "meaningEs": "Tomo el autobús para ir a...",
+        "replacesLiteral": "Error común: 'I take to the bus' o traducir literalmente 'I agarro el bus'.",
+        "example": "I get the bus to work around eight thirty.",
         "alternatives": [
-          "to establish a connection",
-          "to initiate a link"
+          "I take the bus to...",
+          "I catch the bus to..."
         ]
       },
       {
-        "phrase": "at which point",
-        "meaningEs": "momento en el cual / punto en el que",
-        "replacesLiteral": "in this moment / in that point (calcos literales del español)",
-        "example": "The server sends status 101, at which point the handshake is complete.",
+        "phrase": "After I finish work",
+        "meaningEs": "Después de terminar de trabajar",
+        "replacesLiteral": "Error común: 'After finish work' o 'After to finish work' (olvidar 'I').",
+        "example": "After I finish work, I like to relax at home.",
         "alternatives": [
-          "whereupon",
-          "and then"
+          "When I finish work",
+          "After work"
         ]
       },
       {
-        "phrase": "left open",
-        "meaningEs": "se mantiene abierta / se deja abierta",
-        "replacesLiteral": "stays opened (error común de mezclar adjetivo y participio)",
-        "example": "The socket is left open so data can stream bidirectionally.",
+        "phrase": "I have a shower",
+        "meaningEs": "Me doy una ducha / Me baño",
+        "replacesLiteral": "Error común: 'I shower myself' o 'I take me a shower'.",
+        "example": "I have a shower before I go to bed.",
         "alternatives": [
-          "kept open",
-          "remains active"
+          "I take a shower",
+          "I have a quick shower"
         ]
       }
     ],
     "outputChallenge": {
-      "promptEn": "Describe a past project or technical task where you had to choose between standard HTTP requests and a real-time solution (like WebSockets or Server-Sent Events). Explain what happened, why you chose it, and how it performed.",
-      "grammarTargetEs": "Mantén todos los verbos en pasado simple ('I noticed', 'we decided', 'it worked') y usa un sujeto explícito en cada oración ('I had to', 'we chose', jamás omitas 'it' o 'I').",
+      "promptEn": "Tell me 3 simple things you do every day from morning to evening. Keep your sentences short and start each one with 'I'.",
+      "grammarTargetEs": "Presente simple para hábitos diarios, asegurando que cada oración incluya el pronombre obligatorio 'I'.",
       "requiredChunks": [
-        "aren't ideal for",
-        "left open"
+        "I wake up at...",
+        "After I finish work"
       ]
     }
   },
@@ -466,114 +465,113 @@
     "date": "2026-11-18",
     "dayNumber": 5,
     "category": "Travel",
-    "theme": "Navigating the Airport: Check-in, Luggage, and Boarding",
+    "theme": "Ordering Drinks and Taking Your Time at a Restaurant",
     "listening": {
-      "title": "At the Airport Conversation",
+      "title": "Ordering Food at a Restaurant | Conversation for Beginners (A1-A2)",
       "sourceType": "youtube",
-      "url": "https://www.youtube.com/watch?v=jy88ejZrPWw",
-      "embedId": "jy88ejZrPWw",
-      "clipStartSec": 80,
-      "clipEndSec": 130,
-      "channelOrShow": "Easy English",
-      "durationLabel": "50s focus (01:20 - 02:10)",
-      "transcriptSnippet": "Sarah asks her mother what they must do first at the airport. Her mother explains that \"First we need to go to the check-in counter\" where they will \"check in our bags and get our boarding passes.\" Seeing a large queue of passengers, the father reassures her that \"We won't have to wait long.\" At the counter, the airline agent asks, \"Can I see your tickets and passports, please?\" before asking them to place their bags on the scale.",
+      "url": "https://www.youtube.com/watch?v=Y7c3c-4S-g4",
+      "embedId": "Y7c3c-4S-g4",
+      "clipStartSec": 20,
+      "clipEndSec": 67,
+      "channelOrShow": "Practispeak",
+      "durationLabel": "47s focus (0:20 - 1:07)",
+      "transcriptSnippet": "The customer walks inside and says, \"this place is beautiful!\" The waitress warmly smiles and asks if he wants drinks or a moment to decide. The man replies, \"I'll have a glass of water for now.\" He asks for more time to choose his meal. The waitress tells him, \"there's no rush,\" and promises to return soon to take his food order.",
       "linkingPatterns": [
         {
-          "written": "check in our bags",
-          "spoken": "che-ki-nour-bagz",
-          "tipEs": "La 'k' final de 'check' se une a la vocal 'in' (/tʃɛ.kɪn/), y la 'n' se enlaza directamente con 'our' (/tʃɛ.kɪ.naʊər/)."
+          "written": "glass of",
+          "spoken": "gla-suhv",
+          "tipEs": "La 's' final de 'glass' se une directamente con 'of'. No hagas pausas entre las dos palabras."
         },
         {
-          "written": "Can I see",
-          "spoken": "ca-nye-see",
-          "tipEs": "La consonante 'n' de 'Can' se pega a la vocal 'I' sonando como una sola palabra fluida: /kæ-naɪ/."
+          "written": "right out",
+          "spoken": "rai-dout",
+          "tipEs": "La 't' entre vocales suena como una 'r' suave en inglés americano, sonando como 'rai-dout'."
         },
         {
-          "written": "put them on",
-          "spoken": "poot-em-on",
-          "tipEs": "El pronombre 'them' pierde su sonido 'th' en habla rápida (/əm/) y la 't' de 'put' se conecta suavemente creando /pʊ.təm.ɒn/."
+          "written": "take your",
+          "spoken": "tay-kyur",
+          "tipEs": "El sonido 'k' se enlaza con 'your', diciendo todo en un solo golpe de voz continuo."
         }
       ],
       "comprehension": [
         {
-          "question": "What two main tasks does the mother say they need to complete at the check-in counter?",
-          "answerHint": "They need to check in their luggage and collect their boarding passes."
+          "question": "What drink does the man order first while he looks at the menu?",
+          "answerHint": "He asks for a simple glass of water."
         },
         {
-          "question": "What documents does the airline agent ask the family to show upon arrival at the desk?",
-          "answerHint": "She asks to see their tickets and passports."
+          "question": "Does the waitress make the customer hurry to pick his food?",
+          "answerHint": "No, she tells him there is no rush and to take his time."
         }
       ]
     },
     "shadowing": {
-      "goalEs": "Imita el ritmo natural enlazando verbos con preposiciones sin pausar entre palabras individuales.",
+      "goalEs": "Pronuncia sin traducir palabra por palabra. Mantén siempre el sujeto 'I' y usa contracciones naturales como 'I'll'.",
       "sentences": [
         {
-          "text": "We're going to check in our bags and get our boarding passes.",
-          "linkingGuide": "weer-gun-nuh-che-ki-nour-bagz-an-ge-dour-bor-ding-pass-iz",
-          "focusEs": "Evita cortar entre 'check', 'in' y 'our'; pronúncialos como un bloque continuo de sonido."
+          "text": "I'll have a glass of water, please.",
+          "linkingGuide": "Ayl ha-vuh gla-suhv wah-der, pleez.",
+          "focusEs": "Usa 'I'll have' para pedir comida de forma educada en vez de traducir 'yo quiero'."
         },
         {
-          "text": "Don't worry, we won't have to wait long.",
-          "linkingGuide": "dohn-wur-ree-we-wohnt-haf-tuh-wayt-long",
-          "focusEs": "Corrige el error hispanohablante de decir 'wait a lot'; en inglés natural para tiempo se usa 'wait long'."
+          "text": "I'll need a bit more time to decide.",
+          "linkingGuide": "Ayl nee-duh bit mor time tuh duh-side.",
+          "focusEs": "Nunca omitas el sujeto 'I'; en inglés siempre decimos quién necesita el tiempo."
         },
         {
-          "text": "Can you put them on the scale, please?",
-          "linkingGuide": "can-yoo-poo-tuh-mon-the-skayl-pleez",
-          "focusEs": "Reduce 'them' a 'em' y únelo a 'on' (/pʊ-təm-ɑːn/) para sonar fluido en lugar de rígido."
+          "text": "Take your time, there is no rush.",
+          "linkingGuide": "Tay-kyur time, the-riz no rush.",
+          "focusEs": "Enlaza 'there is' como 'the-riz' suave y sin pausas."
         }
       ]
     },
     "chunks": [
       {
-        "phrase": "check in our bags",
-        "meaningEs": "Facturar / despachar el equipaje",
-        "replacesLiteral": "'register our bags' o 'make check-in of luggage'",
-        "example": "We arrived two hours early to check in our bags before the flight.",
+        "phrase": "I'll have...",
+        "meaningEs": "Voy a pedir... / Me da...",
+        "replacesLiteral": "Evita traducir literalmente 'I want...' (suena tosco) o 'Give me...' (suena mandón).",
+        "example": "I'll have a glass of water, please.",
         "alternatives": [
-          "drop off our luggage",
-          "check our luggage"
+          "Can I get...",
+          "I'd like..."
         ]
       },
       {
-        "phrase": "wait long",
-        "meaningEs": "Esperar mucho tiempo",
-        "replacesLiteral": "'wait a lot' o 'wait so much time'",
-        "example": "The line was moving quickly, so we didn't have to wait long.",
+        "phrase": "Take your time",
+        "meaningEs": "Tómate tu tiempo / Sin prisa",
+        "replacesLiteral": "Evita decir 'Take time' sin el posesivo 'your'.",
+        "example": "Take your time with the menu, there's no rush.",
         "alternatives": [
-          "wait for ages",
-          "take a long time"
+          "No hurry at all",
+          "Take all the time you need"
         ]
       },
       {
-        "phrase": "here they are",
-        "meaningEs": "Aquí tiene / aquí están (al entregar documentos)",
-        "replacesLiteral": "'here have' o 'here are them'",
-        "example": "When the agent asked for our boarding passes, I said: 'Here they are.'",
+        "phrase": "Are you ready to...?",
+        "meaningEs": "¿Estás listo para...?",
+        "replacesLiteral": "Evita omitir el verbo 'to be' diciendo erróneamente 'You ready to...?' en situaciones formales.",
+        "example": "Are you ready to order your drinks?",
         "alternatives": [
-          "here you go",
-          "here you are"
+          "Can I take your order?",
+          "Would you like to order now?"
         ]
       },
       {
-        "phrase": "put (something) on the scale",
-        "meaningEs": "Poner algo en la báscula / balanza",
-        "replacesLiteral": "'put in the balance' o 'weigh in the scale'",
-        "example": "The airline staff asked me to put my heavy suitcase on the scale.",
+        "phrase": "In the meantime",
+        "meaningEs": "Mientras tanto",
+        "replacesLiteral": "Evita traducir 'while tanto' o 'in the while'.",
+        "example": "Enjoy your drink in the meantime.",
         "alternatives": [
-          "place it on the scale",
-          "weigh your luggage"
+          "Meanwhile",
+          "For now"
         ]
       }
     ],
     "outputChallenge": {
-      "promptEn": "Talk for 2 minutes about a past trip or tech conference journey. Describe the moment you arrived at the airport, checked your bags, interacted with airport staff, and went to the boarding gate.",
-      "grammarTargetEs": "Mantén la narración estrictamente en Past Simple (arrived, showed, checked, asked) e incluye siempre el sujeto explícito ('I arrived', 'The agent asked', nunca omitas 'I' o 'It').",
+      "promptEn": "Imagine you are sitting at a restaurant table. Tell the waiter what drink you want and say you need two more minutes to check the menu.",
+      "grammarTargetEs": "Usa el sujeto 'I' completo con la contracción futura 'I'll have' y evita traducir mentalmente desde el español.",
       "requiredChunks": [
-        "check in our bags",
-        "wait long",
-        "here they are"
+        "I'll have",
+        "more time"
       ]
     }
   },
@@ -582,113 +580,113 @@
     "date": "2026-11-19",
     "dayNumber": 6,
     "category": "Everyday",
-    "theme": "Cracking the General American Accent & Native Sound Blends",
+    "theme": "Ordering Fast Food Without Nervousness",
     "listening": {
-      "title": "4 Secrets to Having an American English Accent: Advanced Pronunciation Lesson",
+      "title": "Ordering Fast Food | Easy English Listening & Speaking Practice",
       "sourceType": "youtube",
-      "url": "https://www.youtube.com/watch?v=pAhZeLytIk0",
-      "embedId": "pAhZeLytIk0",
-      "clipStartSec": 15,
-      "clipEndSec": 72,
-      "channelOrShow": "Speak English With Vanessa",
-      "durationLabel": "0:15 - 1:12 (57s)",
-      "transcriptSnippet": "Vanessa asks if you have ever thought \"it would be great if I could sound like Tom Cruise\" while watching a movie. She promises practical tips to help learners sound \"more like an American\", clarifying that she refers to the United States. Before diving into specifics, she asks \"what in the world is an American accent?\" and explains that she will focus on \"the most general American accent\", commonly heard from news reporters and Hollywood actors.",
+      "url": "https://www.youtube.com/watch?v=s5gR_vTbLgM",
+      "embedId": "s5gR_vTbLgM",
+      "clipStartSec": 18,
+      "clipEndSec": 68,
+      "channelOrShow": "Fluent English Practice",
+      "durationLabel": "50s focus (0:18 - 1:08)",
+      "transcriptSnippet": "Anna and her friend want lunch, and he asks \"What do you want to eat?\" They decide on fast food and walk into a restaurant. The place is packed, and Anna admits \"I'm a little worried\" because \"I don't really know how to order food in English.\" She gets nervous every time she tries, but he reassures her that \"Ordering fast food in English is very easy.\"",
       "linkingPatterns": [
         {
-          "written": "thought it would be",
-          "spoken": "thaw-dit-wud-bee (/θɔː-dɪt-wʊd-biː/)",
-          "tipEs": "La 't' al final de 'thought' queda entre vocales y se convierte en flap T (suena como una 'r' suave en español: 'thaw-dit'), enlazando sin pausa."
+          "written": "want to",
+          "spoken": "wan-tu (o wanna)",
+          "tipEs": "En habla rápida y cotidiana, 'want to' se fusiona comúnmente como 'wanna'."
         },
         {
-          "written": "sound like an American",
-          "spoken": "sown-lye-kuh-neh-MEH-rih-k'n (/saʊnd-laɪ-kə-nə-mɛr-ɪ-kən/)",
-          "tipEs": "La 'k' final de 'like' se engancha directamente a 'an', y la 'n' de 'an' se une a 'American'. No cortes el aire entre palabras."
+          "written": "I don't",
+          "spoken": "ai-doun",
+          "tipEs": "La 't' al final de 'don't' suele retenerse y casi no se pronuncia cuando la siguiente palabra empieza con consonante."
         },
         {
-          "written": "lot of people",
-          "spoken": "lah-duh-PEE-p'l (/lɑː-də-piː-pəl/)",
-          "tipEs": "La 't' de 'lot' se convierte en flap T suave y 'of' se reduce a una schwa (/ə/). Nunca digas 'lot... of...'; debe sonar como una sola palabra de tres sílabas."
+          "written": "in English",
+          "spoken": "in-ning-glish",
+          "tipEs": "La 'n' final de 'in' se conecta directamente con la vocal de 'English' en un solo golpe de voz."
         }
       ],
       "comprehension": [
         {
-          "question": "Which specific accent does Vanessa focus on teaching in this lesson?",
-          "answerHint": "The general American accent commonly used by news reporters and Hollywood actors."
+          "question": "Why does Anna feel worried when entering the restaurant?",
+          "answerHint": "Because she feels nervous and doesn't know how to order food in English."
         },
         {
-          "question": "Why does Vanessa pause to define what an American accent is?",
-          "answerHint": "Because people in different regions of the United States speak with many distinct local styles and accents."
+          "question": "How does her friend encourage her about ordering?",
+          "answerHint": "He tells her not to worry because ordering fast food in English is very easy."
         }
       ]
     },
     "shadowing": {
-      "goalEs": "Imita el ritmo ascendente y descendente de Vanessa sin frenar el flujo entre consonantes finales y vocales iniciales.",
+      "goalEs": "Repite en voz alta con ritmo fluido, asegurando el sujeto 'I' y enlazando las palabras sin pausas innecesarias.",
       "sentences": [
         {
-          "text": "It would be great if I could sound like Tom Cruise.",
-          "linkingGuide": "It-wud-bee-GRAYT | if-I-cud-SOWN-lye-k'm-CRUISE",
-          "focusEs": "Evita meter una 'e' antes de 'sound' (*esound*) y une 'if I' como 'if-eye'."
+          "text": "I don't really know how to order food.",
+          "linkingGuide": "ai-doun-rili-nou-hau-tu-order-fuud",
+          "focusEs": "No olvides incluir el sujeto obligatorio 'I' antes del verbo auxiliar."
         },
         {
-          "text": "There are a couple things that we need to talk about first.",
-          "linkingGuide": "There-ar-uh-CUP-p'l-things | thut-we-NEED-tuh-talk-uh-bowt-FIRST",
-          "focusEs": "Reduce 'that we need to' a un ritmo rápido de apoyo; 'talk about' se une como 'tal-kuh-bowt'."
+          "text": "Every time I try, I feel nervous.",
+          "linkingGuide": "evri-taim-ai-trai, ai-fiil-nervous",
+          "focusEs": "Repite 'I' en ambas cláusulas: el inglés siempre exige el pronombre sujeto."
         },
         {
-          "text": "This is the accent that I'm talking about.",
-          "linkingGuide": "THIS-iz-thee-AK-s'nt | thut-I'm-TAWK-ing-uh-bowt",
-          "focusEs": "Pronuncia el sujeto 'I'm' con claridad y une 'talking about' sin hacer una pausa tras el gerundio."
+          "text": "Ordering fast food in English is very easy.",
+          "linkingGuide": "ordering-fast-fuud-in-ning-glish-iz-veri-iizi",
+          "focusEs": "Une 'in English is' como una sola cadena sonora continua: 'in-ning-glish-iz'."
         }
       ]
     },
     "chunks": [
       {
-        "phrase": "What in the world...?",
-        "meaningEs": "¿Qué demonios...? / ¿Pero qué en el mundo...?",
-        "replacesLiteral": "Evita traducir literalmente 'What is this that is happening?' o 'What devil is...?' para expresar asombro.",
-        "example": "What in the world happened to the production database last night?",
+        "phrase": "Can I get...?",
+        "meaningEs": "¿Me da / Puedo pedir...?",
+        "replacesLiteral": "Reemplaza el literal 'Give me...' o 'Can you give me...?' que suena demasiado brusco en inglés.",
+        "example": "Can I get a burger combo, please?",
         "alternatives": [
-          "How on earth...?",
-          "What on earth...?"
+          "Could I have...?",
+          "Can I order...?"
         ]
       },
       {
-        "phrase": "sound like",
-        "meaningEs": "sonar como / parecer por el tono o acento",
-        "replacesLiteral": "Evita decir 'sound as' o 'listen like' (*You listen like an American*). Con verbos de percepción sensorial se usa 'sound like + sustantivo'.",
-        "example": "After practicing shadowing every day, you will sound like a native speaker.",
+        "phrase": "I'd like...",
+        "meaningEs": "Quisiera / Me gustaría pedir...",
+        "replacesLiteral": "Reemplaza el directo y poco educado 'I want...' (yo quiero).",
+        "example": "I'd like a cheeseburger combo, please.",
         "alternatives": [
-          "come across as",
-          "resemble"
+          "I'll have...",
+          "I'd like to get..."
         ]
       },
       {
-        "phrase": "a couple of things",
-        "meaningEs": "un par de cosas / un par de detalles",
-        "replacesLiteral": "Evita traducir 'a pair of things' (*a pair* se reserva para cosas que van juntas como zapatos o gafas).",
-        "example": "Before we push the release, there are a couple of things we must verify.",
+        "phrase": "That's all for me",
+        "meaningEs": "Eso es todo para mí",
+        "replacesLiteral": "Reemplaza el calco incorrecto 'It is all' o 'This is finish'.",
+        "example": "No, that's all for me, thanks.",
         "alternatives": [
-          "a few points",
-          "two quick items"
+          "That's everything.",
+          "Nothing else, thank you."
         ]
       },
       {
-        "phrase": "talk about",
-        "meaningEs": "hablar de / discutir sobre",
-        "replacesLiteral": "Evita decir 'speak about of' o el error común de usar 'discuss about' (*Let's discuss about the issue* es incorrecto; usa 'talk about' o 'discuss' a secas).",
-        "example": "In our daily standup, I talked about the API refactor that we finished yesterday.",
+        "phrase": "I'll take...",
+        "meaningEs": "Me quedo con / Voy a elegir...",
+        "replacesLiteral": "Reemplaza el error de usar presente simple 'I take medium' o 'I want take'.",
+        "example": "I'll take medium, please.",
         "alternatives": [
-          "discuss",
-          "go over"
+          "I'll go with...",
+          "Medium for me, please."
         ]
       }
     ],
     "outputChallenge": {
-      "promptEn": "Tell a 90-second story about a movie, podcast, or tech presentation where you found it hard to understand native speakers. What happened, why was it difficult, and what did you realize about their accent?",
-      "grammarTargetEs": "Mantén el tiempo en pasado simple (I watched, I realized, it sounded) sin saltar al presente a mitad del relato. Cada verbo debe llevar su sujeto explícito obligatorio ('I decided', 'it seemed', nunca 'decided' o 'seemed' solos).",
+      "promptEn": "Imagine you are at the counter right now. Order your favorite fast-food meal, choose a size and a drink, and say that your order is complete.",
+      "grammarTargetEs": "Recuerda usar siempre el sujeto 'I' ('I'd like...', 'Can I get...') y cerrar con 'That's all for me' sin traducir desde el español.",
       "requiredChunks": [
-        "sound like",
-        "a couple of things"
+        "Can I get...?",
+        "That's all for me"
       ]
     }
   },
@@ -697,113 +695,113 @@
     "date": "2026-11-20",
     "dayNumber": 7,
     "category": "Tech",
-    "theme": "The Evolution of HTTP: From Static Documents to Multiplexing",
+    "theme": "Writing a Professional Email at Work",
     "listening": {
-      "title": "HTTP 1 Vs HTTP 2 Vs HTTP 3!",
+      "title": "Writing an email – English at Work",
       "sourceType": "youtube",
-      "url": "https://www.youtube.com/watch?v=UMwQjFzTQXw",
-      "embedId": "UMwQjFzTQXw",
-      "clipStartSec": 37,
-      "clipEndSec": 93,
-      "channelOrShow": "ByteByteGo",
-      "durationLabel": "56s focus (00:37 - 01:33)",
-      "transcriptSnippet": "The speaker takes us back to 1996 when \"HTTP/1 was introduced\" following the rudimentary HTTP/0.9. Unlike earlier versions, \"HTTP/1.0 added headers, status codes\" and new methods like POST and HEAD. However, the architecture faced severe limitations because \"each request needed its own connection.\" This created constant latency and overhead with repetitive TCP and TLS handshakes, resulting in \"a lot of back and forth\" before any web asset like an image or stylesheet could be transferred.",
+      "url": "https://www.youtube.com/watch?v=aO3Det4ir8U",
+      "embedId": "aO3Det4ir8U",
+      "clipStartSec": 25,
+      "clipEndSec": 72,
+      "channelOrShow": "BBC Learning English",
+      "durationLabel": "47s focus (0:25 - 1:12)",
+      "transcriptSnippet": "Paul talks to Anna about a message she sent to a client. Anna quickly says, \"I didn't say yes!\" Paul explains that she wrote an email yesterday with abbreviations and texting shortcuts. He tells her, \"that's not really the best way of writing an email to a client.\" He asks her, \"could you re-send your message\" using clear and professional words, then offers her a biscuit.",
       "linkingPatterns": [
         {
-          "written": "needed its own",
-          "spoken": "nee-dih-dits-own",
-          "tipEs": "La 'd' final de 'needed' se enlaza directamente con la vocal de 'its', y la 's' de 'its' se une a 'own'. Suena como una sola palabra corrida en vez de tres separadas."
+          "written": "I didn't say",
+          "spoken": "ai-DI-dnt-say",
+          "tipEs": "La 't' al final de 'didn't' se suaviza o se apaga casi por completo antes de 'say'."
         },
         {
-          "written": "a lot of",
-          "spoken": "uh-lah-tuv",
-          "tipEs": "En inglés americano fluido, la 't' entre vocales se convierte en flap T (suena como una 'r' suave en español) y se pega a 'of', produciendo 'lah-duv'."
+          "written": "sent him an",
+          "spoken": "SEN-ti-mən",
+          "tipEs": "La 'h' en 'him' desaparece en habla rápida, uniendo la 't' con 'im' y luego con 'an'."
         },
         {
-          "written": "ask for a",
-          "spoken": "ask-fer-uh",
-          "tipEs": "La preposición 'for' se reduce a /fər/ y enlaza sin pausa con el artículo 'a', sonando fluido y ágil."
+          "written": "that's not",
+          "spoken": "DATS-not",
+          "tipEs": "No separes las palabras; la 'ts' se une directamente al sonido nasal 'n'."
         }
       ],
       "comprehension": [
         {
-          "question": "What key capabilities did HTTP/1.0 introduce that HTTP/0.9 lacked?",
-          "answerHint": "Headers, status codes, and new request methods such as POST and HEAD."
+          "question": "Why is Paul unhappy with Anna's email to Mr. Lime?",
+          "answerHint": "She used text messaging slang and abbreviations instead of professional business words."
         },
         {
-          "question": "Why did HTTP/1.0 cause performance bottlenecks when fetching multiple assets?",
-          "answerHint": "Because every single request required establishing a separate TCP connection with its own handshake."
+          "question": "What does Paul ask Anna to do with the email?",
+          "answerHint": "He asks her to re-send the message using real, clear words that make sense."
         }
       ]
     },
     "shadowing": {
-      "goalEs": "Imita el ritmo natural del narrador uniendo las consonantes finales con las vocales siguientes sin cortar el flujo de aire.",
+      "goalEs": "Imita el ritmo natural en pasado y oraciones cortas sin traducir palabra por palabra.",
       "sentences": [
         {
-          "text": "Each request needed its own connection.",
-          "linkingGuide": "Each re-quest nee-dih-dit-sown con-nec-tion.",
-          "focusEs": "Evita pausar entre 'needed' e 'its'; haz sonar la 'd' unida a la vocal."
+          "text": "I didn't say yes to Mr. Lime.",
+          "linkingGuide": "ai-DI-dnt say YES tu mis-ter LAIM",
+          "focusEs": "Usa 'didn't' + verbo base en pasado sin añadir otra 'd' al verbo principal."
         },
         {
-          "text": "This means a lot of back and forth; it wasn't very efficient.",
-          "linkingGuide": "This mean-suh-lah-duv back-an-forth; it wah-znt veh-ree uh-fi-shent.",
-          "focusEs": "Pronuncia 'a lot of' como 'uh-lah-duv' y reduce 'and' a 'an' pegado a 'forth'."
+          "text": "You sent him an email yesterday.",
+          "linkingGuide": "yu SEN-ti-mən EE-meyl YES-ter-dey",
+          "focusEs": "Verbo irregular 'sent' en pasado y enlace fluido de 'sent him an'."
         },
         {
-          "text": "This happened for every resource, every image, and every file.",
-          "linkingGuide": "Thi-sha-pend fer ev-ree ree-zors, ev-ree ih-midge, an ev-ree fyl.",
-          "focusEs": "Mantén el sujeto claro ('This') y pronuncia la terminación del pasado '-ed' en 'happened' como una 'd' suave."
+          "text": "Could you re-send your message today?",
+          "linkingGuide": "KUD-yu ree-SEND yor ME-sij tu-DEY",
+          "focusEs": "Petición educada de trabajo con 'Could you' sin traducir 'puedes tú'."
         }
       ]
     },
     "chunks": [
       {
-        "phrase": "back and forth",
-        "meaningEs": "Idas y vueltas / comunicación constante de un lado a otro",
-        "replacesLiteral": "Evita decir 'come and go' o 'trips of data' cuando hables de intercambio de mensajes.",
-        "example": "There was too much back and forth between the microservices before responding.",
+        "phrase": "Could you please...",
+        "meaningEs": "¿Podrías por favor...?",
+        "replacesLiteral": "Evita 'Can you make me' o 'Pass me'",
+        "example": "Could you please confirm the order?",
         "alternatives": [
-          "round trips",
-          "two-way exchange"
+          "Would you please...",
+          "Can you please..."
         ]
       },
       {
-        "phrase": "wait for",
-        "meaningEs": "Esperar a (algo o a alguien)",
-        "replacesLiteral": "Evita el error común 'wait me' o 'wait the server'; en inglés siempre requieres 'wait for'.",
-        "example": "The client had to wait for each request to complete before sending the next one.",
+        "phrase": "I am writing regarding...",
+        "meaningEs": "Le escribo con respecto a / sobre...",
+        "replacesLiteral": "Evita 'I write for' o 'I am writing about to'",
+        "example": "I am writing regarding your recent delivery.",
         "alternatives": [
-          "await",
-          "hold on for"
+          "I am writing about...",
+          "I'm contacting you about..."
         ]
       },
       {
-        "phrase": "in order to resolve",
-        "meaningEs": "Para resolver / con el fin de solucionar",
-        "replacesLiteral": "Evita 'for resolve' o 'for fix' (nunca uses 'for + infinitivo' para expresar propósito).",
-        "example": "The team enabled persistent connections in order to resolve connection timeouts.",
+        "phrase": "Copied me in",
+        "meaningEs": "Me pusiste en copia (en el correo)",
+        "replacesLiteral": "Evita 'Put me in copy' o 'Add me in email'",
+        "example": "Thank you for copying me in on that message.",
         "alternatives": [
-          "to solve",
-          "so we could fix"
+          "CC'd me",
+          "Put me on copy"
         ]
       },
       {
-        "phrase": "get rid of",
-        "meaningEs": "Deshacerse de / eliminar",
-        "replacesLiteral": "Evita traducciones literales como 'quit the overhead' o 'delete of'.",
-        "example": "HTTP/1.1 introduced pipelining to get rid of unnecessary connection setup overhead.",
+        "phrase": "Best wishes",
+        "meaningEs": "Saludos cordiales / Mis mejores deseos",
+        "replacesLiteral": "Evita 'A cordial greeting' o 'Good hopes'",
+        "example": "Best wishes, Anna.",
         "alternatives": [
-          "eliminate",
-          "do away with"
+          "Kind regards",
+          "Warm regards"
         ]
       }
     ],
     "outputChallenge": {
-      "promptEn": "Explain a performance issue you previously experienced in an application or API. Describe what caused the bottleneck, how the client and server communicated, and what change your team implemented to improve response times.",
-      "grammarTargetEs": "Mantén la narrativa consistentemente en pasado simple (e.g., 'we noticed', 'it caused', 'we decided') y usa sujetos obligatorios explícitos en cada cláusula (no omitas 'it' o 'I').",
+      "promptEn": "Did you write an email or text message yesterday? Who did you send it to, and what was it about?",
+      "grammarTargetEs": "Responde usando el pasado simple ('I sent...', 'I wrote...') manteniendo siempre el sujeto 'I'.",
       "requiredChunks": [
-        "back and forth",
-        "in order to resolve"
+        "I am writing regarding...",
+        "Could you please..."
       ]
     }
   },
