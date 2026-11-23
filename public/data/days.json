@@ -1034,5 +1034,120 @@
         "feel ill"
       ]
     }
+  },
+  {
+    "id": "day-10-2026-11-23",
+    "date": "2026-11-23",
+    "dayNumber": 10,
+    "category": "Tech",
+    "theme": "Asking for Help Politely at Work",
+    "listening": {
+      "title": "Make polite requests - 05 - English at Work would like you to watch",
+      "sourceType": "youtube",
+      "url": "https://www.youtube.com/watch?v=QWBwCoecvkM",
+      "embedId": "QWBwCoecvkM",
+      "clipStartSec": 20,
+      "clipEndSec": 65,
+      "channelOrShow": "BBC Learning English",
+      "durationLabel": "45s focus",
+      "transcriptSnippet": "Narrator: Well, that's only natural at the beginning. To ask people politely for help use the words would and could. You can also use the word please, but don't make the mistake of thinking that's enough to make what you say polite.\nAnna: Er, ok.\nPaul: Hello Anna!\nAnna: Oh hi Paul!\nPaul: I was wondering if you could do something for me?\nAnna: Yes, of course.\nPaul: Would you be able to print out a file for me? It's a document on CBL - Convincing Bananas Limited - they're one of our suppliers. The file should be on the system and could I have it in the next ten minutes please, as they're on their way here for a meeting?",
+      "linkingPatterns": [
+        {
+          "written": "print out a file",
+          "spoken": "prin-dow-duh-file",
+          "tipEs": "La 't' final de 'print' y 'out' se une con las vocales siguientes sonando como una 'r' suave o 'd'."
+        },
+        {
+          "written": "if you could",
+          "spoken": "i-fyu-kood",
+          "tipEs": "La 'f' se conecta suavemente con 'you', y en 'could' la 'l' es completamente muda."
+        },
+        {
+          "written": "could I have it",
+          "spoken": "coo-dye-ha-vit",
+          "tipEs": "La 'd' de 'could' se une a 'I' ('coo-dye') y la 'v' de 'have' se une a 'it' ('ha-vit')."
+        }
+      ],
+      "comprehension": [
+        {
+          "question": "Why does the narrator tell Anna that 'please' is not always enough?",
+          "answerHint": "Because polite requests in English usually require modal verbs like 'would' or 'could'."
+        },
+        {
+          "question": "What task does Paul ask Anna to do for him?",
+          "answerHint": "He asks her to print out a file about a supplier within ten minutes."
+        }
+      ]
+    },
+    "shadowing": {
+      "goalEs": "Practica el ritmo natural de las peticiones sin traducir mentalmente palabra por palabra.",
+      "sentences": [
+        {
+          "text": "I was wondering if you could help me.",
+          "linkingGuide": "Eye-wuz-wun-dring-i-fyu-kood-help-mee",
+          "focusEs": "Entonación suave y cortés para pedir favores sin sonar demandante."
+        },
+        {
+          "text": "Would you be able to print this out?",
+          "linkingGuide": "Wood-joo-bee-ay-bl-tuh-prin-thi-sowt",
+          "focusEs": "Pronunciar 'would you' como 'wood-joo' fluido en vez de palabras separadas."
+        },
+        {
+          "text": "Could I have it in ten minutes, please?",
+          "linkingGuide": "Coo-dye-ha-vit-in-ten-mi-nits-pleez",
+          "focusEs": "Enlace consonante-vocal en 'could I have it' sin omitir el sujeto 'I'."
+        }
+      ]
+    },
+    "chunks": [
+      {
+        "phrase": "Would you be able to...",
+        "meaningEs": "¿Podrías / Serías capaz de...?",
+        "replacesLiteral": "'Can you to...' o pedir con imperativo directo en presente.",
+        "example": "Would you be able to print this document for me?",
+        "alternatives": [
+          "Could you please...",
+          "Is it possible for you to..."
+        ]
+      },
+      {
+        "phrase": "Could I have...",
+        "meaningEs": "¿Me podrías dar / pasar...?",
+        "replacesLiteral": "'Give me please...' (demasiado directo y brusco en inglés).",
+        "example": "Could I have that report before lunch?",
+        "alternatives": [
+          "Can I get...",
+          "May I have..."
+        ]
+      },
+      {
+        "phrase": "I was wondering if you could...",
+        "meaningEs": "Me preguntaba si podrías...",
+        "replacesLiteral": "'I want that you help me' (error común de traducción directa de 'quiero que me ayudes').",
+        "example": "I was wondering if you could check this file.",
+        "alternatives": [
+          "I wanted to ask if you could...",
+          "Do you think you could..."
+        ]
+      },
+      {
+        "phrase": "print out a file",
+        "meaningEs": "imprimir un archivo",
+        "replacesLiteral": "'make an impression of the file'.",
+        "example": "She needs to print out a file for the meeting.",
+        "alternatives": [
+          "print a document",
+          "print a copy"
+        ]
+      }
+    ],
+    "outputChallenge": {
+      "promptEn": "Imagine a coworker is busy, but you urgently need a document printed before a meeting. In 3 or 4 simple sentences, ask them politely for help using 'could' or 'would'.",
+      "grammarTargetEs": "Usar estructuras de cortesía indirecta ('Would you be able to...', 'Could I have...') con sujeto explícito y sin traducir literalmente del español.",
+      "requiredChunks": [
+        "Would you be able to...",
+        "Could I have..."
+      ]
+    }
   }
 ]
