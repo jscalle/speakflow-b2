@@ -1,6 +1,27 @@
+export type SpeechStatus = 'idle' | 'loading' | 'playing';
+
 let activeAudio: HTMLAudioElement | null = null;
 let activeRequestId = 0;
+let currentStatus: SpeechStatus = 'idle';
 const audioCache = new Map<string, string>();
+const listeners = new Set<(status: SpeechStatus) => void>();
+
+function setStatus(status: SpeechStatus) {
+  currentStatus = status;
+  listeners.forEach((fn) => fn(status));
+}
+
+export function getSpeechStatus(): SpeechStatus {
+  return currentStatus;
+}
+
+export function subscribeSpeechStatus(fn: (status: SpeechStatus) => void): () => void {
+  listeners.add(fn);
+  fn(currentStatus);
+  return () => {
+    listeners.delete(fn);
+  };
+}
 
 export function isSpeechSupported(): boolean {
   return typeof window !== 'undefined' && ('Audio' in window || 'speechSynthesis' in window);
@@ -16,6 +37,7 @@ export function stopSpeaking(): void {
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     window.speechSynthesis.cancel();
   }
+  setStatus('idle');
 }
 
 function speakWithBrowserFallback(
@@ -25,6 +47,7 @@ function speakWithBrowserFallback(
   onEnd?: () => void
 ): void {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+    setStatus('idle');
     onEnd?.();
     return;
   }
@@ -46,11 +69,82 @@ function speakWithBrowserFallback(
   if (preferred) {
     utterance.voice = preferred;
   }
-  if (onEnd) {
-    utterance.onend = onEnd;
-    utterance.onerror = onEnd;
-  }
+  setStatus('playing');
+  utterance.onend = () => {
+    setStatus('idle');
+    onEnd?.();
+  };
+  utterance.onerror = () => {
+    setStatus('idle');
+    onEnd?.();
+  };
   window.speechSynthesis.speak(utterance);
+}
+
+/** Split long text into short sentences (~90-130 chars) so sentence 1 starts fast while sentence 2 prefetches. */
+function splitIntoChunks(text: string): string[] {
+  const sentences = text
+    .split(/(?<=[.!?])\s+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  if (sentences.length <= 1) return [text];
+
+  const chunks: string[] = [];
+  let buf = '';
+  for (const s of sentences) {
+    if (buf && (buf + ' ' + s).length > 135) {
+      chunks.push(buf);
+      buf = s;
+    } else {
+      buf = buf ? `${buf} ${s}` : s;
+    }
+  }
+  if (buf) chunks.push(buf);
+  return chunks;
+}
+
+async function fetchTtsChunk(
+  pin: string,
+  chunk: string,
+  lang: 'es-CO' | 'en-US',
+  slow: boolean
+): Promise<string> {
+  const cacheKey = `${lang}|${slow ? 'slow' : 'norm'}|${chunk}`;
+  const cached = audioCache.get(cacheKey);
+  if (cached) return cached;
+
+  const res = await fetch('/api/tts', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ pin, text: chunk, lang, slow }),
+  });
+  if (!res.ok) throw new Error('TTS unavailable');
+  const blob = await res.blob();
+  const blobUrl = URL.createObjectURL(blob);
+  audioCache.set(cacheKey, blobUrl);
+  return blobUrl;
+}
+
+function playBlobUrl(blobUrl: string, reqId: number): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (reqId !== activeRequestId) {
+      resolve();
+      return;
+    }
+    const audio = new Audio(blobUrl);
+    activeAudio = audio;
+    setStatus('playing');
+    audio.onended = () => {
+      if (activeAudio === audio) activeAudio = null;
+      resolve();
+    };
+    audio.onerror = () => {
+      if (activeAudio === audio) activeAudio = null;
+      reject(new Error('Audio play error'));
+    };
+    audio.play().catch(reject);
+  });
 }
 
 async function speakNatural(
@@ -67,7 +161,8 @@ async function speakNatural(
 
   stopSpeaking();
   const reqId = activeRequestId;
-  const pin = typeof localStorage !== 'undefined' ? (localStorage.getItem('speakflow_pin') || '').trim() : '';
+  const pin =
+    typeof localStorage !== 'undefined' ? (localStorage.getItem('speakflow_pin') || '').trim() : '';
   const slow = rate < 0.92;
 
   if (!pin) {
@@ -75,37 +170,29 @@ async function speakNatural(
     return;
   }
 
-  const cacheKey = `${lang}|${slow ? 'slow' : 'norm'}|${clean}`;
-  let blobUrl = audioCache.get(cacheKey);
+  const chunks = splitIntoChunks(clean);
+  setStatus('loading');
 
   try {
-    if (!blobUrl) {
-      const res = await fetch('/api/tts', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ pin, text: clean, lang, slow }),
-      });
-      if (!res.ok) {
-        throw new Error('TTS unavailable');
-      }
-      const blob = await res.blob();
-      blobUrl = URL.createObjectURL(blob);
-      audioCache.set(cacheKey, blobUrl);
+    // Pipeline: fetch chunk i+1 in parallel while chunk i plays!
+    let nextPromise: Promise<string> | null = fetchTtsChunk(pin, chunks[0], lang, slow);
+
+    for (let i = 0; i < chunks.length; i++) {
+      if (reqId !== activeRequestId) return;
+      const currentUrl = await nextPromise!;
+      if (reqId !== activeRequestId) return;
+
+      // Prefetch next chunk immediately while current chunk plays
+      nextPromise =
+        i + 1 < chunks.length ? fetchTtsChunk(pin, chunks[i + 1], lang, slow) : null;
+
+      await playBlobUrl(currentUrl, reqId);
     }
 
-    if (reqId !== activeRequestId) return;
-
-    const audio = new Audio(blobUrl);
-    activeAudio = audio;
-    audio.onended = () => {
-      if (activeAudio === audio) activeAudio = null;
+    if (reqId === activeRequestId) {
+      setStatus('idle');
       onEnd?.();
-    };
-    audio.onerror = () => {
-      if (activeAudio === audio) activeAudio = null;
-      speakWithBrowserFallback(clean, lang, rate, onEnd);
-    };
-    await audio.play();
+    }
   } catch {
     if (reqId !== activeRequestId) return;
     speakWithBrowserFallback(clean, lang, rate, onEnd);

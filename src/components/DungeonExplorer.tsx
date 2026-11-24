@@ -11,6 +11,7 @@ import {
   HelpCircle,
   Key,
   Layers,
+  Loader2,
   Lock,
   LogOut,
   MapPin,
@@ -21,6 +22,7 @@ import {
   Square,
   Timer,
   Volume2,
+  VolumeX,
   X,
   Zap,
 } from 'lucide-react';
@@ -40,7 +42,14 @@ import {
   type SpanglishTrap,
 } from '../data/dungeonMaps';
 import { findNearestActor, renderDungeonFrame } from '../lib/raycaster';
-import { isSpeechSupported, speakEnglish, speakSpanish, stopSpeaking } from '../lib/speech';
+import {
+  isSpeechSupported,
+  speakEnglish,
+  speakSpanish,
+  stopSpeaking,
+  subscribeSpeechStatus,
+  type SpeechStatus,
+} from '../lib/speech';
 
 interface Props {
   game: GameState;
@@ -193,6 +202,36 @@ export default function DungeonExplorer({
   } | null>(null);
 
   const [vaultFilter, setVaultFilter] = useState<'pending' | 'mastered' | 'all'>('pending');
+  const [speechStatus, setSpeechStatus] = useState<SpeechStatus>('idle');
+
+  useEffect(() => subscribeSpeechStatus(setSpeechStatus), []);
+
+  // Unlocked floors: A1 is always unlocked; next floor unlocks after defeating previous Boss (or if already visited/mastered)
+  const unlockedRanks = useMemo(() => {
+    const set = new Set<RankId>(['A1', game.currentRank]);
+    for (let i = 0; i < RANK_ORDER.length - 1; i++) {
+      const r = RANK_ORDER[i];
+      const nextR = RANK_ORDER[i + 1];
+      if (clearedSet.has(`${r}-boss`) || game.masteredIds.some((id) => id.startsWith(`${nextR}-`))) {
+        set.add(nextR);
+      }
+    }
+    return set;
+  }, [clearedSet, game.currentRank, game.masteredIds]);
+
+  function toggleSpeakSpanish(text: string) {
+    if (speechStatus !== 'idle') {
+      stopSpeaking();
+      return;
+    }
+    speakSpanish(text);
+  }
+
+  function renderSpeakIcon() {
+    if (speechStatus === 'loading') return <Loader2 size={16} className="spin" color="#fbbf24" />;
+    if (speechStatus === 'playing') return <VolumeX size={16} color="#f87171" />;
+    return <Volume2 size={16} color="#34d399" />;
+  }
 
   // Refs for 60 FPS loop
   const floorRef = useRef(floor);
@@ -922,18 +961,32 @@ export default function DungeonExplorer({
                       : 'Desliza derecha: cámara · PC: clic + WASD/QE'}
                   </span>
                 </div>
-                <button
-                  type="button"
-                  className="hud-pill"
-                  style={{ pointerEvents: 'auto', background: 'rgba(15,23,42,0.82)' }}
-                  onClick={() => {
-                    releaseInputs();
-                    setOverlayMode('radar');
-                  }}
-                >
-                  <MapPin size={15} color={floor.accentHex} />
-                  <span>6 Criaturas</span>
-                </button>
+                <div className="btn-row">
+                  <button
+                    type="button"
+                    className="hud-pill"
+                    style={{ pointerEvents: 'auto', background: 'rgba(15,23,42,0.82)' }}
+                    onClick={() => {
+                      releaseInputs();
+                      setOverlayMode('floors');
+                    }}
+                  >
+                    <Layers size={15} color="#fbbf24" />
+                    <span>Pisos ({unlockedRanks.size}/6)</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="hud-pill"
+                    style={{ pointerEvents: 'auto', background: 'rgba(15,23,42,0.82)' }}
+                    onClick={() => {
+                      releaseInputs();
+                      setOverlayMode('radar');
+                    }}
+                  >
+                    <MapPin size={15} color={floor.accentHex} />
+                    <span>6 Criaturas</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -951,30 +1004,31 @@ export default function DungeonExplorer({
                   <h3 style={{ margin: '4px 0 0' }}>{activeActor.name}</h3>
                   <p className="muted">{activeActor.roomName}</p>
                 </div>
-                <button type="button" className="btn btn-sm" onClick={closeOverlay}>
-                  <X size={16} />
-                </button>
+                <div className="btn-row">
+                  {isSpeechSupported() && (
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      aria-label="Escuchar explicación"
+                      title="Escuchar explicación"
+                      onClick={() =>
+                        toggleSpeakSpanish(
+                          `Objetivo con ${activeActor.name}: ${activeActor.objectiveEs} Mini lección: ${activeActor.miniLessonEs} Cómo funciona esta prueba: ${ROLE_HOW_TO_PLAY[activeActor.role].join(' ')}`
+                        )
+                      }
+                    >
+                      {renderSpeakIcon()}
+                    </button>
+                  )}
+                  <button type="button" className="btn btn-sm" aria-label="Cerrar" onClick={closeOverlay}>
+                    <X size={16} />
+                  </button>
+                </div>
               </div>
 
               {/* ACT 1: CLEAR BRIEFING + MINI-LESSON */}
               {stage === 'briefing' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                  {isSpeechSupported() && (
-                    <button
-                      type="button"
-                      className="btn btn-sm"
-                      style={{ alignSelf: 'flex-start' }}
-                      onClick={() =>
-                        speakSpanish(
-                          `Objetivo con ${activeActor.name}: ${activeActor.objectiveEs} Mini lección: ${activeActor.miniLessonEs} Cómo funciona esta prueba: ${ROLE_HOW_TO_PLAY[activeActor.role].join(' ')}`
-                        )
-                      }
-                    >
-                      <Volume2 size={15} color="#34d399" />
-                      Oír explicación completa (Voz Colombiana)
-                    </button>
-                  )}
-
                   <div className="anti-translate-banner">
                     <strong>🎯 Objetivo:</strong> {activeActor.objectiveEs}
                   </div>
@@ -1503,18 +1557,22 @@ export default function DungeonExplorer({
               <div className="hero-top">
                 <h3 style={{ margin: 0 }}>🧭 Guía del Dungeon SpeakFlow</h3>
                 <div className="btn-row">
-                  <button
-                    type="button"
-                    className="btn btn-sm"
-                    onClick={() =>
-                      speakSpanish(
-                        'Bienvenido al Dungeon de SpeakFlow. Tu objetivo es recorrer cada piso, desde A1 hasta C2, para dominar los cien bloques más usados sin traducir en tu cabeza. Empieza con el Búho Mentor para calentar. Luego vence a los guardianes de escena y al Fénix Trampa para conseguir tres llaves y desbloquear al Dragón Jefe del salón norte. En computador puedes usar el mouse y las teclas W, A, S, D, Q y E; en celular usa el joystick izquierdo para caminar y desliza con tu mano derecha para girar la cámara.'
-                      )
-                    }
-                  >
-                    <Volume2 size={15} color="#34d399" /> Oír guía
-                  </button>
-                  <button type="button" className="btn btn-sm" onClick={closeOverlay}>
+                  {isSpeechSupported() && (
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      aria-label="Escuchar guía"
+                      title="Escuchar guía"
+                      onClick={() =>
+                        toggleSpeakSpanish(
+                          'Bienvenido al Dungeon de SpeakFlow. Tu objetivo es recorrer cada piso, desde A1 hasta C2, para dominar los cien bloques más usados sin traducir. Empieza con el Búho Mentor. Luego vence a los guardianes de escena y al Fénix Trampa para conseguir tres llaves y retar al Dragón Jefe. Toca el ícono de parlante al lado de la equis en cualquier ventana para escuchar la explicación.'
+                        )
+                      }
+                    >
+                      {renderSpeakIcon()}
+                    </button>
+                  )}
+                  <button type="button" className="btn btn-sm" aria-label="Cerrar guía" onClick={closeOverlay}>
                     <X size={16} />
                   </button>
                 </div>
@@ -1562,8 +1620,9 @@ export default function DungeonExplorer({
               </div>
 
               <p className="muted" style={{ fontSize: '0.78rem' }}>
-                Puedes volver a abrir esta guía cuando quieras tocando el icono <strong>?</strong>{' '}
-                arriba o ver dónde está cada criatura en <strong>6 Criaturas</strong>.
+                Tip: en cualquier ventana verás el icono de <strong>parlante 🔊 al lado de la X</strong>{' '}
+                para escuchar la explicación en voz natural. Vuelve a esta guía tocando <strong>?</strong>{' '}
+                o muévete entre pisos desbloqueados con el botón <strong>Pisos</strong>.
               </p>
 
               <button type="button" className="btn btn-primary" onClick={closeOverlay}>
@@ -1628,32 +1687,49 @@ export default function DungeonExplorer({
           <div className="hud-overlay-backdrop">
             <div className="hud-overlay-panel">
               <div className="hero-top">
-                <h3 style={{ margin: 0 }}>Ascensor de Rangos (A1 → C2)</h3>
-                <button type="button" className="btn btn-sm" onClick={closeOverlay}>
+                <h3 style={{ margin: 0 }}>Ascensor de Pisos ({unlockedRanks.size}/6)</h3>
+                <button type="button" className="btn btn-sm" aria-label="Cerrar" onClick={closeOverlay}>
                   <X size={16} />
                 </button>
               </div>
+              <p className="muted">
+                Muévete libremente entre tus pisos desbloqueados. Vence al Dragón Jefe para abrir el siguiente:
+              </p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                {RANK_ORDER.map((r) => {
+                {RANK_ORDER.map((r, idx) => {
                   const fl = FLOORS[r];
                   const count = (decks?.[r] ?? []).filter((c) => masteredSet.has(c.id)).length;
+                  const unlocked = unlockedRanks.has(r);
+                  const prevRank = idx > 0 ? RANK_ORDER[idx - 1] : null;
                   return (
                     <button
                       key={r}
                       type="button"
                       className="difficulty-card"
+                      disabled={!unlocked}
                       style={{
+                        opacity: unlocked ? 1 : 0.52,
+                        cursor: unlocked ? 'pointer' : 'not-allowed',
                         borderColor: game.currentRank === r ? fl.accentHex : 'var(--border)',
                       }}
-                      onClick={() => switchRank(r)}
+                      onClick={() => unlocked && switchRank(r)}
                     >
                       <div className="hero-top">
-                        <strong>{fl.title}</strong>
-                        <span className="badge" style={{ color: fl.accentHex }}>
-                          {count}/100
+                        <strong>
+                          {!unlocked && <Lock size={14} style={{ verticalAlign: 'text-bottom', marginRight: 6 }} />}
+                          {fl.title}
+                        </strong>
+                        <span className="badge" style={{ color: unlocked ? fl.accentHex : '#94a3b8' }}>
+                          {unlocked ? `${count}/100` : 'Bloqueado'}
                         </span>
                       </div>
-                      <span className="muted">{fl.subtitle}</span>
+                      <span className="muted">
+                        {unlocked
+                          ? game.currentRank === r
+                            ? 'Estás aquí · ' + fl.subtitle
+                            : fl.subtitle
+                          : `Derrota al Dragón Jefe de ${prevRank} para desbloquear este piso`}
+                      </span>
                     </button>
                   );
                 })}

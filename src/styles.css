@@ -1047,3 +1047,13 @@ body {
   font-weight: 600;
   pointer-events: none;
 }
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
