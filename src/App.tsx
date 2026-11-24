@@ -471,6 +471,59 @@ export default function App() {
     );
   }
 
+  if (appMode === 'dungeon') {
+    return (
+      <>
+        <DungeonExplorer
+          game={game}
+          decks={decks}
+          pin={pin}
+          syncStatus={syncStatus}
+          onUpdateGame={handleUpdateGame}
+          onExitToDaily={() => setAppMode('daily')}
+          onOpenSync={() => setShowPinBox((v) => !v)}
+        />
+        {showPinBox && (
+          <div className="hud-overlay-backdrop" style={{ position: 'fixed', zIndex: 60 }}>
+            <div className="hud-overlay-panel" style={{ maxWidth: 420 }}>
+              <div className="hero-top">
+                <h3 style={{ margin: 0 }}>Sincronizar PC ↔ Celular</h3>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => setShowPinBox(false)}
+                >
+                  Cerrar
+                </button>
+              </div>
+              <div className="btn-row">
+                <input
+                  type="password"
+                  inputMode="numeric"
+                  className="input-field"
+                  style={{ flex: 1 }}
+                  placeholder="PIN personal (ej. 203756)"
+                  value={pin}
+                  onChange={(e) => handlePinChange(e.target.value)}
+                />
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => syncFromCloud(pin)}
+                >
+                  Sincronizar
+                </button>
+              </div>
+              {syncMessage && (
+                <p style={{ margin: 0, color: '#f87171', fontSize: '0.84rem' }}>{syncMessage}</p>
+              )}
+            </div>
+          </div>
+        )}
+      </>
+    );
+  }
+
   return (
     <main className="app-shell">
       <header className="header">
@@ -557,16 +610,16 @@ export default function App() {
         <button
           type="button"
           className="mode-btn"
-          aria-pressed={appMode === 'dungeon'}
+          aria-pressed={false}
           onClick={() => setAppMode('dungeon')}
         >
           <Gamepad2 size={17} />
-          Dungeon RPG ({game.currentRank})
+          Entrar al Dungeon ({game.currentRank})
         </button>
         <button
           type="button"
           className="mode-btn"
-          aria-pressed={appMode === 'daily'}
+          aria-pressed={true}
           onClick={() => setAppMode('daily')}
         >
           <Headphones size={17} />
@@ -574,15 +627,6 @@ export default function App() {
         </button>
       </div>
 
-      {appMode === 'dungeon' ? (
-        <DungeonExplorer
-          game={game}
-          decks={decks}
-          pin={pin}
-          onUpdateGame={handleUpdateGame}
-        />
-      ) : (
-        <>
           <nav className="day-bar" aria-label="Días disponibles">
         {days.map((day) => {
           const p = getDayProgress(day.id);
@@ -1309,8 +1353,6 @@ export default function App() {
           )}
         </div>
       </section>
-        </>
-      )}
     </main>
   );
 }

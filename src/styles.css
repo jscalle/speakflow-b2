@@ -745,3 +745,244 @@ body {
   max-height: 420px;
   overflow-y: auto;
 }
+
+/* Fullscreen 90%+ Dungeon Game Mode */
+.dungeon-fullscreen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  background: #050a14;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 40;
+}
+
+.dungeon-topbar {
+  flex: none;
+  min-height: 52px;
+  padding: calc(6px + env(safe-area-inset-top)) 10px 6px;
+  background: rgba(9, 14, 26, 0.94);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hud-pill {
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.hud-pill-accent {
+  border-color: rgba(52, 211, 153, 0.5);
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+
+.hud-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.hud-icon-btn {
+  min-width: 36px;
+  min-height: 36px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.dungeon-viewport {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hud-floor-tag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(5, 10, 20, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.hud-bottom-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.hud-action-cta {
+  pointer-events: auto;
+  align-self: center;
+  min-height: 46px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 2px solid #052e16;
+  background: rgba(52, 211, 153, 0.96);
+  color: #052e16;
+  font-weight: 800;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+.hud-controls-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hud-dpad {
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: 52px 52px 52px;
+  grid-template-rows: 52px 52px 52px;
+  gap: 4px;
+  touch-action: none;
+}
+
+.hud-pad-btn {
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(15, 23, 42, 0.65);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+
+.hud-pad-btn:active {
+  background: rgba(52, 211, 153, 0.85);
+  color: #052e16;
+}
+
+.hud-pad-up {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.hud-pad-left {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.hud-pad-right {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.hud-pad-down {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.hud-quick-rooms {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 52%;
+}
+
+.hud-room-btn {
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(15, 23, 42, 0.72);
+  color: var(--text);
+  font-size: 0.76rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  text-align: left;
+}
+
+.hud-room-boss {
+  border-color: rgba(251, 191, 36, 0.55);
+  color: #fde68a;
+}
+
+.hud-overlay-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 10, 20, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  z-index: 20;
+}
+
+.hud-overlay-panel {
+  width: 100%;
+  max-width: 540px;
+  max-height: 84dvh;
+  overflow-y: auto;
+  background: rgba(17, 24, 39, 0.96);
+  border: 1px solid var(--accent);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
