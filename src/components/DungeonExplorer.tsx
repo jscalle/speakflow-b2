@@ -8,6 +8,7 @@ import {
   Compass,
   Flame,
   Heart,
+  HelpCircle,
   Key,
   Layers,
   Lock,
@@ -77,6 +78,31 @@ const ROLE_BADGE: Record<DungeonActor['role'], { icon: string; label: string }> 
   boss: { icon: '🐉', label: 'Dragón Jefe · 3 Fases' },
 };
 
+const ROLE_HOW_TO_PLAY: Record<DungeonActor['role'], string[]> = {
+  mentor: [
+    '1. Toca "Oír 0.8x" y luego "1.0x" para escuchar cómo suenan los 4 bloques reales.',
+    '2. Repítelos en voz alta imitando el ritmo (sin traducir palabra por palabra).',
+    '3. Sin vidas ni presión: al terminar ganas +20 XP y quedas listo para las salas.',
+  ],
+  scene: [
+    '1. Elige dificultad (0.8x Fácil o 1.0x Media) y escucha la frase SIN leer texto.',
+    '2. Elige el significado o bloque natural entre 3 opciones (tienes 3 vidas ❤️❤️❤️).',
+    '3. Encadena aciertos para Combo x2 XP; al ganar recibes +1 Llave del piso 🗝️.',
+  ],
+  defuser: [
+    '1. Verás una frase con un error típico de traducción literal del español.',
+    '2. Tienes 12 segundos por trampa para elegir la versión natural en inglés.',
+    '3. Desarma al menos 3 de 4 trampas para ganar +45 XP y +1 Llave del piso 🗝️.',
+  ],
+  boss: [
+    '1. Fase 1 (Oído rápido): escucha al Dragón sin texto y elige qué quiso decir.',
+    '2. Fase 2 (Trampa 12s): desarma una trampa de Spanglish antes de que acabe el reloj.',
+    '3. Fase 3 (Golpe de Voz): habla con tu micrófono usando 2 bloques del piso (+100 XP y ascenso).',
+  ],
+};
+
+const ONBOARD_KEY = 'speakflow_dungeon_onboarded_v1';
+
 export default function DungeonExplorer({
   game,
   decks,
@@ -119,8 +145,10 @@ export default function DungeonExplorer({
   const stageRef = useRef<HTMLDivElement | null>(null);
   const [nearbyActor, setNearbyActor] = useState<DungeonActor | null>(null);
 
-  // Overlays inside viewport
-  const [overlayMode, setOverlayMode] = useState<'none' | 'actor' | 'floors' | 'vault' | 'radar'>('none');
+  // Overlays inside viewport (auto-open onboarding guide on first entry)
+  const [overlayMode, setOverlayMode] = useState<
+    'none' | 'actor' | 'floors' | 'vault' | 'radar' | 'help'
+  >(() => (localStorage.getItem(ONBOARD_KEY) ? 'none' : 'help'));
   const [activeActor, setActiveActor] = useState<DungeonActor | null>(null);
   const [stage, setStage] = useState<'briefing' | 'playing' | 'won' | 'failed'>('briefing');
   const [sceneSpeed, setSceneSpeed] = useState<0.8 | 1.0>(0.8);
@@ -445,6 +473,9 @@ export default function DungeonExplorer({
   function closeOverlay() {
     stopSpeaking();
     releaseInputs();
+    if (overlayMode === 'help') {
+      localStorage.setItem(ONBOARD_KEY, '1');
+    }
     setOverlayMode('none');
     setActiveActor(null);
     setStage('briefing');
@@ -788,8 +819,22 @@ export default function DungeonExplorer({
           <button
             type="button"
             className="hud-icon-btn"
+            aria-label="Guía y cómo jugar"
+            onClick={() => {
+              releaseInputs();
+              setOverlayMode((m) => (m === 'help' ? 'none' : 'help'));
+            }}
+          >
+            <HelpCircle size={16} color="#fbbf24" />
+          </button>
+          <button
+            type="button"
+            className="hud-icon-btn"
             aria-label="Radar de actores"
-            onClick={() => setOverlayMode((m) => (m === 'radar' ? 'none' : 'radar'))}
+            onClick={() => {
+              releaseInputs();
+              setOverlayMode((m) => (m === 'radar' ? 'none' : 'radar'));
+            }}
           >
             <MapPin size={16} />
           </button>
@@ -923,6 +968,15 @@ export default function DungeonExplorer({
                     <span style={{ fontSize: '0.88rem', color: '#e2e8f0' }}>
                       {activeActor.miniLessonEs}
                     </span>
+                  </div>
+
+                  <div className="linking-item" style={{ gap: 4, borderLeft: '3px solid #fbbf24' }}>
+                    <strong style={{ color: '#fde68a' }}>📋 Cómo funciona esta prueba:</strong>
+                    {ROLE_HOW_TO_PLAY[activeActor.role].map((step, i) => (
+                      <span key={i} className="muted" style={{ color: '#cbd5e1', fontSize: '0.83rem' }}>
+                        {step}
+                      </span>
+                    ))}
                   </div>
 
                   {activeActor.role !== 'defuser' && mentorCards.length > 0 && (
@@ -1402,6 +1456,70 @@ export default function DungeonExplorer({
                   </button>
                 </div>
               )}
+            </div>
+          </div>
+        )}
+
+        {/* IN-GAME OVERLAY: ONBOARDING & HELP GUIDE */}
+        {overlayMode === 'help' && (
+          <div className="hud-overlay-backdrop">
+            <div className="hud-overlay-panel">
+              <div className="hero-top">
+                <h3 style={{ margin: 0 }}>🧭 Guía del Dungeon SpeakFlow</h3>
+                <button type="button" className="btn btn-sm" onClick={closeOverlay}>
+                  <X size={16} />
+                </button>
+              </div>
+
+              <div className="anti-translate-banner">
+                <strong>Tu objetivo:</strong> Recorre cada piso (<strong>A1 → C2</strong>) para
+                dominar los <strong>100 bloques más usados</strong> de ese nivel sin traducir en tu
+                cabeza. Consigue <strong>3 llaves 🗝️</strong> en el piso para retar al{' '}
+                <strong>🐉 Dragón Jefe</strong> y ascender al siguiente rango.
+              </div>
+
+              <div className="linking-item" style={{ gap: 6 }}>
+                <strong>Qué hace cada criatura en el piso:</strong>
+                <span className="muted" style={{ color: '#e2e8f0' }}>
+                  • <strong>🦉 Búho Mentor (Entrada):</strong> empieza aquí. Te enseña 4 bloques sin
+                  vidas ni presión (+20 XP).
+                </span>
+                <span className="muted" style={{ color: '#e2e8f0' }}>
+                  • <strong>🦊🐺🗿 Guardianes de Escena:</strong> te hablan sin texto. Supera 3
+                  turnos con ❤️❤️❤️ vidas para ganar <strong>+1 Llave 🗝️</strong>.
+                </span>
+                <span className="muted" style={{ color: '#e2e8f0' }}>
+                  • <strong>🔥 Fénix Trampa:</strong> desarma 4 traducciones literales del español
+                  en 12 segundos para ganar <strong>+1 Llave 🗝️</strong>.
+                </span>
+                <span className="muted" style={{ color: '#e2e8f0' }}>
+                  • <strong>🐉 Dragón Jefe (Salón Norte):</strong> se abre con 3 llaves. Batalla de
+                  3 fases (oído + trampa + voz QA) para conquistar el piso (+100 XP).
+                </span>
+              </div>
+
+              <div className="linking-item" style={{ gap: 4 }}>
+                <strong>Cómo moverte:</strong>
+                <span className="muted">
+                  • <strong>PC:</strong> haz clic en el pasillo para mirar con el{' '}
+                  <strong>Mouse</strong> (`Esc` libera) + <strong>W/S/A/D</strong> para caminar y{' '}
+                  <strong>Q/E</strong> para girar. Pulsa <strong>F</strong> o{' '}
+                  <strong>Espacio</strong> al acercarte a una criatura.
+                </span>
+                <span className="muted">
+                  • <strong>Celular:</strong> usa el <strong>Joystick izquierdo</strong> para
+                  caminar y <strong>desliza con tu mano derecha</strong> para girar la cámara.
+                </span>
+              </div>
+
+              <p className="muted" style={{ fontSize: '0.78rem' }}>
+                Puedes volver a abrir esta guía cuando quieras tocando el icono <strong>?</strong>{' '}
+                arriba o ver dónde está cada criatura en <strong>6 Criaturas</strong>.
+              </p>
+
+              <button type="button" className="btn btn-primary" onClick={closeOverlay}>
+                ¡Entendido, empezar a explorar!
+              </button>
             </div>
           </div>
         )}
