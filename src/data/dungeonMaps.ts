@@ -1,6 +1,7 @@
 import type { RankId } from '../types';
 
 export type ActorRole = 'mentor' | 'scene' | 'defuser' | 'boss';
+export type CreatureType = 'owl' | 'fox' | 'wolf' | 'golem' | 'phoenix' | 'dragon';
 
 export interface SpanglishTrap {
   wrongLiteral: string;
@@ -12,6 +13,7 @@ export interface SpanglishTrap {
 export interface DungeonActor {
   id: string;
   role: ActorRole;
+  creature: CreatureType;
   name: string;
   roomName: string;
   x: number;
@@ -75,7 +77,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'A1-mentor',
         role: 'mentor',
-        name: 'Mentor Kai',
+        creature: 'owl',
+        name: 'Búho Kai',
         roomName: 'Atrio de Entrada',
         x: 6.8,
         y: 8.8,
@@ -90,7 +93,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'A1-scene1',
         role: 'scene',
-        name: 'Barista Sam',
+        creature: 'fox',
+        name: 'Kitsune Sam',
         roomName: 'Cafetería (Suroeste)',
         x: 2.3,
         y: 9.5,
@@ -105,7 +109,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'A1-scene2',
         role: 'scene',
-        name: 'Guía Mia',
+        creature: 'wolf',
+        name: 'Lobo Mia',
         roomName: 'Calle y Bus (Sureste)',
         x: 11.4,
         y: 9.5,
@@ -120,7 +125,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'A1-scene3',
         role: 'scene',
-        name: 'Roommate Alex',
+        creature: 'golem',
+        name: 'Gólem Alex',
         roomName: 'Casa y Rutina (Noroeste)',
         x: 2.3,
         y: 2.2,
@@ -135,7 +141,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'A1-defuser',
         role: 'defuser',
-        name: 'Cazador Bolt',
+        creature: 'phoenix',
+        name: 'Fénix Bolt',
         roomName: 'Sala de Trampas (Noreste)',
         x: 11.4,
         y: 2.2,
@@ -150,7 +157,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'A1-boss',
         role: 'boss',
-        name: 'Jefe Capitán Gate',
+        creature: 'dragon',
+        name: 'Dragón Gate',
         roomName: 'Salón del Jefe (Norte)',
         x: 6.8,
         y: 1.8,
@@ -203,7 +211,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'A2-mentor',
         role: 'mentor',
-        name: 'Mentor Zoe',
+        creature: 'owl',
+        name: 'Búho Zoe',
         roomName: 'Atrio de Viajes',
         x: 6.8,
         y: 8.8,
@@ -218,7 +227,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'A2-scene1',
         role: 'scene',
-        name: 'Agente Claire',
+        creature: 'fox',
+        name: 'Kitsune Claire',
         roomName: 'Counter Aeropuerto (SO)',
         x: 2.3,
         y: 9.5,
@@ -233,7 +243,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'A2-scene2',
         role: 'scene',
-        name: 'Host Daniel',
+        creature: 'wolf',
+        name: 'Lobo Daniel',
         roomName: 'Recepción Hotel (SE)',
         x: 11.4,
         y: 9.5,
@@ -248,7 +259,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'A2-scene3',
         role: 'scene',
-        name: 'Mesero Leo',
+        creature: 'golem',
+        name: 'Gólem Leo',
         roomName: 'Restaurante (NO)',
         x: 2.3,
         y: 2.2,
@@ -263,7 +275,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'A2-defuser',
         role: 'defuser',
-        name: 'Cazador Sparks',
+        creature: 'phoenix',
+        name: 'Fénix Sparks',
         roomName: 'Sala de Trampas (NE)',
         x: 11.4,
         y: 2.2,
@@ -278,7 +291,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'A2-boss',
         role: 'boss',
-        name: 'Oficial Border',
+        creature: 'dragon',
+        name: 'Dragón Border',
         roomName: 'Salón del Jefe A2 (Norte)',
         x: 6.8,
         y: 1.8,
@@ -331,7 +345,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'B1-mentor',
         role: 'mentor',
-        name: 'Mentor Vera',
+        creature: 'owl',
+        name: 'Búho Vera',
         roomName: 'Atrio de Oficina',
         x: 6.8,
         y: 8.8,
@@ -346,7 +361,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'B1-scene1',
         role: 'scene',
-        name: 'Scrum Master Ava',
+        creature: 'fox',
+        name: 'Kitsune Ava',
         roomName: 'Sala de Daily (SO)',
         x: 2.3,
         y: 9.5,
@@ -361,7 +377,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'B1-scene2',
         role: 'scene',
-        name: 'Dev Noah',
+        creature: 'wolf',
+        name: 'Lobo Noah',
         roomName: 'Mesa de Bugs (SE)',
         x: 11.4,
         y: 9.5,
@@ -376,7 +393,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'B1-scene3',
         role: 'scene',
-        name: 'Colega Emma',
+        creature: 'golem',
+        name: 'Gólem Emma',
         roomName: 'Café Tech (NO)',
         x: 2.3,
         y: 2.2,
@@ -391,7 +409,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'B1-defuser',
         role: 'defuser',
-        name: 'Cazador Glitch',
+        creature: 'phoenix',
+        name: 'Fénix Glitch',
         roomName: 'Sala de Trampas (NE)',
         x: 11.4,
         y: 2.2,
@@ -406,7 +425,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'B1-boss',
         role: 'boss',
-        name: 'Tech Lead Marcus',
+        creature: 'dragon',
+        name: 'Dragón Marcus',
         roomName: 'Salón del Jefe B1 (Norte)',
         x: 6.8,
         y: 1.8,
@@ -459,7 +479,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'B2-mentor',
         role: 'mentor',
-        name: 'Mentor Elena',
+        creature: 'owl',
+        name: 'Búho Elena',
         roomName: 'Atrio Senior',
         x: 6.8,
         y: 8.8,
@@ -474,7 +495,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'B2-scene1',
         role: 'scene',
-        name: 'SRE Maya',
+        creature: 'fox',
+        name: 'Kitsune Maya',
         roomName: 'War Room (SO)',
         x: 2.3,
         y: 9.5,
@@ -489,7 +511,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'B2-scene2',
         role: 'scene',
-        name: 'Architect Liam',
+        creature: 'wolf',
+        name: 'Lobo Liam',
         roomName: 'Review Diseño (SE)',
         x: 11.4,
         y: 9.5,
@@ -504,7 +527,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'B2-scene3',
         role: 'scene',
-        name: 'Speaker Chloe',
+        creature: 'golem',
+        name: 'Gólem Chloe',
         roomName: 'Conferencia (NO)',
         x: 2.3,
         y: 2.2,
@@ -519,7 +543,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'B2-defuser',
         role: 'defuser',
-        name: 'Cazador Pulse',
+        creature: 'phoenix',
+        name: 'Fénix Pulse',
         roomName: 'Sala de Trampas (NE)',
         x: 11.4,
         y: 2.2,
@@ -534,7 +559,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'B2-boss',
         role: 'boss',
-        name: 'VP Eng Jordan',
+        creature: 'dragon',
+        name: 'Dragón Jordan',
         roomName: 'Salón del Jefe B2 (Norte)',
         x: 6.8,
         y: 1.8,
@@ -587,7 +613,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'C1-mentor',
         role: 'mentor',
-        name: 'Mentor Soren',
+        creature: 'owl',
+        name: 'Búho Soren',
         roomName: 'Atrio Estratégico',
         x: 6.8,
         y: 8.8,
@@ -602,7 +629,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'C1-scene1',
         role: 'scene',
-        name: 'Staff Eng Priya',
+        creature: 'fox',
+        name: 'Kitsune Priya',
         roomName: 'Comité Técnico (SO)',
         x: 2.3,
         y: 9.5,
@@ -617,7 +645,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'C1-scene2',
         role: 'scene',
-        name: 'PM Lucas',
+        creature: 'wolf',
+        name: 'Lobo Lucas',
         roomName: 'Negociación (SE)',
         x: 11.4,
         y: 9.5,
@@ -632,7 +661,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'C1-scene3',
         role: 'scene',
-        name: 'Founder Nora',
+        creature: 'golem',
+        name: 'Gólem Nora',
         roomName: 'Debate Producto (NO)',
         x: 2.3,
         y: 2.2,
@@ -647,7 +677,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'C1-defuser',
         role: 'defuser',
-        name: 'Cazador Prism',
+        creature: 'phoenix',
+        name: 'Fénix Prism',
         roomName: 'Sala de Trampas (NE)',
         x: 11.4,
         y: 2.2,
@@ -662,7 +693,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'C1-boss',
         role: 'boss',
-        name: 'CTO Elena',
+        creature: 'dragon',
+        name: 'Dragón Elena',
         roomName: 'Salón del Jefe C1 (Norte)',
         x: 6.8,
         y: 1.8,
@@ -715,7 +747,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'C2-mentor',
         role: 'mentor',
-        name: 'Mentor Julian',
+        creature: 'owl',
+        name: 'Búho Julian',
         roomName: 'Atrio Dorado',
         x: 6.8,
         y: 8.8,
@@ -730,7 +763,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'C2-scene1',
         role: 'scene',
-        name: 'Host Owen',
+        creature: 'fox',
+        name: 'Kitsune Owen',
         roomName: 'Keynote Stage (SO)',
         x: 2.3,
         y: 9.5,
@@ -745,7 +779,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'C2-scene2',
         role: 'scene',
-        name: 'Podcaster Zara',
+        creature: 'wolf',
+        name: 'Lobo Zara',
         roomName: 'Estudio en Vivo (SE)',
         x: 11.4,
         y: 9.5,
@@ -760,7 +795,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'C2-scene3',
         role: 'scene',
-        name: 'Advisor Grant',
+        creature: 'golem',
+        name: 'Gólem Grant',
         roomName: 'Boardroom (NO)',
         x: 2.3,
         y: 2.2,
@@ -775,7 +811,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'C2-defuser',
         role: 'defuser',
-        name: 'Cazador Apex',
+        creature: 'phoenix',
+        name: 'Fénix Apex',
         roomName: 'Sala de Trampas (NE)',
         x: 11.4,
         y: 2.2,
@@ -790,7 +827,8 @@ export const FLOORS: Record<RankId, FloorConfig> = {
       {
         id: 'C2-boss',
         role: 'boss',
-        name: 'Gran Maestro',
+        creature: 'dragon',
+        name: 'Dragón Maestro',
         roomName: 'Trono C2 (Norte)',
         x: 6.8,
         y: 1.8,

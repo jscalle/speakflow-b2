@@ -74,10 +74,10 @@ function shuffle<T>(arr: T[]): T[] {
 }
 
 const ROLE_BADGE: Record<DungeonActor['role'], { icon: string; label: string }> = {
-  mentor: { icon: '🧑‍🏫', label: 'Mentor · Mini-Lección' },
-  scene: { icon: '🎭', label: 'Escena · ❤️❤️❤️ + Llave' },
-  defuser: { icon: '⚡', label: 'Cazador · Reloj 12s + Llave' },
-  boss: { icon: '👑', label: 'Jefe de Piso · 3 Fases' },
+  mentor: { icon: '🦉', label: 'Búho Mentor · Mini-Lección' },
+  scene: { icon: '🦊', label: 'Guardián de Escena · ❤️❤️❤️ + Llave' },
+  defuser: { icon: '🔥', label: 'Fénix Trampa · Reloj 12s + Llave' },
+  boss: { icon: '🐉', label: 'Dragón Jefe · 3 Fases' },
 };
 
 export default function DungeonExplorer({
@@ -180,8 +180,9 @@ export default function DungeonExplorer({
       const stageEl = stageRef.current;
       if (!canvas || !stageEl) return;
       const rect = stageEl.getBoundingClientRect();
-      const targetW = Math.min(340, Math.max(190, Math.round(rect.width / 2.5)));
-      const targetH = Math.max(140, Math.round((targetW * rect.height) / Math.max(1, rect.width)));
+      // High-density crisp pixel resolution (4x+ pixels vs v1, smooth 60 FPS on mobile & PC)
+      const targetW = Math.min(640, Math.max(360, Math.round(rect.width / 1.25)));
+      const targetH = Math.max(240, Math.round((targetW * rect.height) / Math.max(1, rect.width)));
       if (canvas.width !== targetW || canvas.height !== targetH) {
         canvas.width = targetW;
         canvas.height = targetH;

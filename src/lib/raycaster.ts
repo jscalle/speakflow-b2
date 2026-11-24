@@ -1,27 +1,248 @@
-import { DUNGEON_GRID, type DungeonActor, type FloorConfig } from '../data/dungeonMaps';
+import { DUNGEON_GRID, type CreatureType, type DungeonActor, type FloorConfig } from '../data/dungeonMaps';
 
 const FOV = Math.PI / 3;
+const TEX_SIZE = 32;
 
-// Crisp 10x14 retro pixel-art humanoid silhouettes per role
-const SPRITE_PATTERN = [
-  '....11....',
-  '...1221...',
-  '...1221...',
-  '....11....',
-  '..111111..',
-  '.11211211.',
-  '.11111111.',
-  '.1.1111.1.',
-  '...1111...',
-  '...1..1...',
-  '...1..1...',
-  '..11..11..',
-];
+// 16x16 multi-color pixel-art mythological creatures!
+// Legend: '.' transparent, 'k' dark outline, '1' primary color, '2' light highlight, '3' accent/belly/gold, 'e' glowing eye, 'w' white glint
+const CREATURE_GRIDS: Record<CreatureType, string[]> = {
+  owl: [
+    '....kk....kk....',
+    '...k11k..k11k...',
+    '..k1211kk1121k..',
+    '..k1111111111k..',
+    '.k11wkekkeww11k.',
+    '.k11weekkeew11k.',
+    '.k111113311111k.',
+    '.k121133331121k.',
+    'k11211322311211k',
+    'k11113322331111k',
+    'k11113233231111k',
+    '.k111332233111k.',
+    '..k1113333111k..',
+    '...kk111111kk...',
+    '....k33..33k....',
+    '...k33k..k33k...',
+  ],
+  fox: [
+    '..kk........kk..',
+    '.k11k......k11k.',
+    '.k131k....k131k.',
+    '.k1321kkkk1231k.',
+    '..k1111111111k..',
+    '..k1121111211k..',
+    '.k11ek1111ke11k.',
+    '.k11111kk11111k.',
+    '..k2222kk2222k..',
+    '...k11333311k..k',
+    '..k1113223111k1k',
+    '..k111333311112k',
+    '..k111111111122k',
+    '...k11k..k11kk..',
+    '...k11k..k11k...',
+    '...kkk....kkk...',
+  ],
+  wolf: [
+    '..kk........kk..',
+    '.k11k......k11k.',
+    '.k121k....k121k.',
+    '.k1111kkkk1111k.',
+    '..k1122222211k..',
+    '.k111ek11ke111k.',
+    '.k112111111211k.',
+    '.k11221kk12211k.',
+    '..k222wwww222k..',
+    '..k1122222211k..',
+    '.k111233332111k.',
+    '.k111122221111k.',
+    '..k1111111111k..',
+    '..k11k....k11k..',
+    '..k22k....k22k..',
+    '..kkk......kkk..',
+  ],
+  golem: [
+    '.....kkkkkk.....',
+    '...kk332233kk...',
+    '..k3222332223k..',
+    '.k111111111111k.',
+    '.k1211k11k1121k.',
+    'k1111ek11ke1111k',
+    'k12111111111121k',
+    'k11122333322111k',
+    'k11112322321111k',
+    '.k111133331111k.',
+    '.k111111111111k.',
+    '..k1111kk1111k..',
+    '..k111k..k111k..',
+    '..k121k..k121k..',
+    '.k1111k..k1111k.',
+    '.kkkkk....kkkkk.',
+  ],
+  phoenix: [
+    '......k33k......',
+    '.....k3223k.....',
+    'k....k1111k....k',
+    'k3k..k1ek1k..k3k',
+    'k32k.k1331k.k23k',
+    'k132kk1221kk231k',
+    '.k132113311231k.',
+    '.k113212212311k.',
+    '..k1133223311k..',
+    '...k11133111k...',
+    '....k112211k....',
+    '...k31133113k...',
+    '..k32k1111k23k..',
+    '..k3k.k33k.k3k..',
+    '......k22k......',
+    '.......kk.......',
+  ],
+  dragon: [
+    '.k3k........k3k.',
+    '..k3k.k33k.k3k..',
+    '..k11kk33kk11k..',
+    '.k121111111121k.',
+    'k111ek1111ke111k',
+    'k12111111111121k',
+    'k11111322311111k',
+    'k11k11333311k11k',
+    'k3k.k132231k.k3k',
+    'k1k.k133331k.k1k',
+    '.kk.k113311k.kk.',
+    '....k112211k....',
+    '...k11111111k...',
+    '...k11k..k11k...',
+    '..k331k..k133k..',
+    '..kkkk....kkkk..',
+  ],
+};
 
-const BOSS_CROWN = [
-  '.2.2222.2.',
-  '.22222222.',
-];
+// Cache pre-baked offscreen sprite & wall textures for fast 60 FPS blitting
+const spriteCache = new Map<string, HTMLCanvasElement>();
+const wallTexCache = new Map<string, HTMLCanvasElement>();
+
+function hexToRgb(hex: string): [number, number, number] {
+  const clean = hex.replace('#', '');
+  const n = parseInt(clean, 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+function tintHex(hex: string, factor: number): string {
+  const [r, g, b] = hexToRgb(hex);
+  const c = (v: number) => Math.max(0, Math.min(255, Math.round(v * factor)));
+  return `rgb(${c(r)},${c(g)},${c(b)})`;
+}
+
+function getCreatureSprite(
+  creature: CreatureType,
+  primaryHex: string,
+  accentHex: string,
+  cleared: boolean
+): HTMLCanvasElement {
+  const key = `${creature}-${primaryHex}-${accentHex}-${cleared ? 1 : 0}`;
+  const cached = spriteCache.get(key);
+  if (cached) return cached;
+
+  const grid = CREATURE_GRIDS[creature];
+  const h = grid.length;
+  const w = grid[0].length;
+  const scale = 2; // 32x32 crisp internal sprite texture
+  const off = document.createElement('canvas');
+  off.width = w * scale;
+  off.height = h * scale;
+  const ctx = off.getContext('2d')!;
+
+  const p1 = cleared ? '#64748b' : primaryHex;
+  const p2 = cleared ? '#94a3b8' : tintHex(primaryHex, 1.32);
+  const p3 = cleared ? '#cbd5e1' : accentHex;
+  const eye = cleared ? '#34d399' : '#fef08a';
+
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const ch = grid[y][x];
+      if (ch === '.') continue;
+      if (ch === 'k') ctx.fillStyle = '#090d16';
+      else if (ch === '1') ctx.fillStyle = p1;
+      else if (ch === '2') ctx.fillStyle = p2;
+      else if (ch === '3') ctx.fillStyle = p3;
+      else if (ch === 'e') ctx.fillStyle = eye;
+      else if (ch === 'w') ctx.fillStyle = '#ffffff';
+      ctx.fillRect(x * scale, y * scale, scale, scale);
+    }
+  }
+
+  spriteCache.set(key, off);
+  return off;
+}
+
+function getWallTexture(base: [number, number, number], isBossPillar: boolean): HTMLCanvasElement {
+  const key = `${base.join(',')}-${isBossPillar ? 'boss' : 'wall'}`;
+  const cached = wallTexCache.get(key);
+  if (cached) return cached;
+
+  const off = document.createElement('canvas');
+  off.width = TEX_SIZE;
+  off.height = TEX_SIZE;
+  const ctx = off.getContext('2d')!;
+  const [r, g, b] = base;
+
+  const rgb = (f: number) =>
+    `rgb(${Math.min(255, Math.max(0, Math.round(r * f)))},${Math.min(
+      255,
+      Math.max(0, Math.round(g * f))
+    )},${Math.min(255, Math.max(0, Math.round(b * f)))})`;
+
+  // Stone base
+  ctx.fillStyle = rgb(0.95);
+  ctx.fillRect(0, 0, TEX_SIZE, TEX_SIZE);
+
+  // Brick courses (4 rows of crisp dungeon bricks with light bevel & dark mortar)
+  const rows = 4;
+  const rowH = TEX_SIZE / rows;
+  for (let row = 0; row < rows; row++) {
+    const y = row * rowH;
+    const offset = row % 2 === 0 ? 0 : 8;
+
+    // Slight per-brick shade variation
+    for (let bx = -1; bx < 3; bx++) {
+      const x = bx * 16 + offset;
+      const tone = (row * 3 + bx) % 2 === 0 ? 1.06 : 0.9;
+      ctx.fillStyle = rgb(tone);
+      ctx.fillRect(x + 1, y + 1, 14, rowH - 2);
+      // Top bevel highlight
+      ctx.fillStyle = rgb(tone * 1.18);
+      ctx.fillRect(x + 1, y + 1, 14, 1);
+      // Bottom bevel shadow
+      ctx.fillStyle = rgb(tone * 0.72);
+      ctx.fillRect(x + 1, y + rowH - 2, 14, 1);
+    }
+
+    // Horizontal mortar line
+    ctx.fillStyle = 'rgba(6, 10, 18, 0.55)';
+    ctx.fillRect(0, y, TEX_SIZE, 1);
+  }
+
+  // Vertical mortar lines
+  ctx.fillStyle = 'rgba(6, 10, 18, 0.52)';
+  for (let row = 0; row < rows; row++) {
+    const y = row * rowH;
+    const offset = row % 2 === 0 ? 0 : 8;
+    ctx.fillRect(offset, y, 1, rowH);
+    ctx.fillRect((offset + 16) % TEX_SIZE, y, 1, rowH);
+  }
+
+  // Decorative rune inlay on Boss Hall pillars
+  if (isBossPillar) {
+    ctx.fillStyle = 'rgba(254, 240, 138, 0.5)';
+    ctx.fillRect(14, 4, 4, TEX_SIZE - 8);
+    ctx.fillStyle = 'rgba(120, 53, 15, 0.55)';
+    ctx.fillRect(15, 8, 2, 4);
+    ctx.fillRect(15, 16, 2, 4);
+    ctx.fillRect(15, 24, 2, 4);
+  }
+
+  wallTexCache.set(key, off);
+  return off;
+}
 
 export function renderDungeonFrame(
   ctx: CanvasRenderingContext2D,
@@ -35,24 +256,37 @@ export function renderDungeonFrame(
   clearedActorIds: Set<string>,
   nowMs: number
 ) {
+  ctx.imageSmoothingEnabled = false;
   const horizon = Math.floor(H / 2 + bobY);
 
-  // Ceiling & Floor
-  ctx.fillStyle = floor.ceilingColor;
+  // Atmospheric Ceiling & Floor Gradients
+  const ceilGrad = ctx.createLinearGradient(0, 0, 0, Math.max(1, horizon));
+  ceilGrad.addColorStop(0, floor.ceilingColor);
+  ceilGrad.addColorStop(1, '#04070e');
+  ctx.fillStyle = ceilGrad;
   ctx.fillRect(0, 0, W, Math.max(0, horizon));
-  ctx.fillStyle = floor.floorColor;
+
+  const floorGrad = ctx.createLinearGradient(0, Math.max(0, horizon), 0, H);
+  floorGrad.addColorStop(0, '#050912');
+  floorGrad.addColorStop(1, floor.floorColor);
+  ctx.fillStyle = floorGrad;
   ctx.fillRect(0, Math.max(0, horizon), W, H - Math.max(0, horizon));
 
-  // Floor horizon depth bands
-  for (let y = Math.max(0, horizon); y < H; y += 3) {
+  // Subtle dungeon floor tiles
+  for (let y = Math.max(0, horizon + 2); y < H; y += 5) {
     const depth = (y - horizon) / Math.max(1, H - horizon);
-    ctx.fillStyle = `rgba(255,255,255,${(depth * 0.055).toFixed(3)})`;
+    ctx.fillStyle = `rgba(255,255,255,${(depth * 0.045).toFixed(3)})`;
     ctx.fillRect(0, y, W, 1);
   }
 
-  // Z-Buffer for proper sprite occlusion behind walls
+  const wallTexMain = getWallTexture(floor.wallColor, false);
+  const wallTexAlt = getWallTexture(floor.wallAlt, false);
+  const bossTexMain = getWallTexture([206, 154, 42], true);
+  const bossTexAlt = getWallTexture([154, 112, 30], true);
+
   const zBuffer = new Float32Array(W);
 
+  // High-res textured column raycaster
   for (let col = 0; col < W; col++) {
     const rayAngle = angle - FOV / 2 + (col / W) * FOV;
     const dirX = Math.cos(rayAngle);
@@ -110,33 +344,27 @@ export function renderDungeonFrame(
     const perpDist = Math.max(0.15, rawDist * Math.cos(rayAngle - angle));
     zBuffer[col] = perpDist;
 
-    const wallH = Math.min(H * 2.2, Math.floor((H * 0.92) / perpDist));
+    const wallH = Math.min(H * 2.4, Math.floor((H * 0.94) / perpDist));
     const startY = Math.floor(horizon - wallH / 2);
 
     let wallX = side === 0 ? py + rawDist * dirY : px + rawDist * dirX;
     wallX -= Math.floor(wallX);
+    const texX = Math.min(TEX_SIZE - 1, Math.max(0, Math.floor(wallX * TEX_SIZE)));
 
-    let [r, g, b] = side === 1 ? floor.wallAlt : floor.wallColor;
-    if (hit === 2) {
-      // Golden Boss Hall Pillars
-      [r, g, b] = side === 1 ? [146, 108, 28] : [202, 152, 38];
-    }
+    const tex =
+      hit === 2 ? (side === 1 ? bossTexAlt : bossTexMain) : side === 1 ? wallTexAlt : wallTexMain;
 
-    const seam = wallX < 0.04 || wallX > 0.96 || Math.abs(wallX - 0.5) < 0.024;
-    const shade = Math.max(0.18, 1 - perpDist / 12.5) * (seam ? 0.65 : 1);
+    ctx.drawImage(tex, texX, 0, 1, TEX_SIZE, col, startY, 1, wallH);
 
-    ctx.fillStyle = `rgb(${Math.round(r * shade)},${Math.round(g * shade)},${Math.round(b * shade)})`;
-    ctx.fillRect(col, startY, 1, wallH);
-
-    if (wallH > 18) {
-      ctx.fillStyle = 'rgba(0,0,0,0.26)';
-      for (let band = 1; band <= 3; band++) {
-        ctx.fillRect(col, startY + Math.floor((wallH * band) / 4), 1, 1);
-      }
+    // Distance atmospheric fog overlay
+    const fogAlpha = Math.min(0.76, Math.max(0, (perpDist - 1.4) / 11.5));
+    if (fogAlpha > 0.02) {
+      ctx.fillStyle = `rgba(4, 8, 16, ${fogAlpha.toFixed(2)})`;
+      ctx.fillRect(col, startY, 1, wallH);
     }
   }
 
-  // Render Actors (NPCs) as Z-buffered DOOM sprites sorted far -> near
+  // Render Mythological Creature Sprites (Z-buffered per column, sorted far -> near)
   const sortedActors = floor.actors
     .map((actor) => {
       const dx = actor.x - px;
@@ -145,7 +373,7 @@ export function renderDungeonFrame(
     })
     .sort((a, b) => b.dist - a.dist);
 
-  const pulse = Math.sin(nowMs / 240) * 1.5;
+  const idleFloat = Math.sin(nowMs / 280) * 2.5;
 
   for (const { actor, dist, dx, dy } of sortedActors) {
     if (dist < 0.35 || dist > 13) continue;
@@ -159,75 +387,71 @@ export function renderDungeonFrame(
     const perpDist = Math.max(0.3, dist * Math.cos(spriteAngle));
     const screenX = Math.floor((0.5 + spriteAngle / FOV) * W);
 
-    const scaleBoost = actor.role === 'boss' ? 0.95 : 0.76;
-    const spriteH = Math.min(H * 1.6, Math.floor((H * scaleBoost) / perpDist));
-    const spriteW = Math.max(6, Math.floor(spriteH * 0.72));
-    const drawStartX = Math.floor(screenX - spriteW / 2);
-    const drawStartY = Math.floor(horizon - spriteH * 0.36 + (actor.role === 'boss' ? -2 : 0));
+    const scaleBoost = actor.role === 'boss' ? 0.92 : 0.74;
+    const spriteSize = Math.min(H * 1.5, Math.floor((H * scaleBoost) / perpDist));
+    const drawStartX = Math.floor(screenX - spriteSize / 2);
+    const hoverOffset =
+      actor.creature === 'owl' || actor.creature === 'phoenix' || actor.creature === 'dragon'
+        ? idleFloat
+        : 0;
+    const drawStartY = Math.floor(horizon - spriteSize * 0.36 + hoverOffset);
 
-    const pattern = actor.role === 'boss' ? [...BOSS_CROWN, ...SPRITE_PATTERN] : SPRITE_PATTERN;
-    const rows = pattern.length;
-    const cols = pattern[0].length;
     const cleared = clearedActorIds.has(actor.id);
+    const spriteTex = getCreatureSprite(actor.creature, actor.spriteColor, actor.accentColor, cleared);
 
-    const pixelW = spriteW / cols;
-    const pixelH = spriteH / rows;
-
-    let anyVisible = false;
-    for (let sx = 0; sx < cols; sx++) {
-      const colStart = Math.floor(drawStartX + sx * pixelW);
-      const colEnd = Math.max(colStart + 1, Math.floor(drawStartX + (sx + 1) * pixelW));
-
-      for (let x = colStart; x < colEnd; x++) {
-        if (x < 0 || x >= W || perpDist >= zBuffer[x]) continue;
-        anyVisible = true;
-        for (let sy = 0; sy < rows; sy++) {
-          const ch = pattern[sy][sx];
-          if (ch === '.') continue;
-          ctx.fillStyle = cleared
-            ? ch === '2'
-              ? '#cbd5e1'
-              : '#64748b'
-            : ch === '2'
-            ? actor.accentColor
-            : actor.spriteColor;
-          const pyTop = Math.floor(drawStartY + sy * pixelH);
-          const pyH = Math.max(1, Math.ceil(pixelH));
-          ctx.fillRect(x, pyTop, 1, pyH);
-        }
-      }
+    // Soft ground shadow under creature
+    const shadowY = Math.floor(horizon + spriteSize * 0.56);
+    const shadowW = Math.floor(spriteSize * 0.56);
+    if (screenX >= 0 && screenX < W && perpDist < zBuffer[screenX]) {
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.38)';
+      ctx.beginPath();
+      ctx.ellipse(screenX, shadowY, Math.max(4, shadowW / 2), Math.max(2, spriteSize * 0.07), 0, 0, Math.PI * 2);
+      ctx.fill();
     }
 
-    // Floating status marker (! or ✓) above visible sprite
-    if (anyVisible && screenX >= 10 && screenX <= W - 10) {
-      const markerY = Math.max(12, Math.floor(drawStartY - 8 + (cleared ? 0 : pulse)));
-      ctx.font = `bold ${Math.max(8, Math.min(13, Math.floor(spriteH * 0.22)))}px monospace`;
+    // Column-by-column Z-buffered crisp sprite draw
+    let anyVisible = false;
+    const xMin = Math.max(0, drawStartX);
+    const xMax = Math.min(W - 1, drawStartX + spriteSize);
+    for (let x = xMin; x <= xMax; x++) {
+      if (perpDist >= zBuffer[x]) continue;
+      anyVisible = true;
+      const u = (x - drawStartX) / Math.max(1, spriteSize);
+      const srcX = Math.min(spriteTex.width - 1, Math.max(0, Math.floor(u * spriteTex.width)));
+      ctx.drawImage(spriteTex, srcX, 0, 1, spriteTex.height, x, drawStartY, 1, spriteSize);
+    }
+
+    // Floating crisp status badge (! or ✓) + nameplate
+    if (anyVisible && screenX >= 14 && screenX <= W - 14) {
+      const markerY = Math.max(18, Math.floor(drawStartY - 8 + (cleared ? 0 : idleFloat * 0.6)));
+      const fontSize = Math.max(11, Math.min(18, Math.floor(spriteSize * 0.18)));
+      ctx.font = `bold ${fontSize}px monospace`;
       ctx.textAlign = 'center';
       ctx.fillStyle = cleared ? '#34d399' : actor.role === 'boss' ? '#fde047' : '#fbbf24';
       ctx.fillText(cleared ? '✓' : '!', screenX, markerY);
 
-      if (dist < 4.2) {
-        ctx.font = 'bold 8px sans-serif';
-        ctx.fillStyle = 'rgba(5,10,20,0.75)';
+      if (dist < 4.8) {
+        ctx.font = 'bold 11px sans-serif';
         const label = actor.name;
-        const tw = ctx.measureText(label).width + 8;
-        ctx.fillRect(Math.floor(screenX - tw / 2), markerY - 19, tw, 11);
+        const tw = ctx.measureText(label).width + 12;
+        ctx.fillStyle = 'rgba(5, 10, 20, 0.82)';
+        ctx.fillRect(Math.floor(screenX - tw / 2), markerY - 26, tw, 16);
         ctx.fillStyle = '#f8fafc';
-        ctx.fillText(label, screenX, markerY - 11);
+        ctx.fillText(label, screenX, markerY - 14);
       }
     }
   }
 
-  // Mini-Map (top-left) showing walls + all 6 actor dots
-  const cell = Math.max(3, Math.floor(W / 62));
-  const ox = 8;
-  const oy = 8;
-  ctx.fillStyle = 'rgba(5,10,20,0.82)';
+  // Crisp Mini-Map (top-left)
+  const cell = Math.max(5, Math.floor(W / 68));
+  const ox = 12;
+  const oy = 12;
+  ctx.fillStyle = 'rgba(5,10,20,0.84)';
   ctx.fillRect(
-    ox - 3,
-    oy - 3,
-    DUNGEON_GRID[0].length * cell + 6,
-    DUNGEON_GRID.length * cell + 6
+    ox - 4,
+    oy - 4,
+    DUNGEON_GRID[0].length * cell + 8,
+    DUNGEON_GRID.length * cell + 8
   );
 
   for (let gy = 0; gy < DUNGEON_GRID.length; gy++) {
@@ -243,29 +467,28 @@ export function renderDungeonFrame(
     const cleared = clearedActorIds.has(actor.id);
     ctx.fillStyle = cleared ? '#475569' : actor.spriteColor;
     ctx.fillRect(
-      Math.floor(ox + actor.x * cell - 1),
-      Math.floor(oy + actor.y * cell - 1),
-      3,
-      3
+      Math.floor(ox + actor.x * cell - 2),
+      Math.floor(oy + actor.y * cell - 2),
+      4,
+      4
     );
   }
 
-  // Player dot & facing vector
   const mx = ox + px * cell;
   const my = oy + py * cell;
   ctx.fillStyle = '#ffffff';
-  ctx.fillRect(mx - 1, my - 1, 3, 3);
+  ctx.fillRect(mx - 2, my - 2, 4, 4);
   ctx.strokeStyle = '#34d399';
-  ctx.lineWidth = 1;
+  ctx.lineWidth = 1.5;
   ctx.beginPath();
   ctx.moveTo(mx, my);
-  ctx.lineTo(mx + Math.cos(angle) * 7, my + Math.sin(angle) * 7);
+  ctx.lineTo(mx + Math.cos(angle) * 10, my + Math.sin(angle) * 10);
   ctx.stroke();
 
-  // Center crosshair
-  ctx.fillStyle = 'rgba(248,250,252,0.5)';
-  ctx.fillRect(Math.floor(W / 2) - 4, Math.floor(H / 2), 9, 1);
-  ctx.fillRect(Math.floor(W / 2), Math.floor(H / 2) - 4, 1, 9);
+  // Crisp center crosshair
+  ctx.fillStyle = 'rgba(248,250,252,0.48)';
+  ctx.fillRect(Math.floor(W / 2) - 6, Math.floor(H / 2), 13, 1);
+  ctx.fillRect(Math.floor(W / 2), Math.floor(H / 2) - 6, 1, 13);
 }
 
 export function findNearestActor(
@@ -275,17 +498,16 @@ export function findNearestActor(
   actors: DungeonActor[]
 ): DungeonActor | null {
   let best: DungeonActor | null = null;
-  let bestDist = 2.15;
+  let bestDist = 2.25;
   for (const a of actors) {
     const dx = a.x - px;
     const dy = a.y - py;
     const d = Math.hypot(dx, dy);
     if (d < bestDist) {
-      // Slightly prefer actors roughly in front of the player, or very close (<1.3)
       let diff = Math.atan2(dy, dx) - angle;
       while (diff < -Math.PI) diff += Math.PI * 2;
       while (diff > Math.PI) diff -= Math.PI * 2;
-      if (d < 1.35 || Math.abs(diff) < Math.PI / 2.2) {
+      if (d < 1.4 || Math.abs(diff) < Math.PI / 2.2) {
         best = a;
         bestDist = d;
       }
