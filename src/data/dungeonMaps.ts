@@ -1,14 +1,27 @@
 import type { RankId } from '../types';
 
-export interface DungeonRoom {
+export type ActorRole = 'mentor' | 'scene' | 'defuser' | 'boss';
+
+export interface SpanglishTrap {
+  wrongLiteral: string;
+  correctNatural: string;
+  distractor: string;
+  whyEs: string;
+}
+
+export interface DungeonActor {
   id: string;
-  tileCode: number; // 2, 3, 4, 5
+  role: ActorRole;
   name: string;
-  npcName: string;
-  roleEs: string;
-  deckStart: number; // slice start inside the 100-item deck (0..99)
+  roomName: string;
+  x: number;
+  y: number;
+  spriteColor: string;
+  accentColor: string;
+  objectiveEs: string;
+  miniLessonEs: string;
+  deckStart: number;
   deckEnd: number;
-  isBoss?: boolean;
 }
 
 export interface FloorConfig {
@@ -20,90 +33,545 @@ export interface FloorConfig {
   ceilingColor: string;
   floorColor: string;
   accentHex: string;
-  rooms: DungeonRoom[];
+  actors: DungeonActor[];
+  traps: SpanglishTrap[];
 }
 
 export const RANK_ORDER: RankId[] = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
-// 10x10 DOOM-style grid map:
-// 0 = open floor, 1 = solid brick wall
-// 2 = Room 1 door, 3 = Room 2 door, 4 = Room 3 door, 5 = Boss Chamber door
+// 14x14 interconnected pixel dungeon with a central atrium + 5 connected rooms + North Boss Hall
+// 0 = open walkable floor, 1 = brick wall, 2 = golden boss hall pillar
 export const DUNGEON_GRID: number[][] = [
-  [1, 1, 1, 1, 5, 1, 1, 1, 1, 1],
-  [1, 0, 0, 0, 0, 0, 0, 0, 0, 1],
-  [1, 0, 1, 1, 0, 1, 1, 0, 0, 1],
-  [2, 0, 0, 0, 0, 0, 1, 0, 0, 3],
-  [1, 0, 1, 0, 0, 0, 0, 0, 0, 1],
-  [1, 0, 1, 0, 0, 0, 1, 1, 0, 1],
-  [1, 0, 0, 0, 0, 0, 0, 0, 0, 1],
-  [1, 0, 1, 1, 0, 1, 0, 0, 0, 1],
-  [1, 0, 0, 0, 0, 0, 0, 0, 0, 4],
-  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+  [1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1],
+  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+  [1, 0, 0, 0, 1, 2, 0, 0, 2, 1, 0, 0, 0, 1],
+  [1, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1],
+  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+  [1, 1, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1],
+  [1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1],
+  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+  [1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1],
+  [1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1],
+  [1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1],
+  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
 ];
+
+// Spawn point at South Entry facing North (toward Mentor & Atrium)
+export const PLAYER_SPAWN = { x: 6.8, y: 11.5, angle: -Math.PI / 2 };
 
 export const FLOORS: Record<RankId, FloorConfig> = {
   A1: {
     rank: 'A1',
     title: 'Piso A1 · Supervivencia Diaria',
-    subtitle: '100 bloques básicos (café, saludos, rutina)',
+    subtitle: '100 bloques básicos · 6 actores en escena',
     wallColor: [30, 95, 76],
     wallAlt: [22, 70, 56],
-    ceilingColor: '#09111c',
-    floorColor: '#131d2b',
+    ceilingColor: '#08121b',
+    floorColor: '#111d29',
     accentHex: '#34d399',
-    rooms: [
-      { id: 'A1-r1', tileCode: 2, name: 'Cafetería Central', npcName: 'Barista Sam', roleEs: 'Saludos y pedidos básicos', deckStart: 0, deckEnd: 25 },
-      { id: 'A1-r2', tileCode: 3, name: 'Calle y Transporte', npcName: 'Guía Mia', roleEs: 'Direcciones y preguntas simples', deckStart: 25, deckEnd: 50 },
-      { id: 'A1-r3', tileCode: 4, name: 'Casa y Rutina', npcName: 'Roommate Alex', roleEs: 'Hábitos y horarios diarios', deckStart: 50, deckEnd: 75 },
-      { id: 'A1-boss', tileCode: 5, name: 'Puerta del Jefe A1', npcName: 'Capitán Gate', roleEs: 'Prueba final de supervivencia', deckStart: 75, deckEnd: 100, isBoss: true },
+    actors: [
+      {
+        id: 'A1-mentor',
+        role: 'mentor',
+        name: 'Mentor Kai',
+        roomName: 'Atrio de Entrada',
+        x: 6.8,
+        y: 8.8,
+        spriteColor: '#22d3ee',
+        accentColor: '#a5f3fc',
+        objectiveEs: 'Calienta tu oído con 4 bloques esenciales antes de explorar.',
+        miniLessonEs:
+          'En inglés NUNCA omitas el sujeto (I, It, You). En vez de traducir "Quiero un café" palabra por palabra, dispara el bloque completo: "Can I get a coffee?"',
+        deckStart: 0,
+        deckEnd: 16,
+      },
+      {
+        id: 'A1-scene1',
+        role: 'scene',
+        name: 'Barista Sam',
+        roomName: 'Cafetería (Suroeste)',
+        x: 2.3,
+        y: 9.5,
+        spriteColor: '#34d399',
+        accentColor: '#d1fae5',
+        objectiveEs: 'Pide bebidas y entiende respuestas rápidas en un café.',
+        miniLessonEs:
+          'Usa "I’d like..." o "Can I have..." en lugar de "Give me". Cuando te entreguen algo dirán "Here you go" (aquí tienes).',
+        deckStart: 16,
+        deckEnd: 38,
+      },
+      {
+        id: 'A1-scene2',
+        role: 'scene',
+        name: 'Guía Mia',
+        roomName: 'Calle y Bus (Sureste)',
+        x: 11.4,
+        y: 9.5,
+        spriteColor: '#60a5fa',
+        accentColor: '#dbeafe',
+        objectiveEs: 'Pregunta direcciones y horarios sin quedarte congelado.',
+        miniLessonEs:
+          'Arranca siempre con "Excuse me, where is...?" o "How do I get to...?". Si hablan rápido, suelta el comodín: "Could you say that slower?"',
+        deckStart: 38,
+        deckEnd: 60,
+      },
+      {
+        id: 'A1-scene3',
+        role: 'scene',
+        name: 'Roommate Alex',
+        roomName: 'Casa y Rutina (Noroeste)',
+        x: 2.3,
+        y: 2.2,
+        spriteColor: '#a78bfa',
+        accentColor: '#ede9fe',
+        objectiveEs: 'Habla de tu día y horarios con frases cortas y claras.',
+        miniLessonEs:
+          'Para rutinas usa bloques fijos con hora: "I usually wake up at...", "I go to work by...". Nunca olvides el "at" antes de la hora.',
+        deckStart: 60,
+        deckEnd: 82,
+      },
+      {
+        id: 'A1-defuser',
+        role: 'defuser',
+        name: 'Cazador Bolt',
+        roomName: 'Sala de Trampas (Noreste)',
+        x: 11.4,
+        y: 2.2,
+        spriteColor: '#fb923c',
+        accentColor: '#ffedd5',
+        objectiveEs: 'Desarma 4 trampas literales del español en menos de 12s.',
+        miniLessonEs:
+          'Los errores A1 más comunes vienen de traducir "tener" (edad/hambre): en inglés se usa el verbo BE ("I am 28", "I am hungry", nunca "I have").',
+        deckStart: 82,
+        deckEnd: 92,
+      },
+      {
+        id: 'A1-boss',
+        role: 'boss',
+        name: 'Jefe Capitán Gate',
+        roomName: 'Salón del Jefe (Norte)',
+        x: 6.8,
+        y: 1.8,
+        spriteColor: '#f43f5e',
+        accentColor: '#fde047',
+        objectiveEs: 'Vence las 3 fases (Oído + Trampa + Voz) para dominar el Piso A1.',
+        miniLessonEs:
+          'Combina todo lo del piso: escucha sin traducir, desarma una trampa literal y responde 1 turno en voz alta usando sujetos completos.',
+        deckStart: 88,
+        deckEnd: 100,
+      },
+    ],
+    traps: [
+      {
+        wrongLiteral: 'I have 30 years old.',
+        correctNatural: 'I am 30 years old.',
+        distractor: 'I got 30 years.',
+        whyEs: 'La edad en inglés siempre usa el verbo BE (am/is/are), nunca "have".',
+      },
+      {
+        wrongLiteral: 'I have hungry right now.',
+        correctNatural: 'I am hungry right now.',
+        distractor: 'I make hungry now.',
+        whyEs: 'Hambre, sed y sueño usan BE ("I am hungry / thirsty / sleepy").',
+      },
+      {
+        wrongLiteral: 'Is raining outside.',
+        correctNatural: 'It is raining outside.',
+        distractor: 'Raining is outside.',
+        whyEs: 'En inglés el sujeto es obligatorio: siempre pon "It" para el clima.',
+      },
+      {
+        wrongLiteral: 'I want go to the park.',
+        correctNatural: 'I want to go to the park.',
+        distractor: 'I want going to the park.',
+        whyEs: 'Después de "want" + verbo siempre va "to" ("want to go" -> "wanna go").',
+      },
     ],
   },
   A2: {
     rank: 'A2',
-    title: 'Piso A2 · Viajes y Historias',
+    title: 'Piso A2 · Viajes e Historias',
     subtitle: '100 bloques de aeropuerto, hotel y pasado simple',
     wallColor: [38, 76, 130],
     wallAlt: [28, 56, 98],
     ceilingColor: '#080e1a',
     floorColor: '#111b2e',
     accentHex: '#60a5fa',
-    rooms: [
-      { id: 'A2-r1', tileCode: 2, name: 'Counter de Aeropuerto', npcName: 'Agente Claire', roleEs: 'Check-in, equipaje y vuelos', deckStart: 0, deckEnd: 25 },
-      { id: 'A2-r2', tileCode: 3, name: 'Recepción del Hotel', npcName: 'Host Daniel', roleEs: 'Reservas y solicitudes', deckStart: 25, deckEnd: 50 },
-      { id: 'A2-r3', tileCode: 4, name: 'Restaurante Local', npcName: 'Mesero Leo', roleEs: 'Pedidos, cuentas y quejas suaves', deckStart: 50, deckEnd: 75 },
-      { id: 'A2-boss', tileCode: 5, name: 'Puerta del Jefe A2', npcName: 'Oficial Border', roleEs: 'Vuelo cancelado y plan B', deckStart: 75, deckEnd: 100, isBoss: true },
+    actors: [
+      {
+        id: 'A2-mentor',
+        role: 'mentor',
+        name: 'Mentor Zoe',
+        roomName: 'Atrio de Viajes',
+        x: 6.8,
+        y: 8.8,
+        spriteColor: '#22d3ee',
+        accentColor: '#a5f3fc',
+        objectiveEs: 'Domina 4 bloques clave de viajes y pasado antes de recorrer el piso.',
+        miniLessonEs:
+          'Al contar algo que ya pasó, mantén TODOS los verbos en pasado (went, got, told). No vuelvas a presente a mitad de historia.',
+        deckStart: 0,
+        deckEnd: 16,
+      },
+      {
+        id: 'A2-scene1',
+        role: 'scene',
+        name: 'Agente Claire',
+        roomName: 'Counter Aeropuerto (SO)',
+        x: 2.3,
+        y: 9.5,
+        spriteColor: '#34d399',
+        accentColor: '#d1fae5',
+        objectiveEs: 'Haz check-in, entrega equipaje y pide cambios de vuelo.',
+        miniLessonEs:
+          'Recuerda: destino de viaje es "destination" (no "destiny"), y reembolso es "refund" (no "retribution").',
+        deckStart: 16,
+        deckEnd: 38,
+      },
+      {
+        id: 'A2-scene2',
+        role: 'scene',
+        name: 'Host Daniel',
+        roomName: 'Recepción Hotel (SE)',
+        x: 11.4,
+        y: 9.5,
+        spriteColor: '#60a5fa',
+        accentColor: '#dbeafe',
+        objectiveEs: 'Confirma reservas y pide soluciones amables en el hotel.',
+        miniLessonEs:
+          'Usa el comodín "Is there any chance I could...?" para pedir favores o cambios con naturalidad.',
+        deckStart: 38,
+        deckEnd: 60,
+      },
+      {
+        id: 'A2-scene3',
+        role: 'scene',
+        name: 'Mesero Leo',
+        roomName: 'Restaurante (NO)',
+        x: 2.3,
+        y: 2.2,
+        spriteColor: '#a78bfa',
+        accentColor: '#ede9fe',
+        objectiveEs: 'Ordena comida, pregunta ingredientes y pide la cuenta.',
+        miniLessonEs:
+          'Para pedir la cuenta di "Could we get the check, please?" y para llevar "to go".',
+        deckStart: 60,
+        deckEnd: 82,
+      },
+      {
+        id: 'A2-defuser',
+        role: 'defuser',
+        name: 'Cazador Sparks',
+        roomName: 'Sala de Trampas (NE)',
+        x: 11.4,
+        y: 2.2,
+        spriteColor: '#fb923c',
+        accentColor: '#ffedd5',
+        objectiveEs: 'Desarma 4 falsos amigos y preposiciones literales en 12s.',
+        miniLessonEs:
+          'Ojo con las preposiciones invisibles del español: "wait FOR me", "listen TO music", "arrive AT the airport".',
+        deckStart: 82,
+        deckEnd: 92,
+      },
+      {
+        id: 'A2-boss',
+        role: 'boss',
+        name: 'Oficial Border',
+        roomName: 'Salón del Jefe A2 (Norte)',
+        x: 6.8,
+        y: 1.8,
+        spriteColor: '#f43f5e',
+        accentColor: '#fde047',
+        objectiveEs: 'Supera el control de vuelo cancelado en 3 fases.',
+        miniLessonEs:
+          'Demuestra oído limpio + corrección de trampas + 1 respuesta hablada en pasado explicando un problema de viaje.',
+        deckStart: 88,
+        deckEnd: 100,
+      },
+    ],
+    traps: [
+      {
+        wrongLiteral: 'Please wait me at the gate.',
+        correctNatural: 'Please wait for me at the gate.',
+        distractor: 'Please wait to me at the gate.',
+        whyEs: '"Wait" siempre lleva "for" antes de la persona o cosa que esperas.',
+      },
+      {
+        wrongLiteral: 'My flight to my destiny was canceled.',
+        correctNatural: 'My flight to my destination was canceled.',
+        distractor: 'My flight to my fate was canceled.',
+        whyEs: '"Destiny" es destino filosófico; el lugar al que viajas es "destination".',
+      },
+      {
+        wrongLiteral: 'Yesterday I go to the hotel late.',
+        correctNatural: 'Yesterday I went to the hotel late.',
+        distractor: 'Yesterday I was go to the hotel.',
+        whyEs: 'Con "Yesterday" el verbo debe ir en pasado simple: "went".',
+      },
+      {
+        wrongLiteral: 'Can I get a retribution for my ticket?',
+        correctNatural: 'Can I get a refund for my ticket?',
+        distractor: 'Can I get a revenge for my ticket?',
+        whyEs: '"Retribution" significa venganza/castigo; reembolso es "refund".',
+      },
     ],
   },
   B1: {
     rank: 'B1',
-    title: 'Piso B1 · Independencia y Trabajo',
-    subtitle: '100 bloques para dailies, bloqueos y phrasal verbs',
+    title: 'Piso B1 · Trabajo y Bloqueos',
+    subtitle: '100 bloques de dailies, bugs y phrasal verbs',
     wallColor: [146, 92, 32],
     wallAlt: [110, 68, 22],
     ceilingColor: '#130e08',
     floorColor: '#1f170f',
     accentHex: '#fbbf24',
-    rooms: [
-      { id: 'B1-r1', tileCode: 2, name: 'Sala de Daily Standup', npcName: 'Scrum Master Ava', roleEs: 'Reportar avance y bloqueos', deckStart: 0, deckEnd: 25 },
-      { id: 'B1-r2', tileCode: 3, name: 'Mesa de Debugging', npcName: 'Dev Noah', roleEs: 'Explicar bugs y pasos', deckStart: 25, deckEnd: 50 },
-      { id: 'B1-r3', tileCode: 4, name: 'Café de Networking', npcName: 'Colega Emma', roleEs: 'Opiniones y comodines sociales', deckStart: 50, deckEnd: 75 },
-      { id: 'B1-boss', tileCode: 5, name: 'Puerta del Jefe B1', npcName: 'Tech Lead Marcus', roleEs: 'Explicar incidente en pasado', deckStart: 75, deckEnd: 100, isBoss: true },
+    actors: [
+      {
+        id: 'B1-mentor',
+        role: 'mentor',
+        name: 'Mentor Vera',
+        roomName: 'Atrio de Oficina',
+        x: 6.8,
+        y: 8.8,
+        spriteColor: '#22d3ee',
+        accentColor: '#a5f3fc',
+        objectiveEs: 'Aprende 4 bloques reales de equipo Tech antes de entrar a las salas.',
+        miniLessonEs:
+          'Para propósito usa "to + verbo" ("to resolve the bug"), NUNCA "for resolve". Y reemplaza "tell you the news" por "keep you posted".',
+        deckStart: 0,
+        deckEnd: 16,
+      },
+      {
+        id: 'B1-scene1',
+        role: 'scene',
+        name: 'Scrum Master Ava',
+        roomName: 'Sala de Daily (SO)',
+        x: 2.3,
+        y: 9.5,
+        spriteColor: '#34d399',
+        accentColor: '#d1fae5',
+        objectiveEs: 'Reporta qué hiciste ayer y qué bloqueos encontraste.',
+        miniLessonEs:
+          'Estructura fija de Daily: "Yesterday I worked on...", "I ran into an issue with...", "Today I’m going to...".',
+        deckStart: 16,
+        deckEnd: 38,
+      },
+      {
+        id: 'B1-scene2',
+        role: 'scene',
+        name: 'Dev Noah',
+        roomName: 'Mesa de Bugs (SE)',
+        x: 11.4,
+        y: 9.5,
+        spriteColor: '#60a5fa',
+        accentColor: '#dbeafe',
+        objectiveEs: 'Explica causas de bugs y pide ayuda técnica sin rodeos.',
+        miniLessonEs:
+          'Domina "figure out" (descubrir cómo resolver) y "look into" (investigar): suenan 10x más naturales que verbos latinos rígidos.',
+        deckStart: 38,
+        deckEnd: 60,
+      },
+      {
+        id: 'B1-scene3',
+        role: 'scene',
+        name: 'Colega Emma',
+        roomName: 'Café Tech (NO)',
+        x: 2.3,
+        y: 2.2,
+        spriteColor: '#a78bfa',
+        accentColor: '#ede9fe',
+        objectiveEs: 'Sostén una charla casual de trabajo usando comodines.',
+        miniLessonEs:
+          'Usa "The thing is...", "Actually..." y "By the way..." para ganar 2 segundos de pensamiento sin quedarte en silencio.',
+        deckStart: 60,
+        deckEnd: 82,
+      },
+      {
+        id: 'B1-defuser',
+        role: 'defuser',
+        name: 'Cazador Glitch',
+        roomName: 'Sala de Trampas (NE)',
+        x: 11.4,
+        y: 2.2,
+        spriteColor: '#fb923c',
+        accentColor: '#ffedd5',
+        objectiveEs: 'Desarma 4 errores clásicos de devs hispanohablantes en 12s.',
+        miniLessonEs:
+          'Caza los 4 clásicos: "for resolve", "I was work", adjetivos en plural ("news differents") y "explain me".',
+        deckStart: 82,
+        deckEnd: 92,
+      },
+      {
+        id: 'B1-boss',
+        role: 'boss',
+        name: 'Tech Lead Marcus',
+        roomName: 'Salón del Jefe B1 (Norte)',
+        x: 6.8,
+        y: 1.8,
+        spriteColor: '#f43f5e',
+        accentColor: '#fde047',
+        objectiveEs: 'Defiende tu actualización de sprint en 3 fases.',
+        miniLessonEs:
+          'Escucha un bloqueo real, desarma una trampa de Spanglish y explica un bug resuelto en pasado usando voz.',
+        deckStart: 88,
+        deckEnd: 100,
+      },
+    ],
+    traps: [
+      {
+        wrongLiteral: 'I called him for resolve the issue.',
+        correctNatural: 'I called him to resolve the issue.',
+        distractor: 'I called him for resolving issue.',
+        whyEs: 'Para expresar propósito ("para + verbo") en inglés siempre se usa "to + infinitivo".',
+      },
+      {
+        wrongLiteral: 'Yesterday I was work on the API.',
+        correctNatural: 'Yesterday I was working on the API.',
+        distractor: 'Yesterday I working on the API.',
+        whyEs: 'Después de "was/were" en acción continua, el verbo SIEMPRE lleva "-ing".',
+      },
+      {
+        wrongLiteral: 'Can you explain me this flow?',
+        correctNatural: 'Can you explain this flow to me?',
+        distractor: 'Can you explain me about flow?',
+        whyEs: '"Explain" nunca lleva persona directo; siempre es "explain [something] to me".',
+      },
+      {
+        wrongLiteral: 'We found some news differences.',
+        correctNatural: 'We found some new differences.',
+        distractor: 'We found some new differents.',
+        whyEs: 'Los adjetivos en inglés NUNCA se pluralizan ("new", nunca "news").',
+      },
     ],
   },
   B2: {
     rank: 'B2',
     title: 'Piso B2 · Fluidez Tech y Social',
-    subtitle: '100 bloques de negociación, claridad QA y conectores',
+    subtitle: '100 bloques de arquitectura, claridad y negociación',
     wallColor: [140, 42, 58],
     wallAlt: [104, 30, 44],
     ceilingColor: '#16090d',
     floorColor: '#221016',
     accentHex: '#fb7185',
-    rooms: [
-      { id: 'B2-r1', tileCode: 2, name: 'War Room de Producción', npcName: 'SRE Maya', roleEs: 'Incidentes y root cause', deckStart: 0, deckEnd: 25 },
-      { id: 'B2-r2', tileCode: 3, name: 'Review de Arquitectura', npcName: 'Architect Liam', roleEs: 'Tradeoffs y decisiones', deckStart: 25, deckEnd: 50 },
-      { id: 'B2-r3', tileCode: 4, name: 'Conferencia Internacional', npcName: 'Speaker Chloe', roleEs: 'Charla fluida sin guion', deckStart: 50, deckEnd: 75 },
-      { id: 'B2-boss', tileCode: 5, name: 'Puerta del Jefe B2', npcName: 'VP Eng Jordan', roleEs: 'Entrevista / Pitch B2', deckStart: 75, deckEnd: 100, isBoss: true },
+    actors: [
+      {
+        id: 'B2-mentor',
+        role: 'mentor',
+        name: 'Mentor Elena',
+        roomName: 'Atrio Senior',
+        x: 6.8,
+        y: 8.8,
+        spriteColor: '#22d3ee',
+        accentColor: '#a5f3fc',
+        objectiveEs: 'Domina 4 conectores de precisión B2 antes de debatir.',
+        miniLessonEs:
+          'En B2 el salto es la concisión: reemplaza rodeos largos por bloques como "It turns out that...", "In terms of..." y "As far as I know...".',
+        deckStart: 0,
+        deckEnd: 16,
+      },
+      {
+        id: 'B2-scene1',
+        role: 'scene',
+        name: 'SRE Maya',
+        roomName: 'War Room (SO)',
+        x: 2.3,
+        y: 9.5,
+        spriteColor: '#34d399',
+        accentColor: '#d1fae5',
+        objectiveEs: 'Coordina incidentes en producción con claridad y calma.',
+        miniLessonEs:
+          'Prioriza causa-efecto directa: "We narrowed it down to...", "As a workaround, we...".',
+        deckStart: 16,
+        deckEnd: 38,
+      },
+      {
+        id: 'B2-scene2',
+        role: 'scene',
+        name: 'Architect Liam',
+        roomName: 'Review Diseño (SE)',
+        x: 11.4,
+        y: 9.5,
+        spriteColor: '#60a5fa',
+        accentColor: '#dbeafe',
+        objectiveEs: 'Expón tradeoffs técnicos y desacuerdos con diplomacia.',
+        miniLessonEs:
+          'Para discrepar sin sonar brusco usa: "I see your point, however..." o "The tradeoff here is...".',
+        deckStart: 38,
+        deckEnd: 60,
+      },
+      {
+        id: 'B2-scene3',
+        role: 'scene',
+        name: 'Speaker Chloe',
+        roomName: 'Conferencia (NO)',
+        x: 2.3,
+        y: 2.2,
+        spriteColor: '#a78bfa',
+        accentColor: '#ede9fe',
+        objectiveEs: 'Conversa fluidamente sobre tecnología y viajes sin guion.',
+        miniLessonEs:
+          'Usa "Speaking of which..." y "That reminds me..." para hilar temas de forma completamente natural.',
+        deckStart: 60,
+        deckEnd: 82,
+      },
+      {
+        id: 'B2-defuser',
+        role: 'defuser',
+        name: 'Cazador Pulse',
+        roomName: 'Sala de Trampas (NE)',
+        x: 11.4,
+        y: 2.2,
+        spriteColor: '#fb923c',
+        accentColor: '#ffedd5',
+        objectiveEs: 'Desarma 4 errores sutiles de nivel intermedio-alto en 12s.',
+        miniLessonEs:
+          'En B2 caen muchos en "depend of" (es "depend ON"), "actually" (significa "en realidad", no "actualmente") y "more easy" ("easier").',
+        deckStart: 82,
+        deckEnd: 92,
+      },
+      {
+        id: 'B2-boss',
+        role: 'boss',
+        name: 'VP Eng Jordan',
+        roomName: 'Salón del Jefe B2 (Norte)',
+        x: 6.8,
+        y: 1.8,
+        spriteColor: '#f43f5e',
+        accentColor: '#fde047',
+        objectiveEs: 'Pasa la entrevista / pitch B2 en 3 fases.',
+        miniLessonEs:
+          'Aplica economía de palabras, cero traducción literal y conectores B2 en la fase final de voz.',
+        deckStart: 88,
+        deckEnd: 100,
+      },
+    ],
+    traps: [
+      {
+        wrongLiteral: 'It depends of the database load.',
+        correctNatural: 'It depends on the database load.',
+        distractor: 'It depends from the database load.',
+        whyEs: '"Depend" siempre va con "on", nunca con "of".',
+      },
+      {
+        wrongLiteral: 'Actually I live in Medellin (meaning currently).',
+        correctNatural: 'Currently I live in Medellin.',
+        distractor: 'In actual I live in Medellin.',
+        whyEs: '"Actually" significa "en realidad / de hecho"; "actualmente" es "currently".',
+      },
+      {
+        wrongLiteral: 'People is waiting for the release.',
+        correctNatural: 'People are waiting for the release.',
+        distractor: 'Peoples are waiting for the release.',
+        whyEs: '"People" ya es plural en inglés: siempre usa "are", nunca "is".',
+      },
+      {
+        wrongLiteral: 'It is more complicated that I expected.',
+        correctNatural: 'It is more complicated than I expected.',
+        distractor: 'It is more complicate than I expect.',
+        whyEs: 'En comparativos siempre se usa "than", nunca "that".',
+      },
     ],
   },
   C1: {
@@ -115,11 +583,123 @@ export const FLOORS: Record<RankId, FloorConfig> = {
     ceilingColor: '#100918',
     floorColor: '#1a1126',
     accentHex: '#c084fc',
-    rooms: [
-      { id: 'C1-r1', tileCode: 2, name: 'Comité Técnico', npcName: 'Staff Eng Priya', roleEs: 'Defender propuestas complejas', deckStart: 0, deckEnd: 25 },
-      { id: 'C1-r2', tileCode: 3, name: 'Mesa de Negociación', npcName: 'PM Lucas', roleEs: 'Prioridades y concesiones', deckStart: 25, deckEnd: 50 },
-      { id: 'C1-r3', tileCode: 4, name: 'Debate de Producto', npcName: 'Founder Nora', roleEs: 'Matices y marcadores avanzados', deckStart: 50, deckEnd: 75 },
-      { id: 'C1-boss', tileCode: 5, name: 'Puerta del Jefe C1', npcName: 'CTO Elena', roleEs: 'Defensa ejecutiva en vivo', deckStart: 75, deckEnd: 100, isBoss: true },
+    actors: [
+      {
+        id: 'C1-mentor',
+        role: 'mentor',
+        name: 'Mentor Soren',
+        roomName: 'Atrio Estratégico',
+        x: 6.8,
+        y: 8.8,
+        spriteColor: '#22d3ee',
+        accentColor: '#a5f3fc',
+        objectiveEs: 'Afina 4 marcadores discursivos de nivel C1.',
+        miniLessonEs:
+          'En C1 dominas los matices: "That being said...", "By and large...", "To put it bluntly...".',
+        deckStart: 0,
+        deckEnd: 16,
+      },
+      {
+        id: 'C1-scene1',
+        role: 'scene',
+        name: 'Staff Eng Priya',
+        roomName: 'Comité Técnico (SO)',
+        x: 2.3,
+        y: 9.5,
+        spriteColor: '#34d399',
+        accentColor: '#d1fae5',
+        objectiveEs: 'Defiende decisiones de arquitectura bajo escrutinio.',
+        miniLessonEs:
+          'Usa condicionales mixtos y hedging profesional ("It might be worth reconsidering...").',
+        deckStart: 16,
+        deckEnd: 38,
+      },
+      {
+        id: 'C1-scene2',
+        role: 'scene',
+        name: 'PM Lucas',
+        roomName: 'Negociación (SE)',
+        x: 11.4,
+        y: 9.5,
+        spriteColor: '#60a5fa',
+        accentColor: '#dbeafe',
+        objectiveEs: 'Negocia alcances y tiempos sin ceder calidad.',
+        miniLessonEs:
+          'Combina "Assuming we...", "Provided that..." y "Down the road..." para alinear expectativas.',
+        deckStart: 38,
+        deckEnd: 60,
+      },
+      {
+        id: 'C1-scene3',
+        role: 'scene',
+        name: 'Founder Nora',
+        roomName: 'Debate Producto (NO)',
+        x: 2.3,
+        y: 2.2,
+        spriteColor: '#a78bfa',
+        accentColor: '#ede9fe',
+        objectiveEs: 'Sintetiza argumentos complejos en frases memorables.',
+        miniLessonEs:
+          'Evita rellenos débiles; ancla con "The bottom line is..." y "What it boils down to is...".',
+        deckStart: 60,
+        deckEnd: 82,
+      },
+      {
+        id: 'C1-defuser',
+        role: 'defuser',
+        name: 'Cazador Prism',
+        roomName: 'Sala de Trampas (NE)',
+        x: 11.4,
+        y: 2.2,
+        spriteColor: '#fb923c',
+        accentColor: '#ffedd5',
+        objectiveEs: 'Desarma 4 errores sutiles de registro C1 en 12s.',
+        miniLessonEs:
+          'Ojo con verbos de reporte y colocaciones exactas ("suggest that he go", "make a decision", "consist of").',
+        deckStart: 82,
+        deckEnd: 92,
+      },
+      {
+        id: 'C1-boss',
+        role: 'boss',
+        name: 'CTO Elena',
+        roomName: 'Salón del Jefe C1 (Norte)',
+        x: 6.8,
+        y: 1.8,
+        spriteColor: '#f43f5e',
+        accentColor: '#fde047',
+        objectiveEs: 'Defensa ejecutiva C1 en 3 fases.',
+        miniLessonEs:
+          'Precisión léxica, fluidez sin pausas y argumentos estructurados.',
+        deckStart: 88,
+        deckEnd: 100,
+      },
+    ],
+    traps: [
+      {
+        wrongLiteral: 'She suggested me to refactor it.',
+        correctNatural: 'She suggested that I refactor it.',
+        distractor: 'She suggested to me refactoring.',
+        whyEs: '"Suggest" nunca lleva "objeto + to + verbo"; usa "suggest + -ing" o "suggest that...".',
+      },
+      {
+        wrongLiteral: 'We need to take a tough decision.',
+        correctNatural: 'We need to make a tough decision.',
+        distractor: 'We need to do a tough decision.',
+        whyEs: 'La colocación natural en inglés es "make a decision", no "take/do a decision".',
+      },
+      {
+        wrongLiteral: 'Despite of the delay, we shipped.',
+        correctNatural: 'Despite the delay, we shipped.',
+        distractor: 'In despite of the delay, we shipped.',
+        whyEs: '"Despite" nunca lleva "of" (es "despite X" o "in spite of X").',
+      },
+      {
+        wrongLiteral: 'I look forward to hear from you.',
+        correctNatural: 'I look forward to hearing from you.',
+        distractor: 'I look forward hearing from you.',
+        whyEs: 'Aquí "to" es preposición, por eso exige gerundio: "to hearing".',
+      },
     ],
   },
   C2: {
@@ -131,11 +711,123 @@ export const FLOORS: Record<RankId, FloorConfig> = {
     ceilingColor: '#141108',
     floorColor: '#211c0f',
     accentHex: '#facc15',
-    rooms: [
-      { id: 'C2-r1', tileCode: 2, name: 'Keynote Stage', npcName: 'Host Owen', roleEs: 'Storytelling y humor sutil', deckStart: 0, deckEnd: 25 },
-      { id: 'C2-r2', tileCode: 3, name: 'Podcast en Vivo', npcName: 'Podcaster Zara', roleEs: 'Improvisación rápida', deckStart: 25, deckEnd: 50 },
-      { id: 'C2-r3', tileCode: 4, name: 'Boardroom Global', npcName: 'Advisor Grant', roleEs: 'Precisión idiomática', deckStart: 50, deckEnd: 75 },
-      { id: 'C2-boss', tileCode: 5, name: 'Trono C2', npcName: 'Gran Maestro', roleEs: 'Prueba de maestría total', deckStart: 75, deckEnd: 100, isBoss: true },
+    actors: [
+      {
+        id: 'C2-mentor',
+        role: 'mentor',
+        name: 'Mentor Julian',
+        roomName: 'Atrio Dorado',
+        x: 6.8,
+        y: 8.8,
+        spriteColor: '#22d3ee',
+        accentColor: '#a5f3fc',
+        objectiveEs: 'Explora 4 giros idiomáticos de precisión nativa.',
+        miniLessonEs:
+          'En C2 las expresiones idiomáticas comprimen ideas enteras con naturalidad: "cut to the chase", "play devil’s advocate".',
+        deckStart: 0,
+        deckEnd: 16,
+      },
+      {
+        id: 'C2-scene1',
+        role: 'scene',
+        name: 'Host Owen',
+        roomName: 'Keynote Stage (SO)',
+        x: 2.3,
+        y: 9.5,
+        spriteColor: '#34d399',
+        accentColor: '#d1fae5',
+        objectiveEs: 'Domina storytelling y ritmo frente a una audiencia.',
+        miniLessonEs:
+          'Alterna frases cortas de impacto con transiciones fluidas ("Needless to say...", "Lo and behold...").',
+        deckStart: 16,
+        deckEnd: 38,
+      },
+      {
+        id: 'C2-scene2',
+        role: 'scene',
+        name: 'Podcaster Zara',
+        roomName: 'Estudio en Vivo (SE)',
+        x: 11.4,
+        y: 9.5,
+        spriteColor: '#60a5fa',
+        accentColor: '#dbeafe',
+        objectiveEs: 'Improvisa respuestas rápidas en formato entrevista.',
+        miniLessonEs:
+          'Usa inversiones enfáticas y humor ligero sin perder claridad.',
+        deckStart: 38,
+        deckEnd: 60,
+      },
+      {
+        id: 'C2-scene3',
+        role: 'scene',
+        name: 'Advisor Grant',
+        roomName: 'Boardroom (NO)',
+        x: 2.3,
+        y: 2.2,
+        spriteColor: '#a78bfa',
+        accentColor: '#ede9fe',
+        objectiveEs: 'Comunica estrategia con elegancia y cero redundancia.',
+        miniLessonEs:
+          'Cada palabra debe aportar señal; elimina adjetivos inflados y prioriza verbos precisos.',
+        deckStart: 60,
+        deckEnd: 82,
+      },
+      {
+        id: 'C2-defuser',
+        role: 'defuser',
+        name: 'Cazador Apex',
+        roomName: 'Sala de Trampas (NE)',
+        x: 11.4,
+        y: 2.2,
+        spriteColor: '#fb923c',
+        accentColor: '#ffedd5',
+        objectiveEs: 'Desarma 4 sutilezas idiomáticas avanzadas en 12s.',
+        miniLessonEs:
+          'Incluso hablantes avanzados confunden colocaciones sutiles ("bear in mind", "had I known", "hardly had we").',
+        deckStart: 82,
+        deckEnd: 92,
+      },
+      {
+        id: 'C2-boss',
+        role: 'boss',
+        name: 'Gran Maestro',
+        roomName: 'Trono C2 (Norte)',
+        x: 6.8,
+        y: 1.8,
+        spriteColor: '#f43f5e',
+        accentColor: '#fde047',
+        objectiveEs: 'Prueba final de maestría absoluta en 3 fases.',
+        miniLessonEs:
+          'Velocidad nativa, cero dudas y dominio idiomático completo.',
+        deckStart: 88,
+        deckEnd: 100,
+      },
+    ],
+    traps: [
+      {
+        wrongLiteral: 'If I would have known, I had acted sooner.',
+        correctNatural: 'Had I known, I would have acted sooner.',
+        distractor: 'If I knew earlier, I will act sooner.',
+        whyEs: 'En tercer condicional nunca va "would" dentro de la cláusula "if"; la inversión "Had I known" es puro C2.',
+      },
+      {
+        wrongLiteral: 'Not only he fixed it, he also documented it.',
+        correctNatural: 'Not only did he fix it, he also documented it.',
+        distractor: 'Not only he did fix it, he documented it.',
+        whyEs: 'Al iniciar con "Not only", el inglés exige inversión auxiliar: "Not only did he...".',
+      },
+      {
+        wrongLiteral: 'I am used to work under pressure.',
+        correctNatural: 'I am used to working under pressure.',
+        distractor: 'I use to working under pressure.',
+        whyEs: '"Be used to" (estar acostumbrado) exige "-ing"; "used to + verbo" es pasado habitual.',
+      },
+      {
+        wrongLiteral: 'Less people attended than we thought.',
+        correctNatural: 'Fewer people attended than we thought.',
+        distractor: 'Lesser people attended than we thought.',
+        whyEs: 'Para sustantivos contables como "people" se usa "fewer", no "less".',
+      },
     ],
   },
 };

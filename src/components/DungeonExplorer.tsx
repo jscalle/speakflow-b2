@@ -10,25 +10,38 @@ import {
   Cloud,
   CloudOff,
   Compass,
-  DoorOpen,
+  Flame,
+  Heart,
   Key,
   Layers,
+  Lock,
   LogOut,
+  MapPin,
   Mic,
+  ShieldAlert,
   Sparkles,
   Square,
+  Timer,
   Volume2,
   X,
+  Zap,
 } from 'lucide-react';
 import type {
   GameState,
-  MissionDifficulty,
   RankCard,
   RankDecks,
   RankId,
   SpeakingFeedback,
 } from '../types';
-import { DUNGEON_GRID, FLOORS, RANK_ORDER, type DungeonRoom } from '../data/dungeonMaps';
+import {
+  DUNGEON_GRID,
+  FLOORS,
+  PLAYER_SPAWN,
+  RANK_ORDER,
+  type DungeonActor,
+  type SpanglishTrap,
+} from '../data/dungeonMaps';
+import { findNearestActor, renderDungeonFrame } from '../lib/raycaster';
 import { isSpeechSupported, speakEnglish, stopSpeaking } from '../lib/speech';
 
 interface Props {
@@ -46,34 +59,10 @@ interface QuizQuestion {
   options: RankCard[];
 }
 
-const FOV = Math.PI / 3;
-
-const DIFFICULTY_META: Record<
-  MissionDifficulty,
-  { label: string; xp: number; cardsCount: number; desc: string; badge: string }
-> = {
-  easy: {
-    label: 'Fácil',
-    xp: 15,
-    cardsCount: 3,
-    desc: 'Audio lento (0.8x) sin texto · Identifica el significado',
-    badge: '+15 XP',
-  },
-  medium: {
-    label: 'Media',
-    xp: 30,
-    cardsCount: 4,
-    desc: 'Audio normal (1.0x) · Elige el bloque natural en inglés',
-    badge: '+30 XP',
-  },
-  hard: {
-    label: 'Difícil (Jefe)',
-    xp: 60,
-    cardsCount: 6,
-    desc: 'Habla con el NPC por micrófono · Auditor QA en vivo',
-    badge: '+60 XP · 🗝️ Llave',
-  },
-};
+interface TrapRound {
+  trap: SpanglishTrap;
+  options: string[];
+}
 
 function shuffle<T>(arr: T[]): T[] {
   const copy = [...arr];
@@ -83,6 +72,13 @@ function shuffle<T>(arr: T[]): T[] {
   }
   return copy;
 }
+
+const ROLE_BADGE: Record<DungeonActor['role'], { icon: string; label: string }> = {
+  mentor: { icon: '🧑‍🏫', label: 'Mentor · Mini-Lección' },
+  scene: { icon: '🎭', label: 'Escena · ❤️❤️❤️ + Llave' },
+  defuser: { icon: '⚡', label: 'Cazador · Reloj 12s + Llave' },
+  boss: { icon: '👑', label: 'Jefe de Piso · 3 Fases' },
+};
 
 export default function DungeonExplorer({
   game,
@@ -96,80 +92,95 @@ export default function DungeonExplorer({
   const floor = FLOORS[game.currentRank];
   const rankDeck = decks?.[game.currentRank] ?? [];
   const masteredSet = useMemo(() => new Set(game.masteredIds), [game.masteredIds]);
+  const clearedSet = useMemo(() => new Set(game.clearedRooms), [game.clearedRooms]);
+
   const masteredInRank = useMemo(
     () => rankDeck.filter((c) => masteredSet.has(c.id)).length,
     [rankDeck, masteredSet]
   );
 
-  const playerRef = useRef({ x: 4.5, y: 6.5, angle: -Math.PI / 2, bobPhase: 0 });
+  // Keys earned specifically on THIS floor (from Scene NPCs & Defuser — 3 unlocks the Floor Boss)
+  const floorKeysEarned = useMemo(
+    () =>
+      floor.actors.filter(
+        (a) => (a.role === 'scene' || a.role === 'defuser') && clearedSet.has(a.id)
+      ).length,
+    [floor.actors, clearedSet]
+  );
+
+  const playerRef = useRef({ ...PLAYER_SPAWN, bobPhase: 0 });
   const inputRef = useRef({ forward: 0, turn: 0 });
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
-  const [nearbyRoom, setNearbyRoom] = useState<DungeonRoom | null>(null);
+  const [nearbyActor, setNearbyActor] = useState<DungeonActor | null>(null);
 
-  // In-game overlays (ALL inside the viewport)
-  const [overlayMode, setOverlayMode] = useState<'none' | 'mission' | 'floors' | 'vault'>('none');
-  const [activeRoom, setActiveRoom] = useState<DungeonRoom | null>(null);
-  const [difficulty, setDifficulty] = useState<MissionDifficulty | null>(null);
+  // Overlays inside viewport
+  const [overlayMode, setOverlayMode] = useState<'none' | 'actor' | 'floors' | 'vault' | 'radar'>('none');
+  const [activeActor, setActiveActor] = useState<DungeonActor | null>(null);
+  const [stage, setStage] = useState<'briefing' | 'playing' | 'won' | 'failed'>('briefing');
+  const [sceneSpeed, setSceneSpeed] = useState<0.8 | 1.0>(0.8);
+
+  // Mentor cards
+  const [mentorCards, setMentorCards] = useState<RankCard[]>([]);
+  const [mentorIdx, setMentorIdx] = useState(0);
+
+  // Scene NPC quiz (3 hearts + combo)
   const [quiz, setQuiz] = useState<QuizQuestion[]>([]);
   const [qIndex, setQIndex] = useState(0);
   const [selectedOptId, setSelectedOptId] = useState<string | null>(null);
-  const [score, setScore] = useState(0);
-  const [missionComplete, setMissionComplete] = useState<{
-    xpGained: number;
-    keyGained: boolean;
-    newlyMastered: number;
-  } | null>(null);
+  const [hearts, setHearts] = useState(3);
+  const [combo, setCombo] = useState(0);
 
-  // Hard (Voice Boss) state
-  const [bossCards, setBossCards] = useState<RankCard[]>([]);
+  // Spanglish Defuser (12s countdown)
+  const [trapRounds, setTrapRounds] = useState<TrapRound[]>([]);
+  const [trapIdx, setTrapIdx] = useState(0);
+  const [trapTimer, setTrapTimer] = useState(12);
+  const [trapPicked, setTrapPicked] = useState<string | null>(null);
+  const [trapScore, setTrapScore] = useState(0);
+
+  // Boss 3-Phase Battle (3 HP)
+  const [bossHp, setBossHp] = useState(3);
+  const [bossPhase, setBossPhase] = useState<1 | 2 | 3>(1);
+  const [bossQuiz, setBossQuiz] = useState<QuizQuestion | null>(null);
+  const [bossTrap, setBossTrap] = useState<TrapRound | null>(null);
+  const [bossVoiceCards, setBossVoiceCards] = useState<RankCard[]>([]);
+  const [bossFeedback, setBossFeedback] = useState<SpeakingFeedback | null>(null);
+  const [bossError, setBossError] = useState<string | null>(null);
   const [recording, setRecording] = useState(false);
   const [audioPayload, setAudioPayload] = useState<{ base64: string; mimeType: string } | null>(null);
   const [evaluating, setEvaluating] = useState(false);
-  const [bossFeedback, setBossFeedback] = useState<SpeakingFeedback | null>(null);
-  const [bossError, setBossError] = useState<string | null>(null);
   const recorderRef = useRef<MediaRecorder | null>(null);
+
+  // Reward summary
+  const [reward, setReward] = useState<{
+    xp: number;
+    gotKey: boolean;
+    newlyMastered: number;
+    rankCleared?: boolean;
+  } | null>(null);
 
   const [vaultFilter, setVaultFilter] = useState<'pending' | 'mastered' | 'all'>('pending');
 
-  // Keep latest floor & cleared rooms accessible in RAF loop
+  // Refs for 60 FPS loop
   const floorRef = useRef(floor);
-  const clearedRef = useRef(game.clearedRooms);
+  const clearedSetRef = useRef(clearedSet);
   const overlayRef = useRef(overlayMode);
   floorRef.current = floor;
-  clearedRef.current = game.clearedRooms;
+  clearedSetRef.current = clearedSet;
   overlayRef.current = overlayMode;
 
-  function findNearbyRoom(px: number, py: number, angle: number): DungeonRoom | null {
-    const checkPoints = [
-      [px + Math.cos(angle) * 0.85, py + Math.sin(angle) * 0.85],
-      [px + Math.cos(angle) * 1.45, py + Math.sin(angle) * 1.45],
-    ];
-    for (const [cx, cy] of checkPoints) {
-      const gx = Math.floor(cx);
-      const gy = Math.floor(cy);
-      const code = DUNGEON_GRID[gy]?.[gx];
-      if (code && code >= 2) {
-        const room = floorRef.current.rooms.find((r) => r.tileCode === code);
-        if (room) return room;
-      }
-    }
-    return null;
-  }
-
-  // Smooth 60 FPS raycaster loop with dynamic aspect ratio & head-bobbing
+  // 60 FPS Raycaster + Z-Buffered Sprite Loop
   useEffect(() => {
     let rafId = 0;
     let lastTime = performance.now();
-    let lastRoomId: string | null = null;
+    let lastActorId: string | null = null;
 
     function syncCanvasResolution() {
       const canvas = canvasRef.current;
-      const stage = stageRef.current;
-      if (!canvas || !stage) return;
-      const rect = stage.getBoundingClientRect();
-      // Keep crisp retro pixel density (~220px wide on mobile, ~320px wide on desktop)
-      const targetW = Math.min(340, Math.max(180, Math.round(rect.width / 2.6)));
+      const stageEl = stageRef.current;
+      if (!canvas || !stageEl) return;
+      const rect = stageEl.getBoundingClientRect();
+      const targetW = Math.min(340, Math.max(190, Math.round(rect.width / 2.5)));
       const targetH = Math.max(140, Math.round((targetW * rect.height) / Math.max(1, rect.width)));
       if (canvas.width !== targetW || canvas.height !== targetH) {
         canvas.width = targetW;
@@ -189,13 +200,13 @@ export default function DungeonExplorer({
 
       if (overlayRef.current === 'none') {
         if (inp.turn !== 0) {
-          p.angle += inp.turn * 2.2 * dt;
+          p.angle += inp.turn * 2.25 * dt;
         }
         if (inp.forward !== 0) {
-          const step = inp.forward * 3.1 * dt;
+          const step = inp.forward * 3.3 * dt;
           const nx = p.x + Math.cos(p.angle) * step;
           const ny = p.y + Math.sin(p.angle) * step;
-          const margin = 0.22;
+          const margin = 0.24;
           const checkX = nx + (step * Math.cos(p.angle) > 0 ? margin : -margin);
           const checkY = ny + (step * Math.sin(p.angle) > 0 ? margin : -margin);
           if ((DUNGEON_GRID[Math.floor(p.y)]?.[Math.floor(checkX)] ?? 1) === 0) p.x = nx;
@@ -206,170 +217,30 @@ export default function DungeonExplorer({
         }
       }
 
-      const found = findNearbyRoom(p.x, p.y, p.angle);
-      const foundId = found?.id ?? null;
-      if (foundId !== lastRoomId) {
-        lastRoomId = foundId;
-        setNearbyRoom(found);
+      const nearest = findNearestActor(p.x, p.y, p.angle, floorRef.current.actors);
+      const nearId = nearest?.id ?? null;
+      if (nearId !== lastActorId) {
+        lastActorId = nearId;
+        setNearbyActor(nearest);
       }
 
-      drawScene(p.x, p.y, p.angle, Math.sin(p.bobPhase) * 2.5);
-      rafId = requestAnimationFrame(tick);
-    }
-
-    function drawScene(px: number, py: number, angle: number, bobY: number) {
       const canvas = canvasRef.current;
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
-
-      const W = canvas.width;
-      const H = canvas.height;
-      const horizon = Math.floor(H / 2 + bobY);
-      const curFloor = floorRef.current;
-      const cleared = clearedRef.current;
-
-      // Ceiling & floor
-      ctx.fillStyle = curFloor.ceilingColor;
-      ctx.fillRect(0, 0, W, Math.max(0, horizon));
-      ctx.fillStyle = curFloor.floorColor;
-      ctx.fillRect(0, Math.max(0, horizon), W, H - Math.max(0, horizon));
-
-      // Subtle floor grid depth bands
-      for (let y = Math.max(0, horizon); y < H; y += 3) {
-        const depth = (y - horizon) / Math.max(1, H - horizon);
-        ctx.fillStyle = `rgba(255,255,255,${(depth * 0.055).toFixed(3)})`;
-        ctx.fillRect(0, y, W, 1);
+      const ctx = canvas?.getContext('2d');
+      if (canvas && ctx) {
+        renderDungeonFrame(
+          ctx,
+          canvas.width,
+          canvas.height,
+          p.x,
+          p.y,
+          p.angle,
+          Math.sin(p.bobPhase) * 2.5,
+          floorRef.current,
+          clearedSetRef.current,
+          now
+        );
       }
-
-      // Raycast walls & doors
-      for (let col = 0; col < W; col++) {
-        const rayAngle = angle - FOV / 2 + (col / W) * FOV;
-        const dirX = Math.cos(rayAngle);
-        const dirY = Math.sin(rayAngle);
-
-        let mapX = Math.floor(px);
-        let mapY = Math.floor(py);
-
-        const deltaX = Math.abs(1 / (dirX || 1e-6));
-        const deltaY = Math.abs(1 / (dirY || 1e-6));
-
-        let stepX: number;
-        let stepY: number;
-        let sideDistX: number;
-        let sideDistY: number;
-
-        if (dirX < 0) {
-          stepX = -1;
-          sideDistX = (px - mapX) * deltaX;
-        } else {
-          stepX = 1;
-          sideDistX = (mapX + 1.0 - px) * deltaX;
-        }
-        if (dirY < 0) {
-          stepY = -1;
-          sideDistY = (py - mapY) * deltaY;
-        } else {
-          stepY = 1;
-          sideDistY = (mapY + 1.0 - py) * deltaY;
-        }
-
-        let hit = 0;
-        let side = 0;
-        for (let i = 0; i < 24; i++) {
-          if (sideDistX < sideDistY) {
-            sideDistX += deltaX;
-            mapX += stepX;
-            side = 0;
-          } else {
-            sideDistY += deltaY;
-            mapY += stepY;
-            side = 1;
-          }
-          const tile = DUNGEON_GRID[mapY]?.[mapX] ?? 1;
-          if (tile > 0) {
-            hit = tile;
-            break;
-          }
-        }
-
-        const rawDist =
-          side === 0
-            ? (mapX - px + (1 - stepX) / 2) / (dirX || 1e-6)
-            : (mapY - py + (1 - stepY) / 2) / (dirY || 1e-6);
-        const perpDist = Math.max(0.15, rawDist * Math.cos(rayAngle - angle));
-        const wallH = Math.min(H * 2.2, Math.floor((H * 0.92) / perpDist));
-        const startY = Math.floor(horizon - wallH / 2);
-
-        let wallX = side === 0 ? py + rawDist * dirY : px + rawDist * dirX;
-        wallX -= Math.floor(wallX);
-
-        let [r, g, b] = side === 1 ? curFloor.wallAlt : curFloor.wallColor;
-        if (hit >= 2) {
-          const room = curFloor.rooms.find((rm) => rm.tileCode === hit);
-          const isCleared = room && cleared.includes(room.id);
-          if (isCleared) {
-            [r, g, b] = [71, 85, 105];
-          } else if (hit === 5) {
-            [r, g, b] = wallX > 0.14 && wallX < 0.86 ? [234, 179, 8] : [136, 19, 55];
-          } else {
-            [r, g, b] = wallX > 0.14 && wallX < 0.86 ? [34, 197, 138] : [15, 55, 62];
-          }
-        }
-
-        const seam = wallX < 0.04 || wallX > 0.96 || (hit === 1 && Math.abs(wallX - 0.5) < 0.025);
-        const shade = Math.max(0.2, 1 - perpDist / 10.5) * (seam ? 0.65 : 1);
-
-        ctx.fillStyle = `rgb(${Math.round(r * shade)},${Math.round(g * shade)},${Math.round(b * shade)})`;
-        ctx.fillRect(col, startY, 1, wallH);
-
-        if (hit === 1 && wallH > 18) {
-          ctx.fillStyle = 'rgba(0,0,0,0.28)';
-          for (let band = 1; band <= 3; band++) {
-            ctx.fillRect(col, startY + Math.floor((wallH * band) / 4), 1, 1);
-          }
-        } else if (hit >= 2 && wallX > 0.42 && wallX < 0.58) {
-          ctx.fillStyle = 'rgba(255,255,255,0.32)';
-          ctx.fillRect(col, startY + Math.floor(wallH * 0.44), 1, Math.max(2, Math.floor(wallH * 0.12)));
-        }
-      }
-
-      // Crisp retro Mini-Map (top-left inside canvas)
-      const cell = Math.max(4, Math.floor(W / 54));
-      const ox = 8;
-      const oy = 8;
-      ctx.fillStyle = 'rgba(5,10,20,0.78)';
-      ctx.fillRect(ox - 3, oy - 3, DUNGEON_GRID[0].length * cell + 6, DUNGEON_GRID.length * cell + 6);
-
-      for (let gy = 0; gy < DUNGEON_GRID.length; gy++) {
-        for (let gx = 0; gx < DUNGEON_GRID[gy].length; gx++) {
-          const tile = DUNGEON_GRID[gy][gx];
-          if (tile === 0) continue;
-          if (tile === 1) ctx.fillStyle = '#334155';
-          else if (tile === 5) ctx.fillStyle = '#fbbf24';
-          else {
-            const rm = curFloor.rooms.find((r) => r.tileCode === tile);
-            ctx.fillStyle = rm && cleared.includes(rm.id) ? '#64748b' : '#34d399';
-          }
-          ctx.fillRect(ox + gx * cell, oy + gy * cell, cell - 1, cell - 1);
-        }
-      }
-
-      const mx = ox + px * cell;
-      const my = oy + py * cell;
-      ctx.fillStyle = '#f8fafc';
-      ctx.fillRect(mx - 1, my - 1, 3, 3);
-      ctx.strokeStyle = '#34d399';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(mx, my);
-      ctx.lineTo(mx + Math.cos(angle) * 7, my + Math.sin(angle) * 7);
-      ctx.stroke();
-
-      // Center crosshair
-      ctx.fillStyle = 'rgba(248,250,252,0.5)';
-      ctx.fillRect(Math.floor(W / 2) - 4, Math.floor(H / 2), 9, 1);
-      ctx.fillRect(Math.floor(W / 2), Math.floor(H / 2) - 4, 1, 9);
+      rafId = requestAnimationFrame(tick);
     }
 
     rafId = requestAnimationFrame(tick);
@@ -379,7 +250,7 @@ export default function DungeonExplorer({
     };
   }, []);
 
-  // Keyboard controls (continuous hold on PC)
+  // Desktop keyboard hold controls
   useEffect(() => {
     const held = new Set<string>();
     function syncKeys() {
@@ -402,9 +273,9 @@ export default function DungeonExplorer({
         e.preventDefault();
         held.add(e.code);
         syncKeys();
-      } else if ((e.code === 'KeyE' || e.code === 'Space' || e.code === 'Enter') && nearbyRoom) {
+      } else if ((e.code === 'KeyE' || e.code === 'Space' || e.code === 'Enter') && nearbyActor) {
         e.preventDefault();
-        openRoom(nearbyRoom);
+        openActor(nearbyActor);
       }
     }
     function onKeyUp(e: KeyboardEvent) {
@@ -417,7 +288,24 @@ export default function DungeonExplorer({
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
     };
-  }, [nearbyRoom]);
+  }, [nearbyActor]);
+
+  // 12-second live countdown for Spanglish Defuser & Boss Phase 2
+  useEffect(() => {
+    const isTimedDefuser =
+      overlayMode === 'actor' &&
+      stage === 'playing' &&
+      ((activeActor?.role === 'defuser' && !trapPicked) ||
+        (activeActor?.role === 'boss' && bossPhase === 2 && !trapPicked));
+
+    if (!isTimedDefuser) return;
+    if (trapTimer <= 0) {
+      setTrapPicked('__TIMEOUT__');
+      return;
+    }
+    const id = window.setTimeout(() => setTrapTimer((t) => t - 1), 1000);
+    return () => window.clearTimeout(id);
+  }, [overlayMode, stage, activeActor?.role, bossPhase, trapPicked, trapTimer]);
 
   function bindTouchHold(forward: number, turn: number) {
     return {
@@ -441,74 +329,36 @@ export default function DungeonExplorer({
     stopSpeaking();
     inputRef.current = { forward: 0, turn: 0 };
     setOverlayMode('none');
-    setActiveRoom(null);
+    setActiveActor(null);
+    setStage('briefing');
   }
 
-  function openRoom(room: DungeonRoom) {
+  function getActorPreviewCards(actor: DungeonActor, count = 4): RankCard[] {
+    const slice = rankDeck.slice(actor.deckStart, actor.deckEnd);
+    const ordered = [
+      ...slice.filter((c) => !masteredSet.has(c.id)),
+      ...slice.filter((c) => masteredSet.has(c.id)),
+    ];
+    return ordered.slice(0, count);
+  }
+
+  function openActor(actor: DungeonActor) {
     stopSpeaking();
     inputRef.current = { forward: 0, turn: 0 };
-    setActiveRoom(room);
-    setOverlayMode('mission');
-    setDifficulty(null);
-    setQuiz([]);
-    setQIndex(0);
-    setSelectedOptId(null);
-    setScore(0);
-    setMissionComplete(null);
-    setBossCards([]);
-    setBossFeedback(null);
+    setActiveActor(actor);
+    setOverlayMode('actor');
+    setStage('briefing');
+    setReward(null);
     setBossError(null);
+    setBossFeedback(null);
     setAudioPayload(null);
-  }
-
-  function startDifficulty(diff: MissionDifficulty) {
-    if (!activeRoom || rankDeck.length === 0) return;
-    setDifficulty(diff);
-    setMissionComplete(null);
-
-    const slice = rankDeck.slice(activeRoom.deckStart, activeRoom.deckEnd);
-    const pendingFirst = [
-      ...shuffle(slice.filter((c) => !masteredSet.has(c.id))),
-      ...shuffle(slice.filter((c) => masteredSet.has(c.id))),
-    ];
-
-    const count = DIFFICULTY_META[diff].cardsCount;
-    const chosen = pendingFirst.slice(0, count);
-
-    if (diff === 'hard') {
-      setBossCards(chosen);
-      speakEnglish(
-        `Hi! I am ${activeRoom.npcName}. Use at least two of these blocks to talk with me about ${activeRoom.name}.`,
-        0.95
-      );
-      return;
-    }
-
-    const questions: QuizQuestion[] = chosen.map((card) => {
-      const distractors = shuffle(rankDeck.filter((c) => c.id !== card.id)).slice(0, 2);
-      return { card, options: shuffle([card, ...distractors]) };
-    });
-
-    setQuiz(questions);
-    setQIndex(0);
-    setScore(0);
     setSelectedOptId(null);
-    if (questions[0]?.card) {
-      speakEnglish(questions[0].card.exampleEn, diff === 'easy' ? 0.8 : 1.0);
-    }
+    setTrapPicked(null);
+    setMentorCards(getActorPreviewCards(actor, 4));
   }
 
-  function handleOptionSelect(opt: RankCard) {
-    if (selectedOptId || !quiz[qIndex]) return;
-    setSelectedOptId(opt.id);
-    if (opt.id === quiz[qIndex].card.id) {
-      setScore((s) => s + 1);
-    }
-  }
-
-  function completeMission(earnedCards: RankCard[], diff: MissionDifficulty) {
-    if (!activeRoom) return;
-    const meta = DIFFICULTY_META[diff];
+  function finishActorVictory(earnedCards: RankCard[], baseXp: number, grantKey: boolean) {
+    if (!activeActor) return;
     const nextMastered = new Set(game.masteredIds);
     let newlyMastered = 0;
     for (const c of earnedCards) {
@@ -517,37 +367,187 @@ export default function DungeonExplorer({
         newlyMastered += 1;
       }
     }
-    const nextCleared = game.clearedRooms.includes(activeRoom.id)
-      ? game.clearedRooms
-      : [...game.clearedRooms, activeRoom.id];
-    const keyGained = diff === 'hard';
+    const alreadyCleared = game.clearedRooms.includes(activeActor.id);
+    const nextCleared = alreadyCleared ? game.clearedRooms : [...game.clearedRooms, activeActor.id];
+    const gotKey = grantKey && !alreadyCleared;
 
     onUpdateGame({
       ...game,
-      xp: game.xp + meta.xp,
-      keys: game.keys + (keyGained ? 1 : 0),
+      xp: game.xp + baseXp,
+      keys: game.keys + (gotKey ? 1 : 0),
       masteredIds: [...nextMastered],
       clearedRooms: nextCleared,
       missionsCompleted: game.missionsCompleted + 1,
     });
-    setMissionComplete({ xpGained: meta.xp, keyGained, newlyMastered });
+    setReward({
+      xp: baseXp,
+      gotKey,
+      newlyMastered,
+      rankCleared: activeActor.role === 'boss',
+    });
+    setStage('won');
   }
 
-  function nextQuestion() {
-    if (!difficulty) return;
+  function startActorChallenge() {
+    if (!activeActor) return;
+    setStage('playing');
+
+    if (activeActor.role === 'mentor') {
+      const cards = getActorPreviewCards(activeActor, 4);
+      setMentorCards(cards);
+      setMentorIdx(0);
+      if (cards[0]) speakEnglish(cards[0].exampleEn, 0.85);
+      return;
+    }
+
+    if (activeActor.role === 'scene') {
+      const chosen = shuffle(getActorPreviewCards(activeActor, 4)).slice(0, 3);
+      const questions: QuizQuestion[] = chosen.map((card) => ({
+        card,
+        options: shuffle([card, ...shuffle(rankDeck.filter((c) => c.id !== card.id)).slice(0, 2)]),
+      }));
+      setQuiz(questions);
+      setQIndex(0);
+      setHearts(3);
+      setCombo(0);
+      setSelectedOptId(null);
+      if (questions[0]?.card) speakEnglish(questions[0].card.exampleEn, sceneSpeed);
+      return;
+    }
+
+    if (activeActor.role === 'defuser') {
+      const rounds: TrapRound[] = shuffle(floor.traps).map((trap) => ({
+        trap,
+        options: shuffle([trap.correctNatural, trap.wrongLiteral, trap.distractor]),
+      }));
+      setTrapRounds(rounds);
+      setTrapIdx(0);
+      setTrapScore(0);
+      setTrapPicked(null);
+      setTrapTimer(12);
+      return;
+    }
+
+    if (activeActor.role === 'boss') {
+      const bossPool = getActorPreviewCards(activeActor, 4);
+      const qCard = bossPool[0] || rankDeck[0];
+      setBossHp(3);
+      setBossPhase(1);
+      setSelectedOptId(null);
+      setTrapPicked(null);
+      setBossVoiceCards(bossPool);
+      if (qCard) {
+        setBossQuiz({
+          card: qCard,
+          options: shuffle([qCard, ...shuffle(rankDeck.filter((c) => c.id !== qCard.id)).slice(0, 2)]),
+        });
+        speakEnglish(qCard.exampleEn, 1.0);
+      }
+      const t = shuffle(floor.traps)[0];
+      if (t) {
+        setBossTrap({
+          trap: t,
+          options: shuffle([t.correctNatural, t.wrongLiteral, t.distractor]),
+        });
+      }
+    }
+  }
+
+  // Scene NPC answer
+  function pickSceneOption(opt: RankCard) {
+    if (selectedOptId || !quiz[qIndex]) return;
+    setSelectedOptId(opt.id);
+    if (opt.id === quiz[qIndex].card.id) {
+      setCombo((c) => c + 1);
+    } else {
+      setCombo(0);
+      setHearts((h) => Math.max(0, h - 1));
+    }
+  }
+
+  function advanceScene() {
+    if (hearts <= 0) {
+      setStage('failed');
+      return;
+    }
     const nextIdx = qIndex + 1;
     if (nextIdx >= quiz.length) {
-      completeMission(
+      const baseXp = sceneSpeed === 1.0 ? 35 : 25;
+      const bonus = combo >= 2 ? 15 : 0;
+      finishActorVictory(
         quiz.map((q) => q.card),
-        difficulty
+        baseXp + bonus,
+        true
       );
       return;
     }
     setQIndex(nextIdx);
     setSelectedOptId(null);
-    if (quiz[nextIdx]?.card) {
-      speakEnglish(quiz[nextIdx].card.exampleEn, difficulty === 'easy' ? 0.8 : 1.0);
+    if (quiz[nextIdx]?.card) speakEnglish(quiz[nextIdx].card.exampleEn, sceneSpeed);
+  }
+
+  // Defuser answer
+  function pickTrapOption(choice: string) {
+    if (trapPicked) return;
+    setTrapPicked(choice);
+    const cur = trapRounds[trapIdx];
+    if (cur && choice === cur.trap.correctNatural) {
+      setTrapScore((s) => s + 1);
     }
+  }
+
+  function advanceDefuser() {
+    const nextIdx = trapIdx + 1;
+    if (nextIdx >= trapRounds.length) {
+      if (trapScore >= 3) {
+        finishActorVictory(getActorPreviewCards(activeActor!, 4), 45, true);
+      } else {
+        setStage('failed');
+      }
+      return;
+    }
+    setTrapIdx(nextIdx);
+    setTrapPicked(null);
+    setTrapTimer(12);
+  }
+
+  // Boss Phase 1 & 2 handlers
+  function pickBossPhase1(opt: RankCard) {
+    if (selectedOptId || !bossQuiz) return;
+    setSelectedOptId(opt.id);
+    if (opt.id === bossQuiz.card.id) {
+      setBossHp(2);
+    }
+  }
+
+  function goToBossPhase2() {
+    if (selectedOptId !== bossQuiz?.card.id) {
+      setStage('failed');
+      return;
+    }
+    setBossPhase(2);
+    setTrapPicked(null);
+    setTrapTimer(12);
+  }
+
+  function pickBossPhase2(choice: string) {
+    if (trapPicked || !bossTrap) return;
+    setTrapPicked(choice);
+    if (choice === bossTrap.trap.correctNatural) {
+      setBossHp(1);
+    }
+  }
+
+  function goToBossPhase3() {
+    if (trapPicked !== bossTrap?.trap.correctNatural) {
+      setStage('failed');
+      return;
+    }
+    setBossPhase(3);
+    speakEnglish(
+      `Final challenge! Tell me in your own words using two blocks from ${game.currentRank}.`,
+      0.95
+    );
   }
 
   async function toggleBossRecord() {
@@ -557,7 +557,6 @@ export default function DungeonExplorer({
       return;
     }
     setBossError(null);
-    setBossFeedback(null);
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'].find((m) =>
@@ -588,16 +587,15 @@ export default function DungeonExplorer({
     }
   }
 
-  async function evaluateBossVoice() {
-    if (!activeRoom || !audioPayload) return;
+  async function evaluateBossFinalStrike() {
+    if (!activeActor || !audioPayload) return;
     if (!pin.trim()) {
-      setBossError('Conecta tu PIN (ícono de nube arriba) para usar el Auditor QA.');
+      setBossError('Conecta tu PIN arriba o usa "Completar en voz alta sin QA".');
       return;
     }
     setEvaluating(true);
     setBossError(null);
     try {
-      const targetPhrases = bossCards.slice(0, 3).map((c) => c.text);
       const res = await fetch('/api/evaluate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -605,24 +603,25 @@ export default function DungeonExplorer({
           pin: pin.trim(),
           audioBase64: audioPayload.base64,
           mimeType: audioPayload.mimeType,
-          promptEn: `Roleplay with ${activeRoom.npcName} in "${activeRoom.name}" (${activeRoom.roleEs}) at rank ${game.currentRank}.`,
-          grammarTargetEs: 'Responder sin traducir usando los bloques del rango y sujeto explícito',
-          requiredChunks: targetPhrases,
+          promptEn: `Boss Battle with ${activeActor.name} on Floor ${game.currentRank}: speak naturally using two floor blocks.`,
+          grammarTargetEs: 'Sujetos obligatorios y pasado consistente sin traducir',
+          requiredChunks: bossVoiceCards.slice(0, 3).map((c) => c.text),
         }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data?.error || 'Error evaluando misión');
+      if (!res.ok) throw new Error(data?.error || 'Error evaluando voz');
       setBossFeedback(data as SpeakingFeedback);
-      completeMission(bossCards, 'hard');
+      setBossHp(0);
+      finishActorVictory(bossVoiceCards, 100, false);
     } catch (err: any) {
-      setBossError(err?.message || 'No se pudo evaluar la misión');
+      setBossError(err?.message || 'No se pudo evaluar el audio');
     } finally {
       setEvaluating(false);
     }
   }
 
   function switchRank(rank: RankId) {
-    playerRef.current = { x: 4.5, y: 6.5, angle: -Math.PI / 2, bobPhase: 0 };
+    playerRef.current = { ...PLAYER_SPAWN, bobPhase: 0 };
     onUpdateGame({ ...game, currentRank: rank });
     setOverlayMode('none');
   }
@@ -634,6 +633,8 @@ export default function DungeonExplorer({
     onUpdateGame({ ...game, masteredIds: [...next] });
   }
 
+  const nextRankId = RANK_ORDER[RANK_ORDER.indexOf(game.currentRank) + 1] ?? null;
+
   const filteredVault = useMemo(() => {
     if (vaultFilter === 'mastered') return rankDeck.filter((c) => masteredSet.has(c.id));
     if (vaultFilter === 'pending') return rankDeck.filter((c) => !masteredSet.has(c.id));
@@ -642,10 +643,10 @@ export default function DungeonExplorer({
 
   return (
     <div className="dungeon-fullscreen">
-      {/* Minimal ~10% Top Nav/HUD Bar */}
+      {/* Compact Top HUD (~10% screen) */}
       <header className="dungeon-topbar">
         <button type="button" className="hud-pill" onClick={onExitToDaily}>
-          <LogOut size={15} />
+          <LogOut size={14} />
           <span>Rutina</span>
         </button>
 
@@ -654,19 +655,27 @@ export default function DungeonExplorer({
           className="hud-pill hud-pill-accent"
           onClick={() => setOverlayMode((m) => (m === 'floors' ? 'none' : 'floors'))}
         >
-          <Layers size={15} />
+          <Layers size={14} />
           <span>
             {game.currentRank} · {masteredInRank}/100
           </span>
         </button>
 
         <div className="hud-right">
-          <span className="hud-stat">
+          <span className="hud-stat" title="XP total">
             <Award size={14} color="#34d399" /> {game.xp}
           </span>
-          <span className="hud-stat">
-            <Key size={14} color="#fbbf24" /> {game.keys}
+          <span className="hud-stat" title="Llaves del piso actual (3 abren al Jefe)">
+            <Key size={14} color="#fbbf24" /> {Math.min(3, floorKeysEarned)}/3
           </span>
+          <button
+            type="button"
+            className="hud-icon-btn"
+            aria-label="Radar de actores"
+            onClick={() => setOverlayMode((m) => (m === 'radar' ? 'none' : 'radar'))}
+          >
+            <MapPin size={16} />
+          </button>
           <button
             type="button"
             className="hud-icon-btn"
@@ -678,7 +687,7 @@ export default function DungeonExplorer({
           <button
             type="button"
             className="hud-icon-btn"
-            aria-label="Sincronización nube"
+            aria-label="Sincronizar nube"
             onClick={onOpenSync}
           >
             {syncStatus === 'synced' ? (
@@ -690,32 +699,33 @@ export default function DungeonExplorer({
         </div>
       </header>
 
-      {/* ~90% Live Full-Bleed DOOM Raycaster Viewport */}
+      {/* ~90% Live Pixelated DOOM Viewport with Z-Buffered NPC Sprites */}
       <div ref={stageRef} className="dungeon-viewport">
         <canvas ref={canvasRef} className="doom-canvas" />
 
-        {/* Top-Right Floor Title Tag inside game */}
+        {/* Top-Right Floor Objective Tag */}
         <div className="hud-floor-tag">
           <Compass size={13} color={floor.accentHex} />
-          <span>{floor.title}</span>
+          <span>
+            {floor.rank} · {floorKeysEarned >= 3 ? '👑 Jefe desbloqueado' : `🗝️ ${floorKeysEarned}/3 llaves`}
+          </span>
         </div>
 
-        {/* In-Game Proximity Prompt + Touch Controls Overlay (only when no modal open) */}
+        {/* Bottom In-Game Controls (only when exploring) */}
         {overlayMode === 'none' && (
           <div className="hud-bottom-controls">
-            {nearbyRoom && (
+            {nearbyActor && (
               <button
                 type="button"
                 className="hud-action-cta"
-                onClick={() => openRoom(nearbyRoom)}
+                onClick={() => openActor(nearbyActor)}
               >
-                <DoorOpen size={18} />
-                Entrar: {nearbyRoom.name} ({nearbyRoom.npcName})
+                <span>{ROLE_BADGE[nearbyActor.role].icon}</span>
+                Hablar con {nearbyActor.name} ({nearbyActor.roomName})
               </button>
             )}
 
             <div className="hud-controls-row">
-              {/* Translucent In-Game Cross D-Pad */}
               <div className="hud-dpad" aria-label="Controles de movimiento">
                 <button
                   type="button"
@@ -751,95 +761,201 @@ export default function DungeonExplorer({
                 </button>
               </div>
 
-              {/* Right-side Quick Room Teleport / Action Buttons inside game */}
-              <div className="hud-quick-rooms">
-                {floor.rooms.map((rm) => {
-                  const cleared = game.clearedRooms.includes(rm.id);
-                  return (
-                    <button
-                      key={rm.id}
-                      type="button"
-                      className={`hud-room-btn ${rm.isBoss ? 'hud-room-boss' : ''}`}
-                      onClick={() => openRoom(rm)}
-                    >
-                      {cleared ? <CheckCircle2 size={13} color="#34d399" /> : <DoorOpen size={13} />}
-                      <span>{rm.name}</span>
-                    </button>
-                  );
-                })}
-              </div>
+              <button
+                type="button"
+                className="hud-pill"
+                style={{ pointerEvents: 'auto', background: 'rgba(15,23,42,0.78)' }}
+                onClick={() => setOverlayMode('radar')}
+              >
+                <MapPin size={15} color={floor.accentHex} />
+                <span>6 Actores</span>
+              </button>
             </div>
           </div>
         )}
 
-        {/* IN-GAME OVERLAY 1: MISSION ENCOUNTER */}
-        {overlayMode === 'mission' && activeRoom && (
+        {/* IN-GAME OVERLAY: ACTOR ENCOUNTER (BRIEFING -> CHALLENGE -> REWARD) */}
+        {overlayMode === 'actor' && activeActor && (
           <div className="hud-overlay-backdrop">
             <div className="hud-overlay-panel">
               <div className="hero-top">
                 <div>
-                  <h3 style={{ margin: 0 }}>
-                    {activeRoom.isBoss ? '👑 ' : '🚪 '}
-                    {activeRoom.name}
-                  </h3>
-                  <p className="muted">
-                    NPC: {activeRoom.npcName} · {activeRoom.roleEs}
-                  </p>
+                  <span className="badge" style={{ marginBottom: 4 }}>
+                    {ROLE_BADGE[activeActor.role].icon} {ROLE_BADGE[activeActor.role].label}
+                  </span>
+                  <h3 style={{ margin: '4px 0 0' }}>{activeActor.name}</h3>
+                  <p className="muted">{activeActor.roomName}</p>
                 </div>
                 <button type="button" className="btn btn-sm" onClick={closeOverlay}>
                   <X size={16} />
                 </button>
               </div>
 
-              {!difficulty && (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                  <p className="muted">Elige dificultad para enfrentar a {activeRoom.npcName}:</p>
-                  {(['easy', 'medium', 'hard'] as MissionDifficulty[]).map((d) => {
-                    const m = DIFFICULTY_META[d];
-                    return (
+              {/* ACT 1: CLEAR BRIEFING + MINI-LESSON */}
+              {stage === 'briefing' && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  <div className="anti-translate-banner">
+                    <strong>🎯 Objetivo:</strong> {activeActor.objectiveEs}
+                  </div>
+
+                  <div className="linking-item" style={{ gap: 6 }}>
+                    <strong>💡 Mini-Lección (20 seg):</strong>
+                    <span style={{ fontSize: '0.88rem', color: '#e2e8f0' }}>
+                      {activeActor.miniLessonEs}
+                    </span>
+                  </div>
+
+                  {activeActor.role !== 'defuser' && mentorCards.length > 0 && (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                      <span className="section-label">Bloques que vas a usar aquí (tócalos para oír):</span>
+                      <div className="rescue-chips">
+                        {mentorCards.slice(0, 4).map((c) => (
+                          <button
+                            key={c.id}
+                            type="button"
+                            className="rescue-chip"
+                            onClick={() => speakEnglish(c.exampleEn, 0.85)}
+                          >
+                            🔊 {c.text}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {activeActor.role === 'scene' && (
+                    <div className="btn-row">
+                      <span className="muted">Dificultad de audio:</span>
                       <button
-                        key={d}
                         type="button"
-                        className="difficulty-card"
-                        onClick={() => startDifficulty(d)}
+                        className={`btn btn-sm ${sceneSpeed === 0.8 ? 'btn-primary' : ''}`}
+                        onClick={() => setSceneSpeed(0.8)}
                       >
-                        <div className="hero-top">
-                          <strong>{m.label}</strong>
-                          <span className={`badge ${d === 'hard' ? 'badge-warn' : ''}`}>{m.badge}</span>
-                        </div>
-                        <span className="muted">{m.desc}</span>
+                        Fácil (0.8x · +25 XP)
                       </button>
-                    );
-                  })}
+                      <button
+                        type="button"
+                        className={`btn btn-sm ${sceneSpeed === 1.0 ? 'btn-primary' : ''}`}
+                        onClick={() => setSceneSpeed(1.0)}
+                      >
+                        Media (1.0x · +35 XP)
+                      </button>
+                    </div>
+                  )}
+
+                  {activeActor.role === 'boss' && floorKeysEarned < 3 ? (
+                    <div className="rescue-box">
+                      <strong style={{ color: '#fbbf24' }}>
+                        <Lock size={15} style={{ verticalAlign: 'text-bottom', marginRight: 6 }} />
+                        Jefe bloqueado ({floorKeysEarned}/3 llaves del piso {game.currentRank})
+                      </strong>
+                      <span className="muted">
+                        Vence al menos a 3 actores (Escenas o Cazador de Trampas) en este piso para
+                        obtener las 3 llaves y desbloquear la batalla final.
+                      </span>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      onClick={startActorChallenge}
+                    >
+                      ¡Listo, empezar reto!
+                    </button>
+                  )}
                 </div>
               )}
 
-              {difficulty && difficulty !== 'hard' && !missionComplete && quiz[qIndex] && (
+              {/* ACT 2A: MENTOR GUIDED WARM-UP */}
+              {stage === 'playing' && activeActor.role === 'mentor' && mentorCards[mentorIdx] && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                   <div className="hero-top">
                     <span className="badge">
-                      Ronda {qIndex + 1}/{quiz.length} · {DIFFICULTY_META[difficulty].label}
+                      Bloque {mentorIdx + 1}/{mentorCards.length} · Sin penalización
                     </span>
-                    <span className="muted">Aciertos: {score}</span>
+                    <span className="muted">Escucha y repite en voz alta</span>
                   </div>
+                  <div className="linking-item" style={{ gap: 8 }}>
+                    <strong style={{ fontSize: '1.1rem', color: '#34d399' }}>
+                      {mentorCards[mentorIdx].text}
+                    </strong>
+                    <span>{mentorCards[mentorIdx].meaningEs}</span>
+                    <span style={{ fontStyle: 'italic', color: '#cbd5e1' }}>
+                      “{mentorCards[mentorIdx].exampleEn}”
+                    </span>
+                  </div>
+                  <div className="btn-row">
+                    {isSpeechSupported() && (
+                      <>
+                        <button
+                          type="button"
+                          className="btn btn-sm"
+                          onClick={() => speakEnglish(mentorCards[mentorIdx].exampleEn, 0.8)}
+                        >
+                          <Volume2 size={15} /> Oír 0.8x
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-sm"
+                          onClick={() => speakEnglish(mentorCards[mentorIdx].exampleEn, 1.0)}
+                        >
+                          <Volume2 size={15} /> Oír 1.0x
+                        </button>
+                      </>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={() => {
+                      if (mentorIdx + 1 >= mentorCards.length) {
+                        finishActorVictory(mentorCards, 20, false);
+                      } else {
+                        const nxt = mentorIdx + 1;
+                        setMentorIdx(nxt);
+                        speakEnglish(mentorCards[nxt].exampleEn, 0.85);
+                      }
+                    }}
+                  >
+                    {mentorIdx + 1 >= mentorCards.length
+                      ? 'Terminar calentamiento (+20 XP)'
+                      : 'Ya lo repetí · Siguiente →'}
+                  </button>
+                </div>
+              )}
 
-                  <div className="anti-translate-banner">
-                    <strong>{activeRoom.npcName} te habla (sin texto):</strong>{' '}
-                    {difficulty === 'easy'
-                      ? 'Escucha lento y elige qué significa.'
-                      : 'Escucha a ritmo real y elige el bloque en inglés.'}
+              {/* ACT 2B: SCENE NPC (3 HEARTS + COMBO x2) */}
+              {stage === 'playing' && activeActor.role === 'scene' && quiz[qIndex] && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  <div className="hero-top">
+                    <div className="hearts-row" aria-label={`${hearts} vidas`}>
+                      {[0, 1, 2].map((i) => (
+                        <Heart
+                          key={i}
+                          size={18}
+                          fill={i < hearts ? '#f43f5e' : 'transparent'}
+                          color={i < hearts ? '#f43f5e' : '#475569'}
+                        />
+                      ))}
+                    </div>
+                    <span className="badge">
+                      Turno {qIndex + 1}/{quiz.length}
+                    </span>
+                    {combo >= 2 && (
+                      <span className="badge badge-warn">
+                        <Flame size={13} /> Combo x2
+                      </span>
+                    )}
                   </div>
 
                   {isSpeechSupported() && (
                     <button
                       type="button"
                       className="btn btn-primary"
-                      onClick={() =>
-                        speakEnglish(quiz[qIndex].card.exampleEn, difficulty === 'easy' ? 0.8 : 1.0)
-                      }
+                      onClick={() => speakEnglish(quiz[qIndex].card.exampleEn, sceneSpeed)}
                     >
                       <Volume2 size={18} />
-                      Escuchar al NPC ({difficulty === 'easy' ? '0.8x' : '1.0x'})
+                      Escuchar a {activeActor.name} ({sceneSpeed}x)
                     </button>
                   )}
 
@@ -859,9 +975,9 @@ export default function DungeonExplorer({
                           className="difficulty-card"
                           style={{ borderColor }}
                           disabled={Boolean(selectedOptId)}
-                          onClick={() => handleOptionSelect(opt)}
+                          onClick={() => pickSceneOption(opt)}
                         >
-                          <strong>{difficulty === 'easy' ? opt.meaningEs : opt.text}</strong>
+                          <strong>{sceneSpeed === 0.8 ? opt.meaningEs : opt.text}</strong>
                           {selectedOptId && (
                             <span className="muted">
                               {opt.text} — {opt.meaningEs}
@@ -874,74 +990,295 @@ export default function DungeonExplorer({
 
                   {selectedOptId && (
                     <div className="linking-item" style={{ gap: 8 }}>
-                      <strong>Repítelo en voz alta (Shadowing):</strong>
+                      <strong>
+                        {selectedOptId === quiz[qIndex].card.id
+                          ? '✅ ¡Exacto! Repítelo en voz alta:'
+                          : '❌ Perdiste 1 vida. La frase real era:'}
+                      </strong>
                       <span style={{ color: '#34d399' }}>“{quiz[qIndex].card.exampleEn}”</span>
-                      <button type="button" className="btn btn-primary" onClick={nextQuestion}>
-                        {qIndex + 1 >= quiz.length ? 'Reclamar recompensa' : 'Siguiente ronda →'}
+                      <button type="button" className="btn btn-primary" onClick={advanceScene}>
+                        {hearts <= 0
+                          ? 'Ver resultado'
+                          : qIndex + 1 >= quiz.length
+                          ? 'Reclamar Llave 🗝️'
+                          : 'Siguiente turno →'}
                       </button>
                     </div>
                   )}
                 </div>
               )}
 
-              {difficulty === 'hard' && !missionComplete && (
+              {/* ACT 2C: SPANGLISH DEFUSER (12s COUNTDOWN) */}
+              {stage === 'playing' && activeActor.role === 'defuser' && trapRounds[trapIdx] && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                  <div className="anti-translate-banner">
-                    <strong>Jefe de Habitación:</strong> Responde a {activeRoom.npcName} con tu voz
-                    usando al menos <strong>2 de estos bloques</strong> ({game.currentRank}):
+                  <div className="hero-top">
+                    <span className="badge badge-warn">
+                      <Zap size={13} /> Trampa {trapIdx + 1}/{trapRounds.length}
+                    </span>
+                    <span className="hud-stat" style={{ color: trapTimer <= 4 ? '#f87171' : '#fbbf24' }}>
+                      <Timer size={15} /> {trapTimer}s
+                    </span>
                   </div>
-                  <div className="rescue-chips">
-                    {bossCards.slice(0, 4).map((c) => (
-                      <button
-                        key={c.id}
-                        type="button"
-                        className="rescue-chip"
-                        onClick={() => speakEnglish(c.exampleEn, 0.9)}
-                      >
-                        🔊 {c.text}
+                  <div className="progress-track">
+                    <div
+                      className="progress-fill"
+                      style={{
+                        width: `${(trapTimer / 12) * 100}%`,
+                        background: trapTimer <= 4 ? '#f87171' : '#fbbf24',
+                      }}
+                    />
+                  </div>
+                  <div className="rescue-box" style={{ borderColor: '#f87171' }}>
+                    <span className="muted">Trampa literal detectada — elige la forma correcta:</span>
+                    <strong style={{ color: '#fda4af', fontSize: '0.98rem' }}>
+                      “{trapRounds[trapIdx].trap.wrongLiteral}”
+                    </strong>
+                  </div>
+
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                    {trapRounds[trapIdx].options.map((opt) => {
+                      const isCorrect = opt === trapRounds[trapIdx].trap.correctNatural;
+                      const isPicked = trapPicked === opt;
+                      let borderColor = 'var(--border)';
+                      if (trapPicked) {
+                        if (isCorrect) borderColor = '#34d399';
+                        else if (isPicked) borderColor = '#f87171';
+                      }
+                      return (
+                        <button
+                          key={opt}
+                          type="button"
+                          className="difficulty-card"
+                          style={{ borderColor }}
+                          disabled={Boolean(trapPicked)}
+                          onClick={() => pickTrapOption(opt)}
+                        >
+                          <strong>{opt}</strong>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {trapPicked && (
+                    <div className="linking-item" style={{ gap: 8 }}>
+                      <strong>
+                        {trapPicked === trapRounds[trapIdx].trap.correctNatural
+                          ? '⚡ ¡Trampa desarmada!'
+                          : trapPicked === '__TIMEOUT__'
+                          ? '⏱️ Se acabó el tiempo.'
+                          : '💥 Esa sigue siendo Spanglish.'}
+                      </strong>
+                      <span className="muted">{trapRounds[trapIdx].trap.whyEs}</span>
+                      <button type="button" className="btn btn-primary" onClick={advanceDefuser}>
+                        {trapIdx + 1 >= trapRounds.length ? 'Finalizar desarme' : 'Siguiente trampa →'}
                       </button>
-                    ))}
-                  </div>
-                  <div className="btn-row">
-                    <button
-                      type="button"
-                      className={`btn ${recording ? 'btn-record' : 'btn-primary'}`}
-                      onClick={toggleBossRecord}
-                    >
-                      {recording ? <Square size={16} /> : <Mic size={16} />}
-                      {recording ? 'Detener' : 'Hablar con el NPC'}
-                    </button>
-                    {audioPayload && !recording && (
-                      <button
-                        type="button"
-                        className="btn"
-                        disabled={evaluating}
-                        onClick={evaluateBossVoice}
-                      >
-                        <Sparkles size={16} color="#34d399" />
-                        {evaluating ? 'Evaluando...' : 'Auditor QA'}
-                      </button>
-                    )}
-                  </div>
-                  {bossError && <p style={{ margin: 0, color: '#f87171' }}>{bossError}</p>}
+                    </div>
+                  )}
                 </div>
               )}
 
-              {missionComplete && (
+              {/* ACT 2D: 3-PHASE FLOOR BOSS WITH HP BAR */}
+              {stage === 'playing' && activeActor.role === 'boss' && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  <div className="hero-top">
+                    <strong style={{ color: '#fda4af' }}>
+                      <ShieldAlert size={15} style={{ verticalAlign: 'text-bottom', marginRight: 5 }} />
+                      HP del Jefe: {bossHp}/3
+                    </strong>
+                    <span className="badge badge-warn">Fase {bossPhase}/3</span>
+                  </div>
+                  <div className="progress-track">
+                    <div
+                      className="progress-fill"
+                      style={{ width: `${(bossHp / 3) * 100}%`, background: '#f43f5e' }}
+                    />
+                  </div>
+
+                  {bossPhase === 1 && bossQuiz && (
+                    <>
+                      <p className="muted">Fase 1 (Oído rápido): escucha al Jefe y elige el significado.</p>
+                      <button
+                        type="button"
+                        className="btn btn-primary"
+                        onClick={() => speakEnglish(bossQuiz.card.exampleEn, 1.0)}
+                      >
+                        <Volume2 size={18} /> Escuchar ataque del Jefe
+                      </button>
+                      {bossQuiz.options.map((opt) => (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          className="difficulty-card"
+                          style={{
+                            borderColor: selectedOptId
+                              ? opt.id === bossQuiz.card.id
+                                ? '#34d399'
+                                : selectedOptId === opt.id
+                                ? '#f87171'
+                                : 'var(--border)'
+                              : 'var(--border)',
+                          }}
+                          disabled={Boolean(selectedOptId)}
+                          onClick={() => pickBossPhase1(opt)}
+                        >
+                          <strong>{opt.meaningEs}</strong>
+                        </button>
+                      ))}
+                      {selectedOptId && (
+                        <button type="button" className="btn btn-primary" onClick={goToBossPhase2}>
+                          {selectedOptId === bossQuiz.card.id
+                            ? '💥 ¡Golpe! Ir a Fase 2 →'
+                            : 'El Jefe te venció · Reintentar'}
+                        </button>
+                      )}
+                    </>
+                  )}
+
+                  {bossPhase === 2 && bossTrap && (
+                    <>
+                      <div className="hero-top">
+                        <span className="muted">Fase 2 (Desarma la trampa en 12s):</span>
+                        <span className="hud-stat" style={{ color: '#fbbf24' }}>
+                          <Timer size={14} /> {trapTimer}s
+                        </span>
+                      </div>
+                      <strong style={{ color: '#fda4af' }}>“{bossTrap.trap.wrongLiteral}”</strong>
+                      {bossTrap.options.map((opt) => (
+                        <button
+                          key={opt}
+                          type="button"
+                          className="difficulty-card"
+                          style={{
+                            borderColor: trapPicked
+                              ? opt === bossTrap.trap.correctNatural
+                                ? '#34d399'
+                                : trapPicked === opt
+                                ? '#f87171'
+                                : 'var(--border)'
+                              : 'var(--border)',
+                          }}
+                          disabled={Boolean(trapPicked)}
+                          onClick={() => pickBossPhase2(opt)}
+                        >
+                          <strong>{opt}</strong>
+                        </button>
+                      ))}
+                      {trapPicked && (
+                        <div className="linking-item" style={{ gap: 8 }}>
+                          <span className="muted">{bossTrap.trap.whyEs}</span>
+                          <button type="button" className="btn btn-primary" onClick={goToBossPhase3}>
+                            {trapPicked === bossTrap.trap.correctNatural
+                              ? '💥 ¡Crítico! Ir a Fase Final (Voz) →'
+                              : 'El Jefe te venció · Reintentar'}
+                          </button>
+                        </div>
+                      )}
+                    </>
+                  )}
+
+                  {bossPhase === 3 && (
+                    <>
+                      <div className="anti-translate-banner">
+                        <strong>Fase Final (Golpe de Voz):</strong> Habla 15–30s con tu micrófono
+                        usando al menos 2 de estos bloques:
+                      </div>
+                      <div className="rescue-chips">
+                        {bossVoiceCards.slice(0, 3).map((c) => (
+                          <button
+                            key={c.id}
+                            type="button"
+                            className="rescue-chip"
+                            onClick={() => speakEnglish(c.exampleEn, 0.9)}
+                          >
+                            🔊 {c.text}
+                          </button>
+                        ))}
+                      </div>
+                      <div className="btn-row">
+                        <button
+                          type="button"
+                          className={`btn ${recording ? 'btn-record' : 'btn-primary'}`}
+                          onClick={toggleBossRecord}
+                        >
+                          {recording ? <Square size={16} /> : <Mic size={16} />}
+                          {recording ? 'Detener' : 'Grabar golpe final'}
+                        </button>
+                        {audioPayload && !recording && (
+                          <button
+                            type="button"
+                            className="btn"
+                            disabled={evaluating}
+                            onClick={evaluateBossFinalStrike}
+                          >
+                            <Sparkles size={16} color="#34d399" />
+                            {evaluating ? 'Evaluando...' : 'Evaluar con QA'}
+                          </button>
+                        )}
+                      </div>
+                      {!pin && (
+                        <button
+                          type="button"
+                          className="link-subtle"
+                          onClick={() => {
+                            setBossHp(0);
+                            finishActorVictory(bossVoiceCards, 80, false);
+                          }}
+                        >
+                          Ya lo dije en voz alta (completar sin PIN QA)
+                        </button>
+                      )}
+                      {bossError && <p style={{ margin: 0, color: '#f87171' }}>{bossError}</p>}
+                    </>
+                  )}
+                </div>
+              )}
+
+              {/* ACT 3: VICTORY OR RETRY */}
+              {stage === 'won' && reward && (
                 <div className="feedback-card" style={{ borderColor: '#34d399' }}>
-                  <h3 style={{ margin: 0, color: '#34d399' }}>¡Misión superada!</h3>
+                  <h3 style={{ margin: 0, color: '#34d399' }}>
+                    {reward.rankCleared ? '👑 ¡Jefe derrotado!' : '🏆 ¡Misión completada!'}
+                  </h3>
                   <p style={{ margin: 0 }}>
-                    Ganaste <strong>+{missionComplete.xpGained} XP</strong>
-                    {missionComplete.keyGained ? ' + 1 Llave 🗝️' : ''} y{' '}
-                    <strong>+{missionComplete.newlyMastered} bloques</strong> para {game.currentRank}.
+                    Ganaste <strong>+{reward.xp} XP</strong>
+                    {reward.gotKey ? ' + 1 Llave del piso 🗝️' : ''} y sumaste{' '}
+                    <strong>+{reward.newlyMastered} bloques</strong> a {game.currentRank}.
                   </p>
                   {bossFeedback && (
                     <p style={{ margin: 0, fontSize: '0.86rem' }}>
-                      <strong>Versión natural:</strong> “{bossFeedback.naturalVersion}”
+                      <strong>Versión natural ({bossFeedback.levelEstimate}):</strong> “
+                      {bossFeedback.naturalVersion}”
                     </p>
                   )}
-                  <button type="button" className="btn btn-primary" onClick={closeOverlay}>
-                    Volver al pasillo
+                  <div className="btn-row">
+                    <button type="button" className="btn btn-primary" onClick={closeOverlay}>
+                      Seguir explorando
+                    </button>
+                    {reward.rankCleared && nextRankId && (
+                      <button
+                        type="button"
+                        className="btn"
+                        onClick={() => switchRank(nextRankId)}
+                      >
+                        Subir al Piso {nextRankId} →
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {stage === 'failed' && (
+                <div className="feedback-card" style={{ borderColor: '#f87171' }}>
+                  <h3 style={{ margin: 0, color: '#f87171' }}>Te derribaron esta vez</h3>
+                  <p className="muted">
+                    Repasa la mini-lección y vuelve a intentarlo; ya conoces el patrón.
+                  </p>
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={() => setStage('briefing')}
+                  >
+                    Volver a la Mini-Lección
                   </button>
                 </div>
               )}
@@ -949,7 +1286,57 @@ export default function DungeonExplorer({
           </div>
         )}
 
-        {/* IN-GAME OVERLAY 2: FLOOR / RANK ELEVATOR */}
+        {/* IN-GAME OVERLAY: 6-ACTOR RADAR & TELEPORT */}
+        {overlayMode === 'radar' && (
+          <div className="hud-overlay-backdrop">
+            <div className="hud-overlay-panel">
+              <div className="hero-top">
+                <h3 style={{ margin: 0 }}>Actores en {floor.title}</h3>
+                <button type="button" className="btn btn-sm" onClick={closeOverlay}>
+                  <X size={16} />
+                </button>
+              </div>
+              <p className="muted">
+                Camina hasta ellos en el mapa o tócalos aquí para ir directo a su mini-lección:
+              </p>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                {floor.actors.map((a) => {
+                  const done = clearedSet.has(a.id);
+                  const bossLocked = a.role === 'boss' && floorKeysEarned < 3;
+                  return (
+                    <button
+                      key={a.id}
+                      type="button"
+                      className="difficulty-card"
+                      style={{ borderColor: done ? '#34d399' : a.spriteColor }}
+                      onClick={() => openActor(a)}
+                    >
+                      <div className="hero-top">
+                        <strong>
+                          {ROLE_BADGE[a.role].icon} {a.name}
+                        </strong>
+                        <span className="badge">
+                          {done ? (
+                            <CheckCircle2 size={13} color="#34d399" />
+                          ) : bossLocked ? (
+                            `🔒 ${floorKeysEarned}/3 llaves`
+                          ) : (
+                            '! Pendiente'
+                          )}
+                        </span>
+                      </div>
+                      <span className="muted">
+                        {a.roomName} · {a.objectiveEs}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* IN-GAME OVERLAY: FLOOR / RANK ELEVATOR */}
         {overlayMode === 'floors' && (
           <div className="hud-overlay-backdrop">
             <div className="hud-overlay-panel">
@@ -988,7 +1375,7 @@ export default function DungeonExplorer({
           </div>
         )}
 
-        {/* IN-GAME OVERLAY 3: 100-BLOCK VAULT */}
+        {/* IN-GAME OVERLAY: 100-BLOCK VAULT */}
         {overlayMode === 'vault' && (
           <div className="hud-overlay-backdrop">
             <div className="hud-overlay-panel">
