@@ -48,7 +48,7 @@ import {
   saveExerciseLog,
   saveGameState,
 } from './lib/storage';
-import { isSpeechSupported, speakEnglish, stopSpeaking } from './lib/speech';
+import { isSpeechSupported, speakEnglish, speakSpanish, stopSpeaking } from './lib/speech';
 import DungeonExplorer from './components/DungeonExplorer';
 
 const RESCUE_CONNECTORS = [
@@ -289,6 +289,16 @@ export default function App() {
       ...(withNote ? { extractionNote: extractionDraft.trim() } : {}),
     });
     setShowTranscript(true);
+  }
+
+  function handleSpeakSpanish(id: string, text: string) {
+    if (speakingId === id) {
+      stopSpeaking();
+      setSpeakingId(null);
+      return;
+    }
+    setSpeakingId(id);
+    speakSpanish(text, () => setSpeakingId(null));
   }
 
   function handleSpeak(id: string, text: string) {
@@ -826,10 +836,23 @@ export default function App() {
                 <p className="muted">Escucha de nuevo y caza exactamente dónde se unieron las palabras:</p>
                 {currentDay.listening.linkingPatterns.map((lp, idx) => (
                   <div key={idx} className="linking-item">
-                    <div className="linking-pair">
-                      <span>{lp.written}</span>
-                      <span>→</span>
-                      <span className="linking-spoken">{lp.spoken}</span>
+                    <div className="hero-top">
+                      <div className="linking-pair">
+                        <span>{lp.written}</span>
+                        <span>→</span>
+                        <span className="linking-spoken">{lp.spoken}</span>
+                      </div>
+                      {isSpeechSupported() && (
+                        <button
+                          type="button"
+                          className="btn btn-sm"
+                          onClick={() => handleSpeakSpanish(`lp-${idx}`, lp.tipEs)}
+                          aria-label="Oír explicación"
+                        >
+                          <Volume2 size={14} color="#34d399" />
+                          {speakingId === `lp-${idx}` ? 'Parar' : 'Oír tip'}
+                        </button>
+                      )}
                     </div>
                     <span className="muted">{lp.tipEs}</span>
                   </div>
@@ -1012,6 +1035,22 @@ export default function App() {
                     </div>
                   </div>
                   <p style={{ margin: 0, fontSize: '0.92rem' }}>{c.meaningEs}</p>
+                  {isSpeechSupported() && (
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      style={{ alignSelf: 'flex-start' }}
+                      onClick={() =>
+                        handleSpeakSpanish(
+                          `chunk-es-${idx}`,
+                          `${c.phrase} significa ${c.meaningEs}. Evita traducir literalmente ${c.replacesLiteral}.`
+                        )
+                      }
+                    >
+                      <Volume2 size={14} color="#34d399" />
+                      {speakingId === `chunk-es-${idx}` ? 'Detener' : 'Oír explicación (ES-CO)'}
+                    </button>
+                  )}
                   <span className="badge badge-warn" style={{ alignSelf: 'flex-start' }}>
                     Evita el literal: {c.replacesLiteral}
                   </span>
@@ -1151,7 +1190,28 @@ export default function App() {
               <div className="feedback-card">
                 <div className="hero-top">
                   <strong>Auditoría QA de tu audio</strong>
-                  <span className="badge">{feedback.levelEstimate}</span>
+                  <div className="btn-row">
+                    {isSpeechSupported() && (
+                      <button
+                        type="button"
+                        className="btn btn-sm"
+                        onClick={() =>
+                          handleSpeakSpanish(
+                            'qa-es',
+                            [
+                              ...(feedback.clarityFeedback || []),
+                              ...(feedback.pronunciationTips || []),
+                              ...(feedback.grammarFixes || []),
+                            ].join('. ')
+                          )
+                        }
+                      >
+                        <Volume2 size={14} color="#34d399" />
+                        {speakingId === 'qa-es' ? 'Parar' : 'Oír QA'}
+                      </button>
+                    )}
+                    <span className="badge">{feedback.levelEstimate}</span>
+                  </div>
                 </div>
                 <div>
                   <span className="muted">Lo que dijiste:</span>

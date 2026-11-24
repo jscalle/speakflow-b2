@@ -40,7 +40,7 @@ import {
   type SpanglishTrap,
 } from '../data/dungeonMaps';
 import { findNearestActor, renderDungeonFrame } from '../lib/raycaster';
-import { isSpeechSupported, speakEnglish, stopSpeaking } from '../lib/speech';
+import { isSpeechSupported, speakEnglish, speakSpanish, stopSpeaking } from '../lib/speech';
 
 interface Props {
   game: GameState;
@@ -959,6 +959,22 @@ export default function DungeonExplorer({
               {/* ACT 1: CLEAR BRIEFING + MINI-LESSON */}
               {stage === 'briefing' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  {isSpeechSupported() && (
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      style={{ alignSelf: 'flex-start' }}
+                      onClick={() =>
+                        speakSpanish(
+                          `Objetivo con ${activeActor.name}: ${activeActor.objectiveEs} Mini lección: ${activeActor.miniLessonEs} Cómo funciona esta prueba: ${ROLE_HOW_TO_PLAY[activeActor.role].join(' ')}`
+                        )
+                      }
+                    >
+                      <Volume2 size={15} color="#34d399" />
+                      Oír explicación completa (Voz Colombiana)
+                    </button>
+                  )}
+
                   <div className="anti-translate-banner">
                     <strong>🎯 Objetivo:</strong> {activeActor.objectiveEs}
                   </div>
@@ -1074,6 +1090,17 @@ export default function DungeonExplorer({
                           onClick={() => speakEnglish(mentorCards[mentorIdx].exampleEn, 1.0)}
                         >
                           <Volume2 size={15} /> Oír 1.0x
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-sm"
+                          onClick={() =>
+                            speakSpanish(
+                              `${mentorCards[mentorIdx].text} significa: ${mentorCards[mentorIdx].meaningEs}`
+                            )
+                          }
+                        >
+                          <Volume2 size={15} color="#34d399" /> Explicación ES
                         </button>
                       </>
                     )}
@@ -1243,9 +1270,18 @@ export default function DungeonExplorer({
                           : '💥 Esa sigue siendo Spanglish.'}
                       </strong>
                       <span className="muted">{trapRounds[trapIdx].trap.whyEs}</span>
-                      <button type="button" className="btn btn-primary" onClick={advanceDefuser}>
-                        {trapIdx + 1 >= trapRounds.length ? 'Finalizar desarme' : 'Siguiente trampa →'}
-                      </button>
+                      <div className="btn-row">
+                        <button
+                          type="button"
+                          className="btn btn-sm"
+                          onClick={() => speakSpanish(trapRounds[trapIdx].trap.whyEs)}
+                        >
+                          <Volume2 size={14} color="#34d399" /> Oír por qué
+                        </button>
+                        <button type="button" className="btn btn-primary" onClick={advanceDefuser}>
+                          {trapIdx + 1 >= trapRounds.length ? 'Finalizar desarme' : 'Siguiente trampa →'}
+                        </button>
+                      </div>
                     </div>
                   )}
                 </div>
@@ -1466,9 +1502,22 @@ export default function DungeonExplorer({
             <div className="hud-overlay-panel">
               <div className="hero-top">
                 <h3 style={{ margin: 0 }}>🧭 Guía del Dungeon SpeakFlow</h3>
-                <button type="button" className="btn btn-sm" onClick={closeOverlay}>
-                  <X size={16} />
-                </button>
+                <div className="btn-row">
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    onClick={() =>
+                      speakSpanish(
+                        'Bienvenido al Dungeon de SpeakFlow. Tu objetivo es recorrer cada piso, desde A1 hasta C2, para dominar los cien bloques más usados sin traducir en tu cabeza. Empieza con el Búho Mentor para calentar. Luego vence a los guardianes de escena y al Fénix Trampa para conseguir tres llaves y desbloquear al Dragón Jefe del salón norte. En computador puedes usar el mouse y las teclas W, A, S, D, Q y E; en celular usa el joystick izquierdo para caminar y desliza con tu mano derecha para girar la cámara.'
+                      )
+                    }
+                  >
+                    <Volume2 size={15} color="#34d399" /> Oír guía
+                  </button>
+                  <button type="button" className="btn btn-sm" onClick={closeOverlay}>
+                    <X size={16} />
+                  </button>
+                </div>
               </div>
 
               <div className="anti-translate-banner">
