@@ -3,8 +3,11 @@ import {
   BookOpen,
   Camera,
   CheckCircle2,
+  Cloud,
+  CloudOff,
   ExternalLink,
   Flame,
+  Gamepad2,
   Headphones,
   KeyRound,
   Lock,
@@ -12,6 +15,7 @@ import {
   Mic,
   Pause,
   Play,
+  RefreshCw,
   ShieldCheck,
   Sparkles,
   Square,
@@ -23,7 +27,9 @@ import type {
   DayPlan,
   DayProgress,
   ExerciseLog,
+  GameState,
   ListeningPillar,
+  RankDecks,
   SpeakingFeedback,
 } from './types';
 import {
@@ -33,10 +39,17 @@ import {
   deleteExerciseLog,
   getDayProgress,
   getExerciseLogs,
+  loadAllProgress,
+  loadGameState,
+  pullCloudState,
+  pushCloudState,
+  replaceAllProgress,
   saveDayProgress,
   saveExerciseLog,
+  saveGameState,
 } from './lib/storage';
 import { isSpeechSupported, speakEnglish, stopSpeaking } from './lib/speech';
+import DungeonExplorer from './components/DungeonExplorer';
 
 const RESCUE_CONNECTORS = [
   'What I mean is...',
@@ -119,8 +132,76 @@ export default function App() {
   const [extractionDraft, setExtractionDraft] = useState('');
   const [retellMode, setRetellMode] = useState(false);
 
+  const [appMode, setAppMode] = useState<'daily' | 'dungeon'>('daily');
+  const [game, setGame] = useState<GameState>(() => loadGameState());
+  const [decks, setDecks] = useState<RankDecks | null>(null);
+  const [syncStatus, setSyncStatus] = useState<'idle' | 'syncing' | 'synced' | 'error'>('idle');
+  const [syncMessage, setSyncMessage] = useState<string>('');
+  const [showPinBox, setShowPinBox] = useState(false);
+
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const timerRef = useRef<number | null>(null);
+
+  async function syncFromCloud(activePin: string) {
+    if (!activePin.trim()) return;
+    setSyncStatus('syncing');
+    setSyncMessage('');
+    try {
+      const cloud = await pullCloudState(activePin);
+      if (cloud.progress && Object.keys(cloud.progress).length > 0) {
+        const mergedProgress = { ...loadAllProgress(), ...cloud.progress };
+        replaceAllProgress(mergedProgress);
+        if (currentDay && mergedProgress[currentDay.id]) {
+          setProgress(mergedProgress[currentDay.id]);
+          setExtractionDraft(mergedProgress[currentDay.id].extractionNote || '');
+        }
+      }
+      if (cloud.game) {
+        const localGame = loadGameState();
+        const mergedGame: GameState = {
+          currentRank: cloud.game.currentRank || localGame.currentRank,
+          xp: Math.max(localGame.xp, cloud.game.xp || 0),
+          keys: Math.max(localGame.keys, cloud.game.keys || 0),
+          masteredIds: [...new Set([...localGame.masteredIds, ...(cloud.game.masteredIds || [])])],
+          clearedRooms: [...new Set([...localGame.clearedRooms, ...(cloud.game.clearedRooms || [])])],
+          missionsCompleted: Math.max(localGame.missionsCompleted, cloud.game.missionsCompleted || 0),
+        };
+        saveGameState(mergedGame);
+        setGame(mergedGame);
+      }
+      if (Array.isArray(cloud.logs) && cloud.logs.length > 0) {
+        const localLogs = await getExerciseLogs();
+        const localIds = new Set(localLogs.map((l) => l.id));
+        for (const cl of cloud.logs) {
+          if (cl?.id && !localIds.has(cl.id)) {
+            await saveExerciseLog(cl);
+          }
+        }
+        setLogs(await getExerciseLogs());
+      }
+      setSyncStatus('synced');
+      setShowPinBox(false);
+    } catch (err: any) {
+      setSyncStatus('error');
+      setSyncMessage(err?.message || 'Error al sincronizar');
+    }
+  }
+
+  async function pushToCloudNow(nextGame?: GameState, nextLogs?: ExerciseLog[]) {
+    if (!pin.trim()) return;
+    setSyncStatus('syncing');
+    try {
+      const allLogs = nextLogs ?? (await getExerciseLogs());
+      await pushCloudState(pin, {
+        progress: loadAllProgress(),
+        game: nextGame ?? loadGameState(),
+        logs: allLogs,
+      });
+      setSyncStatus('synced');
+    } catch {
+      setSyncStatus('error');
+    }
+  }
 
   useEffect(() => {
     fetch('/data/days.json', { cache: 'no-store' })
@@ -137,7 +218,18 @@ export default function App() {
       })
       .catch((err) => setLoadError(err.message));
 
+    fetch('/data/rank-decks.json')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((d: RankDecks | null) => {
+        if (d) setDecks(d);
+      })
+      .catch(() => {});
+
     getExerciseLogs().then(setLogs).catch(() => {});
+    const savedPin = localStorage.getItem('speakflow_pin') || '';
+    if (savedPin) {
+      syncFromCloud(savedPin);
+    }
     return () => stopSpeaking();
   }, []);
 
@@ -178,6 +270,13 @@ export default function App() {
     const next = { ...progress, ...patch };
     setProgress(next);
     saveDayProgress(currentDay.id, next);
+    pushToCloudNow();
+  }
+
+  function handleUpdateGame(next: GameState) {
+    setGame(next);
+    saveGameState(next);
+    pushToCloudNow(next);
   }
 
   function toggleProgress(field: 'listeningDone' | 'shadowingDone' | 'chunksDone' | 'outputDone') {
@@ -329,6 +428,7 @@ export default function App() {
       await saveExerciseLog(entry);
       const updated = await getExerciseLogs();
       setLogs(updated);
+      pushToCloudNow(undefined, updated);
       setNoteText('');
       setDraftImage(undefined);
       setFeedback(null);
@@ -344,7 +444,9 @@ export default function App() {
 
   async function handleDeleteLog(id: string) {
     await deleteExerciseLog(id);
-    setLogs((prev) => prev.filter((l) => l.id !== id));
+    const updated = logs.filter((l) => l.id !== id);
+    setLogs(updated);
+    pushToCloudNow(undefined, updated);
   }
 
   if (loadError) {
@@ -376,7 +478,7 @@ export default function App() {
           <h1>
             <Sparkles size={20} color="#34d399" /> SpeakFlow B2
           </h1>
-          <span>Nivel A2+ / B1 claro · Sin traducción</span>
+          <span>Nivel A1+/A2 · Sin traducción · Piso {game.currentRank}</span>
         </div>
         <div className="streak-pill" title="Días completados seguidos">
           <Flame size={16} />
@@ -384,7 +486,104 @@ export default function App() {
         </div>
       </header>
 
-      <nav className="day-bar" aria-label="Días disponibles">
+      {/* Cloud Sync Bar (PC <-> Celular with single-user PIN) */}
+      <div className="sync-bar">
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+          {syncStatus === 'synced' ? (
+            <Cloud size={15} color="#34d399" />
+          ) : (
+            <CloudOff size={15} color={syncStatus === 'error' ? '#f87171' : '#94a3b8'} />
+          )}
+          {syncStatus === 'syncing'
+            ? 'Sincronizando nube...'
+            : syncStatus === 'synced'
+            ? 'Sincronizado PC ↔ Celular'
+            : syncStatus === 'error'
+            ? syncMessage || 'PIN inválido o sin conexión'
+            : pin
+            ? 'Listo para sincronizar'
+            : 'Conecta tu PIN para sincronizar PC ↔ Celular'}
+        </span>
+        <div className="btn-row">
+          {pin && (
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => syncFromCloud(pin)}
+              aria-label="Sincronizar ahora"
+            >
+              <RefreshCw size={13} />
+            </button>
+          )}
+          <button
+            type="button"
+            className="btn btn-sm"
+            onClick={() => setShowPinBox((v) => !v)}
+          >
+            <KeyRound size={13} />
+            {pin ? 'PIN' : 'Conectar'}
+          </button>
+        </div>
+      </div>
+
+      {showPinBox && (
+        <div className="card" style={{ padding: 12, gap: 8 }}>
+          <div className="btn-row">
+            <input
+              type="password"
+              inputMode="numeric"
+              className="input-field"
+              style={{ flex: 1 }}
+              placeholder="Ingresa tu PIN personal (ej. 203756)"
+              value={pin}
+              onChange={(e) => handlePinChange(e.target.value)}
+            />
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => syncFromCloud(pin)}
+            >
+              Sincronizar
+            </button>
+          </div>
+          <span className="muted" style={{ fontSize: '0.78rem' }}>
+            Al ingresar el mismo PIN en tu PC y en tu celular recuperas tu rango, XP, racha y avance al instante.
+          </span>
+        </div>
+      )}
+
+      {/* Mode Switcher: Dungeon RPG vs Rutina Diaria */}
+      <div className="mode-switch" role="group" aria-label="Modo de entrenamiento">
+        <button
+          type="button"
+          className="mode-btn"
+          aria-pressed={appMode === 'dungeon'}
+          onClick={() => setAppMode('dungeon')}
+        >
+          <Gamepad2 size={17} />
+          Dungeon RPG ({game.currentRank})
+        </button>
+        <button
+          type="button"
+          className="mode-btn"
+          aria-pressed={appMode === 'daily'}
+          onClick={() => setAppMode('daily')}
+        >
+          <Headphones size={17} />
+          Rutina Diaria
+        </button>
+      </div>
+
+      {appMode === 'dungeon' ? (
+        <DungeonExplorer
+          game={game}
+          decks={decks}
+          pin={pin}
+          onUpdateGame={handleUpdateGame}
+        />
+      ) : (
+        <>
+          <nav className="day-bar" aria-label="Días disponibles">
         {days.map((day) => {
           const p = getDayProgress(day.id);
           const done = p.listeningDone && p.shadowingDone && p.chunksDone;
@@ -1110,6 +1309,8 @@ export default function App() {
           )}
         </div>
       </section>
+        </>
+      )}
     </main>
   );
 }

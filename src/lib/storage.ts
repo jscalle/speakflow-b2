@@ -1,6 +1,7 @@
-import type { DayProgress, ExerciseLog } from '../types';
+import type { CloudSyncPayload, DayProgress, ExerciseLog, GameState } from '../types';
 
 const PROGRESS_KEY = 'speakflow_progress_v1';
+const GAME_KEY = 'speakflow_game_v1';
 const DB_NAME = 'speakflow_db';
 const DB_VERSION = 1;
 const STORE_LOGS = 'exercise_logs';
@@ -12,6 +13,15 @@ const DEFAULT_PROGRESS: DayProgress = {
   outputDone: false,
 };
 
+export const DEFAULT_GAME_STATE: GameState = {
+  currentRank: 'A1',
+  xp: 0,
+  keys: 0,
+  masteredIds: [],
+  clearedRooms: [],
+  missionsCompleted: 0,
+};
+
 export function loadAllProgress(): Record<string, DayProgress> {
   try {
     const raw = localStorage.getItem(PROGRESS_KEY);
@@ -19,6 +29,10 @@ export function loadAllProgress(): Record<string, DayProgress> {
   } catch {
     return {};
   }
+}
+
+export function replaceAllProgress(all: Record<string, DayProgress>): void {
+  localStorage.setItem(PROGRESS_KEY, JSON.stringify(all));
 }
 
 export function getDayProgress(dayId: string): DayProgress {
@@ -30,6 +44,20 @@ export function saveDayProgress(dayId: string, progress: DayProgress): void {
   const all = loadAllProgress();
   all[dayId] = progress;
   localStorage.setItem(PROGRESS_KEY, JSON.stringify(all));
+}
+
+export function loadGameState(): GameState {
+  try {
+    const raw = localStorage.getItem(GAME_KEY);
+    if (!raw) return { ...DEFAULT_GAME_STATE };
+    return { ...DEFAULT_GAME_STATE, ...JSON.parse(raw) };
+  } catch {
+    return { ...DEFAULT_GAME_STATE };
+  }
+}
+
+export function saveGameState(state: GameState): void {
+  localStorage.setItem(GAME_KEY, JSON.stringify(state));
 }
 
 export function calculateStreak(days: { id: string }[]): number {
@@ -111,6 +139,37 @@ export async function deleteExerciseLog(id: string): Promise<void> {
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);
   });
+}
+
+export async function pullCloudState(pin: string): Promise<CloudSyncPayload> {
+  const res = await fetch('/api/state', {
+    method: 'GET',
+    headers: { 'x-app-pin': pin.trim() },
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    throw new Error(data?.error || 'No se pudo sincronizar desde la nube');
+  }
+  return data as CloudSyncPayload;
+}
+
+export async function pushCloudState(
+  pin: string,
+  payload: Omit<CloudSyncPayload, 'version' | 'updatedAt'>
+): Promise<string> {
+  const res = await fetch('/api/state', {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-app-pin': pin.trim(),
+    },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    throw new Error(data?.error || 'No se pudo guardar en la nube');
+  }
+  return data.updatedAt as string;
 }
 
 /** Compress uploaded image client-side so IndexedDB stays fast and light on mobile. */

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'speakflow-b2-v2';
+const CACHE_NAME = 'speakflow-b2-v3';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

@@ -85,3 +85,33 @@ export interface ExerciseLog {
   feedback?: SpeakingFeedback;
   createdAt: string;
 }
+
+export type RankId = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
+export type MissionDifficulty = 'easy' | 'medium' | 'hard';
+
+export interface RankCard {
+  id: string;
+  text: string;
+  meaningEs: string;
+  exampleEn: string;
+  kind: 'phrase' | 'phrasal' | 'comodin' | 'word';
+}
+
+export type RankDecks = Record<RankId, RankCard[]>;
+
+export interface GameState {
+  currentRank: RankId;
+  xp: number;
+  keys: number;
+  masteredIds: string[];
+  clearedRooms: string[];
+  missionsCompleted: number;
+}
+
+export interface CloudSyncPayload {
+  version: number;
+  updatedAt: string | null;
+  progress: Record<string, DayProgress>;
+  game: GameState | null;
+  logs: ExerciseLog[];
+}
