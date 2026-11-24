@@ -1,7 +1,7 @@
 import { DUNGEON_GRID, type CreatureType, type DungeonActor, type FloorConfig } from '../data/dungeonMaps';
 
 const FOV = Math.PI / 3;
-const TEX_SIZE = 32;
+const TEX_SIZE = 64;
 
 // 16x16 multi-color pixel-art mythological creatures!
 // Legend: '.' transparent, 'k' dark outline, '1' primary color, '2' light highlight, '3' accent/belly/gold, 'e' glowing eye, 'w' white glint
@@ -145,7 +145,7 @@ function getCreatureSprite(
   const grid = CREATURE_GRIDS[creature];
   const h = grid.length;
   const w = grid[0].length;
-  const scale = 2; // 32x32 crisp internal sprite texture
+  const scale = 4; // 64x64 crisp internal sprite texture
   const off = document.createElement('canvas');
   off.width = w * scale;
   off.height = h * scale;
@@ -191,53 +191,61 @@ function getWallTexture(base: [number, number, number], isBossPillar: boolean): 
       Math.max(0, Math.round(g * f))
     )},${Math.min(255, Math.max(0, Math.round(b * f)))})`;
 
-  // Stone base
+  // Stone base (64x64 high-detail pixel masonry)
   ctx.fillStyle = rgb(0.95);
   ctx.fillRect(0, 0, TEX_SIZE, TEX_SIZE);
 
-  // Brick courses (4 rows of crisp dungeon bricks with light bevel & dark mortar)
-  const rows = 4;
+  // 8 courses of detailed stone bricks with bevels, grain, and mortar
+  const rows = 8;
   const rowH = TEX_SIZE / rows;
+  const brickW = 16;
   for (let row = 0; row < rows; row++) {
     const y = row * rowH;
-    const offset = row % 2 === 0 ? 0 : 8;
+    const offset = row % 2 === 0 ? 0 : brickW / 2;
 
-    // Slight per-brick shade variation
-    for (let bx = -1; bx < 3; bx++) {
-      const x = bx * 16 + offset;
-      const tone = (row * 3 + bx) % 2 === 0 ? 1.06 : 0.9;
+    for (let bx = -1; bx < 5; bx++) {
+      const x = bx * brickW + offset;
+      const hash = ((row * 17 + bx * 31) & 7) / 7;
+      const tone = 0.86 + hash * 0.24;
       ctx.fillStyle = rgb(tone);
-      ctx.fillRect(x + 1, y + 1, 14, rowH - 2);
+      ctx.fillRect(x + 1, y + 1, brickW - 2, rowH - 2);
       // Top bevel highlight
       ctx.fillStyle = rgb(tone * 1.18);
-      ctx.fillRect(x + 1, y + 1, 14, 1);
-      // Bottom bevel shadow
+      ctx.fillRect(x + 1, y + 1, brickW - 2, 1);
+      // Left subtle highlight
+      ctx.fillStyle = rgb(tone * 1.1);
+      ctx.fillRect(x + 1, y + 1, 1, rowH - 2);
+      // Bottom shadow
       ctx.fillStyle = rgb(tone * 0.72);
-      ctx.fillRect(x + 1, y + rowH - 2, 14, 1);
+      ctx.fillRect(x + 1, y + rowH - 2, brickW - 2, 1);
+      // Subtle pixel stone speckle
+      ctx.fillStyle = rgb(tone * 0.82);
+      ctx.fillRect(x + 4 + ((row * 3) % 7), y + 3, 2, 1);
     }
 
-    // Horizontal mortar line
-    ctx.fillStyle = 'rgba(6, 10, 18, 0.55)';
+    // Horizontal mortar
+    ctx.fillStyle = 'rgba(6, 10, 18, 0.58)';
     ctx.fillRect(0, y, TEX_SIZE, 1);
   }
 
-  // Vertical mortar lines
-  ctx.fillStyle = 'rgba(6, 10, 18, 0.52)';
+  // Vertical mortar
+  ctx.fillStyle = 'rgba(6, 10, 18, 0.54)';
   for (let row = 0; row < rows; row++) {
     const y = row * rowH;
-    const offset = row % 2 === 0 ? 0 : 8;
-    ctx.fillRect(offset, y, 1, rowH);
-    ctx.fillRect((offset + 16) % TEX_SIZE, y, 1, rowH);
+    const offset = row % 2 === 0 ? 0 : brickW / 2;
+    for (let x = offset; x < TEX_SIZE; x += brickW) {
+      ctx.fillRect(x, y, 1, rowH);
+    }
   }
 
-  // Decorative rune inlay on Boss Hall pillars
+  // Carved glowing rune strip on Boss Hall pillars
   if (isBossPillar) {
-    ctx.fillStyle = 'rgba(254, 240, 138, 0.5)';
-    ctx.fillRect(14, 4, 4, TEX_SIZE - 8);
-    ctx.fillStyle = 'rgba(120, 53, 15, 0.55)';
-    ctx.fillRect(15, 8, 2, 4);
-    ctx.fillRect(15, 16, 2, 4);
-    ctx.fillRect(15, 24, 2, 4);
+    ctx.fillStyle = 'rgba(254, 240, 138, 0.52)';
+    ctx.fillRect(28, 6, 8, TEX_SIZE - 12);
+    ctx.fillStyle = 'rgba(120, 53, 15, 0.65)';
+    for (let ry = 12; ry < TEX_SIZE - 12; ry += 10) {
+      ctx.fillRect(30, ry, 4, 4);
+    }
   }
 
   wallTexCache.set(key, off);
@@ -252,12 +260,13 @@ export function renderDungeonFrame(
   py: number,
   angle: number,
   bobY: number,
+  pitchY: number,
   floor: FloorConfig,
   clearedActorIds: Set<string>,
   nowMs: number
 ) {
   ctx.imageSmoothingEnabled = false;
-  const horizon = Math.floor(H / 2 + bobY);
+  const horizon = Math.floor(H / 2 + bobY + pitchY);
 
   // Atmospheric Ceiling & Floor Gradients
   const ceilGrad = ctx.createLinearGradient(0, 0, 0, Math.max(1, horizon));

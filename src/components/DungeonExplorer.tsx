@@ -1,9 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ArrowDown,
-  ArrowLeft,
-  ArrowRight,
-  ArrowUp,
   Award,
   BookOpen,
   CheckCircle2,
@@ -18,6 +14,7 @@ import {
   LogOut,
   MapPin,
   Mic,
+  MousePointer2,
   ShieldAlert,
   Sparkles,
   Square,
@@ -108,8 +105,16 @@ export default function DungeonExplorer({
     [floor.actors, clearedSet]
   );
 
-  const playerRef = useRef({ ...PLAYER_SPAWN, bobPhase: 0 });
-  const inputRef = useRef({ forward: 0, turn: 0 });
+  const playerRef = useRef({ ...PLAYER_SPAWN, bobPhase: 0, pitch: 0 });
+  const keyInputRef = useRef({ forward: 0, strafe: 0, turn: 0 });
+  const joyInputRef = useRef({ forward: 0, strafe: 0 });
+  const joyPointerIdRef = useRef<number | null>(null);
+  const joyCenterRef = useRef({ x: 0, y: 0 });
+  const lookPointerIdRef = useRef<number | null>(null);
+  const lookLastRef = useRef({ x: 0, y: 0 });
+  const [joyKnob, setJoyKnob] = useState({ x: 0, y: 0 });
+  const [pointerLocked, setPointerLocked] = useState(false);
+
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const [nearbyActor, setNearbyActor] = useState<DungeonActor | null>(null);
@@ -180,9 +185,9 @@ export default function DungeonExplorer({
       const stageEl = stageRef.current;
       if (!canvas || !stageEl) return;
       const rect = stageEl.getBoundingClientRect();
-      // High-density crisp pixel resolution (4x+ pixels vs v1, smooth 60 FPS on mobile & PC)
-      const targetW = Math.min(640, Math.max(360, Math.round(rect.width / 1.25)));
-      const targetH = Math.max(240, Math.round((targetW * rect.height) / Math.max(1, rect.width)));
+      // Ultra-crisp pixel resolution (up to 960px wide, 64x64 masonry textures)
+      const targetW = Math.min(960, Math.max(480, Math.round(rect.width)));
+      const targetH = Math.max(300, Math.round((targetW * rect.height) / Math.max(1, rect.width)));
       if (canvas.width !== targetW || canvas.height !== targetH) {
         canvas.width = targetW;
         canvas.height = targetH;
@@ -197,22 +202,30 @@ export default function DungeonExplorer({
       lastTime = now;
 
       const p = playerRef.current;
-      const inp = inputRef.current;
+      const k = keyInputRef.current;
+      const j = joyInputRef.current;
 
       if (overlayRef.current === 'none') {
-        if (inp.turn !== 0) {
-          p.angle += inp.turn * 2.25 * dt;
+        if (k.turn !== 0) {
+          p.angle += k.turn * 2.25 * dt;
         }
-        if (inp.forward !== 0) {
-          const step = inp.forward * 3.3 * dt;
-          const nx = p.x + Math.cos(p.angle) * step;
-          const ny = p.y + Math.sin(p.angle) * step;
+        const fwd = Math.max(-1, Math.min(1, k.forward + j.forward));
+        const str = Math.max(-1, Math.min(1, k.strafe + j.strafe));
+        if (fwd !== 0 || str !== 0) {
+          const speed = 3.4 * dt;
+          const cosA = Math.cos(p.angle);
+          const sinA = Math.sin(p.angle);
+          // Forward vector (cosA, sinA) + Right strafe vector (-sinA, cosA)
+          const dx = (cosA * fwd - sinA * str) * speed;
+          const dy = (sinA * fwd + cosA * str) * speed;
           const margin = 0.24;
-          const checkX = nx + (step * Math.cos(p.angle) > 0 ? margin : -margin);
-          const checkY = ny + (step * Math.sin(p.angle) > 0 ? margin : -margin);
+          const nx = p.x + dx;
+          const ny = p.y + dy;
+          const checkX = nx + (dx >= 0 ? margin : -margin);
+          const checkY = ny + (dy >= 0 ? margin : -margin);
           if ((DUNGEON_GRID[Math.floor(p.y)]?.[Math.floor(checkX)] ?? 1) === 0) p.x = nx;
           if ((DUNGEON_GRID[Math.floor(checkY)]?.[Math.floor(p.x)] ?? 1) === 0) p.y = ny;
-          p.bobPhase += dt * 11;
+          p.bobPhase += dt * 11 * Math.min(1, Math.hypot(fwd, str));
         } else {
           p.bobPhase = 0;
         }
@@ -235,7 +248,8 @@ export default function DungeonExplorer({
           p.x,
           p.y,
           p.angle,
-          Math.sin(p.bobPhase) * 2.5,
+          Math.sin(p.bobPhase) * 3.0,
+          p.pitch,
           floorRef.current,
           clearedSetRef.current,
           now
@@ -251,17 +265,42 @@ export default function DungeonExplorer({
     };
   }, []);
 
-  // Desktop keyboard hold controls
+  // PC Pointer Lock + Mouse Look
+  useEffect(() => {
+    function onPointerLockChange() {
+      setPointerLocked(document.pointerLockElement === canvasRef.current);
+    }
+    function onMouseMove(e: MouseEvent) {
+      if (document.pointerLockElement !== canvasRef.current || overlayRef.current !== 'none') return;
+      playerRef.current.angle += e.movementX * 0.0028;
+      playerRef.current.pitch = Math.max(
+        -55,
+        Math.min(55, playerRef.current.pitch - e.movementY * 0.25)
+      );
+    }
+    document.addEventListener('pointerlockchange', onPointerLockChange);
+    window.addEventListener('mousemove', onMouseMove);
+    return () => {
+      document.removeEventListener('pointerlockchange', onPointerLockChange);
+      window.removeEventListener('mousemove', onMouseMove);
+      if (document.pointerLockElement === canvasRef.current) {
+        document.exitPointerLock?.();
+      }
+    };
+  }, []);
+
+  // Desktop keyboard hold controls: Q/W/E/A/S/D + Arrows + F/Space/Enter to interact
   useEffect(() => {
     const held = new Set<string>();
     function syncKeys() {
       const f =
         (held.has('ArrowUp') || held.has('KeyW') ? 1 : 0) -
         (held.has('ArrowDown') || held.has('KeyS') ? 1 : 0);
+      const s = (held.has('KeyD') ? 1 : 0) - (held.has('KeyA') ? 1 : 0);
       const t =
-        (held.has('ArrowRight') || held.has('KeyD') ? 1 : 0) -
-        (held.has('ArrowLeft') || held.has('KeyA') ? 1 : 0);
-      inputRef.current = { forward: f, turn: t };
+        (held.has('KeyE') || held.has('ArrowRight') ? 1 : 0) -
+        (held.has('KeyQ') || held.has('ArrowLeft') ? 1 : 0);
+      keyInputRef.current = { forward: f, strafe: s, turn: t };
     }
     function onKeyDown(e: KeyboardEvent) {
       if (['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement)?.tagName)) return;
@@ -270,11 +309,24 @@ export default function DungeonExplorer({
         return;
       }
       if (overlayRef.current !== 'none') return;
-      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(e.code)) {
+      if (
+        [
+          'ArrowUp',
+          'ArrowDown',
+          'ArrowLeft',
+          'ArrowRight',
+          'KeyW',
+          'KeyA',
+          'KeyS',
+          'KeyD',
+          'KeyQ',
+          'KeyE',
+        ].includes(e.code)
+      ) {
         e.preventDefault();
         held.add(e.code);
         syncKeys();
-      } else if ((e.code === 'KeyE' || e.code === 'Space' || e.code === 'Enter') && nearbyActor) {
+      } else if ((e.code === 'KeyF' || e.code === 'Space' || e.code === 'Enter') && nearbyActor) {
         e.preventDefault();
         openActor(nearbyActor);
       }
@@ -308,27 +360,91 @@ export default function DungeonExplorer({
     return () => window.clearTimeout(id);
   }, [overlayMode, stage, activeActor?.role, bossPhase, trapPicked, trapTimer]);
 
-  function bindTouchHold(forward: number, turn: number) {
-    return {
-      onPointerDown: (e: React.PointerEvent) => {
-        e.preventDefault();
-        inputRef.current = { forward, turn };
-      },
-      onPointerUp: () => {
-        inputRef.current = { forward: 0, turn: 0 };
-      },
-      onPointerLeave: () => {
-        inputRef.current = { forward: 0, turn: 0 };
-      },
-      onPointerCancel: () => {
-        inputRef.current = { forward: 0, turn: 0 };
-      },
+  // Left-hand Virtual Analog Joystick handlers (multi-touch safe)
+  function handleJoyDown(e: React.PointerEvent<HTMLDivElement>) {
+    e.stopPropagation();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    const rect = e.currentTarget.getBoundingClientRect();
+    joyPointerIdRef.current = e.pointerId;
+    joyCenterRef.current = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+    updateJoystick(e.clientX, e.clientY);
+  }
+
+  function handleJoyMove(e: React.PointerEvent<HTMLDivElement>) {
+    if (joyPointerIdRef.current !== e.pointerId) return;
+    e.stopPropagation();
+    updateJoystick(e.clientX, e.clientY);
+  }
+
+  function handleJoyUp(e: React.PointerEvent<HTMLDivElement>) {
+    if (joyPointerIdRef.current !== e.pointerId) return;
+    e.stopPropagation();
+    joyPointerIdRef.current = null;
+    joyInputRef.current = { forward: 0, strafe: 0 };
+    setJoyKnob({ x: 0, y: 0 });
+  }
+
+  function updateJoystick(clientX: number, clientY: number) {
+    const maxR = 40;
+    const dx = clientX - joyCenterRef.current.x;
+    const dy = clientY - joyCenterRef.current.y;
+    const dist = Math.hypot(dx, dy);
+    const clamped = Math.min(maxR, dist);
+    const ang = Math.atan2(dy, dx);
+    const kx = Math.cos(ang) * clamped;
+    const ky = Math.sin(ang) * clamped;
+    setJoyKnob({ x: kx, y: ky });
+    joyInputRef.current = {
+      forward: -ky / maxR,
+      strafe: kx / maxR,
     };
+  }
+
+  // Right-hand Touch Camera Look + PC Mouse Drag/PointerLock on Canvas
+  function handleCanvasPointerDown(e: React.PointerEvent<HTMLCanvasElement>) {
+    if (overlayRef.current !== 'none') return;
+    if (e.pointerType === 'mouse') {
+      if (document.pointerLockElement !== canvasRef.current) {
+        canvasRef.current?.requestPointerLock?.();
+      }
+    }
+    lookPointerIdRef.current = e.pointerId;
+    lookLastRef.current = { x: e.clientX, y: e.clientY };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  }
+
+  function handleCanvasPointerMove(e: React.PointerEvent<HTMLCanvasElement>) {
+    if (overlayRef.current !== 'none') return;
+    if (lookPointerIdRef.current !== e.pointerId) return;
+    if (document.pointerLockElement === canvasRef.current) return;
+    const dx = e.clientX - lookLastRef.current.x;
+    const dy = e.clientY - lookLastRef.current.y;
+    lookLastRef.current = { x: e.clientX, y: e.clientY };
+    const sens = e.pointerType === 'touch' ? 0.0068 : 0.0045;
+    playerRef.current.angle += dx * sens;
+    playerRef.current.pitch = Math.max(-55, Math.min(55, playerRef.current.pitch - dy * 0.25));
+  }
+
+  function handleCanvasPointerUp(e: React.PointerEvent<HTMLCanvasElement>) {
+    if (lookPointerIdRef.current === e.pointerId) {
+      lookPointerIdRef.current = null;
+    }
+  }
+
+  function releaseInputs() {
+    keyInputRef.current = { forward: 0, strafe: 0, turn: 0 };
+    joyInputRef.current = { forward: 0, strafe: 0 };
+    joyPointerIdRef.current = null;
+    lookPointerIdRef.current = null;
+    setJoyKnob({ x: 0, y: 0 });
+    if (document.pointerLockElement === canvasRef.current) {
+      document.exitPointerLock?.();
+    }
   }
 
   function closeOverlay() {
     stopSpeaking();
-    inputRef.current = { forward: 0, turn: 0 };
+    releaseInputs();
     setOverlayMode('none');
     setActiveActor(null);
     setStage('briefing');
@@ -345,7 +461,7 @@ export default function DungeonExplorer({
 
   function openActor(actor: DungeonActor) {
     stopSpeaking();
-    inputRef.current = { forward: 0, turn: 0 };
+    releaseInputs();
     setActiveActor(actor);
     setOverlayMode('actor');
     setStage('briefing');
@@ -622,7 +738,7 @@ export default function DungeonExplorer({
   }
 
   function switchRank(rank: RankId) {
-    playerRef.current = { ...PLAYER_SPAWN, bobPhase: 0 };
+    playerRef.current = { ...PLAYER_SPAWN, bobPhase: 0, pitch: 0 };
     onUpdateGame({ ...game, currentRank: rank });
     setOverlayMode('none');
   }
@@ -700,19 +816,27 @@ export default function DungeonExplorer({
         </div>
       </header>
 
-      {/* ~90% Live Pixelated DOOM Viewport with Z-Buffered NPC Sprites */}
+      {/* ~90% Live Pixelated DOOM Viewport with Z-Buffered Mythical Sprites */}
       <div ref={stageRef} className="dungeon-viewport">
-        <canvas ref={canvasRef} className="doom-canvas" />
+        <canvas
+          ref={canvasRef}
+          className="doom-canvas"
+          style={{ touchAction: 'none', cursor: pointerLocked ? 'none' : 'grab' }}
+          onPointerDown={handleCanvasPointerDown}
+          onPointerMove={handleCanvasPointerMove}
+          onPointerUp={handleCanvasPointerUp}
+          onPointerCancel={handleCanvasPointerUp}
+        />
 
         {/* Top-Right Floor Objective Tag */}
         <div className="hud-floor-tag">
           <Compass size={13} color={floor.accentHex} />
           <span>
-            {floor.rank} · {floorKeysEarned >= 3 ? '👑 Jefe desbloqueado' : `🗝️ ${floorKeysEarned}/3 llaves`}
+            {floor.rank} · {floorKeysEarned >= 3 ? '🐉 Jefe listo' : `🗝️ ${floorKeysEarned}/3 llaves`}
           </span>
         </div>
 
-        {/* Bottom In-Game Controls (only when exploring) */}
+        {/* Bottom In-Game Controls (Virtual Joystick left + Touch/Mouse Look right) */}
         {overlayMode === 'none' && (
           <div className="hud-bottom-controls">
             {nearbyActor && (
@@ -722,55 +846,50 @@ export default function DungeonExplorer({
                 onClick={() => openActor(nearbyActor)}
               >
                 <span>{ROLE_BADGE[nearbyActor.role].icon}</span>
-                Hablar con {nearbyActor.name} ({nearbyActor.roomName})
+                Hablar con {nearbyActor.name} [F]
               </button>
             )}
 
             <div className="hud-controls-row">
-              <div className="hud-dpad" aria-label="Controles de movimiento">
-                <button
-                  type="button"
-                  className="hud-pad-btn hud-pad-up"
-                  aria-label="Avanzar"
-                  {...bindTouchHold(1, 0)}
-                >
-                  <ArrowUp size={20} />
-                </button>
-                <button
-                  type="button"
-                  className="hud-pad-btn hud-pad-left"
-                  aria-label="Girar izquierda"
-                  {...bindTouchHold(0, -1)}
-                >
-                  <ArrowLeft size={20} />
-                </button>
-                <button
-                  type="button"
-                  className="hud-pad-btn hud-pad-right"
-                  aria-label="Girar derecha"
-                  {...bindTouchHold(0, 1)}
-                >
-                  <ArrowRight size={20} />
-                </button>
-                <button
-                  type="button"
-                  className="hud-pad-btn hud-pad-down"
-                  aria-label="Retroceder"
-                  {...bindTouchHold(-1, 0)}
-                >
-                  <ArrowDown size={20} />
-                </button>
+              {/* Left-hand Virtual Analog Joystick */}
+              <div
+                className="joystick-base"
+                role="application"
+                aria-label="Joystick de movimiento"
+                onPointerDown={handleJoyDown}
+                onPointerMove={handleJoyMove}
+                onPointerUp={handleJoyUp}
+                onPointerCancel={handleJoyUp}
+              >
+                <div className="joystick-ring" />
+                <div
+                  className="joystick-knob"
+                  style={{ transform: `translate(${joyKnob.x}px, ${joyKnob.y}px)` }}
+                />
               </div>
 
-              <button
-                type="button"
-                className="hud-pill"
-                style={{ pointerEvents: 'auto', background: 'rgba(15,23,42,0.78)' }}
-                onClick={() => setOverlayMode('radar')}
-              >
-                <MapPin size={15} color={floor.accentHex} />
-                <span>6 Actores</span>
-              </button>
+              <div className="hud-right-stack">
+                <div className="hud-hint-pill">
+                  <MousePointer2 size={12} />
+                  <span>
+                    {pointerLocked
+                      ? 'Mouse libre (Esc libera) · WASD/QE'
+                      : 'Desliza derecha: cámara · PC: clic + WASD/QE'}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  className="hud-pill"
+                  style={{ pointerEvents: 'auto', background: 'rgba(15,23,42,0.82)' }}
+                  onClick={() => {
+                    releaseInputs();
+                    setOverlayMode('radar');
+                  }}
+                >
+                  <MapPin size={15} color={floor.accentHex} />
+                  <span>6 Criaturas</span>
+                </button>
+              </div>
             </div>
           </div>
         )}
