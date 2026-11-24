@@ -1149,5 +1149,121 @@
         "Could I have..."
       ]
     }
+  },
+  {
+    "id": "day-11-2026-11-24",
+    "date": "2026-11-24",
+    "dayNumber": 11,
+    "category": "Travel",
+    "theme": "Asking for and Giving Simple Directions",
+    "listening": {
+      "title": "Asking for and giving directions: Easy English Conversations 💬 Episode 5",
+      "sourceType": "youtube",
+      "url": "https://www.youtube.com/watch?v=SHXPpsIJTb0",
+      "embedId": "SHXPpsIJTb0",
+      "clipStartSec": 13,
+      "clipEndSec": 58,
+      "channelOrShow": "BBC Learning English",
+      "durationLabel": "45s focus",
+      "transcriptSnippet": "Where are you? I'm in Oxford. I'm from Oxford! I know, but I'm lost. Where is the train station? Go straight. Go straight. Go past the school, go past the school, and turn left. Turn left. Oh - no, no, no! Sorry. Turn right. Turn right. It's next to the pub. It's next to the pub. Aha! Thank you. You're welcome.",
+      "linkingPatterns": [
+        {
+          "written": "Where are you",
+          "spoken": "wheh-rah-yoo",
+          "tipEs": "La 're' final de 'where' se une suavemente con 'are' creando un sonido fluido continuo sin pausas entre palabras."
+        },
+        {
+          "written": "past the",
+          "spoken": "pas-thuh",
+          "tipEs": "La 't' al final de 'past' suele suavizarse o casi desaparecer frente al sonido 'th' de 'the'."
+        },
+        {
+          "written": "It's next to",
+          "spoken": "its-nex-tuh",
+          "tipEs": "La 't' final de 'next' se fusiona con la 't' de 'to', sonando como una sola 't'."
+        }
+      ],
+      "comprehension": [
+        {
+          "question": "Why does Sian ask Tim for directions?",
+          "answerHint": "Because she is in Oxford and she is lost."
+        },
+        {
+          "question": "Where is the train station located at the end?",
+          "answerHint": "It is next to the pub after turning right."
+        }
+      ]
+    },
+    "shadowing": {
+      "goalEs": "Imita el ritmo natural conectando palabras directas de dirección sin traducirlas mentalmente.",
+      "sentences": [
+        {
+          "text": "I know, but I'm lost.",
+          "linkingGuide": "eye-noh / buh-tyme-lost",
+          "focusEs": "Evita omitir el sujeto 'I' en inglés al expresar 'estoy perdido'."
+        },
+        {
+          "text": "Go past the school and turn right.",
+          "linkingGuide": "goh-pas-thuh-skool / un-turn-ryte",
+          "focusEs": "Usa 'past' como preposición de paso en lugar de traducir literalmente del español."
+        },
+        {
+          "text": "It is next to the pub.",
+          "linkingGuide": "ih-tiz / nex-tuh-thuh-pub",
+          "focusEs": "Recuerda incluir siempre 'to' después de 'next' ('next to', no solo 'next the')."
+        }
+      ]
+    },
+    "chunks": [
+      {
+        "phrase": "I'm lost",
+        "meaningEs": "Estoy perdido / me perdí",
+        "replacesLiteral": "No digas 'I lost' ni 'I am losing'.",
+        "example": "Excuse me, I'm lost. Where is the station?",
+        "alternatives": [
+          "I don't know where I am",
+          "I lost my way"
+        ]
+      },
+      {
+        "phrase": "next to",
+        "meaningEs": "Al lado de / junto a",
+        "replacesLiteral": "No olvides 'to'; no digas 'next the pub' o 'at the side of'.",
+        "example": "The supermarket is next to the bank.",
+        "alternatives": [
+          "beside",
+          "by"
+        ]
+      },
+      {
+        "phrase": "go past",
+        "meaningEs": "Pasa por delante de / sobrepasa",
+        "replacesLiteral": "No traduzcas literalmente como 'pass for' o 'cross past'.",
+        "example": "Go past the park and you will see it.",
+        "alternatives": [
+          "walk past",
+          "continue past"
+        ]
+      },
+      {
+        "phrase": "turn right",
+        "meaningEs": "Gira a la derecha / dobla a la derecha",
+        "replacesLiteral": "Evita decir 'turn to the right side' o 'take the right'.",
+        "example": "Go straight and turn right at the corner.",
+        "alternatives": [
+          "take a right",
+          "turn left"
+        ]
+      }
+    ],
+    "outputChallenge": {
+      "promptEn": "Imagine a tourist asks you where the nearest supermarket or station is in your town. Give them simple directions in 3 or 4 short steps.",
+      "grammarTargetEs": "Usa imperativos directos ('go', 'turn') y frases preposicionales con su sujeto cuando describas la ubicación ('It is next to...').",
+      "requiredChunks": [
+        "go past",
+        "turn right",
+        "next to"
+      ]
+    }
   }
 ]
