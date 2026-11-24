@@ -263,7 +263,8 @@ export function renderDungeonFrame(
   pitchY: number,
   floor: FloorConfig,
   clearedActorIds: Set<string>,
-  nowMs: number
+  nowMs: number,
+  showMinimap = true
 ) {
   ctx.imageSmoothingEnabled = false;
   const horizon = Math.floor(H / 2 + bobY + pitchY);
@@ -452,47 +453,49 @@ export function renderDungeonFrame(
   }
 
   // Crisp Mini-Map (top-left)
-  const cell = Math.max(5, Math.floor(W / 68));
-  const ox = 12;
-  const oy = 12;
-  ctx.fillStyle = 'rgba(5,10,20,0.84)';
-  ctx.fillRect(
-    ox - 4,
-    oy - 4,
-    DUNGEON_GRID[0].length * cell + 8,
-    DUNGEON_GRID.length * cell + 8
-  );
-
-  for (let gy = 0; gy < DUNGEON_GRID.length; gy++) {
-    for (let gx = 0; gx < DUNGEON_GRID[gy].length; gx++) {
-      const tile = DUNGEON_GRID[gy][gx];
-      if (tile === 0) continue;
-      ctx.fillStyle = tile === 2 ? '#ca8a04' : '#334155';
-      ctx.fillRect(ox + gx * cell, oy + gy * cell, cell - 1, cell - 1);
-    }
-  }
-
-  for (const actor of floor.actors) {
-    const cleared = clearedActorIds.has(actor.id);
-    ctx.fillStyle = cleared ? '#475569' : actor.spriteColor;
+  if (showMinimap) {
+    const cell = Math.max(5, Math.floor(W / 68));
+    const ox = 12;
+    const oy = 12;
+    ctx.fillStyle = 'rgba(5,10,20,0.84)';
     ctx.fillRect(
-      Math.floor(ox + actor.x * cell - 2),
-      Math.floor(oy + actor.y * cell - 2),
-      4,
-      4
+      ox - 4,
+      oy - 4,
+      DUNGEON_GRID[0].length * cell + 8,
+      DUNGEON_GRID.length * cell + 8
     );
-  }
 
-  const mx = ox + px * cell;
-  const my = oy + py * cell;
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(mx - 2, my - 2, 4, 4);
-  ctx.strokeStyle = '#34d399';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(mx, my);
-  ctx.lineTo(mx + Math.cos(angle) * 10, my + Math.sin(angle) * 10);
-  ctx.stroke();
+    for (let gy = 0; gy < DUNGEON_GRID.length; gy++) {
+      for (let gx = 0; gx < DUNGEON_GRID[gy].length; gx++) {
+        const tile = DUNGEON_GRID[gy][gx];
+        if (tile === 0) continue;
+        ctx.fillStyle = tile === 2 ? '#ca8a04' : '#334155';
+        ctx.fillRect(ox + gx * cell, oy + gy * cell, cell - 1, cell - 1);
+      }
+    }
+
+    for (const actor of floor.actors) {
+      const cleared = clearedActorIds.has(actor.id);
+      ctx.fillStyle = cleared ? '#475569' : actor.spriteColor;
+      ctx.fillRect(
+        Math.floor(ox + actor.x * cell - 2),
+        Math.floor(oy + actor.y * cell - 2),
+        4,
+        4
+      );
+    }
+
+    const mx = ox + px * cell;
+    const my = oy + py * cell;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(mx - 2, my - 2, 4, 4);
+    ctx.strokeStyle = '#34d399';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(mx, my);
+    ctx.lineTo(mx + Math.cos(angle) * 10, my + Math.sin(angle) * 10);
+    ctx.stroke();
+  }
 
   // Crisp center crosshair
   ctx.fillStyle = 'rgba(248,250,252,0.48)';

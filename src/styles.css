@@ -1057,3 +1057,16 @@ body {
 .spin {
   animation: spin 0.9s linear infinite;
 }
+
+.setting-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.86rem;
+}
+
+.range-slider {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}

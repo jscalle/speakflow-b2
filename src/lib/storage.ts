@@ -1,10 +1,44 @@
-import type { CloudSyncPayload, DayProgress, ExerciseLog, GameState } from '../types';
+import type {
+  CloudSyncPayload,
+  DayProgress,
+  DungeonSettings,
+  ExerciseLog,
+  GameState,
+} from '../types';
 
 const PROGRESS_KEY = 'speakflow_progress_v1';
 const GAME_KEY = 'speakflow_game_v1';
+const SETTINGS_KEY = 'speakflow_settings_v1';
 const DB_NAME = 'speakflow_db';
 const DB_VERSION = 1;
 const STORE_LOGS = 'exercise_logs';
+
+export const DEFAULT_DUNGEON_SETTINGS: DungeonSettings = {
+  mouseSensitivity: 1.0,
+  touchSensitivity: 1.0,
+  moveSpeed: 1.0,
+  invertY: false,
+  headBob: true,
+  showMinimap: true,
+  showJoystick: 'auto',
+  pixelQuality: 'high',
+  explanationSpeed: 1.15,
+  voiceEngine: 'ai',
+};
+
+export function loadDungeonSettings(): DungeonSettings {
+  try {
+    const raw = localStorage.getItem(SETTINGS_KEY);
+    if (!raw) return { ...DEFAULT_DUNGEON_SETTINGS };
+    return { ...DEFAULT_DUNGEON_SETTINGS, ...JSON.parse(raw) };
+  } catch {
+    return { ...DEFAULT_DUNGEON_SETTINGS };
+  }
+}
+
+export function saveDungeonSettings(settings: DungeonSettings): void {
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+}
 
 const DEFAULT_PROGRESS: DayProgress = {
   listeningDone: false,

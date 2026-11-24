@@ -17,6 +17,8 @@ import {
   MapPin,
   Mic,
   MousePointer2,
+  RotateCcw,
+  Settings,
   ShieldAlert,
   Sparkles,
   Square,
@@ -27,12 +29,18 @@ import {
   Zap,
 } from 'lucide-react';
 import type {
+  DungeonSettings,
   GameState,
   RankCard,
   RankDecks,
   RankId,
   SpeakingFeedback,
 } from '../types';
+import {
+  DEFAULT_DUNGEON_SETTINGS,
+  loadDungeonSettings,
+  saveDungeonSettings,
+} from '../lib/storage';
 import {
   DUNGEON_GRID,
   FLOORS,
@@ -44,6 +52,7 @@ import {
 import { findNearestActor, renderDungeonFrame } from '../lib/raycaster';
 import {
   isSpeechSupported,
+  setActivePlaybackRate,
   speakEnglish,
   speakSpanish,
   stopSpeaking,
@@ -156,7 +165,7 @@ export default function DungeonExplorer({
 
   // Overlays inside viewport (auto-open onboarding guide on first entry)
   const [overlayMode, setOverlayMode] = useState<
-    'none' | 'actor' | 'floors' | 'vault' | 'radar' | 'help'
+    'none' | 'actor' | 'floors' | 'vault' | 'radar' | 'help' | 'settings'
   >(() => (localStorage.getItem(ONBOARD_KEY) ? 'none' : 'help'));
   const [activeActor, setActiveActor] = useState<DungeonActor | null>(null);
   const [stage, setStage] = useState<'briefing' | 'playing' | 'won' | 'failed'>('briefing');
@@ -203,8 +212,32 @@ export default function DungeonExplorer({
 
   const [vaultFilter, setVaultFilter] = useState<'pending' | 'mastered' | 'all'>('pending');
   const [speechStatus, setSpeechStatus] = useState<SpeechStatus>('idle');
+  const [settings, setSettings] = useState<DungeonSettings>(() => loadDungeonSettings());
+  const isTouchDevice = useMemo(
+    () => typeof window !== 'undefined' && ('ontouchstart' in window || navigator.maxTouchPoints > 0),
+    []
+  );
 
   useEffect(() => subscribeSpeechStatus(setSpeechStatus), []);
+
+  function updateSettings(patch: Partial<DungeonSettings>) {
+    setSettings((prev) => {
+      const next = { ...prev, ...patch };
+      saveDungeonSettings(next);
+      if (patch.explanationSpeed !== undefined) {
+        setActivePlaybackRate(patch.explanationSpeed);
+      }
+      return next;
+    });
+  }
+
+  const EXPLANATION_SPEEDS = [0.85, 1.0, 1.15, 1.3, 1.5];
+
+  function cycleExplanationSpeed() {
+    const idx = EXPLANATION_SPEEDS.indexOf(settings.explanationSpeed);
+    const next = EXPLANATION_SPEEDS[(idx + 1) % EXPLANATION_SPEEDS.length];
+    updateSettings({ explanationSpeed: next });
+  }
 
   // Unlocked floors: A1 is always unlocked; next floor unlocks after defeating previous Boss (or if already visited/mastered)
   const unlockedRanks = useMemo(() => {
@@ -224,7 +257,7 @@ export default function DungeonExplorer({
       stopSpeaking();
       return;
     }
-    speakSpanish(text);
+    speakSpanish(text, undefined, settings.explanationSpeed, settings.voiceEngine === 'browser');
   }
 
   function renderSpeakIcon() {
@@ -237,9 +270,11 @@ export default function DungeonExplorer({
   const floorRef = useRef(floor);
   const clearedSetRef = useRef(clearedSet);
   const overlayRef = useRef(overlayMode);
+  const settingsRef = useRef(settings);
   floorRef.current = floor;
   clearedSetRef.current = clearedSet;
   overlayRef.current = overlayMode;
+  settingsRef.current = settings;
 
   // 60 FPS Raycaster + Z-Buffered Sprite Loop
   useEffect(() => {
@@ -252,9 +287,10 @@ export default function DungeonExplorer({
       const stageEl = stageRef.current;
       if (!canvas || !stageEl) return;
       const rect = stageEl.getBoundingClientRect();
-      // Ultra-crisp pixel resolution (up to 960px wide, 64x64 masonry textures)
-      const targetW = Math.min(960, Math.max(480, Math.round(rect.width)));
-      const targetH = Math.max(300, Math.round((targetW * rect.height) / Math.max(1, rect.width)));
+      const q = settingsRef.current.pixelQuality;
+      const cap = q === 'low' ? 480 : q === 'medium' ? 720 : 960;
+      const targetW = Math.min(cap, Math.max(320, Math.round(rect.width)));
+      const targetH = Math.max(220, Math.round((targetW * rect.height) / Math.max(1, rect.width)));
       if (canvas.width !== targetW || canvas.height !== targetH) {
         canvas.width = targetW;
         canvas.height = targetH;
@@ -271,18 +307,18 @@ export default function DungeonExplorer({
       const p = playerRef.current;
       const k = keyInputRef.current;
       const j = joyInputRef.current;
+      const cfg = settingsRef.current;
 
       if (overlayRef.current === 'none') {
         if (k.turn !== 0) {
-          p.angle += k.turn * 2.25 * dt;
+          p.angle += k.turn * 2.25 * cfg.mouseSensitivity * dt;
         }
         const fwd = Math.max(-1, Math.min(1, k.forward + j.forward));
         const str = Math.max(-1, Math.min(1, k.strafe + j.strafe));
         if (fwd !== 0 || str !== 0) {
-          const speed = 3.4 * dt;
+          const speed = 3.4 * cfg.moveSpeed * dt;
           const cosA = Math.cos(p.angle);
           const sinA = Math.sin(p.angle);
-          // Forward vector (cosA, sinA) + Right strafe vector (-sinA, cosA)
           const dx = (cosA * fwd - sinA * str) * speed;
           const dy = (sinA * fwd + cosA * str) * speed;
           const margin = 0.24;
@@ -315,11 +351,12 @@ export default function DungeonExplorer({
           p.x,
           p.y,
           p.angle,
-          Math.sin(p.bobPhase) * 3.0,
+          cfg.headBob ? Math.sin(p.bobPhase) * 3.0 : 0,
           p.pitch,
           floorRef.current,
           clearedSetRef.current,
-          now
+          now,
+          cfg.showMinimap
         );
       }
       rafId = requestAnimationFrame(tick);
@@ -330,7 +367,7 @@ export default function DungeonExplorer({
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', syncCanvasResolution);
     };
-  }, []);
+  }, [settings.pixelQuality]);
 
   // PC Pointer Lock + Mouse Look
   useEffect(() => {
@@ -339,10 +376,12 @@ export default function DungeonExplorer({
     }
     function onMouseMove(e: MouseEvent) {
       if (document.pointerLockElement !== canvasRef.current || overlayRef.current !== 'none') return;
-      playerRef.current.angle += e.movementX * 0.0028;
+      const cfg = settingsRef.current;
+      const ySign = cfg.invertY ? 1 : -1;
+      playerRef.current.angle += e.movementX * 0.0028 * cfg.mouseSensitivity;
       playerRef.current.pitch = Math.max(
         -55,
-        Math.min(55, playerRef.current.pitch - e.movementY * 0.25)
+        Math.min(55, playerRef.current.pitch + e.movementY * 0.25 * cfg.mouseSensitivity * ySign)
       );
     }
     document.addEventListener('pointerlockchange', onPointerLockChange);
@@ -487,9 +526,14 @@ export default function DungeonExplorer({
     const dx = e.clientX - lookLastRef.current.x;
     const dy = e.clientY - lookLastRef.current.y;
     lookLastRef.current = { x: e.clientX, y: e.clientY };
-    const sens = e.pointerType === 'touch' ? 0.0068 : 0.0045;
+    const cfg = settingsRef.current;
+    const sens =
+      e.pointerType === 'touch'
+        ? 0.0068 * cfg.touchSensitivity
+        : 0.0045 * cfg.mouseSensitivity;
+    const ySign = cfg.invertY ? 1 : -1;
     playerRef.current.angle += dx * sens;
-    playerRef.current.pitch = Math.max(-55, Math.min(55, playerRef.current.pitch - dy * 0.25));
+    playerRef.current.pitch = Math.max(-55, Math.min(55, playerRef.current.pitch + dy * 0.25 * ySign));
   }
 
   function handleCanvasPointerUp(e: React.PointerEvent<HTMLCanvasElement>) {
@@ -888,6 +932,18 @@ export default function DungeonExplorer({
           <button
             type="button"
             className="hud-icon-btn"
+            aria-label="Configuración del juego"
+            title="Configuración"
+            onClick={() => {
+              releaseInputs();
+              setOverlayMode((m) => (m === 'settings' ? 'none' : 'settings'));
+            }}
+          >
+            <Settings size={16} />
+          </button>
+          <button
+            type="button"
+            className="hud-icon-btn"
             aria-label="Sincronizar nube"
             onClick={onOpenSync}
           >
@@ -935,22 +991,27 @@ export default function DungeonExplorer({
             )}
 
             <div className="hud-controls-row">
-              {/* Left-hand Virtual Analog Joystick */}
-              <div
-                className="joystick-base"
-                role="application"
-                aria-label="Joystick de movimiento"
-                onPointerDown={handleJoyDown}
-                onPointerMove={handleJoyMove}
-                onPointerUp={handleJoyUp}
-                onPointerCancel={handleJoyUp}
-              >
-                <div className="joystick-ring" />
+              {/* Left-hand Virtual Analog Joystick (configurable in Settings) */}
+              {settings.showJoystick === 'always' ||
+              (settings.showJoystick === 'auto' && isTouchDevice) ? (
                 <div
-                  className="joystick-knob"
-                  style={{ transform: `translate(${joyKnob.x}px, ${joyKnob.y}px)` }}
-                />
-              </div>
+                  className="joystick-base"
+                  role="application"
+                  aria-label="Joystick de movimiento"
+                  onPointerDown={handleJoyDown}
+                  onPointerMove={handleJoyMove}
+                  onPointerUp={handleJoyUp}
+                  onPointerCancel={handleJoyUp}
+                >
+                  <div className="joystick-ring" />
+                  <div
+                    className="joystick-knob"
+                    style={{ transform: `translate(${joyKnob.x}px, ${joyKnob.y}px)` }}
+                  />
+                </div>
+              ) : (
+                <div />
+              )}
 
               <div className="hud-right-stack">
                 <div className="hud-hint-pill">
@@ -1006,19 +1067,29 @@ export default function DungeonExplorer({
                 </div>
                 <div className="btn-row">
                   {isSpeechSupported() && (
-                    <button
-                      type="button"
-                      className="btn btn-sm"
-                      aria-label="Escuchar explicación"
-                      title="Escuchar explicación"
-                      onClick={() =>
-                        toggleSpeakSpanish(
-                          `Objetivo con ${activeActor.name}: ${activeActor.objectiveEs} Mini lección: ${activeActor.miniLessonEs} Cómo funciona esta prueba: ${ROLE_HOW_TO_PLAY[activeActor.role].join(' ')}`
-                        )
-                      }
-                    >
-                      {renderSpeakIcon()}
-                    </button>
+                    <>
+                      <button
+                        type="button"
+                        className="btn btn-sm"
+                        title="Cambiar velocidad de explicación"
+                        onClick={cycleExplanationSpeed}
+                      >
+                        {settings.explanationSpeed}x
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-sm"
+                        aria-label="Escuchar explicación"
+                        title="Escuchar explicación"
+                        onClick={() =>
+                          toggleSpeakSpanish(
+                            `Objetivo con ${activeActor.name}: ${activeActor.objectiveEs} Mini lección: ${activeActor.miniLessonEs} Cómo funciona esta prueba: ${ROLE_HOW_TO_PLAY[activeActor.role].join(' ')}`
+                          )
+                        }
+                      >
+                        {renderSpeakIcon()}
+                      </button>
+                    </>
                   )}
                   <button type="button" className="btn btn-sm" aria-label="Cerrar" onClick={closeOverlay}>
                     <X size={16} />
@@ -1550,6 +1621,191 @@ export default function DungeonExplorer({
           </div>
         )}
 
+        {/* IN-GAME OVERLAY: GAME & USABILITY SETTINGS */}
+        {overlayMode === 'settings' && (
+          <div className="hud-overlay-backdrop">
+            <div className="hud-overlay-panel">
+              <div className="hero-top">
+                <h3 style={{ margin: 0 }}>⚙️ Configuración del Juego</h3>
+                <button type="button" className="btn btn-sm" aria-label="Cerrar" onClick={closeOverlay}>
+                  <X size={16} />
+                </button>
+              </div>
+
+              <span className="section-label">Controles y Cámara</span>
+              <div className="linking-item" style={{ gap: 10 }}>
+                <label className="setting-row">
+                  <div className="hero-top">
+                    <span>Sensibilidad del Mouse (PC)</span>
+                    <strong>{settings.mouseSensitivity.toFixed(1)}x</strong>
+                  </div>
+                  <input
+                    type="range"
+                    min="0.4"
+                    max="2.5"
+                    step="0.1"
+                    className="range-slider"
+                    value={settings.mouseSensitivity}
+                    onChange={(e) => updateSettings({ mouseSensitivity: Number(e.target.value) })}
+                  />
+                </label>
+
+                <label className="setting-row">
+                  <div className="hero-top">
+                    <span>Sensibilidad Táctil de Cámara (Celular)</span>
+                    <strong>{settings.touchSensitivity.toFixed(1)}x</strong>
+                  </div>
+                  <input
+                    type="range"
+                    min="0.4"
+                    max="2.5"
+                    step="0.1"
+                    className="range-slider"
+                    value={settings.touchSensitivity}
+                    onChange={(e) => updateSettings({ touchSensitivity: Number(e.target.value) })}
+                  />
+                </label>
+
+                <label className="setting-row">
+                  <div className="hero-top">
+                    <span>Velocidad al caminar</span>
+                    <strong>{settings.moveSpeed.toFixed(1)}x</strong>
+                  </div>
+                  <input
+                    type="range"
+                    min="0.6"
+                    max="1.6"
+                    step="0.1"
+                    className="range-slider"
+                    value={settings.moveSpeed}
+                    onChange={(e) => updateSettings({ moveSpeed: Number(e.target.value) })}
+                  />
+                </label>
+
+                <div className="hero-top">
+                  <span>Invertir eje Y (mirar arriba/abajo)</span>
+                  <button
+                    type="button"
+                    className={`btn btn-sm ${settings.invertY ? 'btn-primary' : ''}`}
+                    onClick={() => updateSettings({ invertY: !settings.invertY })}
+                  >
+                    {settings.invertY ? 'Activado' : 'Normal'}
+                  </button>
+                </div>
+
+                <div className="setting-row">
+                  <span>Joystick táctil en pantalla</span>
+                  <div className="btn-row">
+                    {(['auto', 'always', 'hidden'] as const).map((m) => (
+                      <button
+                        key={m}
+                        type="button"
+                        className={`btn btn-sm ${settings.showJoystick === m ? 'btn-primary' : ''}`}
+                        onClick={() => updateSettings({ showJoystick: m })}
+                      >
+                        {m === 'auto' ? 'Auto (Móvil)' : m === 'always' ? 'Siempre' : 'Ocultar'}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <span className="section-label">Audio y Explicaciones</span>
+              <div className="linking-item" style={{ gap: 10 }}>
+                <div className="setting-row">
+                  <span>Velocidad de explicaciones en español</span>
+                  <div className="btn-row">
+                    {EXPLANATION_SPEEDS.map((spd) => (
+                      <button
+                        key={spd}
+                        type="button"
+                        className={`btn btn-sm ${settings.explanationSpeed === spd ? 'btn-primary' : ''}`}
+                        onClick={() => updateSettings({ explanationSpeed: spd })}
+                      >
+                        {spd}x
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="setting-row">
+                  <span>Motor de voz para explicaciones</span>
+                  <div className="btn-row">
+                    <button
+                      type="button"
+                      className={`btn btn-sm ${settings.voiceEngine === 'ai' ? 'btn-primary' : ''}`}
+                      onClick={() => updateSettings({ voiceEngine: 'ai' })}
+                    >
+                      IA Colombiana (Natural)
+                    </button>
+                    <button
+                      type="button"
+                      className={`btn btn-sm ${settings.voiceEngine === 'browser' ? 'btn-primary' : ''}`}
+                      onClick={() => updateSettings({ voiceEngine: 'browser' })}
+                    >
+                      Navegador (0ms)
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <span className="section-label">Gráficos y Comodidad</span>
+              <div className="linking-item" style={{ gap: 10 }}>
+                <div className="setting-row">
+                  <span>Calidad de píxeles (Resolución)</span>
+                  <div className="btn-row">
+                    {(['low', 'medium', 'high'] as const).map((q) => (
+                      <button
+                        key={q}
+                        type="button"
+                        className={`btn btn-sm ${settings.pixelQuality === q ? 'btn-primary' : ''}`}
+                        onClick={() => updateSettings({ pixelQuality: q })}
+                      >
+                        {q === 'low' ? 'Fluida' : q === 'medium' ? 'Media' : 'Alta (960px)'}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="hero-top">
+                  <span>Balanceo al caminar (Head-bob)</span>
+                  <button
+                    type="button"
+                    className={`btn btn-sm ${settings.headBob ? 'btn-primary' : ''}`}
+                    onClick={() => updateSettings({ headBob: !settings.headBob })}
+                  >
+                    {settings.headBob ? 'Activado' : 'Sin balanceo'}
+                  </button>
+                </div>
+
+                <div className="hero-top">
+                  <span>Mostrar Mini-Mapa</span>
+                  <button
+                    type="button"
+                    className={`btn btn-sm ${settings.showMinimap ? 'btn-primary' : ''}`}
+                    onClick={() => updateSettings({ showMinimap: !settings.showMinimap })}
+                  >
+                    {settings.showMinimap ? 'Visible' : 'Oculto'}
+                  </button>
+                </div>
+              </div>
+
+              <div className="btn-row" style={{ justifyContent: 'space-between' }}>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => updateSettings(DEFAULT_DUNGEON_SETTINGS)}
+                >
+                  <RotateCcw size={14} /> Restaurar defaults
+                </button>
+                <button type="button" className="btn btn-primary" onClick={closeOverlay}>
+                  Listo
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* IN-GAME OVERLAY: ONBOARDING & HELP GUIDE */}
         {overlayMode === 'help' && (
           <div className="hud-overlay-backdrop">
@@ -1558,19 +1814,29 @@ export default function DungeonExplorer({
                 <h3 style={{ margin: 0 }}>🧭 Guía del Dungeon SpeakFlow</h3>
                 <div className="btn-row">
                   {isSpeechSupported() && (
-                    <button
-                      type="button"
-                      className="btn btn-sm"
-                      aria-label="Escuchar guía"
-                      title="Escuchar guía"
-                      onClick={() =>
-                        toggleSpeakSpanish(
-                          'Bienvenido al Dungeon de SpeakFlow. Tu objetivo es recorrer cada piso, desde A1 hasta C2, para dominar los cien bloques más usados sin traducir. Empieza con el Búho Mentor. Luego vence a los guardianes de escena y al Fénix Trampa para conseguir tres llaves y retar al Dragón Jefe. Toca el ícono de parlante al lado de la equis en cualquier ventana para escuchar la explicación.'
-                        )
-                      }
-                    >
-                      {renderSpeakIcon()}
-                    </button>
+                    <>
+                      <button
+                        type="button"
+                        className="btn btn-sm"
+                        title="Cambiar velocidad de explicación"
+                        onClick={cycleExplanationSpeed}
+                      >
+                        {settings.explanationSpeed}x
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-sm"
+                        aria-label="Escuchar guía"
+                        title="Escuchar guía"
+                        onClick={() =>
+                          toggleSpeakSpanish(
+                            'Bienvenido al Dungeon de SpeakFlow. Tu objetivo es recorrer cada piso, desde A1 hasta C2, para dominar los cien bloques más usados sin traducir. Empieza con el Búho Mentor. Luego vence a los guardianes de escena y al Fénix Trampa para conseguir tres llaves y retar al Dragón Jefe. Toca el ícono de parlante al lado de la equis en cualquier ventana para escuchar la explicación.'
+                          )
+                        }
+                      >
+                        {renderSpeakIcon()}
+                      </button>
+                    </>
                   )}
                   <button type="button" className="btn btn-sm" aria-label="Cerrar guía" onClick={closeOverlay}>
                     <X size={16} />

@@ -126,13 +126,14 @@ async function fetchTtsChunk(
   return blobUrl;
 }
 
-function playBlobUrl(blobUrl: string, reqId: number): Promise<void> {
+function playBlobUrl(blobUrl: string, reqId: number, playbackRate = 1.0): Promise<void> {
   return new Promise((resolve, reject) => {
     if (reqId !== activeRequestId) {
       resolve();
       return;
     }
     const audio = new Audio(blobUrl);
+    audio.playbackRate = Math.max(0.6, Math.min(2.0, playbackRate));
     activeAudio = audio;
     setStatus('playing');
     audio.onended = () => {
@@ -147,11 +148,18 @@ function playBlobUrl(blobUrl: string, reqId: number): Promise<void> {
   });
 }
 
+export function setActivePlaybackRate(rate: number): void {
+  if (activeAudio) {
+    activeAudio.playbackRate = Math.max(0.6, Math.min(2.0, rate));
+  }
+}
+
 async function speakNatural(
   text: string,
   lang: 'es-CO' | 'en-US',
   rate: number,
-  onEnd?: () => void
+  onEnd?: () => void,
+  forceBrowser = false
 ): Promise<void> {
   const clean = text.trim();
   if (!clean) {
@@ -163,15 +171,18 @@ async function speakNatural(
   const reqId = activeRequestId;
   const pin =
     typeof localStorage !== 'undefined' ? (localStorage.getItem('speakflow_pin') || '').trim() : '';
-  const slow = rate < 0.92;
+  const slow = lang === 'en-US' && rate < 0.92;
 
-  if (!pin) {
+  if (!pin || forceBrowser) {
     speakWithBrowserFallback(clean, lang, rate, onEnd);
     return;
   }
 
   const chunks = splitIntoChunks(clean);
   setStatus('loading');
+  // For English slow mode, Gemini already slows it down so audio plays at 1.0x;
+  // For Spanish explanations (or sped-up playback), apply native playbackRate cleanly.
+  const audioRate = lang === 'es-CO' ? rate : slow ? 1.0 : rate;
 
   try {
     // Pipeline: fetch chunk i+1 in parallel while chunk i plays!
@@ -186,7 +197,7 @@ async function speakNatural(
       nextPromise =
         i + 1 < chunks.length ? fetchTtsChunk(pin, chunks[i + 1], lang, slow) : null;
 
-      await playBlobUrl(currentUrl, reqId);
+      await playBlobUrl(currentUrl, reqId, audioRate);
     }
 
     if (reqId === activeRequestId) {
@@ -200,9 +211,14 @@ async function speakNatural(
 }
 
 export function speakEnglish(text: string, rate = 1.0, onEnd?: () => void): void {
-  void speakNatural(text, 'en-US', rate, onEnd);
+  void speakNatural(text, 'en-US', rate, onEnd, false);
 }
 
-export function speakSpanish(text: string, onEnd?: () => void): void {
-  void speakNatural(text, 'es-CO', 1.0, onEnd);
+export function speakSpanish(
+  text: string,
+  onEnd?: () => void,
+  rate = 1.15,
+  forceBrowser = false
+): void {
+  void speakNatural(text, 'es-CO', rate, onEnd, forceBrowser);
 }

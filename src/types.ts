@@ -115,3 +115,16 @@ export interface CloudSyncPayload {
   game: GameState | null;
   logs: ExerciseLog[];
 }
+
+export interface DungeonSettings {
+  mouseSensitivity: number; // 0.4 .. 2.5
+  touchSensitivity: number; // 0.4 .. 2.5
+  moveSpeed: number; // 0.6 .. 1.6
+  invertY: boolean;
+  headBob: boolean;
+  showMinimap: boolean;
+  showJoystick: 'auto' | 'always' | 'hidden';
+  pixelQuality: 'low' | 'medium' | 'high';
+  explanationSpeed: number; // 0.85 .. 1.5
+  voiceEngine: 'ai' | 'browser';
+}
