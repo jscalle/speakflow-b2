@@ -1265,5 +1265,120 @@
         "next to"
       ]
     }
+  },
+  {
+    "id": "day-12-2026-11-25",
+    "date": "2026-11-25",
+    "dayNumber": 12,
+    "category": "Everyday",
+    "theme": "Aladdin: The Lazy Boy in the Market",
+    "listening": {
+      "title": "Aladdin and the Enchanted Lamp - Oxford Bookworms Stage 1 - Level A1,2",
+      "sourceType": "youtube",
+      "url": "https://www.youtube.com/watch?v=Dt7DQLtpvlY",
+      "embedId": "Dt7DQLtpvlY",
+      "clipStartSec": 16,
+      "clipEndSec": 65,
+      "channelOrShow": "Learning English with Fox",
+      "durationLabel": "49s focus",
+      "transcriptSnippet": "He lived with his mother in a little house near the market, and they were very poor. Aladdin's mother worked all day, and sometimes half the night, but Aladdin never helped her. He was a lazy boy, and he did not like to work. He only wanted to play all the time. Every morning, he ran through the streets to the market. There, he talked, and laughed, and played with his friends all day.",
+      "linkingPatterns": [
+        {
+          "written": "worked all day",
+          "spoken": "werkt-all-day",
+          "tipEs": "La 'ed' en 'worked' suena como /t/ y se une directamente a la vocal /a/ de 'all'."
+        },
+        {
+          "written": "wanted to",
+          "spoken": "wahn-tid-tuh",
+          "tipEs": "La terminación '-ed' suena /ɪd/ y se enlaza suavemente con la partícula 'to' reducida a /tə/."
+        },
+        {
+          "written": "with his mother",
+          "spoken": "wi-thiz-muh-ther",
+          "tipEs": "La 'h' de 'his' a menudo se debilita o desaparece al hablar fluido, sonando casi como 'wi-thiz'."
+        }
+      ],
+      "comprehension": [
+        {
+          "question": "Why did Aladdin's mother have to work day and night?",
+          "answerHint": "Because they were very poor and Aladdin never helped her."
+        },
+        {
+          "question": "What did Aladdin do every morning instead of working?",
+          "answerHint": "He ran to the market to laugh and play with his friends."
+        }
+      ]
+    },
+    "shadowing": {
+      "goalEs": "Imita el ritmo pausado del narrador sin hacer pausas innecesarias entre verbos en pasado y preposiciones.",
+      "sentences": [
+        {
+          "text": "He lived with his mother in a little house.",
+          "linkingGuide": "He-livd-wi-thiz-muh-ther-in-uh-li-tl-hows",
+          "focusEs": "Mantiene el sujeto explícito 'He' y pronuncia la 'd' final de 'lived' conectada."
+        },
+        {
+          "text": "Aladdin's mother worked all day, but he never helped her.",
+          "linkingGuide": "Uh-la-dins-muh-ther-werkt-all-day-but-he-ne-ver-helpt-er",
+          "focusEs": "Evita omitir 'he' antes de 'never helped her' y enlaza 'worked all'."
+        },
+        {
+          "text": "He was a lazy boy and did not like to work.",
+          "linkingGuide": "He-wuh-zuh-lay-zee-boy-and-did-not-lyk-tuh-werk",
+          "focusEs": "Uso correcto de 'did not like to' en pasado en vez de mezclar con presente."
+        }
+      ]
+    },
+    "chunks": [
+      {
+        "phrase": "all the time",
+        "meaningEs": "todo el tiempo / a todas horas",
+        "replacesLiteral": "Evita decir 'all the times' o 'every time' cuando te refieres a continuamente.",
+        "example": "He only wanted to play all the time.",
+        "alternatives": [
+          "constantly",
+          "non-stop"
+        ]
+      },
+      {
+        "phrase": "did not like to",
+        "meaningEs": "no le gustaba / no quería",
+        "replacesLiteral": "Evita decir 'no liked to' o 'was not liking'. Usa 'did not like to' o 'didn't like to'.",
+        "example": "He did not like to work in the morning.",
+        "alternatives": [
+          "didn't want to",
+          "hated to"
+        ]
+      },
+      {
+        "phrase": "worked all day",
+        "meaningEs": "trabajaba todo el día",
+        "replacesLiteral": "Evita decir 'worked all the day'; en inglés natural se omite 'the'.",
+        "example": "His mother worked all day to buy food.",
+        "alternatives": [
+          "worked from morning to night",
+          "worked all day long"
+        ]
+      },
+      {
+        "phrase": "never helped her",
+        "meaningEs": "nunca la ayudaba / nunca le ayudó",
+        "replacesLiteral": "Evita decir 'never helped to her' (no agregues 'to' después de 'help').",
+        "example": "The boy was lazy and never helped her at home.",
+        "alternatives": [
+          "didn't help her at all",
+          "never gave her a hand"
+        ]
+      }
+    ],
+    "outputChallenge": {
+      "promptEn": "Tell a short story about someone you know (or yourself as a child) who was a bit lazy and preferred playing instead of doing chores or work.",
+      "grammarTargetEs": "Usa pasado simple regular e irregular con sujeto claro en cada frase (I, he, she), sin mezclar con presente.",
+      "requiredChunks": [
+        "did not like to",
+        "all the time"
+      ]
+    }
   }
 ]
