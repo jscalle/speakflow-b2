@@ -1380,5 +1380,120 @@
         "all the time"
       ]
     }
+  },
+  {
+    "id": "day-13-2026-11-26",
+    "date": "2026-11-26",
+    "dayNumber": 13,
+    "category": "Tech",
+    "theme": "My Daily Routine: Simple Words for Everyday Life",
+    "listening": {
+      "title": "Learn English Through Daily Routine || Simple English Story for Beginners (A1–A2)",
+      "sourceType": "youtube",
+      "url": "https://www.youtube.com/watch?v=sv8SZ0MZUMY",
+      "embedId": "sv8SZ0MZUMY",
+      "clipStartSec": 22,
+      "clipEndSec": 72,
+      "channelOrShow": "Smart English",
+      "durationLabel": "50s focus",
+      "transcriptSnippet": "But today, I want to do something simple and very useful for you. Today, I am going to tell you about my daily routine. From the moment I wake up in the morning to the moment I close my eyes at night. Now, you might think, why is this useful? Here is why. Learning English is not only about big words and difficult grammar. It is also about simple, everyday language. The kind of language you use every single day of your life. Words like wake up, get ready, have breakfast, go to work, come home, and go to bed. These words are small. But they are very important. Because if you can describe your own day in English, you can talk to almost anyone in the world.",
+      "linkingPatterns": [
+        {
+          "written": "want to do",
+          "spoken": "wanna-doo",
+          "tipEs": "En habla natural, 'want to' se une fluidamente como 'wanna' sin pronunciar una 't' fuerte."
+        },
+        {
+          "written": "wake up in the",
+          "spoken": "way-kuh-pin-the",
+          "tipEs": "La 'k' final de 'wake' se pega a 'up' y la 'p' se pega a 'in', sonando como una sola palabra continua."
+        },
+        {
+          "written": "not only",
+          "spoken": "na-ton-lee",
+          "tipEs": "La 't' final suave se enlaza directamente con la vocal de 'only'."
+        }
+      ],
+      "comprehension": [
+        {
+          "question": "What does Alex talk about in this video?",
+          "answerHint": "He talks about his daily routine from morning until night."
+        },
+        {
+          "question": "Why is learning about daily routine words so useful?",
+          "answerHint": "Because they are simple, everyday words that let you talk to anyone in the world."
+        }
+      ]
+    },
+    "shadowing": {
+      "goalEs": "Repite imitando el ritmo natural y asegurando siempre el sujeto 'I' antes de cada acción.",
+      "sentences": [
+        {
+          "text": "I want to tell you about my daily routine.",
+          "linkingGuide": "I-wanna-tel-yu-uh-bowt my day-lee roo-teen",
+          "focusEs": "Evita omitir el pronombre 'I' al inicio de la frase."
+        },
+        {
+          "text": "I wake up and get ready every single day.",
+          "linkingGuide": "I way-kuh-pen get reh-dee ev-ree sing-gul day",
+          "focusEs": "Enlaza 'wake' con 'up' en lugar de pausar entre palabras."
+        },
+        {
+          "text": "These words are simple, but they are very important.",
+          "linkingGuide": "Theez werdz-ar sim-pul, buh-theyr veh-ree im-por-tant",
+          "focusEs": "Usa 'they are' completo en vez de dejar el verbo sin sujeto."
+        }
+      ]
+    },
+    "chunks": [
+      {
+        "phrase": "wake up",
+        "meaningEs": "despertarse",
+        "replacesLiteral": "open my eyes / awake me",
+        "example": "I usually wake up early in the morning.",
+        "alternatives": [
+          "get up",
+          "start my day"
+        ]
+      },
+      {
+        "phrase": "get ready",
+        "meaningEs": "alistarse / prepararse",
+        "replacesLiteral": "prepare myself",
+        "example": "I take ten minutes to get ready for work.",
+        "alternatives": [
+          "prepare",
+          "dress up"
+        ]
+      },
+      {
+        "phrase": "tell you about",
+        "meaningEs": "contarte sobre / hablarte de",
+        "replacesLiteral": "say you about / speak you of",
+        "example": "Today I want to tell you about my day.",
+        "alternatives": [
+          "share with you",
+          "talk to you about"
+        ]
+      },
+      {
+        "phrase": "go to work",
+        "meaningEs": "ir al trabajo",
+        "replacesLiteral": "go to the job",
+        "example": "After breakfast, I go to work by bus.",
+        "alternatives": [
+          "head to work",
+          "leave for work"
+        ]
+      }
+    ],
+    "outputChallenge": {
+      "promptEn": "Tell me three simple things you do every morning from the moment you open your eyes.",
+      "grammarTargetEs": "Usa siempre el sujeto 'I' explícito con verbos en presente simple ('I wake up', 'I eat', 'I go') sin traducir mentalmente palabra por palabra.",
+      "requiredChunks": [
+        "wake up",
+        "get ready"
+      ]
+    }
   }
 ]
