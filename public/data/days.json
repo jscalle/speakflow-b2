@@ -1495,5 +1495,120 @@
         "get ready"
       ]
     }
+  },
+  {
+    "id": "day-14-2026-11-27",
+    "date": "2026-11-27",
+    "dayNumber": 14,
+    "category": "Travel",
+    "theme": "Checking In at a Hotel",
+    "listening": {
+      "title": "Hotel Check-in Conversation for Beginners | Slow English (A1–A2)",
+      "sourceType": "youtube",
+      "url": "https://www.youtube.com/watch?v=KL46A4928Kk",
+      "embedId": "KL46A4928Kk",
+      "clipStartSec": 17,
+      "clipEndSec": 65,
+      "channelOrShow": "Simple English Scenes",
+      "durationLabel": "48s focus",
+      "transcriptSnippet": "Of course. Here you are. I also have the booking on my phone. Thank you. May I have a look at that, too? Yes. This is the confirmation I received. That's it. A room for two nights, starting today. Yes, and I'm staying on my own. All right. Your room is ready. You can go up now. That's good. I wasn't sure if I was too early. You're fine. Did you have a good trip? Yes, thanks. I'm glad to be here. Here's your ID back. Thank you. I paid when I booked. Is there anything to pay now? No. Your room is already paid for.",
+      "linkingPatterns": [
+        {
+          "written": "look at that",
+          "spoken": "loo-kə-that",
+          "tipEs": "La 'k' final de 'look' se une directamente con la vocal de 'at' formando un sonido continuo."
+        },
+        {
+          "written": "on my own",
+          "spoken": "on-my-yown",
+          "tipEs": "El diptongo al final de 'my' produce una suave semivocal 'y' que se desliza hacia 'own'."
+        },
+        {
+          "written": "paid for",
+          "spoken": "pay-dfer",
+          "tipEs": "La 'd' de 'paid' conecta con la 'f', reduciendo la vocal de 'for' a un sonido schwa neutro y rápido."
+        }
+      ],
+      "comprehension": [
+        {
+          "question": "How long is Alex planning to stay at the hotel?",
+          "answerHint": "Two nights."
+        },
+        {
+          "question": "Does Alex need to pay anything at check-in?",
+          "answerHint": "No, the room was already paid for online."
+        }
+      ]
+    },
+    "shadowing": {
+      "goalEs": "Imita la entonación natural sin traducir en tu mente, marcando los sujetos y conectando consonante con vocal.",
+      "sentences": [
+        {
+          "text": "I also have the booking on my phone.",
+          "linkingGuide": "I-al-so hav-the boo-king-on my phone",
+          "focusEs": "No omitas el sujeto 'I' y conecta 'booking' con 'on'."
+        },
+        {
+          "text": "I wasn't sure if I was too early.",
+          "linkingGuide": "I wa-znt shu-rif I wəz too ear-ly",
+          "focusEs": "Pronuncia la contracción 'wasn't' sin separar las palabras."
+        },
+        {
+          "text": "Your room is already paid for.",
+          "linkingGuide": "Your roo-mi-zal-rea-dy pay-dfer",
+          "focusEs": "Une 'room is' como si fuera una sola palabra fluida: 'roo-mis'."
+        }
+      ]
+    },
+    "chunks": [
+      {
+        "phrase": "Here you are",
+        "meaningEs": "Aquí tiene / Aquí está",
+        "replacesLiteral": "Evita decir literalmente 'Here have' o 'Here is it' al entregar algo.",
+        "example": "Here you are, this is my passport.",
+        "alternatives": [
+          "Here you go",
+          "There you are"
+        ]
+      },
+      {
+        "phrase": "On my own",
+        "meaningEs": "Solo / Por mi cuenta",
+        "replacesLiteral": "Evita traducir 'alone' para todo o decir erróneamente 'by my own'.",
+        "example": "I traveled here on my own.",
+        "alternatives": [
+          "By myself",
+          "Alone"
+        ]
+      },
+      {
+        "phrase": "I wasn't sure if...",
+        "meaningEs": "No estaba seguro/a de si...",
+        "replacesLiteral": "Evita decir 'I no was sure' o mezclar con el presente 'I am not sure'.",
+        "example": "I wasn't sure if breakfast was included.",
+        "alternatives": [
+          "I didn't know if...",
+          "I wasn't certain if..."
+        ]
+      },
+      {
+        "phrase": "Already paid for",
+        "meaningEs": "Ya está pagado",
+        "replacesLiteral": "Evita olvidar la preposición 'for' diciendo solo 'it is already paid'.",
+        "example": "Don't worry, the taxi is already paid for.",
+        "alternatives": [
+          "Prepaid",
+          "Covered already"
+        ]
+      }
+    ],
+    "outputChallenge": {
+      "promptEn": "Imagine you just arrived at a hotel front desk. Explain that you have a reservation, show your phone, and mention that you are traveling on your own.",
+      "grammarTargetEs": "Usa oraciones cortas con sujeto explícito ('I have...', 'I'm staying...') sin traducir palabra por palabra desde el español.",
+      "requiredChunks": [
+        "Here you are",
+        "On my own"
+      ]
+    }
   }
 ]
