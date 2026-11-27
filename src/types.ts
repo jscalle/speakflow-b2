@@ -106,6 +106,10 @@ export interface GameState {
   masteredIds: string[];
   clearedRooms: string[];
   missionsCompleted: number;
+  inventory?: string[];
+  collectedSpots?: string[];
+  brewedRecipes?: string[];
+  storyStep?: Record<string, number>;
 }
 
 export interface CloudSyncPayload {
@@ -117,14 +121,14 @@ export interface CloudSyncPayload {
 }
 
 export interface DungeonSettings {
-  mouseSensitivity: number; // 0.4 .. 2.5
-  touchSensitivity: number; // 0.4 .. 2.5
-  moveSpeed: number; // 0.6 .. 1.6
+  mouseSensitivity: number;
+  touchSensitivity: number;
+  moveSpeed: number;
   invertY: boolean;
   headBob: boolean;
   showMinimap: boolean;
   showJoystick: 'auto' | 'always' | 'hidden';
   pixelQuality: 'low' | 'medium' | 'high';
-  explanationSpeed: number; // 0.85 .. 1.5
+  explanationSpeed: number;
   voiceEngine: 'ai' | 'browser';
 }

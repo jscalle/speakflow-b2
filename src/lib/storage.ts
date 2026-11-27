@@ -54,6 +54,10 @@ export const DEFAULT_GAME_STATE: GameState = {
   masteredIds: [],
   clearedRooms: [],
   missionsCompleted: 0,
+  inventory: [],
+  collectedSpots: [],
+  brewedRecipes: [],
+  storyStep: {},
 };
 
 export function loadAllProgress(): Record<string, DayProgress> {

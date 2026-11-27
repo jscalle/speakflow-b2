@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Award,
+  Backpack,
   BookOpen,
   CheckCircle2,
   Cloud,
   CloudOff,
   Compass,
   Flame,
+  FlaskConical,
   Heart,
   HelpCircle,
   Key,
@@ -16,8 +18,8 @@ import {
   LogOut,
   MapPin,
   Mic,
-  MousePointer2,
   RotateCcw,
+  ScrollText,
   Settings,
   ShieldAlert,
   Sparkles,
@@ -42,14 +44,20 @@ import {
   saveDungeonSettings,
 } from '../lib/storage';
 import {
-  DUNGEON_GRID,
-  FLOORS,
-  PLAYER_SPAWN,
+  HERO_SPAWN,
   RANK_ORDER,
+  REGIONS,
+  isTileWalkable,
+  type AlchemyRecipe,
   type DungeonActor,
+  type HiddenOrb,
   type SpanglishTrap,
-} from '../data/dungeonMaps';
-import { findNearestActor, renderDungeonFrame } from '../lib/raycaster';
+} from '../data/worldMaps';
+import {
+  findNearestInteractable,
+  renderTopDownWorld,
+  type NearbyTarget,
+} from '../lib/topdownRenderer';
 import {
   isSpeechSupported,
   setActivePlaybackRate,
@@ -91,7 +99,7 @@ function shuffle<T>(arr: T[]): T[] {
 
 const ROLE_BADGE: Record<DungeonActor['role'], { icon: string; label: string }> = {
   mentor: { icon: '🦉', label: 'Búho Mentor · Mini-Lección' },
-  scene: { icon: '🦊', label: 'Guardián de Escena · ❤️❤️❤️ + Llave' },
+  scene: { icon: '🦊', label: 'Guardián · ❤️❤️❤️ + Llave' },
   defuser: { icon: '🔥', label: 'Fénix Trampa · Reloj 12s + Llave' },
   boss: { icon: '🐉', label: 'Dragón Jefe · 3 Fases' },
 };
@@ -100,26 +108,27 @@ const ROLE_HOW_TO_PLAY: Record<DungeonActor['role'], string[]> = {
   mentor: [
     '1. Toca "Oír 0.8x" y luego "1.0x" para escuchar cómo suenan los 4 bloques reales.',
     '2. Repítelos en voz alta imitando el ritmo (sin traducir palabra por palabra).',
-    '3. Sin vidas ni presión: al terminar ganas +20 XP y quedas listo para las salas.',
+    '3. Sin vidas ni presión: ganas +20 XP y desbloqueas tus primeros ingredientes de Alquimia.',
   ],
   scene: [
     '1. Elige dificultad (0.8x Fácil o 1.0x Media) y escucha la frase SIN leer texto.',
     '2. Elige el significado o bloque natural entre 3 opciones (tienes 3 vidas ❤️❤️❤️).',
-    '3. Encadena aciertos para Combo x2 XP; al ganar recibes +1 Llave del piso 🗝️.',
+    '3. Encadena aciertos para Combo x2 XP; al ganar recibes +1 Llave de la región 🗝️.',
   ],
   defuser: [
     '1. Verás una frase con un error típico de traducción literal del español.',
     '2. Tienes 12 segundos por trampa para elegir la versión natural en inglés.',
-    '3. Desarma al menos 3 de 4 trampas para ganar +45 XP y +1 Llave del piso 🗝️.',
+    '3. Desarma al menos 3 de 4 trampas para ganar +45 XP y +1 Llave de la región 🗝️.',
   ],
   boss: [
     '1. Fase 1 (Oído rápido): escucha al Dragón sin texto y elige qué quiso decir.',
     '2. Fase 2 (Trampa 12s): desarma una trampa de Spanglish antes de que acabe el reloj.',
-    '3. Fase 3 (Golpe de Voz): habla con tu micrófono usando 2 bloques del piso (+100 XP y ascenso).',
+    '3. Fase 3 (Golpe de Voz): habla con tu micrófono usando 2 bloques de la región (+100 XP y siguiente mundo).',
   ],
 };
 
-const ONBOARD_KEY = 'speakflow_dungeon_onboarded_v1';
+const ONBOARD_KEY = 'speakflow_world_onboarded_v2';
+const EXPLANATION_SPEEDS = [0.85, 1.0, 1.15, 1.3, 1.5];
 
 export default function DungeonExplorer({
   game,
@@ -130,66 +139,99 @@ export default function DungeonExplorer({
   onExitToDaily,
   onOpenSync,
 }: Props) {
-  const floor = FLOORS[game.currentRank];
+  const region = REGIONS[game.currentRank];
   const rankDeck = decks?.[game.currentRank] ?? [];
   const masteredSet = useMemo(() => new Set(game.masteredIds), [game.masteredIds]);
   const clearedSet = useMemo(() => new Set(game.clearedRooms), [game.clearedRooms]);
+  const inventorySet = useMemo(() => new Set(game.inventory || []), [game.inventory]);
+  const collectedSet = useMemo(() => new Set(game.collectedSpots || []), [game.collectedSpots]);
+  const brewedSet = useMemo(() => new Set(game.brewedRecipes || []), [game.brewedRecipes]);
 
   const masteredInRank = useMemo(
     () => rankDeck.filter((c) => masteredSet.has(c.id)).length,
     [rankDeck, masteredSet]
   );
 
-  // Keys earned specifically on THIS floor (from Scene NPCs & Defuser — 3 unlocks the Floor Boss)
-  const floorKeysEarned = useMemo(
-    () =>
-      floor.actors.filter(
-        (a) => (a.role === 'scene' || a.role === 'defuser') && clearedSet.has(a.id)
-      ).length,
-    [floor.actors, clearedSet]
+  const brewedInRegion = useMemo(
+    () => region.recipes.filter((r) => brewedSet.has(r.id)).length,
+    [region.recipes, brewedSet]
   );
 
-  const playerRef = useRef({ ...PLAYER_SPAWN, bobPhase: 0, pitch: 0 });
-  const keyInputRef = useRef({ forward: 0, strafe: 0, turn: 0 });
-  const joyInputRef = useRef({ forward: 0, strafe: 0 });
+  // Keys earned on THIS region: from Scene NPCs, Defuser, OR brewing 2 Alchemy potions!
+  const regionKeysEarned = useMemo(() => {
+    const actorKeys = region.actors.filter(
+      (a) => (a.role === 'scene' || a.role === 'defuser') && clearedSet.has(a.id)
+    ).length;
+    const alchemyKey = brewedInRegion >= 2 ? 1 : 0;
+    return actorKeys + alchemyKey;
+  }, [region.actors, clearedSet, brewedInRegion]);
+
+  // Dynamic Story Quest Tracker
+  const storyObjective = useMemo(() => {
+    const mentorDone = clearedSet.has(`${region.rank}-mentor`);
+    const hasQuestItem = inventorySet.has(region.questItemId);
+    const deliveryDone = clearedSet.has(region.deliveryActorId);
+    const bossDone = clearedSet.has(`${region.rank}-boss`);
+    if (bossDone) return `🏆 ${region.regionName} conquistada · Sube de región`;
+    if (!mentorDone) return `📜 Paso 1: Habla con ${region.actors[0].name} en la Plaza`;
+    if (!hasQuestItem && !deliveryDone)
+      return `📜 Paso 2: Busca "${region.questItemName}" (orbe dorado al sureste)`;
+    if (hasQuestItem && !deliveryDone)
+      return `📜 Paso 2: Lleva "${region.questItemName}" a ${region.actors[1].name} (oeste)`;
+    if (brewedInRegion < 2)
+      return `⚗️ Paso 3: Recoge orbes y forja ${brewedInRegion}/2 pociones en el Caldero`;
+    if (regionKeysEarned < 3)
+      return `🗝️ Paso 4: Reúne ${regionKeysEarned}/3 llaves con los guardianes`;
+    return `🐉 ¡Puente abierto! Cruza al norte y reta a ${region.actors[5].name}`;
+  }, [region, clearedSet, inventorySet, brewedInRegion, regionKeysEarned]);
+
+  // Hero 2D position & movement refs
+  const heroRef = useRef({ x: HERO_SPAWN.x, y: HERO_SPAWN.y, walking: false });
+  const keyInputRef = useRef({ dx: 0, dy: 0 });
+  const joyInputRef = useRef({ dx: 0, dy: 0 });
   const joyPointerIdRef = useRef<number | null>(null);
   const joyCenterRef = useRef({ x: 0, y: 0 });
-  const lookPointerIdRef = useRef<number | null>(null);
-  const lookLastRef = useRef({ x: 0, y: 0 });
   const [joyKnob, setJoyKnob] = useState({ x: 0, y: 0 });
-  const [pointerLocked, setPointerLocked] = useState(false);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
-  const [nearbyActor, setNearbyActor] = useState<DungeonActor | null>(null);
+  const [nearby, setNearby] = useState<NearbyTarget | null>(null);
 
-  // Overlays inside viewport (auto-open onboarding guide on first entry)
+  // Overlays inside viewport
   const [overlayMode, setOverlayMode] = useState<
-    'none' | 'actor' | 'floors' | 'vault' | 'radar' | 'help' | 'settings'
+    'none' | 'actor' | 'cauldron' | 'bag' | 'floors' | 'vault' | 'radar' | 'help' | 'settings'
   >(() => (localStorage.getItem(ONBOARD_KEY) ? 'none' : 'help'));
+
+  // Bottom Pokémon-style RPG dialogue popup (for Signs & Found Orbs!)
+  const [dialogueBox, setDialogueBox] = useState<{
+    title: string;
+    bodyEs: string;
+    exampleEn?: string;
+    badge?: string;
+  } | null>(null);
+
+  // Actor encounter states
   const [activeActor, setActiveActor] = useState<DungeonActor | null>(null);
   const [stage, setStage] = useState<'briefing' | 'playing' | 'won' | 'failed'>('briefing');
   const [sceneSpeed, setSceneSpeed] = useState<0.8 | 1.0>(0.8);
-
-  // Mentor cards
   const [mentorCards, setMentorCards] = useState<RankCard[]>([]);
   const [mentorIdx, setMentorIdx] = useState(0);
 
-  // Scene NPC quiz (3 hearts + combo)
+  // Scene NPC quiz
   const [quiz, setQuiz] = useState<QuizQuestion[]>([]);
   const [qIndex, setQIndex] = useState(0);
   const [selectedOptId, setSelectedOptId] = useState<string | null>(null);
   const [hearts, setHearts] = useState(3);
   const [combo, setCombo] = useState(0);
 
-  // Spanglish Defuser (12s countdown)
+  // Defuser
   const [trapRounds, setTrapRounds] = useState<TrapRound[]>([]);
   const [trapIdx, setTrapIdx] = useState(0);
   const [trapTimer, setTrapTimer] = useState(12);
   const [trapPicked, setTrapPicked] = useState<string | null>(null);
   const [trapScore, setTrapScore] = useState(0);
 
-  // Boss 3-Phase Battle (3 HP)
+  // Boss 3-Phase
   const [bossHp, setBossHp] = useState(3);
   const [bossPhase, setBossPhase] = useState<1 | 2 | 3>(1);
   const [bossQuiz, setBossQuiz] = useState<QuizQuestion | null>(null);
@@ -202,12 +244,22 @@ export default function DungeonExplorer({
   const [evaluating, setEvaluating] = useState(false);
   const recorderRef = useRef<MediaRecorder | null>(null);
 
-  // Reward summary
+  // Alchemy workbench state
+  const [selectedPartA, setSelectedPartA] = useState<string>('');
+  const [selectedPartB, setSelectedPartB] = useState<string>('');
+  const [alchemyResult, setAlchemyResult] = useState<{
+    ok: boolean;
+    msg: string;
+    recipe?: AlchemyRecipe;
+  } | null>(null);
+
+  // Reward & Vault & Settings
   const [reward, setReward] = useState<{
     xp: number;
     gotKey: boolean;
     newlyMastered: number;
     rankCleared?: boolean;
+    extraNote?: string;
   } | null>(null);
 
   const [vaultFilter, setVaultFilter] = useState<'pending' | 'mastered' | 'all'>('pending');
@@ -231,15 +283,12 @@ export default function DungeonExplorer({
     });
   }
 
-  const EXPLANATION_SPEEDS = [0.85, 1.0, 1.15, 1.3, 1.5];
-
   function cycleExplanationSpeed() {
     const idx = EXPLANATION_SPEEDS.indexOf(settings.explanationSpeed);
     const next = EXPLANATION_SPEEDS[(idx + 1) % EXPLANATION_SPEEDS.length];
     updateSettings({ explanationSpeed: next });
   }
 
-  // Unlocked floors: A1 is always unlocked; next floor unlocks after defeating previous Boss (or if already visited/mastered)
   const unlockedRanks = useMemo(() => {
     const set = new Set<RankId>(['A1', game.currentRank]);
     for (let i = 0; i < RANK_ORDER.length - 1; i++) {
@@ -267,174 +316,173 @@ export default function DungeonExplorer({
   }
 
   // Refs for 60 FPS loop
-  const floorRef = useRef(floor);
+  const regionRef = useRef(region);
   const clearedSetRef = useRef(clearedSet);
+  const collectedSetRef = useRef(collectedSet);
   const overlayRef = useRef(overlayMode);
+  const dialogueRef = useRef(dialogueBox);
   const settingsRef = useRef(settings);
-  floorRef.current = floor;
+  regionRef.current = region;
   clearedSetRef.current = clearedSet;
+  collectedSetRef.current = collectedSet;
   overlayRef.current = overlayMode;
+  dialogueRef.current = dialogueBox;
   settingsRef.current = settings;
 
-  // 60 FPS Raycaster + Z-Buffered Sprite Loop
+  // 60 FPS Top-Down Pokémon-style Overworld Loop
   useEffect(() => {
     let rafId = 0;
     let lastTime = performance.now();
-    let lastActorId: string | null = null;
+    let lastKey = '';
 
-    function syncCanvasResolution() {
+    function syncResolution() {
       const canvas = canvasRef.current;
       const stageEl = stageRef.current;
       if (!canvas || !stageEl) return;
       const rect = stageEl.getBoundingClientRect();
+      // Zoom factor: GBA/DS crisp pixel scale (smaller logical viewport = larger lush tiles!)
       const q = settingsRef.current.pixelQuality;
-      const cap = q === 'low' ? 480 : q === 'medium' ? 720 : 960;
-      const targetW = Math.min(cap, Math.max(320, Math.round(rect.width)));
-      const targetH = Math.max(220, Math.round((targetW * rect.height) / Math.max(1, rect.width)));
+      const zoom = q === 'low' ? 1.85 : q === 'medium' ? 1.55 : 1.3;
+      const targetW = Math.max(300, Math.round(rect.width / zoom));
+      const targetH = Math.max(240, Math.round(rect.height / zoom));
       if (canvas.width !== targetW || canvas.height !== targetH) {
         canvas.width = targetW;
         canvas.height = targetH;
       }
     }
 
-    syncCanvasResolution();
-    window.addEventListener('resize', syncCanvasResolution);
+    syncResolution();
+    window.addEventListener('resize', syncResolution);
 
     function tick(now: number) {
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
-      const p = playerRef.current;
+      const h = heroRef.current;
       const k = keyInputRef.current;
       const j = joyInputRef.current;
       const cfg = settingsRef.current;
 
-      if (overlayRef.current === 'none') {
-        if (k.turn !== 0) {
-          p.angle += k.turn * 2.25 * cfg.mouseSensitivity * dt;
-        }
-        const fwd = Math.max(-1, Math.min(1, k.forward + j.forward));
-        const str = Math.max(-1, Math.min(1, k.strafe + j.strafe));
-        if (fwd !== 0 || str !== 0) {
-          const speed = 3.4 * cfg.moveSpeed * dt;
-          const cosA = Math.cos(p.angle);
-          const sinA = Math.sin(p.angle);
-          const dx = (cosA * fwd - sinA * str) * speed;
-          const dy = (sinA * fwd + cosA * str) * speed;
-          const margin = 0.24;
-          const nx = p.x + dx;
-          const ny = p.y + dy;
-          const checkX = nx + (dx >= 0 ? margin : -margin);
-          const checkY = ny + (dy >= 0 ? margin : -margin);
-          if ((DUNGEON_GRID[Math.floor(p.y)]?.[Math.floor(checkX)] ?? 1) === 0) p.x = nx;
-          if ((DUNGEON_GRID[Math.floor(checkY)]?.[Math.floor(p.x)] ?? 1) === 0) p.y = ny;
-          p.bobPhase += dt * 11 * Math.min(1, Math.hypot(fwd, str));
+      const locked = overlayRef.current !== 'none' || Boolean(dialogueRef.current);
+      if (!locked) {
+        const vx = Math.max(-1, Math.min(1, k.dx + j.dx));
+        const vy = Math.max(-1, Math.min(1, k.dy + j.dy));
+        const mag = Math.hypot(vx, vy);
+        if (mag > 0.05) {
+          const normX = mag > 1 ? vx / mag : vx;
+          const normY = mag > 1 ? vy / mag : vy;
+          const speed = 4.6 * cfg.moveSpeed * dt;
+          const nx = h.x + normX * speed;
+          const ny = h.y + normY * speed;
+
+          // Smooth tile collision check with hero hitbox center
+          const canX =
+            isTileWalkable(Math.floor(nx + 0.25), Math.floor(h.y + 0.5)) &&
+            isTileWalkable(Math.floor(nx + 0.75), Math.floor(h.y + 0.5)) &&
+            isTileWalkable(Math.floor(nx + 0.25), Math.floor(h.y + 0.85)) &&
+            isTileWalkable(Math.floor(nx + 0.75), Math.floor(h.y + 0.85));
+          if (canX) h.x = nx;
+
+          const canY =
+            isTileWalkable(Math.floor(h.x + 0.25), Math.floor(ny + 0.5)) &&
+            isTileWalkable(Math.floor(h.x + 0.75), Math.floor(ny + 0.5)) &&
+            isTileWalkable(Math.floor(h.x + 0.25), Math.floor(ny + 0.85)) &&
+            isTileWalkable(Math.floor(h.x + 0.75), Math.floor(ny + 0.85));
+          if (canY) h.y = ny;
+
+          h.walking = true;
         } else {
-          p.bobPhase = 0;
+          h.walking = false;
         }
+      } else {
+        h.walking = false;
       }
 
-      const nearest = findNearestActor(p.x, p.y, p.angle, floorRef.current.actors);
-      const nearId = nearest?.id ?? null;
-      if (nearId !== lastActorId) {
-        lastActorId = nearId;
-        setNearbyActor(nearest);
+      const target = findNearestInteractable(h.x, h.y, regionRef.current, collectedSetRef.current);
+      const tKey = target
+        ? target.kind === 'actor'
+          ? `a:${target.actor.id}`
+          : target.kind === 'orb'
+          ? `o:${target.orb.id}`
+          : target.kind === 'sign'
+          ? `s:${target.sign.id}`
+          : 'c'
+        : '';
+
+      if (tKey !== lastKey) {
+        lastKey = tKey;
+        setNearby(target);
       }
 
       const canvas = canvasRef.current;
       const ctx = canvas?.getContext('2d');
       if (canvas && ctx) {
-        renderDungeonFrame(
+        renderTopDownWorld({
           ctx,
-          canvas.width,
-          canvas.height,
-          p.x,
-          p.y,
-          p.angle,
-          cfg.headBob ? Math.sin(p.bobPhase) * 3.0 : 0,
-          p.pitch,
-          floorRef.current,
-          clearedSetRef.current,
-          now,
-          cfg.showMinimap
-        );
+          W: canvas.width,
+          H: canvas.height,
+          heroX: h.x,
+          heroY: h.y,
+          heroWalking: h.walking,
+          region: regionRef.current,
+          clearedActorIds: clearedSetRef.current,
+          collectedOrbIds: collectedSetRef.current,
+          showMinimap: cfg.showMinimap,
+          highlightPos: target ? { x: target.x, y: target.y } : null,
+          nowMs: now,
+        });
       }
+
       rafId = requestAnimationFrame(tick);
     }
 
     rafId = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', syncCanvasResolution);
+      window.removeEventListener('resize', syncResolution);
     };
   }, [settings.pixelQuality]);
 
-  // PC Pointer Lock + Mouse Look
-  useEffect(() => {
-    function onPointerLockChange() {
-      setPointerLocked(document.pointerLockElement === canvasRef.current);
-    }
-    function onMouseMove(e: MouseEvent) {
-      if (document.pointerLockElement !== canvasRef.current || overlayRef.current !== 'none') return;
-      const cfg = settingsRef.current;
-      const ySign = cfg.invertY ? 1 : -1;
-      playerRef.current.angle += e.movementX * 0.0028 * cfg.mouseSensitivity;
-      playerRef.current.pitch = Math.max(
-        -55,
-        Math.min(55, playerRef.current.pitch + e.movementY * 0.25 * cfg.mouseSensitivity * ySign)
-      );
-    }
-    document.addEventListener('pointerlockchange', onPointerLockChange);
-    window.addEventListener('mousemove', onMouseMove);
-    return () => {
-      document.removeEventListener('pointerlockchange', onPointerLockChange);
-      window.removeEventListener('mousemove', onMouseMove);
-      if (document.pointerLockElement === canvasRef.current) {
-        document.exitPointerLock?.();
-      }
-    };
-  }, []);
-
-  // Desktop keyboard hold controls: Q/W/E/A/S/D + Arrows + F/Space/Enter to interact
+  // Keyboard controls (WASD / Arrows + Space/E/F/Enter to interact)
   useEffect(() => {
     const held = new Set<string>();
     function syncKeys() {
-      const f =
-        (held.has('ArrowUp') || held.has('KeyW') ? 1 : 0) -
-        (held.has('ArrowDown') || held.has('KeyS') ? 1 : 0);
-      const s = (held.has('KeyD') ? 1 : 0) - (held.has('KeyA') ? 1 : 0);
-      const t =
-        (held.has('KeyE') || held.has('ArrowRight') ? 1 : 0) -
-        (held.has('KeyQ') || held.has('ArrowLeft') ? 1 : 0);
-      keyInputRef.current = { forward: f, strafe: s, turn: t };
+      const dx =
+        (held.has('ArrowRight') || held.has('KeyD') ? 1 : 0) -
+        (held.has('ArrowLeft') || held.has('KeyA') ? 1 : 0);
+      const dy =
+        (held.has('ArrowDown') || held.has('KeyS') ? 1 : 0) -
+        (held.has('ArrowUp') || held.has('KeyW') ? 1 : 0);
+      keyInputRef.current = { dx, dy };
     }
     function onKeyDown(e: KeyboardEvent) {
       if (['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement)?.tagName)) return;
-      if (e.key === 'Escape' && overlayRef.current !== 'none') {
-        closeOverlay();
+      if (e.key === 'Escape') {
+        if (dialogueRef.current) {
+          stopSpeaking();
+          setDialogueBox(null);
+        } else if (overlayRef.current !== 'none') {
+          closeOverlay();
+        }
+        return;
+      }
+      if (dialogueRef.current) {
+        if (e.code === 'Space' || e.code === 'Enter' || e.code === 'KeyE' || e.code === 'KeyF') {
+          e.preventDefault();
+          stopSpeaking();
+          setDialogueBox(null);
+        }
         return;
       }
       if (overlayRef.current !== 'none') return;
-      if (
-        [
-          'ArrowUp',
-          'ArrowDown',
-          'ArrowLeft',
-          'ArrowRight',
-          'KeyW',
-          'KeyA',
-          'KeyS',
-          'KeyD',
-          'KeyQ',
-          'KeyE',
-        ].includes(e.code)
-      ) {
+
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(e.code)) {
         e.preventDefault();
         held.add(e.code);
         syncKeys();
-      } else if ((e.code === 'KeyF' || e.code === 'Space' || e.code === 'Enter') && nearbyActor) {
+      } else if ((e.code === 'KeyE' || e.code === 'KeyF' || e.code === 'Space' || e.code === 'Enter') && nearby) {
         e.preventDefault();
-        openActor(nearbyActor);
+        triggerInteract(nearby);
       }
     }
     function onKeyUp(e: KeyboardEvent) {
@@ -447,17 +495,16 @@ export default function DungeonExplorer({
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
     };
-  }, [nearbyActor]);
+  }, [nearby]);
 
   // 12-second live countdown for Spanglish Defuser & Boss Phase 2
   useEffect(() => {
-    const isTimedDefuser =
+    const isTimed =
       overlayMode === 'actor' &&
       stage === 'playing' &&
       ((activeActor?.role === 'defuser' && !trapPicked) ||
         (activeActor?.role === 'boss' && bossPhase === 2 && !trapPicked));
-
-    if (!isTimedDefuser) return;
+    if (!isTimed) return;
     if (trapTimer <= 0) {
       setTrapPicked('__TIMEOUT__');
       return;
@@ -466,7 +513,7 @@ export default function DungeonExplorer({
     return () => window.clearTimeout(id);
   }, [overlayMode, stage, activeActor?.role, bossPhase, trapPicked, trapTimer]);
 
-  // Left-hand Virtual Analog Joystick handlers (multi-touch safe)
+  // Joystick handlers
   function handleJoyDown(e: React.PointerEvent<HTMLDivElement>) {
     e.stopPropagation();
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -486,7 +533,7 @@ export default function DungeonExplorer({
     if (joyPointerIdRef.current !== e.pointerId) return;
     e.stopPropagation();
     joyPointerIdRef.current = null;
-    joyInputRef.current = { forward: 0, strafe: 0 };
+    joyInputRef.current = { dx: 0, dy: 0 };
     setJoyKnob({ x: 0, y: 0 });
   }
 
@@ -500,57 +547,14 @@ export default function DungeonExplorer({
     const kx = Math.cos(ang) * clamped;
     const ky = Math.sin(ang) * clamped;
     setJoyKnob({ x: kx, y: ky });
-    joyInputRef.current = {
-      forward: -ky / maxR,
-      strafe: kx / maxR,
-    };
-  }
-
-  // Right-hand Touch Camera Look + PC Mouse Drag/PointerLock on Canvas
-  function handleCanvasPointerDown(e: React.PointerEvent<HTMLCanvasElement>) {
-    if (overlayRef.current !== 'none') return;
-    if (e.pointerType === 'mouse') {
-      if (document.pointerLockElement !== canvasRef.current) {
-        canvasRef.current?.requestPointerLock?.();
-      }
-    }
-    lookPointerIdRef.current = e.pointerId;
-    lookLastRef.current = { x: e.clientX, y: e.clientY };
-    e.currentTarget.setPointerCapture(e.pointerId);
-  }
-
-  function handleCanvasPointerMove(e: React.PointerEvent<HTMLCanvasElement>) {
-    if (overlayRef.current !== 'none') return;
-    if (lookPointerIdRef.current !== e.pointerId) return;
-    if (document.pointerLockElement === canvasRef.current) return;
-    const dx = e.clientX - lookLastRef.current.x;
-    const dy = e.clientY - lookLastRef.current.y;
-    lookLastRef.current = { x: e.clientX, y: e.clientY };
-    const cfg = settingsRef.current;
-    const sens =
-      e.pointerType === 'touch'
-        ? 0.0068 * cfg.touchSensitivity
-        : 0.0045 * cfg.mouseSensitivity;
-    const ySign = cfg.invertY ? 1 : -1;
-    playerRef.current.angle += dx * sens;
-    playerRef.current.pitch = Math.max(-55, Math.min(55, playerRef.current.pitch + dy * 0.25 * ySign));
-  }
-
-  function handleCanvasPointerUp(e: React.PointerEvent<HTMLCanvasElement>) {
-    if (lookPointerIdRef.current === e.pointerId) {
-      lookPointerIdRef.current = null;
-    }
+    joyInputRef.current = { dx: kx / maxR, dy: ky / maxR };
   }
 
   function releaseInputs() {
-    keyInputRef.current = { forward: 0, strafe: 0, turn: 0 };
-    joyInputRef.current = { forward: 0, strafe: 0 };
+    keyInputRef.current = { dx: 0, dy: 0 };
+    joyInputRef.current = { dx: 0, dy: 0 };
     joyPointerIdRef.current = null;
-    lookPointerIdRef.current = null;
     setJoyKnob({ x: 0, y: 0 });
-    if (document.pointerLockElement === canvasRef.current) {
-      document.exitPointerLock?.();
-    }
   }
 
   function closeOverlay() {
@@ -562,6 +566,55 @@ export default function DungeonExplorer({
     setOverlayMode('none');
     setActiveActor(null);
     setStage('briefing');
+    setAlchemyResult(null);
+  }
+
+  function collectOrb(orb: HiddenOrb) {
+    const nextCollected = [...new Set([...(game.collectedSpots || []), orb.id])];
+    const addedInv = orb.isQuestItem
+      ? [region.questItemId]
+      : (orb.givesIngredients || []).map((ing) => `${region.rank}:${ing}`);
+    const nextInv = [...new Set([...(game.inventory || []), ...addedInv])];
+
+    onUpdateGame({
+      ...game,
+      xp: game.xp + 10,
+      collectedSpots: nextCollected,
+      inventory: nextInv,
+    });
+
+    setDialogueBox({
+      title: orb.isQuestItem ? `🌟 ¡Encontraste ${orb.label}!` : `🎒 ¡Tesoro Oculto! (+10 XP)`,
+      badge: orb.label,
+      bodyEs: orb.secretTipEs,
+      exampleEn: orb.exampleEn,
+    });
+  }
+
+  function triggerInteract(target: NearbyTarget) {
+    releaseInputs();
+    if (target.kind === 'orb') {
+      collectOrb(target.orb);
+      return;
+    }
+    if (target.kind === 'sign') {
+      setDialogueBox({
+        title: `🪧 ${target.sign.title}`,
+        bodyEs: target.sign.bodyEs,
+        exampleEn: target.sign.exampleEn,
+      });
+      return;
+    }
+    if (target.kind === 'cauldron') {
+      setAlchemyResult(null);
+      setSelectedPartA('');
+      setSelectedPartB('');
+      setOverlayMode('cauldron');
+      return;
+    }
+    if (target.kind === 'actor') {
+      openActor(target.actor);
+    }
   }
 
   function getActorPreviewCards(actor: DungeonActor, count = 4): RankCard[] {
@@ -576,6 +629,7 @@ export default function DungeonExplorer({
   function openActor(actor: DungeonActor) {
     stopSpeaking();
     releaseInputs();
+    setDialogueBox(null);
     setActiveActor(actor);
     setOverlayMode('actor');
     setStage('briefing');
@@ -602,19 +656,35 @@ export default function DungeonExplorer({
     const nextCleared = alreadyCleared ? game.clearedRooms : [...game.clearedRooms, activeActor.id];
     const gotKey = grantKey && !alreadyCleared;
 
+    // Bonus: Mentor gifts starter alchemy ingredients; Delivery NPC awards +30 XP if holding Quest Item!
+    const nextInv = new Set(game.inventory || []);
+    let extraXp = 0;
+    let extraNote = '';
+    if (activeActor.role === 'mentor') {
+      const r0 = region.recipes[0];
+      nextInv.add(`${region.rank}:${r0.partA}`);
+      nextInv.add(`${region.rank}:${r0.partB}`);
+      extraNote = `Recibiste ingredientes iniciales de Alquimia: ${r0.partA} + ${r0.partB} ⚗️`;
+    } else if (activeActor.id === region.deliveryActorId && nextInv.has(region.questItemId)) {
+      extraXp = 30;
+      extraNote = `¡Entregaste "${region.questItemName}"! Bono de historia +30 XP.`;
+    }
+
     onUpdateGame({
       ...game,
-      xp: game.xp + baseXp,
+      xp: game.xp + baseXp + extraXp,
       keys: game.keys + (gotKey ? 1 : 0),
       masteredIds: [...nextMastered],
       clearedRooms: nextCleared,
+      inventory: [...nextInv],
       missionsCompleted: game.missionsCompleted + 1,
     });
     setReward({
-      xp: baseXp,
+      xp: baseXp + extraXp,
       gotKey,
       newlyMastered,
       rankCleared: activeActor.role === 'boss',
+      extraNote,
     });
     setStage('won');
   }
@@ -647,7 +717,7 @@ export default function DungeonExplorer({
     }
 
     if (activeActor.role === 'defuser') {
-      const rounds: TrapRound[] = shuffle(floor.traps).map((trap) => ({
+      const rounds: TrapRound[] = shuffle(region.traps).map((trap) => ({
         trap,
         options: shuffle([trap.correctNatural, trap.wrongLiteral, trap.distractor]),
       }));
@@ -674,7 +744,7 @@ export default function DungeonExplorer({
         });
         speakEnglish(qCard.exampleEn, 1.0);
       }
-      const t = shuffle(floor.traps)[0];
+      const t = shuffle(region.traps)[0];
       if (t) {
         setBossTrap({
           trap: t,
@@ -684,7 +754,6 @@ export default function DungeonExplorer({
     }
   }
 
-  // Scene NPC answer
   function pickSceneOption(opt: RankCard) {
     if (selectedOptId || !quiz[qIndex]) return;
     setSelectedOptId(opt.id);
@@ -717,7 +786,6 @@ export default function DungeonExplorer({
     if (quiz[nextIdx]?.card) speakEnglish(quiz[nextIdx].card.exampleEn, sceneSpeed);
   }
 
-  // Defuser answer
   function pickTrapOption(choice: string) {
     if (trapPicked) return;
     setTrapPicked(choice);
@@ -742,13 +810,10 @@ export default function DungeonExplorer({
     setTrapTimer(12);
   }
 
-  // Boss Phase 1 & 2 handlers
   function pickBossPhase1(opt: RankCard) {
     if (selectedOptId || !bossQuiz) return;
     setSelectedOptId(opt.id);
-    if (opt.id === bossQuiz.card.id) {
-      setBossHp(2);
-    }
+    if (opt.id === bossQuiz.card.id) setBossHp(2);
   }
 
   function goToBossPhase2() {
@@ -764,9 +829,7 @@ export default function DungeonExplorer({
   function pickBossPhase2(choice: string) {
     if (trapPicked || !bossTrap) return;
     setTrapPicked(choice);
-    if (choice === bossTrap.trap.correctNatural) {
-      setBossHp(1);
-    }
+    if (choice === bossTrap.trap.correctNatural) setBossHp(1);
   }
 
   function goToBossPhase3() {
@@ -775,10 +838,7 @@ export default function DungeonExplorer({
       return;
     }
     setBossPhase(3);
-    speakEnglish(
-      `Final challenge! Tell me in your own words using two blocks from ${game.currentRank}.`,
-      0.95
-    );
+    speakEnglish(`Final strike! Speak using two blocks from ${region.rank}.`, 0.95);
   }
 
   async function toggleBossRecord() {
@@ -834,7 +894,7 @@ export default function DungeonExplorer({
           pin: pin.trim(),
           audioBase64: audioPayload.base64,
           mimeType: audioPayload.mimeType,
-          promptEn: `Boss Battle with ${activeActor.name} on Floor ${game.currentRank}: speak naturally using two floor blocks.`,
+          promptEn: `Boss Battle with ${activeActor.name} in ${region.title}: speak naturally using two region blocks.`,
           grammarTargetEs: 'Sujetos obligatorios y pasado consistente sin traducir',
           requiredChunks: bossVoiceCards.slice(0, 3).map((c) => c.text),
         }),
@@ -851,10 +911,58 @@ export default function DungeonExplorer({
     }
   }
 
+  // Alchemy Brew handler (Phrasal Verbs!)
+  const availableVerbs = useMemo(() => {
+    const all = [...new Set(region.recipes.map((r) => r.partA))];
+    return all;
+  }, [region.recipes]);
+
+  const availableParticles = useMemo(() => {
+    const all = [...new Set(region.recipes.map((r) => r.partB))];
+    return all;
+  }, [region.recipes]);
+
+  function handleBrewPotion() {
+    if (!selectedPartA || !selectedPartB) return;
+    const matched = region.recipes.find(
+      (r) => r.partA === selectedPartA && r.partB === selectedPartB
+    );
+    if (!matched) {
+      setAlchemyResult({
+        ok: false,
+        msg: `"${selectedPartA} + ${selectedPartB}" no forma una receta de esta región. Revisa las pistas abajo e intenta otra combinación.`,
+      });
+      return;
+    }
+    const alreadyBrewed = brewedSet.has(matched.id);
+    const nextBrewed = alreadyBrewed ? game.brewedRecipes || [] : [...(game.brewedRecipes || []), matched.id];
+    const newCount = region.recipes.filter((r) => nextBrewed.includes(r.id)).length;
+    const earnedAlchemyKey = !alreadyBrewed && newCount === 2;
+
+    if (!alreadyBrewed) {
+      onUpdateGame({
+        ...game,
+        xp: game.xp + 35,
+        keys: game.keys + (earnedAlchemyKey ? 1 : 0),
+        brewedRecipes: nextBrewed,
+      });
+    }
+
+    speakEnglish(matched.exampleEn, 0.9);
+    setAlchemyResult({
+      ok: true,
+      recipe: matched,
+      msg: alreadyBrewed
+        ? `¡Ya dominabas "${matched.result}"! Repítelo en voz alta.`
+        : `✨ ¡Poción forjada: "${matched.result}" (+35 XP${earnedAlchemyKey ? ' + 🗝️ 1 Llave de Alquimia!' : ''})`,
+    });
+  }
+
   function switchRank(rank: RankId) {
-    playerRef.current = { ...PLAYER_SPAWN, bobPhase: 0, pitch: 0 };
+    heroRef.current = { x: HERO_SPAWN.x, y: HERO_SPAWN.y, walking: false };
     onUpdateGame({ ...game, currentRank: rank });
     setOverlayMode('none');
+    setDialogueBox(null);
   }
 
   function toggleManualMastered(cardId: string) {
@@ -872,9 +980,19 @@ export default function DungeonExplorer({
     return rankDeck;
   }, [rankDeck, vaultFilter, masteredSet]);
 
+  const interactLabel = nearby
+    ? nearby.kind === 'actor'
+      ? `${ROLE_BADGE[nearby.actor.role].icon} Hablar con ${nearby.actor.name}`
+      : nearby.kind === 'orb'
+      ? `🌟 Recoger ${nearby.orb.label}`
+      : nearby.kind === 'cauldron'
+      ? '⚗️ Abrir Caldero de Alquimia'
+      : `🪧 Leer ${nearby.sign.title}`
+    : null;
+
   return (
     <div className="dungeon-fullscreen">
-      {/* Compact Top HUD (~10% screen) */}
+      {/* Minimal Top HUD (~10% screen) */}
       <header className="dungeon-topbar">
         <button type="button" className="hud-pill" onClick={onExitToDaily}>
           <LogOut size={14} />
@@ -884,11 +1002,14 @@ export default function DungeonExplorer({
         <button
           type="button"
           className="hud-pill hud-pill-accent"
-          onClick={() => setOverlayMode((m) => (m === 'floors' ? 'none' : 'floors'))}
+          onClick={() => {
+            releaseInputs();
+            setOverlayMode((m) => (m === 'floors' ? 'none' : 'floors'));
+          }}
         >
           <Layers size={14} />
           <span>
-            {game.currentRank} · {masteredInRank}/100
+            {region.rank} · {masteredInRank}/100
           </span>
         </button>
 
@@ -896,13 +1017,26 @@ export default function DungeonExplorer({
           <span className="hud-stat" title="XP total">
             <Award size={14} color="#34d399" /> {game.xp}
           </span>
-          <span className="hud-stat" title="Llaves del piso actual (3 abren al Jefe)">
-            <Key size={14} color="#fbbf24" /> {Math.min(3, floorKeysEarned)}/3
+          <span className="hud-stat" title="Llaves de la región (3 abren al Dragón)">
+            <Key size={14} color="#fbbf24" /> {Math.min(3, regionKeysEarned)}/3
           </span>
           <button
             type="button"
             className="hud-icon-btn"
+            aria-label="Mochila e Historia"
+            title="Mochila e Historia"
+            onClick={() => {
+              releaseInputs();
+              setOverlayMode((m) => (m === 'bag' ? 'none' : 'bag'));
+            }}
+          >
+            <Backpack size={16} color="#a78bfa" />
+          </button>
+          <button
+            type="button"
+            className="hud-icon-btn"
             aria-label="Guía y cómo jugar"
+            title="Guía"
             onClick={() => {
               releaseInputs();
               setOverlayMode((m) => (m === 'help' ? 'none' : 'help'));
@@ -913,26 +1047,19 @@ export default function DungeonExplorer({
           <button
             type="button"
             className="hud-icon-btn"
-            aria-label="Radar de actores"
+            aria-label="Bóveda 100 bloques"
+            title="Bóveda 100 bloques"
             onClick={() => {
               releaseInputs();
-              setOverlayMode((m) => (m === 'radar' ? 'none' : 'radar'));
+              setOverlayMode((m) => (m === 'vault' ? 'none' : 'vault'));
             }}
-          >
-            <MapPin size={16} />
-          </button>
-          <button
-            type="button"
-            className="hud-icon-btn"
-            aria-label="Bóveda 100 bloques"
-            onClick={() => setOverlayMode((m) => (m === 'vault' ? 'none' : 'vault'))}
           >
             <BookOpen size={16} />
           </button>
           <button
             type="button"
             className="hud-icon-btn"
-            aria-label="Configuración del juego"
+            aria-label="Configuración"
             title="Configuración"
             onClick={() => {
               releaseInputs();
@@ -945,6 +1072,7 @@ export default function DungeonExplorer({
             type="button"
             className="hud-icon-btn"
             aria-label="Sincronizar nube"
+            title="Sincronizar PC ↔ Celular"
             onClick={onOpenSync}
           >
             {syncStatus === 'synced' ? (
@@ -956,42 +1084,101 @@ export default function DungeonExplorer({
         </div>
       </header>
 
-      {/* ~90% Live Pixelated DOOM Viewport with Z-Buffered Mythical Sprites */}
+      {/* ~90% Live Pokémon GBA/DS-Style 2D Top-Down Overworld */}
       <div ref={stageRef} className="dungeon-viewport">
-        <canvas
-          ref={canvasRef}
-          className="doom-canvas"
-          style={{ touchAction: 'none', cursor: pointerLocked ? 'none' : 'grab' }}
-          onPointerDown={handleCanvasPointerDown}
-          onPointerMove={handleCanvasPointerMove}
-          onPointerUp={handleCanvasPointerUp}
-          onPointerCancel={handleCanvasPointerUp}
-        />
+        <canvas ref={canvasRef} className="doom-canvas" style={{ touchAction: 'none' }} />
 
-        {/* Top-Right Floor Objective Tag */}
-        <div className="hud-floor-tag">
-          <Compass size={13} color={floor.accentHex} />
-          <span>
-            {floor.rank} · {floorKeysEarned >= 3 ? '🐉 Jefe listo' : `🗝️ ${floorKeysEarned}/3 llaves`}
-          </span>
-        </div>
+        {/* Top-Right Dynamic Story Quest Tracker */}
+        <button
+          type="button"
+          className="hud-quest-pill"
+          onClick={() => {
+            releaseInputs();
+            setOverlayMode('bag');
+          }}
+        >
+          <ScrollText size={13} color="#fde047" />
+          <span>{storyObjective}</span>
+        </button>
 
-        {/* Bottom In-Game Controls (Virtual Joystick left + Touch/Mouse Look right) */}
-        {overlayMode === 'none' && (
+        {/* Bottom Pokémon-Style Dialogue Box (for Signposts & Hidden Orbs) */}
+        {dialogueBox && overlayMode === 'none' && (
+          <div className="rpg-dialogue-box">
+            <div className="hero-top">
+              <strong style={{ color: '#fde047' }}>{dialogueBox.title}</strong>
+              <div className="btn-row">
+                {isSpeechSupported() && (
+                  <>
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      onClick={cycleExplanationSpeed}
+                      title="Velocidad de explicación"
+                    >
+                      {settings.explanationSpeed}x
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      aria-label="Escuchar"
+                      onClick={() => toggleSpeakSpanish(dialogueBox.bodyEs)}
+                    >
+                      {renderSpeakIcon()}
+                    </button>
+                  </>
+                )}
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  aria-label="Cerrar diálogo"
+                  onClick={() => {
+                    stopSpeaking();
+                    setDialogueBox(null);
+                  }}
+                >
+                  <X size={15} />
+                </button>
+              </div>
+            </div>
+            {dialogueBox.badge && (
+              <span className="badge badge-warn" style={{ alignSelf: 'flex-start' }}>
+                {dialogueBox.badge}
+              </span>
+            )}
+            <p style={{ margin: 0, fontSize: '0.88rem', color: '#f8fafc' }}>{dialogueBox.bodyEs}</p>
+            {dialogueBox.exampleEn && (
+              <div className="btn-row">
+                <span style={{ fontSize: '0.84rem', fontStyle: 'italic', color: '#34d399' }}>
+                  “{dialogueBox.exampleEn}”
+                </span>
+                {isSpeechSupported() && (
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    onClick={() => speakEnglish(dialogueBox.exampleEn!, 0.9)}
+                  >
+                    <Volume2 size={14} /> Oír EN
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Bottom In-Game Exploration Controls */}
+        {overlayMode === 'none' && !dialogueBox && (
           <div className="hud-bottom-controls">
-            {nearbyActor && (
+            {nearby && interactLabel && (
               <button
                 type="button"
                 className="hud-action-cta"
-                onClick={() => openActor(nearbyActor)}
+                onClick={() => triggerInteract(nearby)}
               >
-                <span>{ROLE_BADGE[nearbyActor.role].icon}</span>
-                Hablar con {nearbyActor.name} [F]
+                {interactLabel} [E]
               </button>
             )}
 
             <div className="hud-controls-row">
-              {/* Left-hand Virtual Analog Joystick (configurable in Settings) */}
               {settings.showJoystick === 'always' ||
               (settings.showJoystick === 'auto' && isTouchDevice) ? (
                 <div
@@ -1010,44 +1197,255 @@ export default function DungeonExplorer({
                   />
                 </div>
               ) : (
-                <div />
+                <div className="hud-hint-pill">
+                  <Compass size={12} />
+                  <span>WASD / Flechas: caminar · E / Espacio: interactuar</span>
+                </div>
               )}
 
               <div className="hud-right-stack">
-                <div className="hud-hint-pill">
-                  <MousePointer2 size={12} />
-                  <span>
-                    {pointerLocked
-                      ? 'Mouse libre (Esc libera) · WASD/QE'
-                      : 'Desliza derecha: cámara · PC: clic + WASD/QE'}
-                  </span>
-                </div>
                 <div className="btn-row">
                   <button
                     type="button"
                     className="hud-pill"
-                    style={{ pointerEvents: 'auto', background: 'rgba(15,23,42,0.82)' }}
+                    style={{ pointerEvents: 'auto', background: 'rgba(15,23,42,0.84)' }}
+                    onClick={() => {
+                      releaseInputs();
+                      setAlchemyResult(null);
+                      setOverlayMode('cauldron');
+                    }}
+                  >
+                    <FlaskConical size={15} color="#34d399" />
+                    <span>Alquimia ({brewedInRegion}/4)</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="hud-pill"
+                    style={{ pointerEvents: 'auto', background: 'rgba(15,23,42,0.84)' }}
                     onClick={() => {
                       releaseInputs();
                       setOverlayMode('floors');
                     }}
                   >
                     <Layers size={15} color="#fbbf24" />
-                    <span>Pisos ({unlockedRanks.size}/6)</span>
+                    <span>Regiones ({unlockedRanks.size}/6)</span>
                   </button>
                   <button
                     type="button"
                     className="hud-pill"
-                    style={{ pointerEvents: 'auto', background: 'rgba(15,23,42,0.82)' }}
+                    style={{ pointerEvents: 'auto', background: 'rgba(15,23,42,0.84)' }}
                     onClick={() => {
                       releaseInputs();
                       setOverlayMode('radar');
                     }}
                   >
-                    <MapPin size={15} color={floor.accentHex} />
-                    <span>6 Criaturas</span>
+                    <MapPin size={15} color={region.palette.accentHex} />
+                    <span>Mapa</span>
                   </button>
                 </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* IN-GAME OVERLAY: ALCHEMY CAULDRON (PHRASAL VERBS WORKBENCH) */}
+        {overlayMode === 'cauldron' && (
+          <div className="hud-overlay-backdrop">
+            <div className="hud-overlay-panel">
+              <div className="hero-top">
+                <h3 style={{ margin: 0 }}>⚗️ Caldero de Alquimia ({region.rank})</h3>
+                <div className="btn-row">
+                  {isSpeechSupported() && (
+                    <>
+                      <button type="button" className="btn btn-sm" onClick={cycleExplanationSpeed}>
+                        {settings.explanationSpeed}x
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-sm"
+                        aria-label="Oír explicación de Alquimia"
+                        onClick={() =>
+                          toggleSpeakSpanish(
+                            'Bienvenido al Caldero de Alquimia. Aquí combinas un verbo base más una partícula para forjar Phrasal Verbs reales que se usan todo el día en inglés. Lee las pistas en español, elige el verbo y la partícula correctos y pulsa Mezclar Poción. Al forjar dos pociones recibes una llave de la región.'
+                          )
+                        }
+                      >
+                        {renderSpeakIcon()}
+                      </button>
+                    </>
+                  )}
+                  <button type="button" className="btn btn-sm" aria-label="Cerrar" onClick={closeOverlay}>
+                    <X size={16} />
+                  </button>
+                </div>
+              </div>
+
+              <div className="anti-translate-banner">
+                <strong>Forja Phrasal Verbs ({brewedInRegion}/4):</strong> Combina{' '}
+                <strong>Verbo + Partícula</strong> según las pistas. Al crear <strong>2 pociones</strong>{' '}
+                ganas <strong>+1 Llave 🗝️</strong>.
+              </div>
+
+              <div className="linking-item" style={{ gap: 8 }}>
+                <span className="section-label">1. Elige Verbo Base:</span>
+                <div className="rescue-chips">
+                  {availableVerbs.map((v) => (
+                    <button
+                      key={v}
+                      type="button"
+                      className={`btn btn-sm ${selectedPartA === v ? 'btn-primary' : ''}`}
+                      onClick={() => setSelectedPartA(v)}
+                    >
+                      {v}
+                    </button>
+                  ))}
+                </div>
+
+                <span className="section-label">2. Elige Partícula:</span>
+                <div className="rescue-chips">
+                  {availableParticles.map((p) => (
+                    <button
+                      key={p}
+                      type="button"
+                      className={`btn btn-sm ${selectedPartB === p ? 'btn-primary' : ''}`}
+                      onClick={() => setSelectedPartB(p)}
+                    >
+                      {p}
+                    </button>
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  disabled={!selectedPartA || !selectedPartB}
+                  onClick={handleBrewPotion}
+                >
+                  <FlaskConical size={16} />
+                  Mezclar: {selectedPartA || '___'} + {selectedPartB || '___'}
+                </button>
+              </div>
+
+              {alchemyResult && (
+                <div
+                  className="feedback-card"
+                  style={{ borderColor: alchemyResult.ok ? '#34d399' : '#f87171' }}
+                >
+                  <strong style={{ color: alchemyResult.ok ? '#34d399' : '#f87171' }}>
+                    {alchemyResult.msg}
+                  </strong>
+                  {alchemyResult.recipe && (
+                    <>
+                      <span className="muted">
+                        Significado: <strong>{alchemyResult.recipe.meaningEs}</strong>
+                      </span>
+                      <span style={{ fontStyle: 'italic', color: '#e2e8f0' }}>
+                        “{alchemyResult.recipe.exampleEn}”
+                      </span>
+                    </>
+                  )}
+                </div>
+              )}
+
+              <span className="section-label">Recetario de {region.regionName}:</span>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                {region.recipes.map((r) => {
+                  const done = brewedSet.has(r.id);
+                  return (
+                    <div key={r.id} className="linking-item" style={{ gap: 4 }}>
+                      <div className="hero-top">
+                        <strong>
+                          {done ? `🧪 ${r.result} — ${r.meaningEs}` : `❓ Poción pendiente`}
+                        </strong>
+                        {done && isSpeechSupported() && (
+                          <button
+                            type="button"
+                            className="btn btn-sm"
+                            onClick={() => speakEnglish(r.exampleEn, 0.9)}
+                          >
+                            <Volume2 size={14} />
+                          </button>
+                        )}
+                      </div>
+                      <span className="muted">Pista: {r.clueEs}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* IN-GAME OVERLAY: BACKPACK & STORY */}
+        {overlayMode === 'bag' && (
+          <div className="hud-overlay-backdrop">
+            <div className="hud-overlay-panel">
+              <div className="hero-top">
+                <h3 style={{ margin: 0 }}>🎒 Mochila e Historia ({region.title})</h3>
+                <div className="btn-row">
+                  {isSpeechSupported() && (
+                    <>
+                      <button type="button" className="btn btn-sm" onClick={cycleExplanationSpeed}>
+                        {settings.explanationSpeed}x
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-sm"
+                        aria-label="Escuchar historia"
+                        onClick={() => toggleSpeakSpanish(region.storyIntroEs)}
+                      >
+                        {renderSpeakIcon()}
+                      </button>
+                    </>
+                  )}
+                  <button type="button" className="btn btn-sm" aria-label="Cerrar" onClick={closeOverlay}>
+                    <X size={16} />
+                  </button>
+                </div>
+              </div>
+
+              <div className="anti-translate-banner">
+                <strong>📖 Historia del capítulo:</strong> {region.storyIntroEs}
+              </div>
+
+              <div className="linking-item" style={{ gap: 6 }}>
+                <strong>🌟 Objeto de Misión:</strong>
+                <span className="muted" style={{ color: inventorySet.has(region.questItemId) ? '#34d399' : '#fbbf24' }}>
+                  {inventorySet.has(region.questItemId)
+                    ? `✓ Tienes "${region.questItemName}" (llévaselo a ${region.actors[1].name})`
+                    : `Pendiente: busca el orbe dorado escondido en el sureste del mapa`}
+                </span>
+              </div>
+
+              <div className="linking-item" style={{ gap: 6 }}>
+                <strong>🧪 Pociones de Phrasal Verbs forjadas ({brewedInRegion}/4):</strong>
+                {brewedInRegion === 0 ? (
+                  <span className="muted">Aún no has forjado pociones en esta región. Ve al Caldero ⚗️.</span>
+                ) : (
+                  region.recipes
+                    .filter((r) => brewedSet.has(r.id))
+                    .map((r) => (
+                      <div key={r.id} className="hero-top">
+                        <span>
+                          <strong>{r.result}</strong> — {r.meaningEs}
+                        </span>
+                        <button
+                          type="button"
+                          className="btn btn-sm"
+                          onClick={() => speakEnglish(r.exampleEn, 0.9)}
+                        >
+                          <Volume2 size={14} />
+                        </button>
+                      </div>
+                    ))
+                )}
+              </div>
+
+              <div className="linking-item" style={{ gap: 4 }}>
+                <strong>🔍 Orbes ocultos encontrados:</strong>
+                <span className="muted">
+                  {region.orbs.filter((o) => collectedSet.has(o.id)).length} / {region.orbs.length} descubiertos en {region.regionName}
+                </span>
               </div>
             </div>
           </div>
@@ -1097,9 +1495,19 @@ export default function DungeonExplorer({
                 </div>
               </div>
 
-              {/* ACT 1: CLEAR BRIEFING + MINI-LESSON */}
+              {/* ACT 1: BRIEFING + MINI-LESSON + RULES */}
               {stage === 'briefing' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  {activeActor.id === region.deliveryActorId &&
+                    inventorySet.has(region.questItemId) &&
+                    !clearedSet.has(activeActor.id) && (
+                      <div className="rescue-box">
+                        <strong style={{ color: '#fde047' }}>
+                          🌟 ¡Traes "{region.questItemName}"! Supera este diálogo para entregarlo y ganar +30 XP extra.
+                        </strong>
+                      </div>
+                    )}
+
                   <div className="anti-translate-banner">
                     <strong>🎯 Objetivo:</strong> {activeActor.objectiveEs}
                   </div>
@@ -1158,30 +1566,25 @@ export default function DungeonExplorer({
                     </div>
                   )}
 
-                  {activeActor.role === 'boss' && floorKeysEarned < 3 ? (
+                  {activeActor.role === 'boss' && regionKeysEarned < 3 ? (
                     <div className="rescue-box">
                       <strong style={{ color: '#fbbf24' }}>
                         <Lock size={15} style={{ verticalAlign: 'text-bottom', marginRight: 6 }} />
-                        Jefe bloqueado ({floorKeysEarned}/3 llaves del piso {game.currentRank})
+                        Dragón bloqueado ({regionKeysEarned}/3 llaves en {region.regionName})
                       </strong>
                       <span className="muted">
-                        Vence al menos a 3 actores (Escenas o Cazador de Trampas) en este piso para
-                        obtener las 3 llaves y desbloquear la batalla final.
+                        Consigue 3 llaves venciendo guardianes, desarmando trampas o forjando 2 pociones en el Caldero.
                       </span>
                     </div>
                   ) : (
-                    <button
-                      type="button"
-                      className="btn btn-primary"
-                      onClick={startActorChallenge}
-                    >
+                    <button type="button" className="btn btn-primary" onClick={startActorChallenge}>
                       ¡Listo, empezar reto!
                     </button>
                   )}
                 </div>
               )}
 
-              {/* ACT 2A: MENTOR GUIDED WARM-UP */}
+              {/* ACT 2A: MENTOR */}
               {stage === 'playing' && activeActor.role === 'mentor' && mentorCards[mentorIdx] && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                   <div className="hero-top">
@@ -1220,12 +1623,12 @@ export default function DungeonExplorer({
                           type="button"
                           className="btn btn-sm"
                           onClick={() =>
-                            speakSpanish(
+                            toggleSpeakSpanish(
                               `${mentorCards[mentorIdx].text} significa: ${mentorCards[mentorIdx].meaningEs}`
                             )
                           }
                         >
-                          <Volume2 size={15} color="#34d399" /> Explicación ES
+                          {renderSpeakIcon()} ES
                         </button>
                       </>
                     )}
@@ -1250,7 +1653,7 @@ export default function DungeonExplorer({
                 </div>
               )}
 
-              {/* ACT 2B: SCENE NPC (3 HEARTS + COMBO x2) */}
+              {/* ACT 2B: SCENE NPC */}
               {stage === 'playing' && activeActor.role === 'scene' && quiz[qIndex] && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                   <div className="hero-top">
@@ -1334,7 +1737,7 @@ export default function DungeonExplorer({
                 </div>
               )}
 
-              {/* ACT 2C: SPANGLISH DEFUSER (12s COUNTDOWN) */}
+              {/* ACT 2C: DEFUSER (12s COUNTDOWN) */}
               {stage === 'playing' && activeActor.role === 'defuser' && trapRounds[trapIdx] && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                   <div className="hero-top">
@@ -1355,7 +1758,7 @@ export default function DungeonExplorer({
                     />
                   </div>
                   <div className="rescue-box" style={{ borderColor: '#f87171' }}>
-                    <span className="muted">Trampa literal detectada — elige la forma correcta:</span>
+                    <span className="muted">Trampa literal detectada — elige la forma natural:</span>
                     <strong style={{ color: '#fda4af', fontSize: '0.98rem' }}>
                       “{trapRounds[trapIdx].trap.wrongLiteral}”
                     </strong>
@@ -1399,9 +1802,9 @@ export default function DungeonExplorer({
                         <button
                           type="button"
                           className="btn btn-sm"
-                          onClick={() => speakSpanish(trapRounds[trapIdx].trap.whyEs)}
+                          onClick={() => toggleSpeakSpanish(trapRounds[trapIdx].trap.whyEs)}
                         >
-                          <Volume2 size={14} color="#34d399" /> Oír por qué
+                          {renderSpeakIcon()}
                         </button>
                         <button type="button" className="btn btn-primary" onClick={advanceDefuser}>
                           {trapIdx + 1 >= trapRounds.length ? 'Finalizar desarme' : 'Siguiente trampa →'}
@@ -1412,13 +1815,13 @@ export default function DungeonExplorer({
                 </div>
               )}
 
-              {/* ACT 2D: 3-PHASE FLOOR BOSS WITH HP BAR */}
+              {/* ACT 2D: BOSS 3 PHASES */}
               {stage === 'playing' && activeActor.role === 'boss' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                   <div className="hero-top">
                     <strong style={{ color: '#fda4af' }}>
                       <ShieldAlert size={15} style={{ verticalAlign: 'text-bottom', marginRight: 5 }} />
-                      HP del Jefe: {bossHp}/3
+                      HP del Dragón: {bossHp}/3
                     </strong>
                     <span className="badge badge-warn">Fase {bossPhase}/3</span>
                   </div>
@@ -1431,13 +1834,13 @@ export default function DungeonExplorer({
 
                   {bossPhase === 1 && bossQuiz && (
                     <>
-                      <p className="muted">Fase 1 (Oído rápido): escucha al Jefe y elige el significado.</p>
+                      <p className="muted">Fase 1 (Oído rápido): escucha al Dragón y elige el significado.</p>
                       <button
                         type="button"
                         className="btn btn-primary"
                         onClick={() => speakEnglish(bossQuiz.card.exampleEn, 1.0)}
                       >
-                        <Volume2 size={18} /> Escuchar ataque del Jefe
+                        <Volume2 size={18} /> Escuchar ataque del Dragón
                       </button>
                       {bossQuiz.options.map((opt) => (
                         <button
@@ -1463,7 +1866,7 @@ export default function DungeonExplorer({
                         <button type="button" className="btn btn-primary" onClick={goToBossPhase2}>
                           {selectedOptId === bossQuiz.card.id
                             ? '💥 ¡Golpe! Ir a Fase 2 →'
-                            : 'El Jefe te venció · Reintentar'}
+                            : 'El Dragón te venció · Reintentar'}
                         </button>
                       )}
                     </>
@@ -1504,7 +1907,7 @@ export default function DungeonExplorer({
                           <button type="button" className="btn btn-primary" onClick={goToBossPhase3}>
                             {trapPicked === bossTrap.trap.correctNatural
                               ? '💥 ¡Crítico! Ir a Fase Final (Voz) →'
-                              : 'El Jefe te venció · Reintentar'}
+                              : 'El Dragón te venció · Reintentar'}
                           </button>
                         </div>
                       )}
@@ -1572,13 +1975,16 @@ export default function DungeonExplorer({
               {stage === 'won' && reward && (
                 <div className="feedback-card" style={{ borderColor: '#34d399' }}>
                   <h3 style={{ margin: 0, color: '#34d399' }}>
-                    {reward.rankCleared ? '👑 ¡Jefe derrotado!' : '🏆 ¡Misión completada!'}
+                    {reward.rankCleared ? '🐉 ¡Dragón derrotado!' : '🏆 ¡Misión completada!'}
                   </h3>
                   <p style={{ margin: 0 }}>
                     Ganaste <strong>+{reward.xp} XP</strong>
-                    {reward.gotKey ? ' + 1 Llave del piso 🗝️' : ''} y sumaste{' '}
-                    <strong>+{reward.newlyMastered} bloques</strong> a {game.currentRank}.
+                    {reward.gotKey ? ' + 1 Llave de región 🗝️' : ''} y sumaste{' '}
+                    <strong>+{reward.newlyMastered} bloques</strong> a {region.rank}.
                   </p>
+                  {reward.extraNote && (
+                    <p style={{ margin: 0, color: '#fde047', fontSize: '0.86rem' }}>{reward.extraNote}</p>
+                  )}
                   {bossFeedback && (
                     <p style={{ margin: 0, fontSize: '0.86rem' }}>
                       <strong>Versión natural ({bossFeedback.levelEstimate}):</strong> “
@@ -1590,12 +1996,8 @@ export default function DungeonExplorer({
                       Seguir explorando
                     </button>
                     {reward.rankCleared && nextRankId && (
-                      <button
-                        type="button"
-                        className="btn"
-                        onClick={() => switchRank(nextRankId)}
-                      >
-                        Subir al Piso {nextRankId} →
+                      <button type="button" className="btn" onClick={() => switchRank(nextRankId)}>
+                        Viajar a {REGIONS[nextRankId].title} →
                       </button>
                     )}
                   </div>
@@ -1605,14 +2007,8 @@ export default function DungeonExplorer({
               {stage === 'failed' && (
                 <div className="feedback-card" style={{ borderColor: '#f87171' }}>
                   <h3 style={{ margin: 0, color: '#f87171' }}>Te derribaron esta vez</h3>
-                  <p className="muted">
-                    Repasa la mini-lección y vuelve a intentarlo; ya conoces el patrón.
-                  </p>
-                  <button
-                    type="button"
-                    className="btn btn-primary"
-                    onClick={() => setStage('briefing')}
-                  >
+                  <p className="muted">Repasa la mini-lección y vuelve a intentarlo.</p>
+                  <button type="button" className="btn btn-primary" onClick={() => setStage('briefing')}>
                     Volver a la Mini-Lección
                   </button>
                 </div>
@@ -1621,51 +2017,19 @@ export default function DungeonExplorer({
           </div>
         )}
 
-        {/* IN-GAME OVERLAY: GAME & USABILITY SETTINGS */}
+        {/* IN-GAME OVERLAY: SETTINGS */}
         {overlayMode === 'settings' && (
           <div className="hud-overlay-backdrop">
             <div className="hud-overlay-panel">
               <div className="hero-top">
-                <h3 style={{ margin: 0 }}>⚙️ Configuración del Juego</h3>
+                <h3 style={{ margin: 0 }}>⚙️ Configuración del Mundo</h3>
                 <button type="button" className="btn btn-sm" aria-label="Cerrar" onClick={closeOverlay}>
                   <X size={16} />
                 </button>
               </div>
 
-              <span className="section-label">Controles y Cámara</span>
+              <span className="section-label">Movimiento y Controles</span>
               <div className="linking-item" style={{ gap: 10 }}>
-                <label className="setting-row">
-                  <div className="hero-top">
-                    <span>Sensibilidad del Mouse (PC)</span>
-                    <strong>{settings.mouseSensitivity.toFixed(1)}x</strong>
-                  </div>
-                  <input
-                    type="range"
-                    min="0.4"
-                    max="2.5"
-                    step="0.1"
-                    className="range-slider"
-                    value={settings.mouseSensitivity}
-                    onChange={(e) => updateSettings({ mouseSensitivity: Number(e.target.value) })}
-                  />
-                </label>
-
-                <label className="setting-row">
-                  <div className="hero-top">
-                    <span>Sensibilidad Táctil de Cámara (Celular)</span>
-                    <strong>{settings.touchSensitivity.toFixed(1)}x</strong>
-                  </div>
-                  <input
-                    type="range"
-                    min="0.4"
-                    max="2.5"
-                    step="0.1"
-                    className="range-slider"
-                    value={settings.touchSensitivity}
-                    onChange={(e) => updateSettings({ touchSensitivity: Number(e.target.value) })}
-                  />
-                </label>
-
                 <label className="setting-row">
                   <div className="hero-top">
                     <span>Velocidad al caminar</span>
@@ -1681,17 +2045,6 @@ export default function DungeonExplorer({
                     onChange={(e) => updateSettings({ moveSpeed: Number(e.target.value) })}
                   />
                 </label>
-
-                <div className="hero-top">
-                  <span>Invertir eje Y (mirar arriba/abajo)</span>
-                  <button
-                    type="button"
-                    className={`btn btn-sm ${settings.invertY ? 'btn-primary' : ''}`}
-                    onClick={() => updateSettings({ invertY: !settings.invertY })}
-                  >
-                    {settings.invertY ? 'Activado' : 'Normal'}
-                  </button>
-                </div>
 
                 <div className="setting-row">
                   <span>Joystick táctil en pantalla</span>
@@ -1749,10 +2102,10 @@ export default function DungeonExplorer({
                 </div>
               </div>
 
-              <span className="section-label">Gráficos y Comodidad</span>
+              <span className="section-label">Cámara y Mapa</span>
               <div className="linking-item" style={{ gap: 10 }}>
                 <div className="setting-row">
-                  <span>Calidad de píxeles (Resolución)</span>
+                  <span>Zoom del mapa pixel-art</span>
                   <div className="btn-row">
                     {(['low', 'medium', 'high'] as const).map((q) => (
                       <button
@@ -1761,21 +2114,10 @@ export default function DungeonExplorer({
                         className={`btn btn-sm ${settings.pixelQuality === q ? 'btn-primary' : ''}`}
                         onClick={() => updateSettings({ pixelQuality: q })}
                       >
-                        {q === 'low' ? 'Fluida' : q === 'medium' ? 'Media' : 'Alta (960px)'}
+                        {q === 'low' ? 'Cerca (Retro)' : q === 'medium' ? 'Medio' : 'Amplio'}
                       </button>
                     ))}
                   </div>
-                </div>
-
-                <div className="hero-top">
-                  <span>Balanceo al caminar (Head-bob)</span>
-                  <button
-                    type="button"
-                    className={`btn btn-sm ${settings.headBob ? 'btn-primary' : ''}`}
-                    onClick={() => updateSettings({ headBob: !settings.headBob })}
-                  >
-                    {settings.headBob ? 'Activado' : 'Sin balanceo'}
-                  </button>
                 </div>
 
                 <div className="hero-top">
@@ -1796,7 +2138,7 @@ export default function DungeonExplorer({
                   className="btn btn-sm"
                   onClick={() => updateSettings(DEFAULT_DUNGEON_SETTINGS)}
                 >
-                  <RotateCcw size={14} /> Restaurar defaults
+                  <RotateCcw size={14} /> Restaurar
                 </button>
                 <button type="button" className="btn btn-primary" onClick={closeOverlay}>
                   Listo
@@ -1811,26 +2153,20 @@ export default function DungeonExplorer({
           <div className="hud-overlay-backdrop">
             <div className="hud-overlay-panel">
               <div className="hero-top">
-                <h3 style={{ margin: 0 }}>🧭 Guía del Dungeon SpeakFlow</h3>
+                <h3 style={{ margin: 0 }}>🧭 Guía del Mundo SpeakFlow</h3>
                 <div className="btn-row">
                   {isSpeechSupported() && (
                     <>
-                      <button
-                        type="button"
-                        className="btn btn-sm"
-                        title="Cambiar velocidad de explicación"
-                        onClick={cycleExplanationSpeed}
-                      >
+                      <button type="button" className="btn btn-sm" onClick={cycleExplanationSpeed}>
                         {settings.explanationSpeed}x
                       </button>
                       <button
                         type="button"
                         className="btn btn-sm"
                         aria-label="Escuchar guía"
-                        title="Escuchar guía"
                         onClick={() =>
                           toggleSpeakSpanish(
-                            'Bienvenido al Dungeon de SpeakFlow. Tu objetivo es recorrer cada piso, desde A1 hasta C2, para dominar los cien bloques más usados sin traducir. Empieza con el Búho Mentor. Luego vence a los guardianes de escena y al Fénix Trampa para conseguir tres llaves y retar al Dragón Jefe. Toca el ícono de parlante al lado de la equis en cualquier ventana para escuchar la explicación.'
+                            'Bienvenido al Mundo SpeakFlow. Explora cada región desde A1 hasta C2 para dominar sus cien bloques clave sin traducir. Sigue la historia arriba a la derecha: habla primero con el Búho Mentor, busca el orbe dorado escondido para entregarlo, recoge orbes rojos y forja Phrasal Verbs en el Caldero de Alquimia. Cuando juntes tres llaves, cruza el puente norte para vencer al Dragón Jefe. Toca el ícono de parlante al lado de la equis en cualquier ventana para escuchar la explicación.'
                           )
                         }
                       >
@@ -1845,76 +2181,82 @@ export default function DungeonExplorer({
               </div>
 
               <div className="anti-translate-banner">
-                <strong>Tu objetivo:</strong> Recorre cada piso (<strong>A1 → C2</strong>) para
-                dominar los <strong>100 bloques más usados</strong> de ese nivel sin traducir en tu
-                cabeza. Consigue <strong>3 llaves 🗝️</strong> en el piso para retar al{' '}
-                <strong>🐉 Dragón Jefe</strong> y ascender al siguiente rango.
+                <strong>Tu aventura (A1 → C2):</strong> Explora cada región, descubre{' '}
+                <strong>orbes ocultos</strong>, lee <strong>letreros</strong>, forja{' '}
+                <strong>Phrasal Verbs en el Caldero ⚗️</strong> y consigue{' '}
+                <strong>3 llaves 🗝️</strong> para vencer al <strong>🐉 Dragón Jefe</strong>.
               </div>
 
               <div className="linking-item" style={{ gap: 6 }}>
-                <strong>Qué hace cada criatura en el piso:</strong>
+                <strong>Qué encontrarás en cada mapa:</strong>
                 <span className="muted" style={{ color: '#e2e8f0' }}>
-                  • <strong>🦉 Búho Mentor (Entrada):</strong> empieza aquí. Te enseña 4 bloques sin
-                  vidas ni presión (+20 XP).
+                  • <strong>🦉 Búho Mentor:</strong> te da la mini-lección inicial + ingredientes de Alquimia.
                 </span>
                 <span className="muted" style={{ color: '#e2e8f0' }}>
-                  • <strong>🦊🐺🗿 Guardianes de Escena:</strong> te hablan sin texto. Supera 3
-                  turnos con ❤️❤️❤️ vidas para ganar <strong>+1 Llave 🗝️</strong>.
+                  • <strong>🌟 Orbes ocultos (dorados y rojos):</strong> escondidos tras árboles y ríos con objetos de misión y esencias de Phrasal Verbs.
                 </span>
                 <span className="muted" style={{ color: '#e2e8f0' }}>
-                  • <strong>🔥 Fénix Trampa:</strong> desarma 4 traducciones literales del español
-                  en 12 segundos para ganar <strong>+1 Llave 🗝️</strong>.
+                  • <strong>⚗️ Caldero de Alquimia:</strong> combina Verbo + Partícula (ej. <em>RUN + INTO</em>) para forjar pociones y ganar +1 Llave.
                 </span>
                 <span className="muted" style={{ color: '#e2e8f0' }}>
-                  • <strong>🐉 Dragón Jefe (Salón Norte):</strong> se abre con 3 llaves. Batalla de
-                  3 fases (oído + trampa + voz QA) para conquistar el piso (+100 XP).
+                  • <strong>🦊🐺🗿 Guardianes y 🔥 Fénix Trampa:</strong> retos de oído (❤️❤️❤️) y trampas de 12s para conseguir llaves.
                 </span>
               </div>
 
               <div className="linking-item" style={{ gap: 4 }}>
-                <strong>Cómo moverte:</strong>
+                <strong>Controles:</strong>
                 <span className="muted">
-                  • <strong>PC:</strong> haz clic en el pasillo para mirar con el{' '}
-                  <strong>Mouse</strong> (`Esc` libera) + <strong>W/S/A/D</strong> para caminar y{' '}
-                  <strong>Q/E</strong> para girar. Pulsa <strong>F</strong> o{' '}
-                  <strong>Espacio</strong> al acercarte a una criatura.
+                  • <strong>PC:</strong> <strong>WASD</strong> o Flechas para caminar · <strong>E / Espacio</strong> para interactuar.
                 </span>
                 <span className="muted">
-                  • <strong>Celular:</strong> usa el <strong>Joystick izquierdo</strong> para
-                  caminar y <strong>desliza con tu mano derecha</strong> para girar la cámara.
+                  • <strong>Celular:</strong> <strong>Joystick izquierdo</strong> para caminar + botón verde flotante para hablar, recoger o usar el Caldero.
                 </span>
               </div>
 
               <p className="muted" style={{ fontSize: '0.78rem' }}>
-                Tip: en cualquier ventana verás el icono de <strong>parlante 🔊 al lado de la X</strong>{' '}
-                para escuchar la explicación en voz natural. Vuelve a esta guía tocando <strong>?</strong>{' '}
-                o muévete entre pisos desbloqueados con el botón <strong>Pisos</strong>.
+                Tip: en cualquier ventana verás el icono <strong>🔊 al lado de la X</strong> (y su velocidad) para escuchar las explicaciones.
               </p>
 
               <button type="button" className="btn btn-primary" onClick={closeOverlay}>
-                ¡Entendido, empezar a explorar!
+                ¡Entendido, a explorar {region.regionName}!
               </button>
             </div>
           </div>
         )}
 
-        {/* IN-GAME OVERLAY: 6-ACTOR RADAR & TELEPORT */}
+        {/* IN-GAME OVERLAY: MAP / 6 CREATURES RADAR */}
         {overlayMode === 'radar' && (
           <div className="hud-overlay-backdrop">
             <div className="hud-overlay-panel">
               <div className="hero-top">
-                <h3 style={{ margin: 0 }}>Actores en {floor.title}</h3>
-                <button type="button" className="btn btn-sm" onClick={closeOverlay}>
+                <h3 style={{ margin: 0 }}>🗺️ Mapa de {region.title}</h3>
+                <button type="button" className="btn btn-sm" aria-label="Cerrar" onClick={closeOverlay}>
                   <X size={16} />
                 </button>
               </div>
               <p className="muted">
-                Camina hasta ellos en el mapa o tócalos aquí para ir directo a su mini-lección:
+                Explora a pie o toca cualquier criatura / Caldero para ir directo a su prueba:
               </p>
+              <button
+                type="button"
+                className="difficulty-card"
+                style={{ borderColor: '#34d399' }}
+                onClick={() => {
+                  setAlchemyResult(null);
+                  setOverlayMode('cauldron');
+                }}
+              >
+                <div className="hero-top">
+                  <strong>⚗️ Caldero de Alquimia (Plaza Central)</strong>
+                  <span className="badge">{brewedInRegion}/4 pociones</span>
+                </div>
+                <span className="muted">Combina Verbo + Partícula para forjar Phrasal Verbs (+1 Llave al crear 2)</span>
+              </button>
+
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                {floor.actors.map((a) => {
+                {region.actors.map((a) => {
                   const done = clearedSet.has(a.id);
-                  const bossLocked = a.role === 'boss' && floorKeysEarned < 3;
+                  const bossLocked = a.role === 'boss' && regionKeysEarned < 3;
                   return (
                     <button
                       key={a.id}
@@ -1931,7 +2273,7 @@ export default function DungeonExplorer({
                           {done ? (
                             <CheckCircle2 size={13} color="#34d399" />
                           ) : bossLocked ? (
-                            `🔒 ${floorKeysEarned}/3 llaves`
+                            `🔒 ${regionKeysEarned}/3 llaves`
                           ) : (
                             '! Pendiente'
                           )}
@@ -1948,22 +2290,22 @@ export default function DungeonExplorer({
           </div>
         )}
 
-        {/* IN-GAME OVERLAY: FLOOR / RANK ELEVATOR */}
+        {/* IN-GAME OVERLAY: UNLOCKED REGIONS MAP */}
         {overlayMode === 'floors' && (
           <div className="hud-overlay-backdrop">
             <div className="hud-overlay-panel">
               <div className="hero-top">
-                <h3 style={{ margin: 0 }}>Ascensor de Pisos ({unlockedRanks.size}/6)</h3>
+                <h3 style={{ margin: 0 }}>🌍 Regiones del Mundo ({unlockedRanks.size}/6)</h3>
                 <button type="button" className="btn btn-sm" aria-label="Cerrar" onClick={closeOverlay}>
                   <X size={16} />
                 </button>
               </div>
               <p className="muted">
-                Muévete libremente entre tus pisos desbloqueados. Vence al Dragón Jefe para abrir el siguiente:
+                Muévete libremente entre tus regiones desbloqueadas. Vence al Dragón Jefe para abrir la siguiente:
               </p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 {RANK_ORDER.map((r, idx) => {
-                  const fl = FLOORS[r];
+                  const rg = REGIONS[r];
                   const count = (decks?.[r] ?? []).filter((c) => masteredSet.has(c.id)).length;
                   const unlocked = unlockedRanks.has(r);
                   const prevRank = idx > 0 ? RANK_ORDER[idx - 1] : null;
@@ -1976,25 +2318,25 @@ export default function DungeonExplorer({
                       style={{
                         opacity: unlocked ? 1 : 0.52,
                         cursor: unlocked ? 'pointer' : 'not-allowed',
-                        borderColor: game.currentRank === r ? fl.accentHex : 'var(--border)',
+                        borderColor: game.currentRank === r ? rg.palette.accentHex : 'var(--border)',
                       }}
                       onClick={() => unlocked && switchRank(r)}
                     >
                       <div className="hero-top">
                         <strong>
                           {!unlocked && <Lock size={14} style={{ verticalAlign: 'text-bottom', marginRight: 6 }} />}
-                          {fl.title}
+                          {rg.title}
                         </strong>
-                        <span className="badge" style={{ color: unlocked ? fl.accentHex : '#94a3b8' }}>
-                          {unlocked ? `${count}/100` : 'Bloqueado'}
+                        <span className="badge" style={{ color: unlocked ? rg.palette.accentHex : '#94a3b8' }}>
+                          {unlocked ? `${count}/100` : 'Bloqueada'}
                         </span>
                       </div>
                       <span className="muted">
                         {unlocked
                           ? game.currentRank === r
-                            ? 'Estás aquí · ' + fl.subtitle
-                            : fl.subtitle
-                          : `Derrota al Dragón Jefe de ${prevRank} para desbloquear este piso`}
+                            ? 'Estás aquí · ' + rg.subtitle
+                            : rg.subtitle
+                          : `Derrota al Dragón Jefe de ${prevRank} para desbloquear esta región`}
                       </span>
                     </button>
                   );
@@ -2010,9 +2352,9 @@ export default function DungeonExplorer({
             <div className="hud-overlay-panel">
               <div className="hero-top">
                 <h3 style={{ margin: 0 }}>
-                  Bóveda {game.currentRank} ({masteredInRank}/100)
+                  Bóveda {region.rank} ({masteredInRank}/100)
                 </h3>
-                <button type="button" className="btn btn-sm" onClick={closeOverlay}>
+                <button type="button" className="btn btn-sm" aria-label="Cerrar" onClick={closeOverlay}>
                   <X size={16} />
                 </button>
               </div>

@@ -158,6 +158,10 @@ export default function App() {
       }
       if (cloud.game) {
         const localGame = loadGameState();
+        const mergedStory: Record<string, number> = { ...(localGame.storyStep || {}) };
+        for (const [k, v] of Object.entries(cloud.game.storyStep || {})) {
+          mergedStory[k] = Math.max(mergedStory[k] || 0, v || 0);
+        }
         const mergedGame: GameState = {
           currentRank: cloud.game.currentRank || localGame.currentRank,
           xp: Math.max(localGame.xp, cloud.game.xp || 0),
@@ -165,6 +169,14 @@ export default function App() {
           masteredIds: [...new Set([...localGame.masteredIds, ...(cloud.game.masteredIds || [])])],
           clearedRooms: [...new Set([...localGame.clearedRooms, ...(cloud.game.clearedRooms || [])])],
           missionsCompleted: Math.max(localGame.missionsCompleted, cloud.game.missionsCompleted || 0),
+          inventory: [...new Set([...(localGame.inventory || []), ...(cloud.game.inventory || [])])],
+          collectedSpots: [
+            ...new Set([...(localGame.collectedSpots || []), ...(cloud.game.collectedSpots || [])]),
+          ],
+          brewedRecipes: [
+            ...new Set([...(localGame.brewedRecipes || []), ...(cloud.game.brewedRecipes || [])]),
+          ],
+          storyStep: mergedStory,
         };
         saveGameState(mergedGame);
         setGame(mergedGame);
@@ -624,7 +636,7 @@ export default function App() {
           onClick={() => setAppMode('dungeon')}
         >
           <Gamepad2 size={17} />
-          Entrar al Dungeon ({game.currentRank})
+          Explorar Mundo RPG ({game.currentRank})
         </button>
         <button
           type="button"
