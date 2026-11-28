@@ -1610,5 +1610,120 @@
         "On my own"
       ]
     }
+  },
+  {
+    "id": "day-15-2026-11-28",
+    "date": "2026-11-28",
+    "dayNumber": 15,
+    "category": "Everyday",
+    "theme": "Talking About Morning Routines",
+    "listening": {
+      "title": "Talking about Daily Routines",
+      "sourceType": "youtube",
+      "url": "https://www.youtube.com/watch?v=JwGnCIsLOpU",
+      "embedId": "JwGnCIsLOpU",
+      "clipStartSec": 39,
+      "clipEndSec": 80,
+      "channelOrShow": "Easy English",
+      "durationLabel": "41s focus (0:39 - 1:20)",
+      "transcriptSnippet": "Nicole asks Mark, \"What's your typical day like?\" Mark explains that his days are \"very busy, with lots of activities.\" He says, \"I get up at 7:45, because my school only starts at 9.\" After brushing his teeth, he has breakfast with his family. Finally, Mark explains, \"We all leave home at 8:40,\" when his parents drive him to school.",
+      "linkingPatterns": [
+        {
+          "written": "get up at",
+          "spoken": "ge-da-pat",
+          "tipEs": "La 't' final de 'get' suena como una suave 'r' en español conectándose con 'up', y la 'p' se une directamente con 'at'."
+        },
+        {
+          "written": "lots of",
+          "spoken": "lot-suhv",
+          "tipEs": "La 's' final de 'lots' se une directamente a 'of', pronunciándose como una sola palabra corrida: 'lot-suhv'."
+        },
+        {
+          "written": "starts at",
+          "spoken": "start-sat",
+          "tipEs": "La 's' al final del verbo se enlaza de inmediato con la vocal de la preposición 'at'."
+        }
+      ],
+      "comprehension": [
+        {
+          "question": "Why does Mark wake up at 7:45 instead of earlier?",
+          "answerHint": "Because his school does not start until 9:00."
+        },
+        {
+          "question": "How does Mark get to school in the morning?",
+          "answerHint": "His parents drive him and his sister in the car."
+        }
+      ]
+    },
+    "shadowing": {
+      "goalEs": "Imita el ritmo natural enlazando las preposiciones de hora sin pausar antes de los números.",
+      "sentences": [
+        {
+          "text": "What is your typical day like?",
+          "linkingGuide": "Wha-tiz-yer TY-pi-cl DAY-like?",
+          "focusEs": "Evita traducir '¿Cómo es tu día?' como 'How is your day?'; usa la estructura natural 'What is... like?'."
+        },
+        {
+          "text": "I get up at seven forty-five every morning.",
+          "linkingGuide": "I-ge-da-pat SE-ven FOR-ty-FIVE e-very-MOR-ning.",
+          "focusEs": "Mantén el sujeto obligatorio 'I' y enlaza 'get up at' como un solo bloque fluido."
+        },
+        {
+          "text": "My parents drive me and my sister to school.",
+          "linkingGuide": "My-PA-rents DRIVE-me an-my-SIS-ter to-SCHOOL.",
+          "focusEs": "Usa 'drive me' en lugar del error común literal 'bring me in car'."
+        }
+      ]
+    },
+    "chunks": [
+      {
+        "phrase": "What's your typical day like?",
+        "meaningEs": "¿Cómo es un día normal para ti?",
+        "replacesLiteral": "How is your typical day?",
+        "example": "Tell me about your routine. What's your typical day like?",
+        "alternatives": [
+          "What do you usually do every day?",
+          "How does your day usually look?"
+        ]
+      },
+      {
+        "phrase": "I get up at...",
+        "meaningEs": "Me levanto a las...",
+        "replacesLiteral": "I raise myself at...",
+        "example": "I get up at seven o'clock on weekdays.",
+        "alternatives": [
+          "I wake up at...",
+          "My alarm goes off at..."
+        ]
+      },
+      {
+        "phrase": "leave home at...",
+        "meaningEs": "Salir de casa a las...",
+        "replacesLiteral": "go out from house at...",
+        "example": "We leave home at eight to avoid morning traffic.",
+        "alternatives": [
+          "head out at...",
+          "leave the house at..."
+        ]
+      },
+      {
+        "phrase": "drive me to...",
+        "meaningEs": "Llevarme en auto a...",
+        "replacesLiteral": "bring me in car to...",
+        "example": "My dad drives me to work when it rains.",
+        "alternatives": [
+          "give me a ride to...",
+          "take me to... by car"
+        ]
+      }
+    ],
+    "outputChallenge": {
+      "promptEn": "Describe your own morning routine from when you wake up until you start work or school. Speak for 1-2 minutes.",
+      "grammarTargetEs": "Mantén siempre el sujeto explícito ('I wake up', 'I have breakfast') y usa 'at' para marcar las horas exactas.",
+      "requiredChunks": [
+        "I get up at...",
+        "leave home at..."
+      ]
+    }
   }
 ]
