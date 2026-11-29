@@ -1,0 +1,1042 @@
+[
+  {
+    "id": "song-HNBCVM4KbUM",
+    "title": "Three Little Birds",
+    "artist": "Bob Marley & The Wailers",
+    "genre": "Reggae",
+    "level": "A2",
+    "embedId": "HNBCVM4KbUM",
+    "youtubeUrl": "https://www.youtube.com/watch?v=HNBCVM4KbUM",
+    "stanzas": [
+      {
+        "index": 0,
+        "startSec": 7,
+        "endSec": 38,
+        "linesEn": [
+          "Don't worry about a thing",
+          "'Cause every little thing gonna be alright",
+          "Singing, don't worry about a thing",
+          "'Cause every little thing gonna be alright"
+        ],
+        "linesEs": [
+          "No te preocupes por nada",
+          "Porque cada pequeña cosa va a estar bien",
+          "Cantando, no te preocupes por nada",
+          "Porque cada pequeña cosa va a estar bien"
+        ],
+        "linkingTipEs": "En inglés conectado, 'about a' se une como /ə-baʊ-tə/. Además, ''Cause' es la contracción informal de 'because' y se enlaza directamente con 'every'.",
+        "blanks": [
+          {
+            "lineIndex": 0,
+            "word": "worry",
+            "distractors": [
+              "hurry",
+              "sorry"
+            ]
+          },
+          {
+            "lineIndex": 1,
+            "word": "little",
+            "distractors": [
+              "simple",
+              "middle"
+            ]
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "startSec": 38,
+        "endSec": 63,
+        "linesEn": [
+          "Rise up this morning, smile with the rising sun",
+          "Three little birds pitch by my doorstep",
+          "Singin' sweet songs of melodies pure and true",
+          "Sayin', this is my message to you"
+        ],
+        "linesEs": [
+          "Levántate esta mañana, sonríe con el sol naciente",
+          "Tres pajaritos se posan junto a mi puerta",
+          "Cantando dulces canciones de melodías puras y verdaderas",
+          "Diciendo, este es mi mensaje para ti"
+        ],
+        "linkingTipEs": "En 'Rise up', el sonido final /z/ de 'Rise' se enlaza con la vocal de 'up', sonando fluido como /raɪ-zʌp/.",
+        "blanks": [
+          {
+            "lineIndex": 0,
+            "word": "morning",
+            "distractors": [
+              "evening",
+              "warning"
+            ]
+          },
+          {
+            "lineIndex": 3,
+            "word": "message",
+            "distractors": [
+              "passage",
+              "package"
+            ]
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "startSec": 63,
+        "endSec": 89,
+        "linesEn": [
+          "Singin', \"Don't worry about a thing\"",
+          "'Cause every little thing is gonna be alright",
+          "Sayin', don't worry (don't worry) about a thing",
+          "'Cause every little thing gonna be alright"
+        ],
+        "linesEs": [
+          "Cantando: «No te preocupes por nada»",
+          "Porque cada pequeña cosa va a estar bien",
+          "Diciendo, no te preocupes (no te preocupes) por nada",
+          "Porque cada pequeña cosa va a estar bien"
+        ],
+        "linkingTipEs": "'Gonna' es la reducción oral habitual de 'going to'. Al cantarlo, 'gonna be alright' se articula con ritmo continuo sin pausas entre palabras.",
+        "blanks": [
+          {
+            "lineIndex": 0,
+            "word": "thing",
+            "distractors": [
+              "sound",
+              "point"
+            ]
+          },
+          {
+            "lineIndex": 1,
+            "word": "alright",
+            "distractors": [
+              "always",
+              "around"
+            ]
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "startSec": 89,
+        "endSec": 113,
+        "linesEn": [
+          "Rise up this morning, smile with the rising sun",
+          "Three little birds pitch by my doorstep",
+          "Singin' sweet songs of melodies pure and true",
+          "Sayin', this is my message to you"
+        ],
+        "linesEs": [
+          "Levántate esta mañana, sonríe con el sol naciente",
+          "Tres pajaritos se posan junto a mi puerta",
+          "Cantando dulces canciones de melodías puras y verdaderas",
+          "Diciendo, este es mi mensaje para ti"
+        ],
+        "linkingTipEs": "Fíjate en 'pitch by': la terminación 'ch' no se detiene abruptamente antes de la 'b', manteniendo el compás natural del reggae.",
+        "blanks": [
+          {
+            "lineIndex": 1,
+            "word": "doorstep",
+            "distractors": [
+              "rooftop",
+              "sidewalk"
+            ]
+          },
+          {
+            "lineIndex": 2,
+            "word": "melodies",
+            "distractors": [
+              "memories",
+              "harmonies"
+            ]
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "startSec": 113,
+        "endSec": 151,
+        "linesEn": [
+          "Meanin', don't worry about a thing",
+          "Singin', \"Don't worry about a thing\" (I won't worry)",
+          "'Cause every little thing gonna be alright (gonna be alright)",
+          "Singin', \"Don't worry about a thing\""
+        ],
+        "linesEs": [
+          "Queriendo decir, no te preocupes por nada",
+          "Cantando: «No te preocupes por nada» (no me preocuparé)",
+          "Porque cada pequeña cosa va a estar bien (va a estar bien)",
+          "Cantando: «No te preocupes por nada»"
+        ],
+        "linkingTipEs": "En '(I won't worry)', cuida la pronunciación de 'won't' con diptongo /oʊ/, distinguiéndolo claramente de 'want' /ɑː/.",
+        "blanks": [
+          {
+            "lineIndex": 0,
+            "word": "about",
+            "distractors": [
+              "above",
+              "along"
+            ]
+          },
+          {
+            "lineIndex": 2,
+            "word": "every",
+            "distractors": [
+              "other",
+              "under"
+            ]
+          }
+        ]
+      }
+    ],
+    "reusableChunks": [
+      {
+        "phrase": "Don't worry about...",
+        "meaningEs": "No te preocupes por...",
+        "exampleEn": "Don't worry about the test, you prepared very well."
+      },
+      {
+        "phrase": "Rise up",
+        "meaningEs": "Levantarse / Ponerse de pie",
+        "exampleEn": "Rise up early tomorrow so we can see the sunrise."
+      },
+      {
+        "phrase": "...gonna be alright",
+        "meaningEs": "...va a estar bien",
+        "exampleEn": "Take a deep breath, everything is gonna be alright."
+      }
+    ]
+  },
+  {
+    "id": "song-IN0KkGeEURw",
+    "title": "One Love",
+    "artist": "Bob Marley & The Wailers",
+    "genre": "Reggae",
+    "level": "A2",
+    "embedId": "IN0KkGeEURw",
+    "youtubeUrl": "https://www.youtube.com/watch?v=IN0KkGeEURw",
+    "stanzas": [
+      {
+        "index": 0,
+        "startSec": 4,
+        "endSec": 26,
+        "linesEn": [
+          "Ooh-yeah, yeah, yeah, yeah, yeah",
+          "Mm-mm, mm-mm, mm, mm",
+          "One love, one heart",
+          "Let's get together and feel alright"
+        ],
+        "linesEs": [
+          "Oh sí, sí, sí, sí, sí",
+          "Mm-mm, mm-mm, mm, mm",
+          "Un amor, un corazón",
+          "Juntémonos y sintámonos bien"
+        ],
+        "linkingTipEs": "En 'get together and', la 't' final de 'get' se enlaza fluidamente con 'together', y 'and' se reduce comúnmente a un sonido suave como /ən/.",
+        "blanks": [
+          {
+            "lineIndex": 2,
+            "word": "heart",
+            "distractors": [
+              "soul",
+              "mind"
+            ]
+          },
+          {
+            "lineIndex": 3,
+            "word": "together",
+            "distractors": [
+              "forever",
+              "tomorrow"
+            ]
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "startSec": 26,
+        "endSec": 45,
+        "linesEn": [
+          "Hear the children crying (one love)",
+          "Hear the children crying (one heart)",
+          "Saying, give thanks and praise to the Lord and I will feel alright",
+          "Say, let's get together and feel alright"
+        ],
+        "linesEs": [
+          "Escucha a los niños llorar (un amor)",
+          "Escucha a los niños llorar (un corazón)",
+          "Diciendo: den gracias y alaben al Señor y me sentiré bien",
+          "Di: juntémonos y sintámonos bien"
+        ],
+        "linkingTipEs": "En 'Hear the', une el sonido final de 'hear' con 'the' sin hacer pausas, manteniendo la voz continua.",
+        "blanks": [
+          {
+            "lineIndex": 0,
+            "word": "children",
+            "distractors": [
+              "parents",
+              "people"
+            ]
+          },
+          {
+            "lineIndex": 2,
+            "word": "praise",
+            "distractors": [
+              "peace",
+              "prayer"
+            ]
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "startSec": 45,
+        "endSec": 65,
+        "linesEn": [
+          "Whoa, whoa, whoa, whoa",
+          "Let them all pass all their dirty remarks (one love)",
+          "There is one question I'd really love to ask (one heart)",
+          "Is there a place for the hopeless sinner"
+        ],
+        "linesEs": [
+          "Whoa, whoa, whoa, whoa",
+          "Dejémosles pasar todos sus comentarios sucios (un amor)",
+          "Hay una pregunta que de verdad me encantaría hacer (un corazón)",
+          "¿Hay un lugar para el pecador sin esperanza"
+        ],
+        "linkingTipEs": "En 'There is one', las palabras 'There is' se conectan sonoramente como si fueran una sola palabra: /ðeərɪz/.",
+        "blanks": [
+          {
+            "lineIndex": 2,
+            "word": "question",
+            "distractors": [
+              "problem",
+              "answer"
+            ]
+          },
+          {
+            "lineIndex": 3,
+            "word": "place",
+            "distractors": [
+              "space",
+              "house"
+            ]
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "startSec": 65,
+        "endSec": 90,
+        "linesEn": [
+          "Who has hurt all mankind just to save his own beliefs?",
+          "One love, one heart",
+          "Let's get together and feel alright (oh, whoa, whoa, whoa)",
+          "One love, one heart"
+        ],
+        "linesEs": [
+          "¿Que ha lastimado a la humanidad solo para salvar sus propias creencias?",
+          "Un amor, un corazón",
+          "Juntémonos y sintámonos bien (oh, whoa, whoa, whoa)",
+          "Un amor, un corazón"
+        ],
+        "linkingTipEs": "En 'hurt all', la consonante 't' al final se une directamente con la vocal 'a' siguiente, sonando casi como /hɜːrtɔːl/.",
+        "blanks": [
+          {
+            "lineIndex": 0,
+            "word": "beliefs",
+            "distractors": [
+              "reasons",
+              "actions"
+            ]
+          },
+          {
+            "lineIndex": 2,
+            "word": "alright",
+            "distractors": [
+              "afraid",
+              "awake"
+            ]
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "startSec": 90,
+        "endSec": 122,
+        "linesEn": [
+          "Give thanks and praise to the Lord and I will feel alright",
+          "(Say) let's get together and feel alright",
+          "Let's get together to fight this Holy Armageddon (one love)",
+          "So when the man comes there will be no, no doom (one heart)"
+        ],
+        "linesEs": [
+          "Den gracias y alaben al Señor y me sentiré bien",
+          "(Di) juntémonos y sintámonos bien",
+          "Juntémonos para luchar en este Sagrado Armagedón (un amor)",
+          "Para que cuando el hombre llegue no haya destrucción (un corazón)"
+        ],
+        "linkingTipEs": "Al decir 'feel alright', la 'l' final se conecta suavemente con la vocal inicial de 'alright', eliminando cualquier pausa intermedia.",
+        "blanks": [
+          {
+            "lineIndex": 2,
+            "word": "fight",
+            "distractors": [
+              "start",
+              "watch"
+            ]
+          },
+          {
+            "lineIndex": 3,
+            "word": "comes",
+            "distractors": [
+              "leaves",
+              "calls"
+            ]
+          }
+        ]
+      }
+    ],
+    "reusableChunks": [
+      {
+        "phrase": "let's get together",
+        "meaningEs": "juntémonos / reunámonos",
+        "exampleEn": "Let's get together this weekend to study."
+      },
+      {
+        "phrase": "feel alright",
+        "meaningEs": "sentirse bien",
+        "exampleEn": "Have some hot tea and you will feel alright."
+      },
+      {
+        "phrase": "give thanks",
+        "meaningEs": "dar gracias / agradecer",
+        "exampleEn": "We always give thanks before having dinner."
+      }
+    ]
+  },
+  {
+    "id": "song-69RdQFDuYPI",
+    "title": "Is This Love",
+    "artist": "Bob Marley",
+    "genre": "Reggae",
+    "level": "A2",
+    "embedId": "69RdQFDuYPI",
+    "youtubeUrl": "https://www.youtube.com/watch?v=69RdQFDuYPI",
+    "stanzas": [
+      {
+        "index": 0,
+        "startSec": 16,
+        "endSec": 30,
+        "linesEn": [
+          "I wanna love you",
+          "And treat you right",
+          "I wanna love you",
+          "Every day and every night"
+        ],
+        "linesEs": [
+          "Quiero amarte",
+          "Y tratarte bien",
+          "Quiero amarte",
+          "Todos los días y todas las noches"
+        ],
+        "linkingTipEs": "En 'treat you', el sonido final /t/ se une con la /j/ de 'you', sonando casi como una 'ch' suave ('trii-chu'). Además, 'wanna' es la forma hablada común de 'want to'.",
+        "blanks": [
+          {
+            "lineIndex": 1,
+            "word": "treat",
+            "distractors": [
+              "trick",
+              "teach"
+            ]
+          },
+          {
+            "lineIndex": 3,
+            "word": "night",
+            "distractors": [
+              "light",
+              "sight"
+            ]
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "startSec": 30,
+        "endSec": 45,
+        "linesEn": [
+          "We'll be together",
+          "With a roof right over our heads",
+          "We'll share the shelter",
+          "Of my single bed"
+        ],
+        "linesEs": [
+          "Estaremos juntos",
+          "Con un techo justo sobre nuestras cabezas",
+          "Compartiremos el refugio",
+          "De mi cama individual"
+        ],
+        "linkingTipEs": "En 'roof right over our heads', las palabras 'over' y 'our' se ligan sin pausa ('ou-ver-our'). La contracción 'We'll' se pronuncia en una sola sílaba (/wiːl/).",
+        "blanks": [
+          {
+            "lineIndex": 0,
+            "word": "together",
+            "distractors": [
+              "forever",
+              "another"
+            ]
+          },
+          {
+            "lineIndex": 2,
+            "word": "share",
+            "distractors": [
+              "spare",
+              "shore"
+            ]
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "startSec": 45,
+        "endSec": 62,
+        "linesEn": [
+          "We'll share the same room, yeah",
+          "For Jah provide the bread",
+          "Is this love, is this love, is this love",
+          "Is this love that I'm feelin'?"
+        ],
+        "linesEs": [
+          "Compartiremos la misma habitación, sí",
+          "Porque Jah provee el pan",
+          "¿Es esto amor, es esto amor, es esto amor?",
+          "¿Es esto amor lo que estoy sintiendo?"
+        ],
+        "linkingTipEs": "Al cantar 'Is this', une el sonido /z/ con el inicio de 'this' sin cortar el aire. En 'that I'm', la 't' suena suave entre vocales como una 'r' corta en español.",
+        "blanks": [
+          {
+            "lineIndex": 0,
+            "word": "same",
+            "distractors": [
+              "some",
+              "safe"
+            ]
+          },
+          {
+            "lineIndex": 1,
+            "word": "bread",
+            "distractors": [
+              "break",
+              "board"
+            ]
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "startSec": 62,
+        "endSec": 86,
+        "linesEn": [
+          "Is this love, is this love, is this love",
+          "Is this love that I'm feelin'?",
+          "I wanna know, wanna know, wanna know now",
+          "I got to know, got to know, got to know now"
+        ],
+        "linesEs": [
+          "¿Es esto amor, es esto amor, es esto amor?",
+          "¿Es esto amor lo que estoy sintiendo?",
+          "Quiero saber, quiero saber, quiero saber ahora",
+          "Tengo que saber, tengo que saber, tengo que saber ahora"
+        ],
+        "linkingTipEs": "En el habla rápida, 'got to' suele pronunciarse 'gotta'. Fíjate en cómo repite rítmicamente 'wanna know' y 'got to know' sin pausas intermedias.",
+        "blanks": [
+          {
+            "lineIndex": 2,
+            "word": "know",
+            "distractors": [
+              "show",
+              "grow"
+            ]
+          },
+          {
+            "lineIndex": 3,
+            "word": "now",
+            "distractors": [
+              "how",
+              "new"
+            ]
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "startSec": 86,
+        "endSec": 115,
+        "linesEn": [
+          "I-I-I-I-I, I'm willing and able",
+          "So I throw my cards on your table",
+          "I wanna love you",
+          "I wanna love and treat"
+        ],
+        "linesEs": [
+          "Yo, estoy dispuesto y capacitado",
+          "Así que pongo mis cartas sobre tu mesa",
+          "Quiero amarte",
+          "Quiero amar y tratar"
+        ],
+        "linkingTipEs": "En 'willing and able', la 'd' final de 'and' se encadena con la vocal de 'able' ('an-deibl'), creando un enlace fluido.",
+        "blanks": [
+          {
+            "lineIndex": 0,
+            "word": "willing",
+            "distractors": [
+              "waiting",
+              "wishing"
+            ]
+          },
+          {
+            "lineIndex": 1,
+            "word": "table",
+            "distractors": [
+              "cable",
+              "label"
+            ]
+          }
+        ]
+      }
+    ],
+    "reusableChunks": [
+      {
+        "phrase": "treat you right",
+        "meaningEs": "tratarte bien",
+        "exampleEn": "A good partner will always treat you right."
+      },
+      {
+        "phrase": "willing and able",
+        "meaningEs": "dispuesto y capacitado / con ganas y capacidad",
+        "exampleEn": "I am willing and able to help you move tomorrow."
+      },
+      {
+        "phrase": "every day and every night",
+        "meaningEs": "todos los días y todas las noches (a toda hora)",
+        "exampleEn": "He practices the guitar every day and every night."
+      }
+    ]
+  },
+  {
+    "id": "song-MrHxhQPOO2c",
+    "title": "I Can See Clearly Now",
+    "artist": "Jimmy Cliff",
+    "genre": "Reggae",
+    "level": "A2",
+    "embedId": "MrHxhQPOO2c",
+    "youtubeUrl": "https://www.youtube.com/watch?v=MrHxhQPOO2c",
+    "stanzas": [
+      {
+        "index": 0,
+        "startSec": 10,
+        "endSec": 34,
+        "linesEn": [
+          "I can see clearly now the rain is gone",
+          "I can see all obstacles in my way",
+          "Gone are the dark clouds that had me blind",
+          "It's gonna be a bright (bright)"
+        ],
+        "linesEs": [
+          "Puedo ver con claridad ahora que la lluvia se ha ido",
+          "Puedo ver todos los obstáculos en mi camino",
+          "Se han ido las nubes oscuras que me tenían ciego",
+          "Va a ser un brillante (brillante)"
+        ],
+        "linkingTipEs": "En 'rain is gone', une el sonido final de 'rain' con 'is' sonando como /reɪnɪz/ en vez de dos palabras separadas.",
+        "blanks": [
+          {
+            "lineIndex": 0,
+            "word": "clearly",
+            "distractors": [
+              "slowly",
+              "hardly"
+            ]
+          },
+          {
+            "lineIndex": 2,
+            "word": "clouds",
+            "distractors": [
+              "lights",
+              "shadows"
+            ]
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "startSec": 34,
+        "endSec": 58,
+        "linesEn": [
+          "Bright (bright) sunshiny day",
+          "It's gonna be a bright (bright)",
+          "Bright (bright) sunshiny day",
+          "Ooh, yes, I can make it now the pain is gone"
+        ],
+        "linesEs": [
+          "Día brillante (brillante) y soleado",
+          "Va a ser un brillante (brillante)",
+          "Día brillante (brillante) y soleado",
+          "Oh, sí, podré lograrlo ahora que el dolor se ha ido"
+        ],
+        "linkingTipEs": "En 'make it', la 'k' se enlaza directamente con la vocal de 'it', pronunciándose fluido como /meɪ-kɪt/.",
+        "blanks": [
+          {
+            "lineIndex": 0,
+            "word": "sunshiny",
+            "distractors": [
+              "stormy",
+              "gloomy"
+            ]
+          },
+          {
+            "lineIndex": 3,
+            "word": "pain",
+            "distractors": [
+              "fear",
+              "doubt"
+            ]
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "startSec": 58,
+        "endSec": 82,
+        "linesEn": [
+          "All of the bad feelings have disappeared",
+          "Here is that rainbow I've been praying for",
+          "It's gonna be a bright (bright)",
+          "Bright (bright) sunshiny day"
+        ],
+        "linesEs": [
+          "Todos los malos sentimientos han desaparecido",
+          "Aquí está ese arcoíris por el que he estado rezando",
+          "Va a ser un brillante (brillante)",
+          "Día brillante (brillante) y soleado"
+        ],
+        "linkingTipEs": "Al pronunciar 'All of the', une 'All' con 'of' produciendo un sonido continuo: /ˈɔː.ləv.ðə/.",
+        "blanks": [
+          {
+            "lineIndex": 0,
+            "word": "disappeared",
+            "distractors": [
+              "returned",
+              "escaped"
+            ]
+          },
+          {
+            "lineIndex": 1,
+            "word": "rainbow",
+            "distractors": [
+              "sunshine",
+              "morning"
+            ]
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "startSec": 82,
+        "endSec": 128,
+        "linesEn": [
+          "(Ooh) look all around, there's nothing but blue skies",
+          "Look straight ahead, there's nothing but blue skies",
+          "I can see clearly now the rain is gone",
+          "I can see all obstacles in my way"
+        ],
+        "linesEs": [
+          "(Oh) mira a tu alrededor, no hay nada más que cielos azules",
+          "Mira hacia adelante, no hay nada más que cielos azules",
+          "Puedo ver con claridad ahora que la lluvia se ha ido",
+          "Puedo ver todos los obstáculos en mi camino"
+        ],
+        "linkingTipEs": "En 'look all around', enlaza la 'k' con 'all' (/lʊ-kɔːl/) y la doble 'l' con 'around' (/ɔː-lə-raʊnd/).",
+        "blanks": [
+          {
+            "lineIndex": 0,
+            "word": "around",
+            "distractors": [
+              "behind",
+              "beside"
+            ]
+          },
+          {
+            "lineIndex": 1,
+            "word": "straight",
+            "distractors": [
+              "further",
+              "forward"
+            ]
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "startSec": 128,
+        "endSec": 154,
+        "linesEn": [
+          "Here is that rainbow I've been praying for",
+          "It's gonna be a bright (bright)",
+          "Bright (bright) sunshiny day",
+          "It's gonna be a bright (bright)"
+        ],
+        "linesEs": [
+          "Aquí está ese arcoíris por el que he estado rezando",
+          "Va a ser un brillante (brillante)",
+          "Día brillante (brillante) y soleado",
+          "Va a ser un brillante (brillante)"
+        ],
+        "linkingTipEs": "'gonna be' es la reducción informal y común de 'going to be', sonando suavemente como /ˈɡʌnə bi/.",
+        "blanks": [
+          {
+            "lineIndex": 0,
+            "word": "praying",
+            "distractors": [
+              "waiting",
+              "looking"
+            ]
+          },
+          {
+            "lineIndex": 1,
+            "word": "bright",
+            "distractors": [
+              "warm",
+              "dark"
+            ]
+          }
+        ]
+      }
+    ],
+    "reusableChunks": [
+      {
+        "phrase": "in my way",
+        "meaningEs": "en mi camino / estorbando",
+        "exampleEn": "Excuse me, your backpack is in my way."
+      },
+      {
+        "phrase": "make it",
+        "meaningEs": "lograrlo / salir adelante",
+        "exampleEn": "It's difficult, but I know you can make it."
+      },
+      {
+        "phrase": "nothing but",
+        "meaningEs": "nada más que / únicamente",
+        "exampleEn": "We had nothing but good news today."
+      }
+    ]
+  },
+  {
+    "id": "song-yv5xonFSC4c",
+    "title": "Redemption Song",
+    "artist": "Bob Marley & The Wailers",
+    "genre": "Reggae",
+    "level": "A2+",
+    "embedId": "yv5xonFSC4c",
+    "youtubeUrl": "https://www.youtube.com/watch?v=yv5xonFSC4c",
+    "stanzas": [
+      {
+        "index": 0,
+        "startSec": 17,
+        "endSec": 34,
+        "linesEn": [
+          "Old pirates, yes, they rob I",
+          "Sold I to the merchant ships",
+          "Minutes after they took I",
+          "From the bottomless pit"
+        ],
+        "linesEs": [
+          "Viejos piratas, sí, me robaron",
+          "Me vendieron a los barcos mercantes",
+          "Minutos después de que me sacaron",
+          "Del pozo sin fondo"
+        ],
+        "linkingTipEs": "En 'Sold I', la 'd' final se une con la vocal 'I' sonando como /sol-dai/. Nota que Marley usa 'I' en lugar de 'me' por el dialecto jamaiquino rastafari.",
+        "blanks": [
+          {
+            "lineIndex": 0,
+            "word": "pirates",
+            "distractors": [
+              "pilots",
+              "parrots"
+            ]
+          },
+          {
+            "lineIndex": 3,
+            "word": "bottomless",
+            "distractors": [
+              "endless",
+              "hopeless"
+            ]
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "startSec": 34,
+        "endSec": 51,
+        "linesEn": [
+          "But my hand was made strong",
+          "By the hand of the Almighty",
+          "We forward in this generation",
+          "Triumphantly"
+        ],
+        "linesEs": [
+          "Pero mi mano se hizo fuerte",
+          "Por la mano del Todopoderoso",
+          "Avanzamos en esta generación",
+          "Triunfalmente"
+        ],
+        "linkingTipEs": "En 'hand of', la 'd' final se conecta con 'of' como /hæn-dəv/. En 'Almighty', el acento recae en la segunda sílaba: /ɔːl-MAI-ti/.",
+        "blanks": [
+          {
+            "lineIndex": 0,
+            "word": "strong",
+            "distractors": [
+              "strange",
+              "string"
+            ]
+          },
+          {
+            "lineIndex": 2,
+            "word": "forward",
+            "distractors": [
+              "forever",
+              "follow"
+            ]
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "startSec": 51,
+        "endSec": 69,
+        "linesEn": [
+          "Won't you help to sing",
+          "These songs of freedom?",
+          "'Cause all I ever have",
+          "Redemption songs"
+        ],
+        "linesEs": [
+          "¿No ayudarás a cantar",
+          "estas canciones de libertad?",
+          "Porque todo lo que he tenido",
+          "son canciones de redención"
+        ],
+        "linkingTipEs": "'Won't you' suele unirse y sonar como /woʊnt-ʃu/. Además, ''Cause all' se pronuncia en un solo golpe: /kə-zɔːl/.",
+        "blanks": [
+          {
+            "lineIndex": 1,
+            "word": "freedom",
+            "distractors": [
+              "kingdom",
+              "wisdom"
+            ]
+          },
+          {
+            "lineIndex": 3,
+            "word": "Redemption",
+            "distractors": [
+              "Protection",
+              "Reflection"
+            ]
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "startSec": 69,
+        "endSec": 86,
+        "linesEn": [
+          "Redemption songs",
+          "Emancipate yourselves from mental slavery",
+          "None but ourselves can free our minds",
+          "Have no fear for atomic energy"
+        ],
+        "linesEs": [
+          "Canciones de redención",
+          "Emancípense de la esclavitud mental",
+          "Nadie más que nosotros mismos puede liberar nuestras mentes",
+          "No le tengan miedo a la energía atómica"
+        ],
+        "linkingTipEs": "Al pronunciar 'free our', la vocal larga de 'free' se enlaza suavemente con 'our' mediante un sonido /j/: /friː-jɑːr/.",
+        "blanks": [
+          {
+            "lineIndex": 1,
+            "word": "slavery",
+            "distractors": [
+              "bravery",
+              "delivery"
+            ]
+          },
+          {
+            "lineIndex": 3,
+            "word": "fear",
+            "distractors": [
+              "fair",
+              "tear"
+            ]
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "startSec": 86,
+        "endSec": 111,
+        "linesEn": [
+          "'Cause none of them can stop the time",
+          "How long shall they kill our prophets",
+          "While we stand aside and look? Ooh",
+          "Some say it's just a part of it"
+        ],
+        "linesEs": [
+          "Porque ninguno de ellos puede detener el tiempo",
+          "¿Cuánto tiempo matarán a nuestros profetas",
+          "mientras nos quedamos a un lado mirando? Oh",
+          "Algunos dicen que es solo parte de esto"
+        ],
+        "linkingTipEs": "En 'stand aside', la 'd' final de 'stand' se une directamente a 'aside', sonando continuo: /stænd-ə-saɪd/.",
+        "blanks": [
+          {
+            "lineIndex": 0,
+            "word": "stop",
+            "distractors": [
+              "stay",
+              "step"
+            ]
+          },
+          {
+            "lineIndex": 1,
+            "word": "prophets",
+            "distractors": [
+              "projects",
+              "profits"
+            ]
+          }
+        ]
+      }
+    ],
+    "reusableChunks": [
+      {
+        "phrase": "Won't you help",
+        "meaningEs": "¿No ayudarías a...? / ¿Me ayudas a...?",
+        "exampleEn": "Won't you help me carry these heavy boxes?"
+      },
+      {
+        "phrase": "Have no fear",
+        "meaningEs": "No tengas miedo / no temas",
+        "exampleEn": "Have no fear, everything is under control."
+      },
+      {
+        "phrase": "part of it",
+        "meaningEs": "parte de ello / parte de la situación",
+        "exampleEn": "Making mistakes is just part of it when you learn a language."
+      }
+    ]
+  }
+]

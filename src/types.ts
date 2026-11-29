@@ -132,3 +132,37 @@ export interface DungeonSettings {
   explanationSpeed: number;
   voiceEngine: 'ai' | 'browser';
 }
+
+export interface SongBlank {
+  lineIndex: number;
+  word: string;
+  distractors: string[];
+}
+
+export interface SongStanza {
+  index: number;
+  startSec: number;
+  endSec: number;
+  linesEn: string[];
+  linesEs: string[];
+  linkingTipEs: string;
+  blanks: SongBlank[];
+}
+
+export interface SongChunk {
+  phrase: string;
+  meaningEs: string;
+  exampleEn: string;
+}
+
+export interface SongLesson {
+  id: string;
+  title: string;
+  artist: string;
+  genre: string;
+  level: string;
+  embedId: string;
+  youtubeUrl: string;
+  stanzas: SongStanza[];
+  reusableChunks: SongChunk[];
+}

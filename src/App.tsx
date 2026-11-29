@@ -13,6 +13,7 @@ import {
   Lock,
   MessageSquareQuote,
   Mic,
+  Music,
   Pause,
   Play,
   RefreshCw,
@@ -50,6 +51,7 @@ import {
 } from './lib/storage';
 import { isSpeechSupported, speakEnglish, speakSpanish, stopSpeaking } from './lib/speech';
 import DungeonExplorer from './components/DungeonExplorer';
+import SongsTab from './components/SongsTab';
 
 const RESCUE_CONNECTORS = [
   'What I mean is...',
@@ -132,7 +134,7 @@ export default function App() {
   const [extractionDraft, setExtractionDraft] = useState('');
   const [retellMode, setRetellMode] = useState(false);
 
-  const [appMode, setAppMode] = useState<'daily' | 'dungeon'>('daily');
+  const [appMode, setAppMode] = useState<'daily' | 'songs' | 'dungeon'>('daily');
   const [game, setGame] = useState<GameState>(() => loadGameState());
   const [decks, setDecks] = useState<RankDecks | null>(null);
   const [syncStatus, setSyncStatus] = useState<'idle' | 'syncing' | 'synced' | 'error'>('idle');
@@ -627,7 +629,7 @@ export default function App() {
         </div>
       )}
 
-      {/* Mode Switcher: Dungeon RPG vs Rutina Diaria */}
+      {/* Mode Switcher: Mundo RPG | Rutina Diaria | Canciones */}
       <div className="mode-switch" role="group" aria-label="Modo de entrenamiento">
         <button
           type="button"
@@ -635,20 +637,42 @@ export default function App() {
           aria-pressed={false}
           onClick={() => setAppMode('dungeon')}
         >
-          <Gamepad2 size={17} />
-          Explorar Mundo RPG ({game.currentRank})
+          <Gamepad2 size={16} />
+          RPG ({game.currentRank})
         </button>
         <button
           type="button"
           className="mode-btn"
-          aria-pressed={true}
+          aria-pressed={appMode === 'daily'}
           onClick={() => setAppMode('daily')}
         >
-          <Headphones size={17} />
-          Rutina Diaria
+          <Headphones size={16} />
+          Rutina
+        </button>
+        <button
+          type="button"
+          className="mode-btn"
+          aria-pressed={appMode === 'songs'}
+          onClick={() => setAppMode('songs')}
+        >
+          <Music size={16} />
+          Canciones
         </button>
       </div>
 
+      {appMode === 'songs' ? (
+        <SongsTab
+          pin={pin}
+          onSongCompleted={() =>
+            handleUpdateGame({
+              ...game,
+              xp: game.xp + 50,
+              missionsCompleted: game.missionsCompleted + 1,
+            })
+          }
+        />
+      ) : (
+        <>
           <nav className="day-bar" aria-label="Días disponibles">
         {days.map((day) => {
           const p = getDayProgress(day.id);
@@ -1425,6 +1449,8 @@ export default function App() {
           )}
         </div>
       </section>
+        </>
+      )}
     </main>
   );
 }
