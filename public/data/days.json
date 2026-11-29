@@ -1725,5 +1725,120 @@
         "leave home at..."
       ]
     }
+  },
+  {
+    "id": "day-16-2026-11-29",
+    "date": "2026-11-29",
+    "dayNumber": 16,
+    "category": "Tech",
+    "theme": "Preparing for a Job Interview",
+    "listening": {
+      "title": "How to prepare for an interview - 01 - English at Work has the answers",
+      "sourceType": "youtube",
+      "url": "https://www.youtube.com/watch?v=KN2jyw6D1ak",
+      "embedId": "KN2jyw6D1ak",
+      "clipStartSec": 11,
+      "clipEndSec": 57,
+      "channelOrShow": "BBC Learning English",
+      "durationLabel": "46s focus",
+      "transcriptSnippet": "Anna is travelling on a bus to an interview for a sales job. She admits she feels \"a little nervous\", but she says \"I really want this job.\" The narrator tells her to stay confident and \"give examples\" during her interview. He gives helpful phrases to use, like \"I'm particularly proud of.\" Finally, Anna arrives at the office building, and the narrator wishes her \"good luck.\"",
+      "linkingPatterns": [
+        {
+          "written": "want this",
+          "spoken": "wun-this",
+          "tipEs": "La 't' final de 'want' casi no explota antes del sonido 'th', uniéndose en un solo golpe de voz suave."
+        },
+        {
+          "written": "give examples",
+          "spoken": "gi-vig-ZAM-pulz",
+          "tipEs": "El sonido consonante /v/ de 'give' se une directamente con la vocal inicial de 'examples'."
+        },
+        {
+          "written": "proud of",
+          "spoken": "prow-duv",
+          "tipEs": "La 'd' final de 'proud' se enlaza con la vocal de 'of', sonando como una 'd' suave conectada."
+        }
+      ],
+      "comprehension": [
+        {
+          "question": "Where is Anna going, and how does she feel about it?",
+          "answerHint": "She is going on a bus to a job interview, and she feels a bit nervous."
+        },
+        {
+          "question": "What advice does the narrator give Anna before she arrives?",
+          "answerHint": "He tells her to be confident, not arrogant, and to give clear examples."
+        }
+      ]
+    },
+    "shadowing": {
+      "goalEs": "Repite en voz alta manteniendo el sujeto obligatorio 'I' y enlazando los verbos con fluidez.",
+      "sentences": [
+        {
+          "text": "I feel nervous, but I really want this job.",
+          "linkingGuide": "Eye feel NER-vus, but eye REE-lee wun-this job.",
+          "focusEs": "Nunca omitas el sujeto 'I', a diferencia del español donde se sobreentiende."
+        },
+        {
+          "text": "I gave good examples during my last interview.",
+          "linkingGuide": "Eye gayv good ig-ZAM-pulz DUR-ing my last IN-ter-view.",
+          "focusEs": "Uso correcto del pasado simple 'gave' con sujeto explícito 'I'."
+        },
+        {
+          "text": "I am particularly proud of my past project.",
+          "linkingGuide": "Eye am par-TIK-yu-lar-lee PROW-duv my past PRO-jekt.",
+          "focusEs": "Unir 'proud of' como 'prow-duv' sin pausar a traducir 'de'."
+        }
+      ]
+    },
+    "chunks": [
+      {
+        "phrase": "I'm particularly proud of",
+        "meaningEs": "Estoy particularmente orgulloso/a de",
+        "replacesLiteral": "I have proud about...",
+        "example": "I'm particularly proud of how I organized the team.",
+        "alternatives": [
+          "I was really happy with",
+          "One thing I am proud of is"
+        ]
+      },
+      {
+        "phrase": "A good example that comes to mind",
+        "meaningEs": "Un buen ejemplo que me viene a la mente",
+        "replacesLiteral": "A good example that comes to my head...",
+        "example": "A good example that comes to mind is my first summer job.",
+        "alternatives": [
+          "For instance",
+          "One example I remember is"
+        ]
+      },
+      {
+        "phrase": "as long as you",
+        "meaningEs": "siempre y cuando / mientras tú",
+        "replacesLiteral": "while that you...",
+        "example": "You'll be fine as long as you prepare well.",
+        "alternatives": [
+          "if you just",
+          "provided that you"
+        ]
+      },
+      {
+        "phrase": "on your own",
+        "meaningEs": "por tu cuenta / sola",
+        "replacesLiteral": "by your own account / alone yourself",
+        "example": "You are on your own now, but you can do it!",
+        "alternatives": [
+          "by yourself",
+          "independently"
+        ]
+      }
+    ],
+    "outputChallenge": {
+      "promptEn": "Tell a short 1-minute story about a time you had an interview or an important meeting. How did you feel at first, and what example did you share?",
+      "grammarTargetEs": "Mantén el pasado simple (I was, I felt, I gave) y asegúrate de no omitir 'I' en ninguna oración.",
+      "requiredChunks": [
+        "A good example that comes to mind",
+        "I'm particularly proud of"
+      ]
+    }
   }
 ]
