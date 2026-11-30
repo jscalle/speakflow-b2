@@ -1840,5 +1840,120 @@
         "I'm particularly proud of"
       ]
     }
+  },
+  {
+    "id": "day-17-2026-11-30",
+    "date": "2026-11-30",
+    "dayNumber": 17,
+    "category": "Travel",
+    "theme": "Ordering Confidently at a Restaurant",
+    "listening": {
+      "title": "How to Order Food at a Restaurant in English | Easy English Conversation for Beginners",
+      "sourceType": "youtube",
+      "url": "https://www.youtube.com/watch?v=Wxmg4VSbEXI",
+      "embedId": "Wxmg4VSbEXI",
+      "clipStartSec": 23,
+      "clipEndSec": 68,
+      "channelOrShow": "Mug & Mic English",
+      "durationLabel": "45s focus",
+      "transcriptSnippet": "Last night I went to a nice restaurant, and I was so nervous. So today's topic is... Ordering food at a restaurant! Four easy phrases, from the menu to the bill. Okay, Jack. You sit down at your table. What do you need first? The menu! So I can read what they have. Right. So you say, \"Could I see the menu, please?\" \"Could I see the menu, please?\" Very polite. Often the waiter brings it first. But if not, now you know what to say. And the waiter usually asks, \"Anything to drink?\" Then you can say, \"Just water, please.\" Or, \"A lemonade, please.\"",
+      "linkingPatterns": [
+        {
+          "written": "Could I",
+          "spoken": "kʊ-daɪ",
+          "tipEs": "La 'd' final se une directamente con la vocal 'I', sonando fluido como una sola palabra en vez de cortar entre ambas."
+        },
+        {
+          "written": "brings it",
+          "spoken": "brɪŋ-zɪt",
+          "tipEs": "El sonido de 's' final vibra ligeramente como /z/ y se conecta inmediatamente con la 'i' corta de 'it'."
+        },
+        {
+          "written": "went to a",
+          "spoken": "wen-tə-wə",
+          "tipEs": "La 't' de 'went' y 'to' se fusiona, y la 'o' débil conecta con la vocal siguiente suavemente."
+        }
+      ],
+      "comprehension": [
+        {
+          "question": "Why does Jack say he needs the menu first?",
+          "answerHint": "So he can read what food and drinks the restaurant has."
+        },
+        {
+          "question": "What polite question does Kim teach Jack for asking for the menu?",
+          "answerHint": "\"Could I see the menu, please?\""
+        }
+      ]
+    },
+    "shadowing": {
+      "goalEs": "Imita el ritmo natural conectando consonante con vocal y manteniendo siempre el sujeto explícito.",
+      "sentences": [
+        {
+          "text": "Last night I went to a nice restaurant.",
+          "linkingGuide": "Last-nigh-daɪ-wen-tə-wə-nice-restaurant.",
+          "focusEs": "Evita omitir 'I'; en inglés el pronombre sujeto es obligatorio antes del verbo en pasado."
+        },
+        {
+          "text": "Could I see the menu, please?",
+          "linkingGuide": "Kʊ-daɪ-see-the-menu-please?",
+          "focusEs": "Une 'Could' con 'I' sin hacer pausa entre la 'd' y la 'I'."
+        },
+        {
+          "text": "Often the waiter brings it first.",
+          "linkingGuide": "Of-ten-the-wai-ter-brɪŋ-zɪt-first.",
+          "focusEs": "Conecta el verbo en tercera persona ('brings') directamente con el objeto ('it')."
+        }
+      ]
+    },
+    "chunks": [
+      {
+        "phrase": "Could I see the...",
+        "meaningEs": "¿Podría ver el / la...?",
+        "replacesLiteral": "Evita traducir 'Can I look the menu' o 'I want look'.",
+        "example": "Could I see the dessert menu, please?",
+        "alternatives": [
+          "Can I see the...",
+          "May I have the..."
+        ]
+      },
+      {
+        "phrase": "Just water, please.",
+        "meaningEs": "Solo agua, por favor.",
+        "replacesLiteral": "Evita decir 'Only water for me, thanks' o traducir palabra por palabra.",
+        "example": "Just water, please, with ice.",
+        "alternatives": [
+          "Just a coffee, please.",
+          "Just water for now, thanks."
+        ]
+      },
+      {
+        "phrase": "I was so nervous",
+        "meaningEs": "Estaba muy nervioso / nerviosa",
+        "replacesLiteral": "Evita 'I had nervous' (traducción literal de 'tenía nervios').",
+        "example": "I was so nervous before ordering my food.",
+        "alternatives": [
+          "I felt really nervous",
+          "I was a bit anxious"
+        ]
+      },
+      {
+        "phrase": "What do you need first?",
+        "meaningEs": "¿Qué necesitas primero?",
+        "replacesLiteral": "Evita 'What need first?' omitiendo el auxiliar obligatorio 'do'.",
+        "example": "What do you need first to cook dinner?",
+        "alternatives": [
+          "What do you want first?",
+          "What's the first thing you need?"
+        ]
+      }
+    ],
+    "outputChallenge": {
+      "promptEn": "Tell a short story about the last time you went to a restaurant or café. What did you order to drink and eat, and did you feel nervous or relaxed?",
+      "grammarTargetEs": "Usa pasado simple con sujeto explícito en cada oración ('I went', 'I ordered', 'I felt') sin omitir los pronombres.",
+      "requiredChunks": [
+        "Could I see the...",
+        "I was so nervous"
+      ]
+    }
   }
 ]
