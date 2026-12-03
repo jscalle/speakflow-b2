@@ -1955,5 +1955,120 @@
         "I was so nervous"
       ]
     }
+  },
+  {
+    "id": "day-18-2026-12-02",
+    "date": "2026-12-02",
+    "dayNumber": 18,
+    "category": "Everyday",
+    "theme": "Planning Camp Activities: Seconds, Minutes, or Hours?",
+    "listening": {
+      "title": "Kids vocabulary - My Day - Daily Routine - Learn English for kids - English educational video",
+      "sourceType": "youtube",
+      "url": "https://www.youtube.com/watch?v=YqDK8weX1FE",
+      "embedId": "YqDK8weX1FE",
+      "clipStartSec": 50,
+      "clipEndSec": 145,
+      "channelOrShow": "AV Motion TV",
+      "durationLabel": "55s focus",
+      "transcriptSnippet": "I was just resting. Good morning, sir! What's this? Oh no, why do I sign up for such adventures? My monkey boss is really bad at this bossing thing. Oh, it's the set of badges to be awarded to the kids! But for that, I have to make the activity schedule for the day. All right, I have the set of the activities here. To plan the day well, I will have to decide whether each activity will take either seconds, minutes, or hours to complete. Would you help me out? I bet we could plan a great outing for the campers together! Great, let's get started!",
+      "linkingPatterns": [
+        {
+          "written": "sign up",
+          "spoken": "sai-nup",
+          "tipEs": "La 'n' final se une directamente a la vocal 'u', sonando como una sola palabra continua."
+        },
+        {
+          "written": "set of",
+          "spoken": "seh-tuhv",
+          "tipEs": "La 't' entre vocales suena suave como 'r' española ('se-rav') y la 'of' suena con /v/ relajada."
+        },
+        {
+          "written": "help me out",
+          "spoken": "help-mee-yowt",
+          "tipEs": "El sonido vocal largo /iː/ de 'me' crea un semivocal 'y' al conectar con 'out'."
+        }
+      ],
+      "comprehension": [
+        {
+          "question": "What task does the camp counselor need to complete for the day?",
+          "answerHint": "She needs to organize the activity schedule based on how long each task takes."
+        },
+        {
+          "question": "What three units of time does she use to classify each activity?",
+          "answerHint": "Seconds, minutes, and hours."
+        }
+      ]
+    },
+    "shadowing": {
+      "goalEs": "Imita el ritmo natural en inglés enlazando verbos con preposiciones sin separar palabra por palabra.",
+      "sentences": [
+        {
+          "text": "Why do I sign up for such adventures?",
+          "linkingGuide": "Wai-doo-wai / sai-nup / fer-such-ad-ven-cherz?",
+          "focusEs": "No omitas el sujeto 'I' y conecta 'sign up' de forma fluida."
+        },
+        {
+          "text": "I have to make the schedule for the day.",
+          "linkingGuide": "Ai-haf-tuh / mayk-theh / ske-jool-fer-theh-day.",
+          "focusEs": "Usa 'have to' (/haf-tuh/) en vez de traducir mentalmente 'tengo de'."
+        },
+        {
+          "text": "Would you help me out today?",
+          "linkingGuide": "Wood-yoo / help-mee-yowt / tuh-day?",
+          "focusEs": "Pide ayuda con 'help me out' en lugar de la traducción literal 'help me'."
+        }
+      ]
+    },
+    "chunks": [
+      {
+        "phrase": "help me out",
+        "meaningEs": "darme una mano / ayudarme",
+        "replacesLiteral": "Evita traducir 'give me a hand' literalmente todo el tiempo o decir solo 'help me'.",
+        "example": "Can you help me out with this schedule?",
+        "alternatives": [
+          "give me a hand",
+          "do me a favor"
+        ]
+      },
+      {
+        "phrase": "let's get started",
+        "meaningEs": "empecemos / manos a la obra",
+        "replacesLiteral": "Evita decir 'let's start to begin' o 'we begin now'.",
+        "example": "We have lots of work, so let's get started!",
+        "alternatives": [
+          "let's begin",
+          "let's kick off"
+        ]
+      },
+      {
+        "phrase": "sign up for",
+        "meaningEs": "inscribirse en / anotarse para",
+        "replacesLiteral": "Evita decir 'inscribe into' o 'enter myself to'.",
+        "example": "I decided to sign up for summer camp.",
+        "alternatives": [
+          "register for",
+          "join"
+        ]
+      },
+      {
+        "phrase": "I have to decide",
+        "meaningEs": "tengo que decidir",
+        "replacesLiteral": "Evita omitir el sujeto ('Have to decide') o usar 'I must to decide'.",
+        "example": "I have to decide which task comes first.",
+        "alternatives": [
+          "I need to choose",
+          "I must determine"
+        ]
+      }
+    ],
+    "outputChallenge": {
+      "promptEn": "Talk about your plan for today or yesterday. Describe two activities that take only a few minutes and one activity that takes a couple of hours.",
+      "grammarTargetEs": "Mantén siempre el sujeto explícito ('I', 'it') en cada frase y usa conectores temporales sin traducir mentalmente palabra por palabra.",
+      "requiredChunks": [
+        "let's get started",
+        "I have to decide"
+      ]
+    }
   }
 ]
