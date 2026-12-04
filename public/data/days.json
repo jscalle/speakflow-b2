@@ -2070,5 +2070,120 @@
         "I have to decide"
       ]
     }
+  },
+  {
+    "id": "day-19-2026-12-04",
+    "date": "2026-12-04",
+    "dayNumber": 19,
+    "category": "Tech",
+    "theme": "Structuring Answers and Explaining Ideas Clearly",
+    "listening": {
+      "title": "Answering interview questions - 02 - English at Work helps.",
+      "sourceType": "youtube",
+      "url": "https://www.youtube.com/watch?v=sj-dX3fZmq0",
+      "embedId": "sj-dX3fZmq0",
+      "clipStartSec": 36,
+      "clipEndSec": 84,
+      "channelOrShow": "BBC Learning English",
+      "durationLabel": "48s focus",
+      "transcriptSnippet": "In this clip, the narrator tells Anna, \"find another way of saying it\" when she forgets a word. Anna explains, \"I really, really want this job\" and promises to work hard. Paul asks, \"So you're very motivated, then?\" Anna agrees happily, so Paul asks why. The narrator then tells Anna to \"structure your answer\" clearly before speaking.",
+      "linkingPatterns": [
+        {
+          "written": "get it",
+          "spoken": "ge-tit",
+          "tipEs": "La 't' final de 'get' se une directamente con la vocal de 'it' sin pausa intermedia."
+        },
+        {
+          "written": "that's it",
+          "spoken": "that-sit",
+          "tipEs": "El sonido /s/ final de la contracción 'that's' salta a la vocal de 'it'."
+        },
+        {
+          "written": "think of",
+          "spoken": "thin-kov",
+          "tipEs": "La consonante /k/ de 'think' se enlaza suavemente con 'of'."
+        }
+      ],
+      "comprehension": [
+        {
+          "question": "What advice does the narrator give Anna when she forgets a word?",
+          "answerHint": "To find another way to say what she means."
+        },
+        {
+          "question": "What word does Paul suggest to describe Anna's attitude?",
+          "answerHint": "He suggests the word 'motivated'."
+        }
+      ]
+    },
+    "shadowing": {
+      "goalEs": "Imita el ritmo natural conectando consonantes finales con vocales y manteniendo el sujeto 'I'.",
+      "sentences": [
+        {
+          "text": "I really want this job and I work hard.",
+          "linkingGuide": "I-really-wan-this-job an-I-work-hard",
+          "focusEs": "Evita omitir el pronombre 'I' al inicio y después de 'and'."
+        },
+        {
+          "text": "If you can't think of it, explain it simply.",
+          "linkingGuide": "If-you-can't-thin-kov-it, ex-plai-nit-simply",
+          "focusEs": "Enlaza 'think of it' y 'explain it' sin traducir mentalmente palabra por palabra."
+        },
+        {
+          "text": "She was very motivated to get the job.",
+          "linkingGuide": "She-wəz-very-moti-va-ted-tə-ge-the-job",
+          "focusEs": "Mantiene el sujeto 'She' y el verbo en pasado simple 'was'."
+        }
+      ]
+    },
+    "chunks": [
+      {
+        "phrase": "I am willing to",
+        "meaningEs": "Estoy dispuesto/a a",
+        "replacesLiteral": "I have disposition to / I am disposed to",
+        "example": "I am willing to learn new things every day.",
+        "alternatives": [
+          "I am ready to",
+          "I would be happy to"
+        ]
+      },
+      {
+        "phrase": "find another way",
+        "meaningEs": "buscar otra manera / buscar otra forma",
+        "replacesLiteral": "search other way / look other form",
+        "example": "If you don't know the word, find another way to say it.",
+        "alternatives": [
+          "try another way",
+          "say it differently"
+        ]
+      },
+      {
+        "phrase": "work very hard",
+        "meaningEs": "trabajar muy duro / esforzarse mucho",
+        "replacesLiteral": "work very hardly",
+        "example": "I worked very hard on this project last week.",
+        "alternatives": [
+          "put in a lot of effort",
+          "do my best"
+        ]
+      },
+      {
+        "phrase": "structure your answer",
+        "meaningEs": "ordenar o estructurar tu respuesta",
+        "replacesLiteral": "make order to your answer",
+        "example": "Take a breath and structure your answer before talking.",
+        "alternatives": [
+          "organize your points",
+          "outline your thoughts"
+        ]
+      }
+    ],
+    "outputChallenge": {
+      "promptEn": "Tell me about a job or project you wanted very much in the past. Why were you motivated, and what did you say or do?",
+      "grammarTargetEs": "Usa pasado simple regular e irregular con sujeto explícito en cada oración (I wanted, I was, I said).",
+      "requiredChunks": [
+        "I am willing to",
+        "work very hard"
+      ]
+    }
   }
 ]
