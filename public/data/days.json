@@ -2185,5 +2185,120 @@
         "work very hard"
       ]
     }
+  },
+  {
+    "id": "day-20-2026-12-05",
+    "date": "2026-12-05",
+    "dayNumber": 20,
+    "category": "Travel",
+    "theme": "Ordering Fast Food at McDonald's",
+    "listening": {
+      "title": "Restaurant English Role Plays 🍔🍷 | Ordering Food in English (Fast Food & Fine Dining)",
+      "sourceType": "youtube",
+      "url": "https://www.youtube.com/watch?v=Q8uI4eZn-6U",
+      "embedId": "Q8uI4eZn-6U",
+      "clipStartSec": 14,
+      "clipEndSec": 54,
+      "channelOrShow": "Practispeak",
+      "durationLabel": "40s focus",
+      "transcriptSnippet": "At McDonald's, the cashier asks, \"What can I get for you today?\" The customer replies, \"Can I get a Big Mac medium meal, please?\" with \"a Coke, please - and no ice.\" After checking if they want anything else, the cashier says the total is twelve dollars and forty cents. The customer pays by card, gets order number 165, and hears, \"Enjoy your meal.\"",
+      "linkingPatterns": [
+        {
+          "written": "Can I get a",
+          "spoken": "kuh-nye-geh-duh",
+          "tipEs": "La 'n' final de 'can' se une a 'I', y la 't' de 'get' suena como una suave 'r' en español al unirse con 'a'."
+        },
+        {
+          "written": "That's all",
+          "spoken": "that-zall",
+          "tipEs": "El sonido 's' de la contracción se convierte en un zumbido suave ('z') y se conecta directamente con 'all'."
+        },
+        {
+          "written": "You're all set",
+          "spoken": "yer-all-set",
+          "tipEs": "La 'r' de 'you're' se enlaza fluidamente con 'all' sin hacer pausas entre palabras."
+        }
+      ],
+      "comprehension": [
+        {
+          "question": "What drink does the customer order, and what special request do they make?",
+          "answerHint": "A Coke with no ice."
+        },
+        {
+          "question": "How does the customer pay for the meal?",
+          "answerHint": "By card."
+        }
+      ]
+    },
+    "shadowing": {
+      "goalEs": "Repite imitando las uniones de consonante con vocal sin hacer pausas entre palabras cortas.",
+      "sentences": [
+        {
+          "text": "Can I get a Big Mac meal, please?",
+          "linkingGuide": "kuh-nye-geh-tuh Big-Mac-meal please",
+          "focusEs": "Evita traducir '¿Me puedes dar?' palabra por palabra; usa la fórmula natural 'Can I get'."
+        },
+        {
+          "text": "What drink would you like with that?",
+          "linkingGuide": "wut-drink-wud-joo-like with-that",
+          "focusEs": "Une 'would you' como 'wud-joo' en vez de pronunciar cada letra por separado."
+        },
+        {
+          "text": "We will call you when it is ready.",
+          "linkingGuide": "weel-call-yoo when-ih-tiz-ready",
+          "focusEs": "No omitas el sujeto 'it' antes de 'is ready'."
+        }
+      ]
+    },
+    "chunks": [
+      {
+        "phrase": "Can I get...?",
+        "meaningEs": "¿Me da...? / ¿Me pone...?",
+        "replacesLiteral": "No digas 'Give me' (suena rudo) ni 'Can you give me...?'",
+        "example": "Can I get a cheeseburger and fries, please?",
+        "alternatives": [
+          "Could I have...?",
+          "I'll have..."
+        ]
+      },
+      {
+        "phrase": "That's all, thanks.",
+        "meaningEs": "Eso es todo, gracias.",
+        "replacesLiteral": "No digas 'Is all' (falta el sujeto obligatorio 'that').",
+        "example": "No drink for me, that's all, thanks.",
+        "alternatives": [
+          "That'll be all.",
+          "That's everything."
+        ]
+      },
+      {
+        "phrase": "Would you like... with that?",
+        "meaningEs": "¿Le gustaría... con eso?",
+        "replacesLiteral": "No digas 'You want... with that?' en situaciones formales de servicio.",
+        "example": "Would you like any sauce with that?",
+        "alternatives": [
+          "Do you want... with that?",
+          "Can I get you... with that?"
+        ]
+      },
+      {
+        "phrase": "You're all set.",
+        "meaningEs": "Ya está listo / Ya terminó su trámite.",
+        "replacesLiteral": "No traduzcas 'You are prepared' o 'All is ready for you'.",
+        "example": "Here's your receipt, you're all set!",
+        "alternatives": [
+          "You're good to go.",
+          "Everything is ready."
+        ]
+      }
+    ],
+    "outputChallenge": {
+      "promptEn": "Tell me about the last time you ordered fast food or coffee. What did you order, what drink did you choose, and how did you pay?",
+      "grammarTargetEs": "Mantén el pasado simple regular e irregular ('I ordered', 'I had', 'I paid') y usa siempre los pronombres sujeto ('I', 'it').",
+      "requiredChunks": [
+        "Can I get...?",
+        "That's all, thanks."
+      ]
+    }
   }
 ]
