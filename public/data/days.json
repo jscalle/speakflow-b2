@@ -2300,5 +2300,120 @@
         "That's all, thanks."
       ]
     }
+  },
+  {
+    "id": "day-21-2026-12-06",
+    "date": "2026-12-06",
+    "dayNumber": 21,
+    "category": "Everyday",
+    "theme": "My Daily Morning Routine: From Waking Up to Getting Dressed",
+    "listening": {
+      "title": "My Day [Kids Vocab] Daily Routine ⏰ From Morning to Night Words",
+      "sourceType": "youtube",
+      "url": "https://www.youtube.com/watch?v=qD1pnquN_DM",
+      "embedId": "qD1pnquN_DM",
+      "clipStartSec": 15,
+      "clipEndSec": 65,
+      "channelOrShow": "English Singsing",
+      "durationLabel": "50s focus",
+      "transcriptSnippet": "In the morning, the boy begins his routine. First, he stretches and hears \"get up\". He says, \"I get up at seven.\" Next, he sits down to \"have breakfast\" with cereal and fruit, saying, \"I have breakfast.\" Then, he goes to the bathroom to \"brush my teeth\" and adds, \"I brush my teeth.\" Right after, he remembers to \"wash my face\" with clean water.",
+      "linkingPatterns": [
+        {
+          "written": "get up",
+          "spoken": "geh-dup",
+          "tipEs": "La 't' al final se une con la 'u' y suena como una 'r' suave en español o 'd' suave: /ɡɛdʌp/."
+        },
+        {
+          "written": "at seven",
+          "spoken": "aht-seh-ven",
+          "tipEs": "La 't' de 'at' no explota; se conecta suavemente a la 's' de 'seven'."
+        },
+        {
+          "written": "wash my",
+          "spoken": "wahsh-my",
+          "tipEs": "El sonido 'sh' pasa directamente a la 'm' sin añadir ninguna vocal intermedia."
+        }
+      ],
+      "comprehension": [
+        {
+          "question": "What time does the boy get up in the morning?",
+          "answerHint": "He gets up at seven."
+        },
+        {
+          "question": "What does he do after having breakfast?",
+          "answerHint": "He brushes his teeth and washes his face."
+        }
+      ]
+    },
+    "shadowing": {
+      "goalEs": "Repite las frases marcando siempre el sujeto 'I' y uniendo los verbos con fluidez sin pausas intermedias.",
+      "sentences": [
+        {
+          "text": "I get up at seven in the morning.",
+          "linkingGuide": "Eye geh-dup aht seh-ven in the mor-ning",
+          "focusEs": "Nunca omitas el pronombre 'I' al inicio de la oración en inglés."
+        },
+        {
+          "text": "I have breakfast with cereal and fresh milk.",
+          "linkingGuide": "Eye hav brek-fahst with see-ree-uhl and fresh milk",
+          "focusEs": "Usa 'have breakfast', no digas literalmente 'take breakfast'."
+        },
+        {
+          "text": "Then I brush my teeth and wash my face.",
+          "linkingGuide": "Then eye brush-my-teeth and wash-my-face",
+          "focusEs": "Conecta los verbos sin traducir mentalmente palabra por palabra."
+        }
+      ]
+    },
+    "chunks": [
+      {
+        "phrase": "get up at",
+        "meaningEs": "levantarse a (una hora específica)",
+        "replacesLiteral": "levantarme a las (evita decir 'stand up in the')",
+        "example": "I get up at seven every single day.",
+        "alternatives": [
+          "wake up at",
+          "start my day at"
+        ]
+      },
+      {
+        "phrase": "have breakfast",
+        "meaningEs": "desayunar",
+        "replacesLiteral": "breakfasting / take breakfast",
+        "example": "We have breakfast together in the kitchen.",
+        "alternatives": [
+          "eat breakfast",
+          "grab breakfast"
+        ]
+      },
+      {
+        "phrase": "brush my teeth",
+        "meaningEs": "lavarme los dientes / cepillarme los dientes",
+        "replacesLiteral": "wash my teeth / brush the teeth",
+        "example": "I always brush my teeth after eating.",
+        "alternatives": [
+          "clean my teeth",
+          "brush them"
+        ]
+      },
+      {
+        "phrase": "wash my face",
+        "meaningEs": "lavarme la cara",
+        "replacesLiteral": "wash the face / clean my face",
+        "example": "Cold water helps when I wash my face.",
+        "alternatives": [
+          "splash water on my face",
+          "rinse my face"
+        ]
+      }
+    ],
+    "outputChallenge": {
+      "promptEn": "Describe your morning routine from the moment you wake up until you leave home. What time do you get up, and what do you do first?",
+      "grammarTargetEs": "Usa el presente simple manteniendo siempre el sujeto explícito ('I') y usando 'at' para las horas exactas.",
+      "requiredChunks": [
+        "get up at",
+        "have breakfast"
+      ]
+    }
   }
 ]
