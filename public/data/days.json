@@ -2415,5 +2415,120 @@
         "have breakfast"
       ]
     }
+  },
+  {
+    "id": "day-22-2026-12-07",
+    "date": "2026-12-07",
+    "dayNumber": 22,
+    "category": "Tech",
+    "theme": "Introducing Yourself at Work & Misunderstanding Lunch",
+    "listening": {
+      "title": "Introduce yourself and make some friends - 04 - English at Work",
+      "sourceType": "youtube",
+      "url": "https://www.youtube.com/watch?v=1AmS9h8g3E4",
+      "embedId": "1AmS9h8g3E4",
+      "clipStartSec": 48,
+      "clipEndSec": 138,
+      "channelOrShow": "BBC Learning English",
+      "durationLabel": "50s focus (0:48 - 1:38)",
+      "transcriptSnippet": "Anna walks over to Tom Darcy to introduce herself politely. Tom is finishing a phone call and says, \"see ya mate, bye!\" Anna introduces herself saying, \"I don't think we've met\" and explains, \"I've just joined the team.\" When she asks, \"Have you worked here long?\", Tom is very busy and asks, \"can you do lunch tomorrow?\" Anna is surprised and confused by his request.",
+      "linkingPatterns": [
+        {
+          "written": "don't think",
+          "spoken": "dohn-think",
+          "tipEs": "La 't' final de 'don't' no explota; la lengua pasa directo al sonido 'th'."
+        },
+        {
+          "written": "worked here",
+          "spoken": "work-teer",
+          "tipEs": "La terminación '-ed' suena como 't' y se enlaza directamente con la vocal de 'here'."
+        },
+        {
+          "written": "joined the",
+          "spoken": "join-duh",
+          "tipEs": "El sonido 'd' suave de 'joined' se une de forma continua con 'the'."
+        }
+      ],
+      "comprehension": [
+        {
+          "question": "What is Tom doing when Anna comes to say hello?",
+          "answerHint": "He is talking on the phone with a business contact."
+        },
+        {
+          "question": "What does Tom suggest doing the next day?",
+          "answerHint": "He asks if they can do lunch tomorrow at 12:30."
+        }
+      ]
+    },
+    "shadowing": {
+      "goalEs": "Imita el ritmo de Anna al presentarse manteniendo los pronombres claros y uniendo los sonidos finales.",
+      "sentences": [
+        {
+          "text": "I don't think we've met.",
+          "linkingGuide": "Eye-dohn-think-weev-met",
+          "focusEs": "No omitas el sujeto 'I' ni la contracción 'we've'."
+        },
+        {
+          "text": "I have just joined the team.",
+          "linkingGuide": "Eye-uhv-just-join-duh-team",
+          "focusEs": "Pronuncia 'joined the' fluido sin separar palabra por palabra."
+        },
+        {
+          "text": "Have you worked here long?",
+          "linkingGuide": "Huv-yoo-work-teer-long?",
+          "focusEs": "Une 'worked' con 'here' como 'work-teer' en una sola emisión de voz."
+        }
+      ]
+    },
+    "chunks": [
+      {
+        "phrase": "Nice to meet you",
+        "meaningEs": "Mucho gusto / Encantado de conocerte",
+        "replacesLiteral": "Gusto en conocerte (evita decir 'A pleasure to know you')",
+        "example": "Hi Tom, nice to meet you.",
+        "alternatives": [
+          "Pleased to meet you",
+          "Great to meet you"
+        ]
+      },
+      {
+        "phrase": "I've just joined the team",
+        "meaningEs": "Me acabo de incorporar al equipo",
+        "replacesLiteral": "Acabo de entrar al equipo (evita 'I just entered to the team')",
+        "example": "Hello everyone, I've just joined the team today.",
+        "alternatives": [
+          "I'm new here",
+          "I just started this week"
+        ]
+      },
+      {
+        "phrase": "I don't think we've met",
+        "meaningEs": "Creo que no nos conocemos / No nos han presentado",
+        "replacesLiteral": "Creo que no nos conocemos (evita 'I think we don't know each other')",
+        "example": "Excuse me, I don't think we've met. I'm Anna.",
+        "alternatives": [
+          "We haven't met yet",
+          "I'm not sure we've met"
+        ]
+      },
+      {
+        "phrase": "Can you do lunch?",
+        "meaningEs": "¿Puedes ir a comer? / ¿Almorzamos juntos?",
+        "replacesLiteral": "¿Puedes hacer comida? (evita entender 'do lunch' como cocinar)",
+        "example": "I'm busy today, but can you do lunch tomorrow?",
+        "alternatives": [
+          "Can we grab lunch?",
+          "Are you free for lunch?"
+        ]
+      }
+    ],
+    "outputChallenge": {
+      "promptEn": "Imagine your first day at a new office. Introduce yourself to a coworker: say your name, mention that you just joined the team, and ask them if they have worked there long.",
+      "grammarTargetEs": "Mantén siempre el sujeto explícito ('I', 'you') y utiliza el tiempo verbal correcto sin traducir literalmente desde el español.",
+      "requiredChunks": [
+        "I don't think we've met",
+        "I've just joined the team"
+      ]
+    }
   }
 ]
