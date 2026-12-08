@@ -2530,5 +2530,120 @@
         "I've just joined the team"
       ]
     }
+  },
+  {
+    "id": "day-23-2026-12-08",
+    "date": "2026-12-08",
+    "dayNumber": 23,
+    "category": "Travel",
+    "theme": "Ordering Drinks and Meals at a Restaurant",
+    "listening": {
+      "title": "At the Restaurant Conversation",
+      "sourceType": "youtube",
+      "url": "https://www.youtube.com/watch?v=bgfdqVmVjfk",
+      "embedId": "bgfdqVmVjfk",
+      "clipStartSec": 22,
+      "clipEndSec": 76,
+      "channelOrShow": "Easy English",
+      "durationLabel": "54s focus",
+      "transcriptSnippet": "The family sits at their table and asks, 'Could you give us the menu, please?' The waiter asks, 'Can I get you anything to drink?' and brings water, lemonade, juice, and a milkshake. Then he asks, 'Are you ready to order?' The father says, 'I'll have the grilled chicken,' and orders vegetable soup, while the mother chooses fish. Everyone chooses their favorite dish quickly.",
+      "linkingPatterns": [
+        {
+          "written": "give us",
+          "spoken": "gi-vus",
+          "tipEs": "La consonante final 'v' se une directamente con la vocal 'u', sonando como una sola palabra."
+        },
+        {
+          "written": "Can I",
+          "spoken": "ca-nai",
+          "tipEs": "La 'n' final se pega a la 'I', formando un sonido continuo fluido sin pausa en medio."
+        },
+        {
+          "written": "I'll have a",
+          "spoken": "Ayl-ha-vuh",
+          "tipEs": "La contracción 'I'll' se conecta con 'have' y la 'v' final enlaza suavemente con 'a'."
+        }
+      ],
+      "comprehension": [
+        {
+          "question": "What does the family order before deciding on their main food?",
+          "answerHint": "They order their drinks first, like water, lemonade, juice, and a milkshake."
+        },
+        {
+          "question": "What starter soup do the parents choose?",
+          "answerHint": "Both the father and the mother order the vegetable soup."
+        }
+      ]
+    },
+    "shadowing": {
+      "goalEs": "Imita el ritmo natural conectando las consonantes finales con las vocales siguientes sin detenerte a traducir.",
+      "sentences": [
+        {
+          "text": "Could you give us the menu, please?",
+          "linkingGuide": "Could-you gi-vus the me-nyu, please?",
+          "focusEs": "Evita decir 'you give me the menu' usando la cortesía 'Could you' y el pronombre 'us'."
+        },
+        {
+          "text": "I will have the grilled chicken and a salad.",
+          "linkingGuide": "Ayl ha-vthe grilled chi-ke-nan-duh sa-lud.",
+          "focusEs": "Incluye siempre el sujeto 'I' y usa 'I'll have' para pedir comida en vez del presente simple."
+        },
+        {
+          "text": "For starter, I would like the vegetable soup.",
+          "linkingGuide": "For star-ter, ayd-layk the veg-tuh-bul soup.",
+          "focusEs": "Usa la contracción natural 'I'd like' en lugar del literal 'I want'."
+        }
+      ]
+    },
+    "chunks": [
+      {
+        "phrase": "I'll have...",
+        "meaningEs": "Voy a pedir / Para mí va a ser...",
+        "replacesLiteral": "Evita el literal 'I want' o 'I take' que suena brusco o incorrecto.",
+        "example": "I'll have a glass of water, please.",
+        "alternatives": [
+          "I will take...",
+          "I'd like..."
+        ]
+      },
+      {
+        "phrase": "I'd like...",
+        "meaningEs": "Me gustaría / Quisiera...",
+        "replacesLiteral": "Evita decir 'I want to' directamente al mesero.",
+        "example": "I'd like the vegetable soup for starter.",
+        "alternatives": [
+          "Could I have...",
+          "May I get..."
+        ]
+      },
+      {
+        "phrase": "Could you give us...?",
+        "meaningEs": "¿Nos podría dar / traer...?",
+        "replacesLiteral": "Evita la traducción palabra por palabra 'Give me please...'.",
+        "example": "Could you give us the menu, please?",
+        "alternatives": [
+          "Could we have...",
+          "Can you bring us..."
+        ]
+      },
+      {
+        "phrase": "Are you ready to order?",
+        "meaningEs": "¿Están listos para ordenar?",
+        "replacesLiteral": "Evita traducir mentalmente 'You have list the order?'.",
+        "example": "Hello! Are you ready to order dinner?",
+        "alternatives": [
+          "Can I take your order?",
+          "What can I get for you?"
+        ]
+      }
+    ],
+    "outputChallenge": {
+      "promptEn": "Talk about the last time you went out to eat. What did you order to drink, and what was your main meal?",
+      "grammarTargetEs": "Usa el pasado simple con sujeto explícito obligatorio en cada frase (por ejemplo: 'I went...', 'I ordered...', 'It tasted...').",
+      "requiredChunks": [
+        "I'll have...",
+        "I'd like..."
+      ]
+    }
   }
 ]
