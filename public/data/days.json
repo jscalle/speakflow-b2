@@ -2645,5 +2645,120 @@
         "I'd like..."
       ]
     }
+  },
+  {
+    "id": "day-24-2026-12-09",
+    "date": "2026-12-09",
+    "dayNumber": 24,
+    "category": "Everyday",
+    "theme": "Talking About Daily Routines and Habits",
+    "listening": {
+      "title": "Talking about routines: 🍽️🛌🚶 Real Easy English",
+      "sourceType": "youtube",
+      "url": "https://www.youtube.com/watch?v=sJ7sRSK2in4",
+      "embedId": "sJ7sRSK2in4",
+      "clipStartSec": 36,
+      "clipEndSec": 88,
+      "channelOrShow": "BBC Learning English",
+      "durationLabel": "52s focus",
+      "transcriptSnippet": "Today's episode is all about habits and routines. Now, we talked about our favourite foods a few weeks ago, but today we'll talk about our meal times and routines for eating. Mmm, sounds good. What do we mean by a routine, Beth? Is it different to a habit? Well, they are similar, but a habit is something we do regularly. So, for example, I eat an apple and a banana most days. Oh, very healthy. A routine, though, is slightly different. It's usually more about the time that we do something and the way we do something. So, I have my breakfast at 6:00 a.m. every day.",
+      "linkingPatterns": [
+        {
+          "written": "all about",
+          "spoken": "aw-luh-bowt",
+          "tipEs": "La consonante 'l' final se une con la vocal 'a', sonando como una sola palabra continua."
+        },
+        {
+          "written": "talked about",
+          "spoken": "tok-tuh-bowt",
+          "tipEs": "La terminación '-ed' suena como 't' y se enlaza directamente con la vocal de 'about'."
+        },
+        {
+          "written": "eat an apple",
+          "spoken": "ee-tuh-na-pl",
+          "tipEs": "La 't' de 'eat' salta a 'an', y la 'n' de 'an' se une suavemente con 'apple'."
+        }
+      ],
+      "comprehension": [
+        {
+          "question": "According to Beth, what is a habit?",
+          "answerHint": "A habit is something that we do regularly, like eating fruit most days."
+        },
+        {
+          "question": "What is Neil's morning routine for breakfast?",
+          "answerHint": "He has his breakfast at 6:00 a.m. every day."
+        }
+      ]
+    },
+    "shadowing": {
+      "goalEs": "Imita el ritmo suave y la entonación natural sin hacer pausas entre palabras que se enlazan.",
+      "sentences": [
+        {
+          "text": "We talked about our favourite foods a few weeks ago.",
+          "linkingGuide": "We tok-tuh-bowt-our fay-vrit foodz uh fyoo weeks uh-goh",
+          "focusEs": "Pronunciar el pasado 'talked' con sonido /t/ y mantener el sujeto obligatorio 'we'."
+        },
+        {
+          "text": "A habit is something we do regularly.",
+          "linkingGuide": "Uh ha-bi-tiz sum-thing wee doo reg-yoo-lur-lee",
+          "focusEs": "Enlazar 'habit is' en un solo golpe de voz: 'ha-bi-tiz'."
+        },
+        {
+          "text": "I have my breakfast at six a.m. every day.",
+          "linkingGuide": "I hav my brek-fuhs-tut siks ay-em ev-ree day",
+          "focusEs": "Usar 'have breakfast' en lugar de traducir literalmente 'tomar desayuno'."
+        }
+      ]
+    },
+    "chunks": [
+      {
+        "phrase": "have breakfast",
+        "meaningEs": "desayunar / tomar el desayuno",
+        "replacesLiteral": "take breakfast o usar 'breakfast' incorrectamente como verbo",
+        "example": "I always have breakfast early in the morning.",
+        "alternatives": [
+          "eat breakfast",
+          "grab breakfast"
+        ]
+      },
+      {
+        "phrase": "talk about",
+        "meaningEs": "hablar de / sobre",
+        "replacesLiteral": "talk of / speak about something",
+        "example": "Today we will talk about our daily routine.",
+        "alternatives": [
+          "chat about",
+          "discuss"
+        ]
+      },
+      {
+        "phrase": "all about",
+        "meaningEs": "todo sobre / centrado en",
+        "replacesLiteral": "all of / completely of",
+        "example": "This lesson is all about healthy eating habits.",
+        "alternatives": [
+          "mostly about",
+          "focused on"
+        ]
+      },
+      {
+        "phrase": "different to",
+        "meaningEs": "diferente de / distinto a",
+        "replacesLiteral": "distinct from / distinct of",
+        "example": "My weekend routine is different to my workday routine.",
+        "alternatives": [
+          "different from",
+          "unlike"
+        ]
+      }
+    ],
+    "outputChallenge": {
+      "promptEn": "Talk for 60 to 90 seconds about your morning meal routine. What time do you wake up, when do you have breakfast, and what do you usually eat?",
+      "grammarTargetEs": "Mantener el sujeto obligatorio en cada oración ('I wake up...', 'I have...') y usar adverbios de frecuencia en presente simple.",
+      "requiredChunks": [
+        "have breakfast",
+        "talk about"
+      ]
+    }
   }
 ]
