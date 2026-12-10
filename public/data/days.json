@@ -2760,5 +2760,120 @@
         "talk about"
       ]
     }
+  },
+  {
+    "id": "day-25-2026-12-10",
+    "date": "2026-12-10",
+    "dayNumber": 25,
+    "category": "Tech",
+    "theme": "Offering Help at Work",
+    "listening": {
+      "title": "How to offer help - 06 - English at Work is here to help",
+      "sourceType": "youtube",
+      "url": "https://www.youtube.com/watch?v=NzYxS_Xy0oM",
+      "embedId": "NzYxS_Xy0oM",
+      "clipStartSec": 40,
+      "clipEndSec": 125,
+      "channelOrShow": "BBC Learning English",
+      "durationLabel": "45s focus",
+      "transcriptSnippet": "Anna, this is the moment to show you're willing to help. Use phrases like 'Is there anything I can do?', 'Let me help!' Or, to be more informal, you can say, 'Can I give you a hand?' or 'Give me a shout if you need anything!' Right. Go on! Are you okay Tom? No. Is there anything I can do? No. Oh. What's wrong? Everything. I see. Can I give you a hand? My computer has crashed. I've lost my phone. And there's a big, big problem with my timetable.",
+      "linkingPatterns": [
+        {
+          "written": "Is there anything I can do",
+          "spoken": "iz-the-renny-thing-eye-kn-doo",
+          "tipEs": "La 's' final de 'is' se une suavemente a 'there', y la 'g' suave de 'anything' se enlaza con el sonido vocal de 'I'."
+        },
+        {
+          "written": "give you a hand",
+          "spoken": "giv-yoo-uh-hand",
+          "tipEs": "'Give you' se funde en un solo golpe sonoro y la 'a' suena como una vocal neutra unida a 'hand'."
+        },
+        {
+          "written": "What's wrong?",
+          "spoken": "wots-rong",
+          "tipEs": "La 'w' inicial de 'wrong' es completamente muda; el sonido salta directamente de la 's' a la 'r'."
+        }
+      ],
+      "comprehension": [
+        {
+          "question": "Why is Tom feeling frustrated and stressed?",
+          "answerHint": "His computer crashed, he lost his phone, and he has a timetable problem."
+        },
+        {
+          "question": "What phrase does Anna use twice to offer Tom assistance?",
+          "answerHint": "She asks 'Is there anything I can do?' and 'Can I give you a hand?'"
+        }
+      ]
+    },
+    "shadowing": {
+      "goalEs": "Imita el ritmo natural británico al ofrecer ayuda sin separar artificialmente cada palabra.",
+      "sentences": [
+        {
+          "text": "Is there anything I can do to help?",
+          "linkingGuide": "iz-ther-eni-thing-eye-kn-doo-tuh-help",
+          "focusEs": "Entonación ascendente natural para preguntas amables en lugar de tono plano."
+        },
+        {
+          "text": "Can I give you a hand with that?",
+          "linkingGuide": "kn-eye-giv-yoo-uh-hand-wiv-that",
+          "focusEs": "Uso de 'give a hand' como bloque natural, evitando traducir literalmente 'dar una mano'."
+        },
+        {
+          "text": "My computer crashed and I lost my phone.",
+          "linkingGuide": "my-km-pyoo-ter-crasht-an-eye-lost-my-fon",
+          "focusEs": "Recordar siempre el pronombre 'I' antes del segundo verbo en pasado."
+        }
+      ]
+    },
+    "chunks": [
+      {
+        "phrase": "Can I give you a hand?",
+        "meaningEs": "¿Te echo una mano? / ¿Te ayudo?",
+        "replacesLiteral": "Do you need that I help you? / Give you a hand to you?",
+        "example": "You look busy, can I give you a hand with those boxes?",
+        "alternatives": [
+          "Let me help you",
+          "Need a hand?"
+        ]
+      },
+      {
+        "phrase": "Is there anything I can do?",
+        "meaningEs": "¿Hay algo que pueda hacer?",
+        "replacesLiteral": "Is something I can do? / There is anything to do?",
+        "example": "I heard about the delay. Is there anything I can do?",
+        "alternatives": [
+          "How can I help?",
+          "What can I do for you?"
+        ]
+      },
+      {
+        "phrase": "Give me a shout",
+        "meaningEs": "Avísame / Pega un grito si necesitas algo",
+        "replacesLiteral": "Call me loud / Alert me if something",
+        "example": "I'll be at my desk, so give me a shout if you need anything.",
+        "alternatives": [
+          "Let me know",
+          "Drop me a line"
+        ]
+      },
+      {
+        "phrase": "What's wrong?",
+        "meaningEs": "¿Qué pasa? / ¿Qué ocurre?",
+        "replacesLiteral": "What happens to you? / What have you?",
+        "example": "You look worried, what's wrong?",
+        "alternatives": [
+          "What's the matter?",
+          "Is everything alright?"
+        ]
+      }
+    ],
+    "outputChallenge": {
+      "promptEn": "Tell me about a day when everything went wrong at work or home, and how someone offered to help you.",
+      "grammarTargetEs": "Mantén el pasado simple de forma constante e incluye siempre el sujeto obligatorio (I, he, she).",
+      "requiredChunks": [
+        "Can I give you a hand?",
+        "What's wrong?"
+      ]
+    }
   }
 ]
