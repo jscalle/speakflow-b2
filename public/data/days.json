@@ -2875,5 +2875,120 @@
         "What's wrong?"
       ]
     }
+  },
+  {
+    "id": "day-26-2026-12-11",
+    "date": "2026-12-11",
+    "dayNumber": 26,
+    "category": "Travel",
+    "theme": "Taking a Taxi to the Airport",
+    "listening": {
+      "title": "At the Airport Conversation",
+      "sourceType": "youtube",
+      "url": "https://www.youtube.com/watch?v=jy88ejZrPWw",
+      "embedId": "jy88ejZrPWw",
+      "clipStartSec": 26,
+      "clipEndSec": 71,
+      "channelOrShow": "Easy English",
+      "durationLabel": "45-60s focus",
+      "transcriptSnippet": "The taxi is here. Let's go! I'll put your bags in the trunk for you. Thank you very much! Where can I take you? To the airport, please. Can you drop us off near the entrance? Yes, sure. Here we are. That'll be $8.50, please. Thanks for the ride. Keep the change. Thank you. Have a nice flight!",
+      "linkingPatterns": [
+        {
+          "written": "drop us off",
+          "spoken": "dro-puh-soff",
+          "tipEs": "La 'p' final se une con 'us' y la 's' final con 'off', sonando como una sola palabra fluida."
+        },
+        {
+          "written": "put your bags in the",
+          "spoken": "putcher bag-zin-thuh",
+          "tipEs": "'Put your' suele sonar como 'putcher' y la 's' de 'bags' se enlaza suavemente con 'in'."
+        },
+        {
+          "written": "That'll be",
+          "spoken": "Tha-dl-bee",
+          "tipEs": "La doble 't' se convierte en una 'r' suave española (flap T), enlazando 'that' y 'will'."
+        }
+      ],
+      "comprehension": [
+        {
+          "question": "Where does the family ask the taxi driver to take them?",
+          "answerHint": "To the airport, near the entrance."
+        },
+        {
+          "question": "How does the father pay for the taxi ride?",
+          "answerHint": "He gives cash and tells the driver to keep the change."
+        }
+      ]
+    },
+    "shadowing": {
+      "goalEs": "Imita el ritmo natural conectando consonantes finales con vocales sin pausar entre palabras.",
+      "sentences": [
+        {
+          "text": "Can you drop us off near the entrance?",
+          "linkingGuide": "kan-yoo / dro-puh-soff / near-thee-EN-trence",
+          "focusEs": "Enlaza 'drop us off' de forma continua sin separar cada palabra en español."
+        },
+        {
+          "text": "I'll put your bags in the trunk.",
+          "linkingGuide": "all-putcher-BAGZ / in-thuh-TRUNK",
+          "focusEs": "No olvides el pronombre 'I' al inicio de la frase en inglés."
+        },
+        {
+          "text": "Thanks for the ride. Keep the change.",
+          "linkingGuide": "THANKS-fer-thuh-RYE-d / KEEP-thuh-CHANGE",
+          "focusEs": "Pronuncia 'for' de forma relajada ('fer') y acentúa las palabras clave 'ride' y 'change'."
+        }
+      ]
+    },
+    "chunks": [
+      {
+        "phrase": "keep the change",
+        "meaningEs": "quédese con el cambio / la propina",
+        "replacesLiteral": "'save the change' o 'take the rest'",
+        "example": "Here is ten dollars, keep the change.",
+        "alternatives": [
+          "Don't worry about the change",
+          "You can keep that"
+        ]
+      },
+      {
+        "phrase": "drop us off",
+        "meaningEs": "dejarnos / bajarnos (de un auto)",
+        "replacesLiteral": "'leave us' o 'down us'",
+        "example": "Can you drop us off at the main gate?",
+        "alternatives": [
+          "leave us here",
+          "let us out"
+        ]
+      },
+      {
+        "phrase": "in the trunk",
+        "meaningEs": "en el baúl / cajuela",
+        "replacesLiteral": "'in the back box' o 'inside the maletero'",
+        "example": "I will put the luggage in the trunk.",
+        "alternatives": [
+          "in the back",
+          "in the boot (UK)"
+        ]
+      },
+      {
+        "phrase": "have a nice flight",
+        "meaningEs": "que tenga un buen vuelo",
+        "replacesLiteral": "'have a good fly'",
+        "example": "Thank you for the ride, have a nice flight!",
+        "alternatives": [
+          "have a safe trip",
+          "enjoy your flight"
+        ]
+      }
+    ],
+    "outputChallenge": {
+      "promptEn": "Talk about a time you took a taxi or an Uber to go somewhere important. Where did you go, where did the driver put your bags, and what did you say when you arrived?",
+      "grammarTargetEs": "Mantén oraciones en pasado simple (I went, he put, I paid) asegurando decir siempre el sujeto ('I', 'the driver') sin omitirlo.",
+      "requiredChunks": [
+        "drop us off",
+        "keep the change"
+      ]
+    }
   }
 ]
