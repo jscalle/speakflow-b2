@@ -2990,5 +2990,120 @@
         "keep the change"
       ]
     }
+  },
+  {
+    "id": "day-27-2026-12-12",
+    "date": "2026-12-12",
+    "dayNumber": 27,
+    "category": "Everyday",
+    "theme": "Small Talk: Travel Plans & Family Habits",
+    "listening": {
+      "title": "5-Minute English Conversation Practice | Easy English Speaking for Beginners",
+      "sourceType": "youtube",
+      "url": "https://www.youtube.com/watch?v=N6uPnusRWx8",
+      "embedId": "N6uPnusRWx8",
+      "clipStartSec": 15,
+      "clipEndSec": 63,
+      "channelOrShow": "English Together",
+      "durationLabel": "48s focus",
+      "transcriptSnippet": "How about you? Me too. I want to go to Italy one day. What about you? I want to visit Canada. My cousin lives there. Oh, nice! Do you see your cousin often? Not really, only on video calls. How about you, do you have cousins? Yes, I have three. We meet on holidays. That sounds fun. Do you eat together? Always! We eat pizza. How about you? In my family, we eat curry. Curry is delicious.",
+      "linkingPatterns": [
+        {
+          "written": "want to go to",
+          "spoken": "wanna go-da",
+          "tipEs": "'Want to' se reduce de forma natural a 'wanna', y la 't' de 'to' suena como una 'r' suave en español ('da')."
+        },
+        {
+          "written": "lives there",
+          "spoken": "livz-there",
+          "tipEs": "La 's' final de 'lives' vibra como /z/ y se enlaza suavemente con el sonido suave de 'th'."
+        },
+        {
+          "written": "eat together",
+          "spoken": "ee-together",
+          "tipEs": "La 't' de 'eat' se une directamente con la 't' de 'together' sin hacer una pausa entre ambas palabras."
+        }
+      ],
+      "comprehension": [
+        {
+          "question": "Where does the girl's cousin live?",
+          "answerHint": "Her cousin lives in Canada."
+        },
+        {
+          "question": "What food does the boy's family eat when they meet?",
+          "answerHint": "They eat pizza."
+        }
+      ]
+    },
+    "shadowing": {
+      "goalEs": "Imita el ritmo natural conectando palabras sin traducir mentalmente cada término.",
+      "sentences": [
+        {
+          "text": "I want to visit Canada one day.",
+          "linkingGuide": "I-wanna-visit-Canada-one-day",
+          "focusEs": "Nunca omitas el sujeto 'I' al inicio de la oración."
+        },
+        {
+          "text": "Do you see your cousin often?",
+          "linkingGuide": "D'ya-see-your-cousin-often?",
+          "focusEs": "Usa el auxiliar 'Do' sin traducirlo como una palabra independiente en español."
+        },
+        {
+          "text": "We always eat pizza together on holidays.",
+          "linkingGuide": "We-always-eat-pizza-t'gether-on-holidays",
+          "focusEs": "Mantén el pronombre 'We' y encadena 'eat pizza' fluidamente."
+        }
+      ]
+    },
+    "chunks": [
+      {
+        "phrase": "How about you?",
+        "meaningEs": "¿Y tú? / ¿Qué hay de ti?",
+        "replacesLiteral": "And you what? / And yourself?",
+        "example": "I love traveling. How about you?",
+        "alternatives": [
+          "What about you?",
+          "And you?"
+        ]
+      },
+      {
+        "phrase": "I want to visit",
+        "meaningEs": "Quiero visitar / Me gustaría conocer",
+        "replacesLiteral": "I want visit / Want to know",
+        "example": "I want to visit Canada next summer.",
+        "alternatives": [
+          "I'd like to visit",
+          "I plan to visit"
+        ]
+      },
+      {
+        "phrase": "That sounds fun",
+        "meaningEs": "Suena divertido / Qué buen plan",
+        "replacesLiteral": "That sounds like fun to me / That is sounding funny",
+        "example": "You are having a party? That sounds fun!",
+        "alternatives": [
+          "That sounds great",
+          "That sounds like fun"
+        ]
+      },
+      {
+        "phrase": "We meet on holidays",
+        "meaningEs": "Nos reunimos en días festivos / vacaciones",
+        "replacesLiteral": "We reunite in holidays",
+        "example": "My family is big, so we meet on holidays.",
+        "alternatives": [
+          "We get together on holidays",
+          "We see each other on holidays"
+        ]
+      }
+    ],
+    "outputChallenge": {
+      "promptEn": "Talk for one minute about a place you want to visit and what food you want to eat there with your family or friends.",
+      "grammarTargetEs": "Usa siempre el sujeto explícito ('I want to...', 'We eat...') sin omitir pronombres ni traducir literalmente.",
+      "requiredChunks": [
+        "How about you?",
+        "I want to visit"
+      ]
+    }
   }
 ]
