@@ -3105,5 +3105,120 @@
         "I want to visit"
       ]
     }
+  },
+  {
+    "id": "day-28-2026-12-13",
+    "date": "2026-12-13",
+    "dayNumber": 28,
+    "category": "Tech",
+    "theme": "Handling a Big Delivery Mistake and Apologising Politely",
+    "listening": {
+      "title": "Saying you're sorry - 07 - English at Work shows you how to apologise",
+      "sourceType": "youtube",
+      "url": "https://www.youtube.com/watch?v=qR34I4S9qUA",
+      "embedId": "qR34I4S9qUA",
+      "clipStartSec": 30,
+      "clipEndSec": 75,
+      "channelOrShow": "BBC Learning English",
+      "durationLabel": "45s focus",
+      "transcriptSnippet": "Anna asks her angry client, \"how can I help you?\" Mr. Lime explains that on Monday he \"was meant to receive 8,000 plastic grapefruit,\" but the delivery arrived on Tuesday. Even worse, instead of grapefruit, he \"got 800,000 plastic pineapples!\" The narrator warns Anna that \"this is serious\" and tells her she must apologise sincerely.",
+      "linkingPatterns": [
+        {
+          "written": "how can I",
+          "spoken": "how-kə-naɪ",
+          "tipEs": "La 'n' final de 'can' se une suavemente con la 'I', sonando como una sola palabra fluida."
+        },
+        {
+          "written": "meant to receive",
+          "spoken": "men-tə-rɪ-siːv",
+          "tipEs": "La 't' de 'meant' se funde con 'to', reduciendo 'to' a un sonido rápido /tə/."
+        },
+        {
+          "written": "instead of",
+          "spoken": "ɪn-ste-dəv",
+          "tipEs": "La 'd' final de 'instead' se une a la vocal débil de 'of', creando un sonido continuo."
+        }
+      ],
+      "comprehension": [
+        {
+          "question": "What product did Mr. Lime actually receive instead of grapefruits?",
+          "answerHint": "He received 800,000 plastic pineapples."
+        },
+        {
+          "question": "What does the narrator tell Anna she must do right away?",
+          "answerHint": "She has to apologise sincerely."
+        }
+      ]
+    },
+    "shadowing": {
+      "goalEs": "Repite en voz alta imitando el ritmo británico y marcando siempre los sujetos en pasado.",
+      "sentences": [
+        {
+          "text": "I was meant to receive eight thousand plastic grapefruits.",
+          "linkingGuide": "aɪ-wəz-men-tə-rɪ-siːv-eɪ-thaʊ-zənd-plæs-tɪk-greɪp-fruːts",
+          "focusEs": "Nunca omitas 'I' al inicio de la oración en inglés."
+        },
+        {
+          "text": "The delivery was made on Tuesday.",
+          "linkingGuide": "ðə-dɪ-lɪ-və-ri-wəz-meɪ-dɒn-tjuːz-deɪ",
+          "focusEs": "Usa la voz pasiva simple 'was made' sin traducir palabra por palabra."
+        },
+        {
+          "text": "I am really sorry to hear that.",
+          "linkingGuide": "aɪm-rɪə-li-sɒ-ri-tə-hɪə-ðæt",
+          "focusEs": "Enlaza la contracción 'I'm' con 'really' con tono amable y natural."
+        }
+      ]
+    },
+    "chunks": [
+      {
+        "phrase": "I was meant to",
+        "meaningEs": "Se suponía que yo debía / Tenía que",
+        "replacesLiteral": "'I was supposed for' o 'I must to'",
+        "example": "I was meant to get the delivery on Monday.",
+        "alternatives": [
+          "I was supposed to",
+          "I expected to"
+        ]
+      },
+      {
+        "phrase": "sorry to hear that",
+        "meaningEs": "Lamento escuchar eso / Siento mucho el inconveniente",
+        "replacesLiteral": "'sorry for hear that' o 'I feel it'",
+        "example": "I am very sorry to hear that your order was late.",
+        "alternatives": [
+          "I apologize for the trouble",
+          "I'm sorry about that"
+        ]
+      },
+      {
+        "phrase": "instead of",
+        "meaningEs": "En lugar de / En vez de",
+        "replacesLiteral": "'in place of' o 'in exchange of'",
+        "example": "They sent pineapples instead of grapefruits.",
+        "alternatives": [
+          "rather than",
+          "in lieu of"
+        ]
+      },
+      {
+        "phrase": "make up for",
+        "meaningEs": "Compensar por / Reparar el daño",
+        "replacesLiteral": "'compensate to' o 'for resolve'",
+        "example": "We will send extra fruit to make up for the mistake.",
+        "alternatives": [
+          "compensate for",
+          "fix the problem"
+        ]
+      }
+    ],
+    "outputChallenge": {
+      "promptEn": "Tell a short story about a time an online order or delivery went completely wrong. What did you order, what arrived instead, and how did customer service handle it?",
+      "grammarTargetEs": "Mantén todos los verbos en pasado simple ('I ordered', 'they delivered') e incluye siempre el sujeto explícito ('I', 'it', 'they').",
+      "requiredChunks": [
+        "I was meant to",
+        "instead of"
+      ]
+    }
   }
 ]
