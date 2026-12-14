@@ -3220,5 +3220,120 @@
         "instead of"
       ]
     }
+  },
+  {
+    "id": "day-29-2026-12-14",
+    "date": "2026-12-14",
+    "dayNumber": 29,
+    "category": "Travel",
+    "theme": "Ordering Food at a Restaurant: First Steps",
+    "listening": {
+      "title": "How to Order Food in English at a Restaurant | English Speaking Practice for Beginners",
+      "sourceType": "youtube",
+      "url": "https://www.youtube.com/watch?v=RA3V2f71bEQ",
+      "embedId": "RA3V2f71bEQ",
+      "clipStartSec": 20,
+      "clipEndSec": 66,
+      "channelOrShow": "Practispeak",
+      "durationLabel": "46s focus",
+      "transcriptSnippet": "That's right. Whether you are in a café, a small restaurant, or a big one, these phrases will help you. And remember - this is shadowing practice. Repeat after us. It will help your speaking and pronunciation. Great, let's start with the first question you often hear: 'Are you ready to order?' You can answer: 'Yes, I'm ready.' Or: 'Can I see the menu, please?' Good job! Let's practice. Repeat after me: 'Can I see the menu, please?' Or 'I'm ready to order.'",
+      "linkingPatterns": [
+        {
+          "written": "ready to order",
+          "spoken": "reh-dee-tuh-or-der",
+          "tipEs": "La palabra 'to' se relaja a 'tuh' y se une inmediatamente con la vocal de 'order'."
+        },
+        {
+          "written": "Can I see",
+          "spoken": "kuh-nye-see",
+          "tipEs": "La 'n' final de 'Can' se enlaza directamente con 'I', sonando como una sola palabra fluida."
+        },
+        {
+          "written": "start with",
+          "spoken": "star-twidh",
+          "tipEs": "La 't' al final de 'start' se conecta con la vocal inicial de 'with' sin pausa intermedia."
+        }
+      ],
+      "comprehension": [
+        {
+          "question": "What is the common first question a waiter asks the customer?",
+          "answerHint": "Are you ready to order?"
+        },
+        {
+          "question": "What can you say if you want to look at the food options first?",
+          "answerHint": "Can I see the menu, please?"
+        }
+      ]
+    },
+    "shadowing": {
+      "goalEs": "Imita el tono amable y fluido enlazando la consonante final con la vocal siguiente sin detener la voz.",
+      "sentences": [
+        {
+          "text": "Are you ready to order?",
+          "linkingGuide": "are-yoo-reh-dee-tuh-or-der",
+          "focusEs": "Evita pausas entre palabras de pregunta cotidiana en restaurantes."
+        },
+        {
+          "text": "Can I see the menu, please?",
+          "linkingGuide": "kuh-nye-see-thuh-men-yoo-pleez",
+          "focusEs": "Enlaza 'Can I' en un solo golpe de voz en lugar de decir 'Kan... Ay'."
+        },
+        {
+          "text": "Yes, I am ready to order.",
+          "linkingGuide": "yes-eye-uhm-reh-dee-tuh-or-der",
+          "focusEs": "Mantén el sujeto 'I' explícito y claro; no lo omitas."
+        }
+      ]
+    },
+    "chunks": [
+      {
+        "phrase": "Can I see...",
+        "meaningEs": "¿Puedo ver... / Me permite ver...?",
+        "replacesLiteral": "Can I look the...",
+        "example": "Can I see the drink menu, please?",
+        "alternatives": [
+          "May I see...",
+          "Could I have a look at..."
+        ]
+      },
+      {
+        "phrase": "I'm ready to...",
+        "meaningEs": "Estoy listo/a para...",
+        "replacesLiteral": "I have ready to...",
+        "example": "I'm ready to order my lunch now.",
+        "alternatives": [
+          "We're ready to...",
+          "I'm prepared to..."
+        ]
+      },
+      {
+        "phrase": "start with...",
+        "meaningEs": "empezar con...",
+        "replacesLiteral": "start by...",
+        "example": "Let's start with a glass of water.",
+        "alternatives": [
+          "begin with...",
+          "kick off with..."
+        ]
+      },
+      {
+        "phrase": "help you",
+        "meaningEs": "ayudarte / servirte",
+        "replacesLiteral": "help to you",
+        "example": "These basic sentences will help you every time.",
+        "alternatives": [
+          "assist you",
+          "support you"
+        ]
+      }
+    ],
+    "outputChallenge": {
+      "promptEn": "Imagine you just sat down at a small café. The server asks: 'Are you ready to order?' Answer them politely in 3 to 4 simple sentences using the target phrases.",
+      "grammarTargetEs": "Usa el sujeto 'I' en cada frase y utiliza formas corteses como 'Can I see...' o 'I am ready to...'.",
+      "requiredChunks": [
+        "Can I see...",
+        "I'm ready to..."
+      ]
+    }
   }
 ]
