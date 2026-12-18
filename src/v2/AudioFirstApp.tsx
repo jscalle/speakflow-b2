@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Headphones, Moon, Sun } from 'lucide-react';
 import type {
   PlaybackSpeed,
@@ -13,15 +13,19 @@ import {
   addTodaySeconds,
   downloadLessonOffline,
   getOfflineCachedLessonIds,
+  loadStreakDays,
   loadTodayMinutes,
   loadV2Progress,
   markLessonCompleted,
+  pullV2CloudState,
+  pushV2CloudState,
   removeBookmark,
   removeLessonOffline,
   saveLessonPosition,
   savePlaybackSpeed,
   toggleBookmark,
 } from './lib/storage';
+import type { SyncStatus } from './components/DailyFitnessRing';
 import LibraryView from './components/LibraryView';
 import HandsFreePlayer from './components/HandsFreePlayer';
 import AmbientBackdrop from './components/AmbientBackdrop';
@@ -41,8 +45,94 @@ export default function AudioFirstApp({ theme, onToggleTheme }: AudioFirstAppPro
 
   const [progress, setProgress] = useState<V2ProgressState>(() => loadV2Progress());
   const [todayMinutes, setTodayMinutes] = useState<number>(() => loadTodayMinutes());
+  const [streakDays, setStreakDays] = useState<number>(() => loadStreakDays());
+  const [syncStatus, setSyncStatus] = useState<SyncStatus>('syncing');
   const [offlineIds, setOfflineIds] = useState<Set<string>>(new Set());
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
+
+  const pushTimerRef = useRef<number | null>(null);
+  const dirtyRef = useRef(false);
+
+  const refreshLocalDerived = useCallback(() => {
+    setProgress(loadV2Progress());
+    setTodayMinutes(loadTodayMinutes());
+    setStreakDays(loadStreakDays());
+  }, []);
+
+  const syncPushNow = useCallback(
+    async (keepalive = false) => {
+      if (pushTimerRef.current !== null) {
+        window.clearTimeout(pushTimerRef.current);
+        pushTimerRef.current = null;
+      }
+      setSyncStatus('syncing');
+      try {
+        await pushV2CloudState(keepalive);
+        dirtyRef.current = false;
+        refreshLocalDerived();
+        setSyncStatus('synced');
+      } catch {
+        setSyncStatus('offline');
+      }
+    },
+    [refreshLocalDerived]
+  );
+
+  const scheduleCloudPush = useCallback(() => {
+    dirtyRef.current = true;
+    if (pushTimerRef.current !== null) {
+      window.clearTimeout(pushTimerRef.current);
+    }
+    pushTimerRef.current = window.setTimeout(() => {
+      pushTimerRef.current = null;
+      void syncPushNow(false);
+    }, 2200);
+  }, [syncPushNow]);
+
+  const syncPullNow = useCallback(async () => {
+    setSyncStatus('syncing');
+    try {
+      await pullV2CloudState();
+      refreshLocalDerived();
+      if (dirtyRef.current) {
+        await pushV2CloudState(false);
+        dirtyRef.current = false;
+        refreshLocalDerived();
+      }
+      setSyncStatus('synced');
+    } catch {
+      setSyncStatus('offline');
+    }
+  }, [refreshLocalDerived]);
+
+  // Auto-sync across PC, iPad, and phone on load, tab resume, and reconnect
+  useEffect(() => {
+    void syncPullNow();
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'hidden') {
+        if (dirtyRef.current) {
+          void syncPushNow(true);
+        }
+      } else {
+        void syncPullNow();
+      }
+    };
+
+    const handleOnline = () => {
+      void syncPullNow();
+    };
+
+    document.addEventListener('visibilitychange', handleVisibility);
+    window.addEventListener('online', handleOnline);
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibility);
+      window.removeEventListener('online', handleOnline);
+      if (pushTimerRef.current !== null) {
+        window.clearTimeout(pushTimerRef.current);
+      }
+    };
+  }, [syncPullNow, syncPushNow]);
 
   useEffect(() => {
     let cancelled = false;
@@ -85,29 +175,55 @@ export default function AudioFirstApp({ theme, onToggleTheme }: AudioFirstAppPro
     }
   }, []);
 
-  const handleSavePosition = useCallback((lessonId: string, timeMs: number) => {
-    setProgress(saveLessonPosition(lessonId, timeMs));
-  }, []);
+  const handleSavePosition = useCallback(
+    (lessonId: string, timeMs: number) => {
+      setProgress(saveLessonPosition(lessonId, timeMs));
+      scheduleCloudPush();
+    },
+    [scheduleCloudPush]
+  );
 
-  const handleSaveRate = useCallback((rate: PlaybackSpeed) => {
-    setProgress(savePlaybackSpeed(rate));
-  }, []);
+  const handleSaveRate = useCallback(
+    (rate: PlaybackSpeed) => {
+      setProgress(savePlaybackSpeed(rate));
+      scheduleCloudPush();
+    },
+    [scheduleCloudPush]
+  );
 
-  const handleCompleted = useCallback((lessonId: string, durationSec: number) => {
-    setProgress(markLessonCompleted(lessonId, durationSec));
-  }, []);
+  const handleCompleted = useCallback(
+    (lessonId: string, durationSec: number) => {
+      setProgress(markLessonCompleted(lessonId, durationSec));
+      setStreakDays(loadStreakDays());
+      void syncPushNow(false);
+    },
+    [syncPushNow]
+  );
 
-  const handleListenSeconds = useCallback((seconds: number) => {
-    setTodayMinutes(addTodaySeconds(seconds));
-  }, []);
+  const handleListenSeconds = useCallback(
+    (seconds: number) => {
+      setTodayMinutes(addTodaySeconds(seconds));
+      setStreakDays(loadStreakDays());
+      scheduleCloudPush();
+    },
+    [scheduleCloudPush]
+  );
 
-  const handleToggleBookmark = useCallback((bm: V2Bookmark) => {
-    setProgress(toggleBookmark(bm));
-  }, []);
+  const handleToggleBookmark = useCallback(
+    (bm: V2Bookmark) => {
+      setProgress(toggleBookmark(bm));
+      void syncPushNow(false);
+    },
+    [syncPushNow]
+  );
 
-  const handleRemoveBookmark = useCallback((bmId: string) => {
-    setProgress(removeBookmark(bmId));
-  }, []);
+  const handleRemoveBookmark = useCallback(
+    (bmId: string) => {
+      setProgress(removeBookmark(bmId));
+      void syncPushNow(false);
+    },
+    [syncPushNow]
+  );
 
   const handleToggleOffline = useCallback(
     async (lesson: V2CatalogItem) => {
@@ -151,7 +267,7 @@ export default function AudioFirstApp({ theme, onToggleTheme }: AudioFirstAppPro
                 type="button"
                 className="v2-theme-toggle"
                 onClick={onToggleTheme}
-                aria-label="Cambiar tema visual entre Obsidiana y Perla"
+                aria-label="Cambiar tema visual entre Horizonte y Noche"
               >
                 {theme === 'obsidian' ? (
                   <>
@@ -187,6 +303,9 @@ export default function AudioFirstApp({ theme, onToggleTheme }: AudioFirstAppPro
             onBack={() => {
               setActiveTimeline(null);
               setOverrideStartMs(null);
+              if (dirtyRef.current) {
+                void syncPushNow(false);
+              }
             }}
             onToggleTheme={onToggleTheme}
             onSavePosition={handleSavePosition}
@@ -200,6 +319,8 @@ export default function AudioFirstApp({ theme, onToggleTheme }: AudioFirstAppPro
             catalog={catalog}
             progress={progress}
             todayMinutes={todayMinutes}
+            streakDays={streakDays}
+            syncStatus={syncStatus}
             theme={theme}
             offlineIds={offlineIds}
             downloadingId={downloadingId}

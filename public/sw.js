@@ -1,4 +1,4 @@
-const CACHE_NAME = 'speakflow-b2-v4';
+const CACHE_NAME = 'speakflow-b2-v5';
 const OFFLINE_AUDIO_CACHE = 'speakflow-audio-offline-v1';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg'];
 
@@ -68,6 +68,11 @@ async function serveAudioWithRangeSupport(request) {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.origin !== self.location.origin) {
+    return;
+  }
+
+  // Never intercept or cache API sync endpoints
+  if (url.pathname.startsWith('/api/')) {
     return;
   }
 

@@ -105,6 +105,8 @@ export default function HandsFreePlayer({
     '--v2-orb-b': scene.secondaryHex,
     '--v2-orb-a-soft': `color-mix(in srgb, ${scene.accentHex} 38%, transparent)`,
     '--v2-orb-b-soft': `color-mix(in srgb, ${scene.secondaryHex} 38%, transparent)`,
+    '--v2-play-bg': scene.buttonBg,
+    '--v2-play-ink': scene.buttonInk,
   } as React.CSSProperties;
 
   const handleBookmark = () => {

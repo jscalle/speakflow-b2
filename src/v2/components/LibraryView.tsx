@@ -11,12 +11,14 @@ import {
 import type { V2Catalog, V2CatalogItem, V2ProgressState } from '../types';
 import type { V2VisualTheme } from '../lib/storage';
 import { getSceneTheme } from '../lib/scenes';
-import DailyFitnessRing from './DailyFitnessRing';
+import DailyFitnessRing, { type SyncStatus } from './DailyFitnessRing';
 
 interface LibraryViewProps {
   catalog: V2Catalog;
   progress: V2ProgressState;
   todayMinutes: number;
+  streakDays: number;
+  syncStatus: SyncStatus;
   theme: V2VisualTheme;
   offlineIds: Set<string>;
   downloadingId: string | null;
@@ -71,6 +73,8 @@ export default function LibraryView({
   catalog,
   progress,
   todayMinutes,
+  streakDays,
+  syncStatus,
   theme,
   offlineIds,
   downloadingId,
@@ -96,9 +100,11 @@ export default function LibraryView({
 
   return (
     <div className="v2-library">
-      {/* Apple Fitness-style Daily Ring */}
+      {/* Apple Fitness-style Daily Ring + Unified Streak */}
       <DailyFitnessRing
         todayMinutes={todayMinutes}
+        streakDays={streakDays}
+        syncStatus={syncStatus}
         completedCount={progress.completedIds.length}
         totalCount={catalog.lessonCount}
         bookmarkCount={progress.bookmarks.length}
@@ -324,6 +330,13 @@ export default function LibraryView({
                 <button
                   type="button"
                   className="v2-scene-play-btn"
+                  style={
+                    {
+                      background: scene.buttonBg,
+                      color: scene.buttonInk,
+                      boxShadow: `0 10px 22px ${scene.buttonGlow}`,
+                    } as React.CSSProperties
+                  }
                   onClick={() => onSelectLesson(lesson)}
                 >
                   <Play size={18} />
