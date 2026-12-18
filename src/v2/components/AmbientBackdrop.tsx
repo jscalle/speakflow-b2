@@ -19,19 +19,26 @@ export default function AmbientBackdrop({ theme }: AmbientBackdropProps) {
       {/* Out-of-focus warm terracotta / sunset bokeh horizon along the bottom */}
       <div className="v2-horizon-warmth" />
 
-      {/* Authentic subtle photographic film grain (eliminates flat digital banding) */}
-      <svg className="v2-horizon-grain" xmlns="http://www.w3.org/2000/svg">
-        <filter id="v2FilmGrain">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.78"
-            numOctaves="3"
-            stitchTiles="stitch"
-          />
-          <feColorMatrix type="saturate" values="0" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#v2FilmGrain)" />
-      </svg>
+      {/* Living animated analog TV / film grain */}
+      <div className="v2-horizon-grain">
+        <svg className="v2-horizon-grain-svg" xmlns="http://www.w3.org/2000/svg">
+          <filter id="v2FilmGrain">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.27"
+              numOctaves="2"
+              stitchTiles="stitch"
+            />
+            <feColorMatrix type="saturate" values="0" />
+            <feComponentTransfer>
+              <feFuncR type="linear" slope="1.5" intercept="-0.25" />
+              <feFuncG type="linear" slope="1.5" intercept="-0.25" />
+              <feFuncB type="linear" slope="1.5" intercept="-0.25" />
+            </feComponentTransfer>
+          </filter>
+          <rect width="100%" height="100%" filter="url(#v2FilmGrain)" />
+        </svg>
+      </div>
     </div>
   );
 }

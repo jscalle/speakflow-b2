@@ -213,13 +213,50 @@ body,
 }
 
 .v2-horizon-grain {
-  opacity: 0.11;
+  overflow: hidden;
+  opacity: 0.34;
   mix-blend-mode: overlay;
   pointer-events: none;
 }
 
+.v2-horizon-grain-svg {
+  position: absolute;
+  inset: -16%;
+  width: 132%;
+  height: 132%;
+  will-change: transform;
+  animation: v2-tv-grain 0.52s steps(1) infinite;
+}
+
 .v2-ambient-obsidian .v2-horizon-grain {
-  opacity: 0.08;
+  opacity: 0.24;
+}
+
+@keyframes v2-tv-grain {
+  0% {
+    transform: translate3d(0%, 0%, 0);
+  }
+  14% {
+    transform: translate3d(-4%, -6%, 0);
+  }
+  28% {
+    transform: translate3d(5%, -3%, 0);
+  }
+  42% {
+    transform: translate3d(-6%, 5%, 0);
+  }
+  57% {
+    transform: translate3d(4%, 6%, 0);
+  }
+  71% {
+    transform: translate3d(-3%, -4%, 0);
+  }
+  85% {
+    transform: translate3d(6%, -5%, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0%, 0);
+  }
 }
 
 @keyframes v2-sun-drift {
@@ -1810,6 +1847,7 @@ body,
   .v2-smoke-pulse,
   .v2-horizon-mist,
   .v2-horizon-sun,
+  .v2-horizon-grain-svg,
   .v2-mini-companion,
   .v2-dome,
   .v2-eye,
