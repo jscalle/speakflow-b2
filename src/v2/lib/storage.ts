@@ -1,7 +1,12 @@
 import type { PlaybackSpeed, V2Bookmark, V2CatalogItem, V2ProgressState } from '../types';
 
+export type V2VisualTheme = 'obsidian' | 'pearl';
+
 const STORAGE_KEY = 'speakflow_v2_progress_v1';
+const THEME_STORAGE_KEY = 'speakflow_v2_theme_v1';
+const DAILY_MINUTES_KEY = 'speakflow_v2_daily_minutes_v1';
 export const OFFLINE_AUDIO_CACHE = 'speakflow-audio-offline-v1';
+export const DAILY_GOAL_MINUTES = 15;
 
 const DEFAULT_PROGRESS: V2ProgressState = {
   completedIds: [],
@@ -10,6 +15,57 @@ const DEFAULT_PROGRESS: V2ProgressState = {
   totalMinutesPracticed: 0,
   bookmarks: [],
 };
+
+export function getTodayKey(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+export function loadV2Theme(): V2VisualTheme {
+  try {
+    const raw = localStorage.getItem(THEME_STORAGE_KEY);
+    if (raw === 'pearl' || raw === 'obsidian') return raw;
+  } catch {
+    // Ignore storage errors
+  }
+  return 'pearl';
+}
+
+export function saveV2Theme(theme: V2VisualTheme): void {
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+export function loadTodayMinutes(): number {
+  try {
+    const raw = localStorage.getItem(DAILY_MINUTES_KEY);
+    if (!raw) return 0;
+    const map = JSON.parse(raw) as Record<string, number>;
+    return Math.round((map[getTodayKey()] ?? 0) * 10) / 10;
+  } catch {
+    return 0;
+  }
+}
+
+export function addTodaySeconds(seconds: number): number {
+  if (seconds <= 0) return loadTodayMinutes();
+  try {
+    const raw = localStorage.getItem(DAILY_MINUTES_KEY);
+    const map: Record<string, number> = raw ? (JSON.parse(raw) as Record<string, number>) : {};
+    const key = getTodayKey();
+    map[key] = (map[key] ?? 0) + seconds / 60;
+    localStorage.setItem(DAILY_MINUTES_KEY, JSON.stringify(map));
+    return Math.round(map[key] * 10) / 10;
+  } catch {
+    return 0;
+  }
+}
 
 export function loadV2Progress(): V2ProgressState {
   try {

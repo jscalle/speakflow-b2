@@ -16,6 +16,7 @@ interface UseAudioLessonPlayerOptions {
   onSavePosition: (lessonId: string, timeMs: number) => void;
   onSaveRate: (rate: PlaybackSpeed) => void;
   onCompleted: (lessonId: string, durationSec: number) => void;
+  onListenSeconds?: (seconds: number) => void;
 }
 
 export function useAudioLessonPlayer({
@@ -25,6 +26,7 @@ export function useAudioLessonPlayer({
   onSavePosition,
   onSaveRate,
   onCompleted,
+  onListenSeconds,
 }: UseAudioLessonPlayerOptions) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -165,8 +167,12 @@ export function useAudioLessonPlayer({
       setCurrentTimeMs(nowMs);
       const wallNow = Date.now();
       if (wallNow - lastSavedRef.current > 5000) {
+        const elapsedSec = lastSavedRef.current > 0 ? Math.min(8, (wallNow - lastSavedRef.current) / 1000) : 0;
         lastSavedRef.current = wallNow;
         onSavePosition(timeline.id, nowMs);
+        if (!audio.paused && elapsedSec > 0 && onListenSeconds) {
+          onListenSeconds(elapsedSec);
+        }
       }
     };
 

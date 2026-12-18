@@ -1,9 +1,9 @@
 name: Daily English Content Cron
 
 on:
-  schedule:
-    # Runs every day at 05:17 UTC (00:17 America/Bogota, UTC-5; off-:00 avoids GitHub queue delays)
-    - cron: '17 5 * * *'
+  # Suspended while using SpeakFlow V2 Audio-First library
+  # schedule:
+  #   - cron: '17 5 * * *'
   workflow_dispatch:
 
 permissions:

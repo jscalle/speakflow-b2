@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Headphones } from 'lucide-react';
+import { Headphones, Moon, Sun } from 'lucide-react';
 import type {
   PlaybackSpeed,
   V2Bookmark,
@@ -9,8 +9,11 @@ import type {
   V2Timeline,
 } from './types';
 import {
+  type V2VisualTheme,
+  addTodaySeconds,
   downloadLessonOffline,
   getOfflineCachedLessonIds,
+  loadTodayMinutes,
   loadV2Progress,
   markLessonCompleted,
   removeBookmark,
@@ -21,9 +24,15 @@ import {
 } from './lib/storage';
 import LibraryView from './components/LibraryView';
 import HandsFreePlayer from './components/HandsFreePlayer';
+import AmbientBackdrop from './components/AmbientBackdrop';
 import './v2.css';
 
-export default function AudioFirstApp() {
+interface AudioFirstAppProps {
+  theme: V2VisualTheme;
+  onToggleTheme: () => void;
+}
+
+export default function AudioFirstApp({ theme, onToggleTheme }: AudioFirstAppProps) {
   const [catalog, setCatalog] = useState<V2Catalog | null>(null);
   const [catalogError, setCatalogError] = useState<string | null>(null);
   const [activeTimeline, setActiveTimeline] = useState<V2Timeline | null>(null);
@@ -31,6 +40,7 @@ export default function AudioFirstApp() {
   const [loadingLesson, setLoadingLesson] = useState(false);
 
   const [progress, setProgress] = useState<V2ProgressState>(() => loadV2Progress());
+  const [todayMinutes, setTodayMinutes] = useState<number>(() => loadTodayMinutes());
   const [offlineIds, setOfflineIds] = useState<Set<string>>(new Set());
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
 
@@ -69,7 +79,7 @@ export default function AudioFirstApp() {
       setOverrideStartMs(typeof startAtMs === 'number' ? startAtMs : null);
       setActiveTimeline(tl);
     } catch {
-      setCatalogError('No se pudo abrir esta conversación. Verifica tu conexión o descárgala offline.');
+      setCatalogError('No se pudo abrir esta escena. Verifica tu conexión o descárgala offline.');
     } finally {
       setLoadingLesson(false);
     }
@@ -85,6 +95,10 @@ export default function AudioFirstApp() {
 
   const handleCompleted = useCallback((lessonId: string, durationSec: number) => {
     setProgress(markLessonCompleted(lessonId, durationSec));
+  }, []);
+
+  const handleListenSeconds = useCallback((seconds: number) => {
+    setTodayMinutes(addTodaySeconds(seconds));
   }, []);
 
   const handleToggleBookmark = useCallback((bm: V2Bookmark) => {
@@ -120,55 +134,83 @@ export default function AudioFirstApp() {
   );
 
   return (
-    <main className="app-shell v2-shell">
-      {!activeTimeline && (
-        <header className="v2-header">
-          <div className="v2-brand">
-            <span className="v2-brand-badge">
-              <Headphones size={16} /> Audio-First
-            </span>
-            <h1>SpeakFlow Everyday</h1>
-            <p>Escucha y habla cotidiana · 12–15 min con audífonos, sin depender de escritura.</p>
-          </div>
-        </header>
-      )}
+    <div className="v2-canvas" data-v2-theme={theme}>
+      <AmbientBackdrop theme={theme} />
+      <main className="app-shell v2-shell">
+        {!activeTimeline && (
+          <header className="v2-header">
+            <div className="v2-header-row">
+              <div className="v2-brand">
+                <h1>SpeakFlow</h1>
+                <span className="v2-brand-badge">
+                  <Headphones size={12} /> Audio-First
+                </span>
+              </div>
 
-      {catalogError && <div className="v2-error-banner">{catalogError}</div>}
+              <button
+                type="button"
+                className="v2-theme-toggle"
+                onClick={onToggleTheme}
+                aria-label="Cambiar tema visual entre Obsidiana y Perla"
+              >
+                {theme === 'obsidian' ? (
+                  <>
+                    <Sun size={14} />
+                    <span>Horizonte</span>
+                  </>
+                ) : (
+                  <>
+                    <Moon size={14} />
+                    <span>Noche</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </header>
+        )}
 
-      {loadingLesson && <p className="v2-loading">Cargando sesión de audio...</p>}
+        {catalogError && <div className="v2-error-banner">{catalogError}</div>}
 
-      {!loadingLesson && activeTimeline ? (
-        <HandsFreePlayer
-          timeline={activeTimeline}
-          initialTimeMs={
-            overrideStartMs !== null
-              ? overrideStartMs
-              : progress.positionsMs[activeTimeline.id] ?? 0
-          }
-          initialRate={progress.playbackRate}
-          bookmarks={progress.bookmarks}
-          onBack={() => {
-            setActiveTimeline(null);
-            setOverrideStartMs(null);
-          }}
-          onSavePosition={handleSavePosition}
-          onSaveRate={handleSaveRate}
-          onCompleted={handleCompleted}
-          onToggleBookmark={handleToggleBookmark}
-        />
-      ) : catalog ? (
-        <LibraryView
-          catalog={catalog}
-          progress={progress}
-          offlineIds={offlineIds}
-          downloadingId={downloadingId}
-          onSelectLesson={handleSelectLesson}
-          onToggleOffline={handleToggleOffline}
-          onRemoveBookmark={handleRemoveBookmark}
-        />
-      ) : !catalogError ? (
-        <p className="v2-loading">Cargando biblioteca de conversaciones...</p>
-      ) : null}
-    </main>
+        {loadingLesson && <p className="v2-loading">Preparando escena de audio...</p>}
+
+        {!loadingLesson && activeTimeline ? (
+          <HandsFreePlayer
+            timeline={activeTimeline}
+            initialTimeMs={
+              overrideStartMs !== null
+                ? overrideStartMs
+                : progress.positionsMs[activeTimeline.id] ?? 0
+            }
+            initialRate={progress.playbackRate}
+            theme={theme}
+            bookmarks={progress.bookmarks}
+            onBack={() => {
+              setActiveTimeline(null);
+              setOverrideStartMs(null);
+            }}
+            onToggleTheme={onToggleTheme}
+            onSavePosition={handleSavePosition}
+            onSaveRate={handleSaveRate}
+            onCompleted={handleCompleted}
+            onListenSeconds={handleListenSeconds}
+            onToggleBookmark={handleToggleBookmark}
+          />
+        ) : catalog ? (
+          <LibraryView
+            catalog={catalog}
+            progress={progress}
+            todayMinutes={todayMinutes}
+            theme={theme}
+            offlineIds={offlineIds}
+            downloadingId={downloadingId}
+            onSelectLesson={handleSelectLesson}
+            onToggleOffline={handleToggleOffline}
+            onRemoveBookmark={handleRemoveBookmark}
+          />
+        ) : !catalogError ? (
+          <p className="v2-loading">Cargando escenas...</p>
+        ) : null}
+      </main>
+    </div>
   );
 }
