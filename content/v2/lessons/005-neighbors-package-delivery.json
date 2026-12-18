@@ -1,0 +1,127 @@
+{
+  "id": "005-neighbors-package-delivery",
+  "order": 5,
+  "title": "Chatting With a Neighbor in the Lobby",
+  "titleEs": "Charla con un vecino en la portería",
+  "category": "neighbors",
+  "categoryLabel": "Neighbors",
+  "summaryEs": "Conversación casual con un vecino recogiendo un paquete y hablando del clima del fin de semana.",
+  "voices": {
+    "A": "en-US-AndrewNeural",
+    "B": "en-US-AvaNeural",
+    "coach": "es-CO-GonzaloNeural"
+  },
+  "recycledChunks": ["have a good one", "let me know", "gonna"],
+  "newChunks": [
+    "looks like rain",
+    "hold the door",
+    "thanks a lot",
+    "any plans for the weekend",
+    "take it easy"
+  ],
+  "dialogue": [
+    {
+      "speaker": "A",
+      "en": "Hey! Hold on, let me hold the door for you. That box looks heavy!",
+      "es": "¡Hola! Espera, te tengo la puerta. ¡Esa caja se ve pesada!",
+      "words": ["Hey", "Hold", "on", "let", "me", "hold", "the", "door", "for", "you", "That", "box", "looks", "heavy"],
+      "linking": [
+        {
+          "chunk": "Hold on",
+          "spokenForm": "joul-don",
+          "explanationEs": "La d de hold se pega directo a on: 'joul-don'. Significa 'espera un segundo'."
+        }
+      ],
+      "phoneticHint": "jei! joul-don, le-mi jould da dor for-yu. dat boks luks je-vi!"
+    },
+    {
+      "speaker": "B",
+      "en": "Oh, thanks a lot! My hands were totally full.",
+      "es": "¡Uy, muchas gracias! Tenía las manos completamente llenas.",
+      "words": ["Oh", "thanks", "a", "lot", "My", "hands", "were", "totally", "full"],
+      "linking": [
+        {
+          "chunk": "thanks a lot",
+          "spokenForm": "thenk-sa-lot",
+          "explanationEs": "Thanks, a y lot se unen como una sola palabra: 'thenk-sa-lot'."
+        }
+      ],
+      "phoneticHint": "ou, thenk-sa-lot! mai jandz wer tou-ra-li ful."
+    },
+    {
+      "speaker": "A",
+      "en": "No problem at all! Looks like rain outside, right?",
+      "es": "¡Con mucho gusto! Parece que va a llover afuera, ¿cierto?",
+      "words": ["No", "problem", "at", "all", "Looks", "like", "rain", "outside", "right"],
+      "linking": [
+        {
+          "chunk": "at all",
+          "spokenForm": "a-rol",
+          "explanationEs": "At y all se unen con r suave: 'a-rol'. 'No problem at all' es 'para nada, con gusto'."
+        }
+      ],
+      "phoneticHint": "nou pro-blem a-rol! luks laik rein aut-said, rait?"
+    },
+    {
+      "speaker": "B",
+      "en": "Yeah, it's super cloudy. I'm glad I made it back before it started.",
+      "es": "Sí, está súper nublado. Menos mal alcancé a llegar antes de que empezara.",
+      "words": ["Yeah", "it's", "super", "cloudy", "I'm", "glad", "I", "made", "it", "back", "before", "it", "started"],
+      "linking": [
+        {
+          "chunk": "made it back",
+          "spokenForm": "mei-rit bak",
+          "explanationEs": "Made e it se conectan como 'mei-rit'. Significa 'alcancé a volver'."
+        }
+      ],
+      "phoneticHint": "ye, its su-per klau-di. aim glad ai mei-rit bak bi-for it star-ted."
+    },
+    {
+      "speaker": "A",
+      "en": "For sure. Any plans for the weekend?",
+      "es": "Total. ¿Tienes algún plan para el fin de semana?",
+      "words": ["For", "sure", "Any", "plans", "for", "the", "weekend"],
+      "linking": [
+        {
+          "chunk": "For sure",
+          "spokenForm": "for shur",
+          "explanationEs": "Muy usada para estar de acuerdo: 'totalmente' o 'de fijo'."
+        }
+      ],
+      "phoneticHint": "for shur. e-ni planz for da wi-kend?"
+    },
+    {
+      "speaker": "B",
+      "en": "Not really, just gonna take it easy and watch a movie. Let me know if you need anything!",
+      "es": "No mucho, solo descansar y ver una película. ¡Me avisas si necesitas algo!",
+      "words": ["Not", "really", "just", "gonna", "take", "it", "easy", "and", "watch", "a", "movie", "Let", "me", "know", "if", "you", "need", "anything"],
+      "linking": [
+        {
+          "chunk": "take it easy",
+          "spokenForm": "tei-ki-ri-zi",
+          "explanationEs": "Take, it y easy se funden en una cadena fluida: significa 'relajarse / tomárselo con calma'."
+        },
+        {
+          "chunk": "watch a movie",
+          "spokenForm": "wa-cha mu-vi",
+          "explanationEs": "Watch y a se pegan como 'wa-cha'."
+        }
+      ],
+      "phoneticHint": "not ri-li, yast ga-na tei-ki-ri-zi an wa-cha mu-vi. le-mi nou if-yu nid e-ni-thing!"
+    },
+    {
+      "speaker": "A",
+      "en": "Will do! Have a good one!",
+      "es": "¡Así haré! ¡Que tengas un buen día!",
+      "words": ["Will", "do", "Have", "a", "good", "one"],
+      "linking": [
+        {
+          "chunk": "Will do",
+          "spokenForm": "wil du",
+          "explanationEs": "Respuesta corta y natural que significa 'sí, así lo haré'."
+        }
+      ],
+      "phoneticHint": "wil du! ja-va gud wan!"
+    }
+  ]
+}

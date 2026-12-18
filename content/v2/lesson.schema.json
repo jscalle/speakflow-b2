@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SpeakFlow V2 Audio-First Lesson",
+  "type": "object",
+  "required": [
+    "id",
+    "order",
+    "title",
+    "titleEs",
+    "category",
+    "categoryLabel",
+    "summaryEs",
+    "voices",
+    "recycledChunks",
+    "newChunks",
+    "dialogue"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[0-9]{3}-[a-z0-9-]+$" },
+    "order": { "type": "integer", "minimum": 1 },
+    "title": { "type": "string", "minLength": 3 },
+    "titleEs": { "type": "string", "minLength": 3 },
+    "category": {
+      "type": "string",
+      "enum": [
+        "friends",
+        "work",
+        "supermarket",
+        "mall",
+        "neighbors",
+        "transit",
+        "family",
+        "errands",
+        "weekend",
+        "home"
+      ]
+    },
+    "categoryLabel": { "type": "string", "minLength": 2 },
+    "summaryEs": { "type": "string", "minLength": 10 },
+    "voices": {
+      "type": "object",
+      "required": ["A", "B", "coach"],
+      "properties": {
+        "A": { "type": "string" },
+        "B": { "type": "string" },
+        "coach": { "type": "string" }
+      }
+    },
+    "recycledChunks": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "newChunks": {
+      "type": "array",
+      "minItems": 3,
+      "items": { "type": "string" }
+    },
+    "dialogue": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": ["speaker", "en", "es", "words", "linking", "phoneticHint"],
+        "properties": {
+          "speaker": { "type": "string", "enum": ["A", "B"] },
+          "en": { "type": "string", "minLength": 3 },
+          "es": { "type": "string", "minLength": 3 },
+          "words": {
+            "type": "array",
+            "minItems": 2,
+            "items": { "type": "string" }
+          },
+          "linking": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["chunk", "spokenForm", "explanationEs"],
+              "properties": {
+                "chunk": { "type": "string" },
+                "spokenForm": { "type": "string" },
+                "explanationEs": { "type": "string" }
+              }
+            }
+          },
+          "phoneticHint": { "type": "string", "minLength": 3 }
+        }
+      }
+    }
+  }
+}

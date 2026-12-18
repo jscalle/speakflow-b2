@@ -1,0 +1,123 @@
+{
+  "id": "002-work-coffee-break",
+  "order": 2,
+  "title": "Quick Coffee Break at Work",
+  "titleEs": "Pausa de café con un compañero de trabajo",
+  "category": "work",
+  "categoryLabel": "Work",
+  "summaryEs": "Charla corta en la cocina de la oficina sobre una mañana pesada y planes para almorzar.",
+  "voices": {
+    "A": "en-US-AvaNeural",
+    "B": "en-US-AndrewNeural",
+    "coach": "es-CO-GonzaloNeural"
+  },
+  "recycledChunks": ["how's it going", "sounds good", "works for me"],
+  "newChunks": [
+    "crazy morning",
+    "grab a bite",
+    "in a bit",
+    "kind of hungry",
+    "catch up later"
+  ],
+  "dialogue": [
+    {
+      "speaker": "A",
+      "en": "Hey, how's it going? Having a crazy morning too?",
+      "es": "Hola, ¿cómo vas? ¿También tienes una mañana pesada?",
+      "words": ["Hey", "how's", "it", "going", "Having", "a", "crazy", "morning", "too"],
+      "linking": [
+        {
+          "chunk": "Having a",
+          "spokenForm": "ja-vin-a",
+          "explanationEs": "Having y a se pegan sin pausa: suena fluido como 'ja-vin-a'."
+        }
+      ],
+      "phoneticHint": "jei, hau-zit goin? ja-vin-a krei-zi mor-nin tu?"
+    },
+    {
+      "speaker": "B",
+      "en": "Yeah, non-stop calls since nine. I really need this coffee.",
+      "es": "Sí, llamadas sin parar desde las nueve. De verdad necesito este café.",
+      "words": ["Yeah", "non-stop", "calls", "since", "nine", "I", "really", "need", "this", "coffee"],
+      "linking": [
+        {
+          "chunk": "need this",
+          "spokenForm": "ni-dis",
+          "explanationEs": "La d de need y el sonido th de this se fusionan sin hacer doble pausa."
+        }
+      ],
+      "phoneticHint": "ye, non-stop kolz sins nain. ai ri-li ni-dis ko-fi."
+    },
+    {
+      "speaker": "A",
+      "en": "Same here. Are you gonna grab a bite around noon?",
+      "es": "Igual yo. ¿Vas a salir a comer algo tipo mediodía?",
+      "words": ["Same", "here", "Are", "you", "gonna", "grab", "a", "bite", "around", "noon"],
+      "linking": [
+        {
+          "chunk": "Are you gonna",
+          "spokenForm": "ar-yu ga-na",
+          "explanationEs": "Gonna reemplaza a 'going to' en el habla cotidiana; se dice rápido y relajado."
+        },
+        {
+          "chunk": "grab a bite",
+          "spokenForm": "gra-ba bait",
+          "explanationEs": "Grab y a se pegan como 'gra-ba'. Significa 'comer algo rápido'."
+        }
+      ],
+      "phoneticHint": "seim jir. ar-yu ga-na gra-ba bait a-raund nun?"
+    },
+    {
+      "speaker": "B",
+      "en": "Yeah, I'm kind of hungry already. Wanna try that new taco place?",
+      "es": "Sí, ya tengo algo de hambre. ¿Quieres probar ese sitio nuevo de tacos?",
+      "words": ["Yeah", "I'm", "kind", "of", "hungry", "already", "Wanna", "try", "that", "new", "taco", "place"],
+      "linking": [
+        {
+          "chunk": "kind of",
+          "spokenForm": "kain-da",
+          "explanationEs": "Kind of casi siempre se reduce a 'kain-da' y significa 'un poco' o 'algo'."
+        },
+        {
+          "chunk": "Wanna try",
+          "spokenForm": "wa-na trai",
+          "explanationEs": "Wanna es 'want to' unido; se usa muchísimo para proponer planes informales."
+        }
+      ],
+      "phoneticHint": "ye, aim kain-da jang-ri ol-re-di. wa-na trai dat niu ta-ko pleis?"
+    },
+    {
+      "speaker": "A",
+      "en": "Sounds good! Twelve thirty works for me if you're free then.",
+      "es": "¡Suena súper! A las doce y media me queda bien si estás libre a esa hora.",
+      "words": ["Sounds", "good", "Twelve", "thirty", "works", "for", "me", "if", "you're", "free", "then"],
+      "linking": [
+        {
+          "chunk": "if you're",
+          "spokenForm": "if-yur",
+          "explanationEs": "If y you're se dicen juntos en un solo golpe: 'if-yur'."
+        }
+      ],
+      "phoneticHint": "saundz gud! twelv ther-ti werks for mi if-yur fri den."
+    },
+    {
+      "speaker": "B",
+      "en": "Perfect, I'll swing by your desk in a bit. Catch up later!",
+      "es": "Perfecto, paso por tu puesto en un rato. ¡Hablamos ahorita!",
+      "words": ["Perfect", "I'll", "swing", "by", "your", "desk", "in", "a", "bit", "Catch", "up", "later"],
+      "linking": [
+        {
+          "chunk": "in a bit",
+          "spokenForm": "i-na bit",
+          "explanationEs": "In y a se unen como 'i-na'. 'In a bit' es una forma muy común de decir 'en un rato'."
+        },
+        {
+          "chunk": "Catch up",
+          "spokenForm": "ka-chap",
+          "explanationEs": "Catch y up se pegan: 'ka-chap'."
+        }
+      ],
+      "phoneticHint": "per-fekt, ail swing bai yur desk i-na bit. ka-chap lei-ter!"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "id": "008-errands-pharmacy-cold",
+  "order": 8,
+  "title": "At the Pharmacy for a Sore Throat",
+  "titleEs": "En la farmacia por un dolor de garganta",
+  "category": "errands",
+  "categoryLabel": "Errands",
+  "summaryEs": "Pedir algo sencillo en la farmacia para un resfriado leve y preguntar cómo tomarlo.",
+  "voices": {
+    "A": "en-US-AndrewNeural",
+    "B": "en-US-EmmaNeural",
+    "coach": "es-CO-GonzaloNeural"
+  },
+  "recycledChunks": ["looking for", "got it", "thanks a lot"],
+  "newChunks": [
+    "sore throat",
+    "make me sleepy",
+    "take two",
+    "feel better soon",
+    "with food"
+  ],
+  "dialogue": [
+    {
+      "speaker": "A",
+      "en": "Hi! I'm looking for something simple for a sore throat and a mild cold.",
+      "es": "¡Hola! Estoy buscando algo sencillo para el dolor de garganta y un resfriado leve.",
+      "words": ["Hi", "I'm", "looking", "for", "something", "simple", "for", "a", "sore", "throat", "and", "a", "mild", "cold"],
+      "linking": [
+        {
+          "chunk": "for a sore throat",
+          "spokenForm": "fo-ra sor throut",
+          "explanationEs": "Reciclamos 'for a' como 'fo-ra' pegado a sore throat (dolor de garganta)."
+        }
+      ],
+      "phoneticHint": "jai! aim lu-kin for sam-thing sim-pol fo-ra sor throut a-na maild kould."
+    },
+    {
+      "speaker": "B",
+      "en": "No problem! Do you want something for daytime so it won't make you sleepy?",
+      "es": "¡Con gusto! ¿Quieres algo para el día que no te dé sueño?",
+      "words": ["No", "problem", "Do", "you", "want", "something", "for", "daytime", "so", "it", "won't", "make", "you", "sleepy"],
+      "linking": [
+        {
+          "chunk": "won't make you",
+          "spokenForm": "wount mei-kiu",
+          "explanationEs": "Make y you se enlazan suave como 'mei-kiu'."
+        }
+      ],
+      "phoneticHint": "nou pro-blem! du-yu want sam-thing for dei-taim sou it wount mei-kiu sli-pi?"
+    },
+    {
+      "speaker": "A",
+      "en": "Yes, please! I still have to work today, so I need to stay awake.",
+      "es": "¡Sí, por favor! Todavía tengo que trabajar hoy, así que necesito estar despierto.",
+      "words": ["Yes", "please", "I", "still", "have", "to", "work", "today", "so", "I", "need", "to", "stay", "awake"],
+      "linking": [
+        {
+          "chunk": "have to",
+          "spokenForm": "jaf-ta",
+          "explanationEs": "Have to se pronuncia con f suave y to reducido: 'jaf-ta' (tengo que)."
+        }
+      ],
+      "phoneticHint": "yes, pliz! ai stil jaf-ta werk tu-dei, sou ai nid tu stei a-weik."
+    },
+    {
+      "speaker": "B",
+      "en": "Then these daytime drops and this honey tea work really well.",
+      "es": "Entonces estas pastillas de día y este té con miel funcionan súper bien.",
+      "words": ["Then", "these", "daytime", "drops", "and", "this", "honey", "tea", "work", "really", "well"],
+      "linking": [
+        {
+          "chunk": "work really well",
+          "spokenForm": "werk ri-li wel",
+          "explanationEs": "Expresión clave para decir 'funciona muy bien'."
+        }
+      ],
+      "phoneticHint": "den diz dei-taim drops an dis ja-ni ti werk ri-li wel."
+    },
+    {
+      "speaker": "A",
+      "en": "Awesome. How often should I take them? Should I take them with food?",
+      "es": "Genial. ¿Cada cuánto debo tomarlas? ¿Debo tomarlas con comida?",
+      "words": ["Awesome", "How", "often", "should", "I", "take", "them", "Should", "I", "take", "them", "with", "food"],
+      "linking": [
+        {
+          "chunk": "should I",
+          "spokenForm": "shu-dai",
+          "explanationEs": "Should e I se unen directo como 'shu-dai'."
+        },
+        {
+          "chunk": "take them",
+          "spokenForm": "tei-kem",
+          "explanationEs": "En inglés hablado rápido, them suele reducirse a 'em': 'tei-kem'."
+        }
+      ],
+      "phoneticHint": "o-som. hau o-fen shu-dai tei-kem? shu-dai tei-kem wid fud?"
+    },
+    {
+      "speaker": "B",
+      "en": "Take two every six hours, and yeah, it's better with food and plenty of water. Feel better soon!",
+      "es": "Toma dos cada seis horas, y sí, es mejor con comida y bastante agua. ¡Que te mejores pronto!",
+      "words": ["Take", "two", "every", "six", "hours", "and", "yeah", "it's", "better", "with", "food", "and", "plenty", "of", "water", "Feel", "better", "soon"],
+      "linking": [
+        {
+          "chunk": "plenty of water",
+          "spokenForm": "plen-ti-ov wa-rer",
+          "explanationEs": "Plenty of significa 'bastante'; la t de water suena como r suave: 'wa-rer'."
+        }
+      ],
+      "phoneticHint": "teik tu ev-ri siks au-erz, an ye, its be-rer wid fud an plen-ti-ov wa-rer. fil be-rer sun!"
+    }
+  ]
+}

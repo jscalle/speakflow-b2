@@ -1,0 +1,132 @@
+{
+  "id": "006-transit-bus-delay",
+  "order": 6,
+  "title": "Waiting for a Late Bus",
+  "titleEs": "Charla con un desconocido esperando el bus",
+  "category": "transit",
+  "categoryLabel": "Transit",
+  "summaryEs": "Conversación breve y amable con un desconocido en la parada del transporte público por un retraso.",
+  "voices": {
+    "A": "en-US-BrianNeural",
+    "B": "en-US-AvaNeural",
+    "coach": "es-CO-GonzaloNeural"
+  },
+  "recycledChunks": ["excuse me", "looks like", "thanks a lot"],
+  "newChunks": [
+    "is this the right stop",
+    "running late",
+    "every single day",
+    "get off at",
+    "good to know"
+  ],
+  "dialogue": [
+    {
+      "speaker": "A",
+      "en": "Excuse me, is this the right stop for the bus going downtown?",
+      "es": "Disculpa, ¿esta es la parada correcta para el bus que va al centro?",
+      "words": ["Excuse", "me", "is", "this", "the", "right", "stop", "for", "the", "bus", "going", "downtown"],
+      "linking": [
+        {
+          "chunk": "is this the",
+          "spokenForm": "iz-dis da",
+          "explanationEs": "Is y this se unen rápido; la s final de is se conecta con el sonido th."
+        }
+      ],
+      "phoneticHint": "eks-kiuz mi, iz-dis da rait stop for da bas goin daun-taun?"
+    },
+    {
+      "speaker": "B",
+      "en": "Yep, you're in the right place. It's just running a little late today.",
+      "es": "Sí, estás en el lugar correcto. Solo viene un poco retrasado hoy.",
+      "words": ["Yep", "you're", "in", "the", "right", "place", "It's", "just", "running", "a", "little", "late", "today"],
+      "linking": [
+        {
+          "chunk": "you're in",
+          "spokenForm": "yu-rin",
+          "explanationEs": "You're e in se pegan como 'yu-rin'."
+        },
+        {
+          "chunk": "a little late",
+          "spokenForm": "a li-rol leit",
+          "explanationEs": "La tt de little suena suave como r: 'li-rol'."
+        }
+      ],
+      "phoneticHint": "yep, yu-rin da rait pleis. its yast ra-nin a li-rol leit tu-dei."
+    },
+    {
+      "speaker": "A",
+      "en": "Oh, good to know! Does it usually take this long in the afternoon?",
+      "es": "¡Uy, qué bueno saber! ¿Siempre se demora tanto en la tarde?",
+      "words": ["Oh", "good", "to", "know", "Does", "it", "usually", "take", "this", "long", "in", "the", "afternoon"],
+      "linking": [
+        {
+          "chunk": "Does it",
+          "spokenForm": "da-zit",
+          "explanationEs": "Does e it se juntan en un solo bloque: 'da-zit'."
+        }
+      ],
+      "phoneticHint": "ou, gud tu nou! da-zit yu-zhua-li teik dis long in di af-ter-nun?"
+    },
+    {
+      "speaker": "B",
+      "en": "Pretty much every single day around five. Traffic gets crazy on Main Street.",
+      "es": "Casi todos los días tipo cinco. El tráfico se pone terrible en la calle principal.",
+      "words": ["Pretty", "much", "every", "single", "day", "around", "five", "Traffic", "gets", "crazy", "on", "Main", "Street"],
+      "linking": [
+        {
+          "chunk": "Pretty much",
+          "spokenForm": "pri-ri mach",
+          "explanationEs": "Significa 'prácticamente' o 'casi siempre'. La tt suena como r suave."
+        }
+      ],
+      "phoneticHint": "pri-ri mach ev-ri sing-gol dei a-raund faiv. tra-fik gets krei-zi on mein strit."
+    },
+    {
+      "speaker": "A",
+      "en": "Got it. Do you know where I should get off for the central park?",
+      "es": "Entendido. ¿Sabes dónde me debo bajar para ir al parque central?",
+      "words": ["Got", "it", "Do", "you", "know", "where", "I", "should", "get", "off", "for", "the", "central", "park"],
+      "linking": [
+        {
+          "chunk": "Got it",
+          "spokenForm": "ga-rit",
+          "explanationEs": "Forma súper común de decir 'entendido' o 'listo'."
+        },
+        {
+          "chunk": "get off",
+          "spokenForm": "ge-rof",
+          "explanationEs": "Get y off se unen con r suave: 'ge-rof'. Significa 'bajarse del bus o tren'."
+        }
+      ],
+      "phoneticHint": "ga-rit. du-yu nou wer ai shud ge-rof for da sen-tral park?"
+    },
+    {
+      "speaker": "B",
+      "en": "Yeah, it's three stops from here. Look, here comes the bus now!",
+      "es": "Sí, son tres paradas desde aquí. ¡Mira, ahí viene el bus ya!",
+      "words": ["Yeah", "it's", "three", "stops", "from", "here", "Look", "here", "comes", "the", "bus", "now"],
+      "linking": [
+        {
+          "chunk": "here comes",
+          "spokenForm": "jir kamz",
+          "explanationEs": "Se usa muchísimo para decir 'ahí viene'."
+        }
+      ],
+      "phoneticHint": "ye, its thri stops from jir. luk, jir kamz da bas nau!"
+    },
+    {
+      "speaker": "A",
+      "en": "Thanks a lot for the help! Have a great afternoon.",
+      "es": "¡Muchas gracias por la ayuda! Que tengas una excelente tarde.",
+      "words": ["Thanks", "a", "lot", "for", "the", "help", "Have", "a", "great", "afternoon"],
+      "linking": [
+        {
+          "chunk": "Have a great",
+          "spokenForm": "ja-va greit",
+          "explanationEs": "Have y a vuelven a pegarse como 'ja-va'."
+        }
+      ],
+      "phoneticHint": "thenk-sa-lot for da jelp! ja-va greit af-ter-nun."
+    }
+  ]
+}

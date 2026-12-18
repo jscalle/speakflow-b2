@@ -1,0 +1,123 @@
+{
+  "id": "009-weekend-running-late",
+  "order": 9,
+  "title": "Running Late in Weekend Traffic",
+  "titleEs": "Llegando tarde por el tráfico del fin de semana",
+  "category": "weekend",
+  "categoryLabel": "Weekend",
+  "summaryEs": "Llamar a un amigo porque hay trancón, avisar en cuánto llegas y coordinar dónde verse.",
+  "voices": {
+    "A": "en-US-AvaNeural",
+    "B": "en-US-BrianNeural",
+    "coach": "es-CO-GonzaloNeural"
+  },
+  "recycledChunks": ["running late", "in a bit", "no problem at all"],
+  "newChunks": [
+    "stuck in traffic",
+    "on my way",
+    "no rush",
+    "grab a table",
+    "see you in ten"
+  ],
+  "dialogue": [
+    {
+      "speaker": "A",
+      "en": "Hey, sorry! I'm running a little late. I'm totally stuck in traffic.",
+      "es": "¡Hola, qué pena! Voy llegando un poco tarde. Estoy completamente metida en un trancón.",
+      "words": ["Hey", "sorry", "I'm", "running", "a", "little", "late", "I'm", "totally", "stuck", "in", "traffic"],
+      "linking": [
+        {
+          "chunk": "stuck in traffic",
+          "spokenForm": "sta-kin tra-fik",
+          "explanationEs": "Stuck e in se pegan como 'sta-kin'. Significa 'atrapado en el tráfico'."
+        }
+      ],
+      "phoneticHint": "jei, so-ri! aim ra-nin a li-rol leit. aim tou-ra-li sta-kin tra-fik."
+    },
+    {
+      "speaker": "B",
+      "en": "No problem at all! Take your time. Where are you at right now?",
+      "es": "¡Tranquila, no pasa nada! Tómate tu tiempo. ¿Por dónde vas ahorita?",
+      "words": ["No", "problem", "at", "all", "Take", "your", "time", "Where", "are", "you", "at", "right", "now"],
+      "linking": [
+        {
+          "chunk": "Where are you at",
+          "spokenForm": "we-rar-yu at",
+          "explanationEs": "Forma súper cotidiana de preguntar '¿por dónde vas / dónde estás?'."
+        }
+      ],
+      "phoneticHint": "nou pro-blem a-rol! teik yur taim. we-rar-yu at rait nau?"
+    },
+    {
+      "speaker": "A",
+      "en": "I'm about ten minutes away. I'm on my way as fast as I can.",
+      "es": "Estoy como a diez minutos. Voy en camino lo más rápido que puedo.",
+      "words": ["I'm", "about", "ten", "minutes", "away", "I'm", "on", "my", "way", "as", "fast", "as", "I", "can"],
+      "linking": [
+        {
+          "chunk": "I'm about",
+          "spokenForm": "ai-ma-baut",
+          "explanationEs": "I'm y about se funden en 'ai-ma-baut'."
+        },
+        {
+          "chunk": "as fast as I can",
+          "spokenForm": "az fas-ta-zai ken",
+          "explanationEs": "Todas las palabras pequeñas se pegan en un ritmo continuo: 'az fas-ta-zai ken'."
+        }
+      ],
+      "phoneticHint": "ai-ma-baut ten mi-nits a-wei. aim on mai wei az fas-ta-zai ken."
+    },
+    {
+      "speaker": "B",
+      "en": "Seriously, no rush! I just got here anyway. I'll go ahead and grab a table.",
+      "es": "¡En serio, sin afán! Igual acabo de llegar. Voy entrando a conseguir mesa.",
+      "words": ["Seriously", "no", "rush", "I", "just", "got", "here", "anyway", "I'll", "go", "ahead", "and", "grab", "a", "table"],
+      "linking": [
+        {
+          "chunk": "go ahead",
+          "spokenForm": "gou-a-jed",
+          "explanationEs": "Significa 'adelantarse / seguir adelante'. Se pronuncia pegado."
+        },
+        {
+          "chunk": "grab a table",
+          "spokenForm": "gra-ba tei-bol",
+          "explanationEs": "Grab y a se enlazan como 'gra-ba'."
+        }
+      ],
+      "phoneticHint": "si-rius-li, nou rash! ai yast gat jir e-ni-wei. ail gou-a-jed an gra-ba tei-bol."
+    },
+    {
+      "speaker": "A",
+      "en": "You're the best! Wanna order some water or snacks while you wait?",
+      "es": "¡Eres lo máximo! ¿Quieres ir pidiendo agua o algo de picar mientras esperas?",
+      "words": ["You're", "the", "best", "Wanna", "order", "some", "water", "or", "snacks", "while", "you", "wait"],
+      "linking": [
+        {
+          "chunk": "while you wait",
+          "spokenForm": "wail-yu weit",
+          "explanationEs": "While y you se conectan directo sin pausa."
+        }
+      ],
+      "phoneticHint": "yur da best! wa-na or-der sam wa-rer or snaks wail-yu weit?"
+    },
+    {
+      "speaker": "B",
+      "en": "Yeah, I'll get us some water. Drive safe and see you in ten!",
+      "es": "Sí, nos pido agua. ¡Maneja con cuidado y nos vemos en diez!",
+      "words": ["Yeah", "I'll", "get", "us", "some", "water", "Drive", "safe", "and", "see", "you", "in", "ten"],
+      "linking": [
+        {
+          "chunk": "get us",
+          "spokenForm": "ge-ras",
+          "explanationEs": "Get y us se unen con r suave: 'ge-ras'."
+        },
+        {
+          "chunk": "see you in ten",
+          "spokenForm": "si-yu-in ten",
+          "explanationEs": "See, you e in fluyen juntos: 'nos vemos en diez minutos'."
+        }
+      ],
+      "phoneticHint": "ye, ail ge-ras sam wa-rer. draiv seif an si-yu-in ten!"
+    }
+  ]
+}

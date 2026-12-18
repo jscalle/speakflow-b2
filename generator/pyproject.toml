@@ -1,0 +1,14 @@
+[project]
+name = "speakflow-v2-generator"
+version = "0.1.0"
+description = "Local zero-cost neural TTS audio lesson compiler for SpeakFlow V2"
+requires-python = ">=3.11"
+dependencies = [
+    "edge-tts>=7.0.0",
+    "jsonschema>=4.23.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+]

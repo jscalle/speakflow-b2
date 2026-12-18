@@ -1,0 +1,296 @@
+{
+  "version": 1,
+  "voiceCoach": "es-CO-GonzaloNeural",
+  "lessonCount": 10,
+  "categories": [
+    {
+      "key": "friends",
+      "label": "Friends"
+    },
+    {
+      "key": "work",
+      "label": "Work"
+    },
+    {
+      "key": "supermarket",
+      "label": "Supermarket"
+    },
+    {
+      "key": "mall",
+      "label": "Mall & Food"
+    },
+    {
+      "key": "neighbors",
+      "label": "Neighbors"
+    },
+    {
+      "key": "transit",
+      "label": "Transit"
+    },
+    {
+      "key": "family",
+      "label": "Family"
+    },
+    {
+      "key": "errands",
+      "label": "Errands"
+    },
+    {
+      "key": "weekend",
+      "label": "Weekend"
+    },
+    {
+      "key": "home",
+      "label": "Home & Tech"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "001-friends-motorcycle-ride",
+      "order": 1,
+      "title": "Catching Up & Planning a Ride",
+      "titleEs": "Charla entre amigos y salida en moto",
+      "category": "friends",
+      "categoryLabel": "Friends",
+      "summaryEs": "Dos amigos se ponen al día, hablan de que la moto quedó perfecta y cuadran una salida el sábado.",
+      "durationSec": 586,
+      "turnCount": 7,
+      "audioUrl": "/audio/v2/001-friends-motorcycle-ride.mp3",
+      "timelineUrl": "/data/v2/lessons/001-friends-motorcycle-ride.timeline.json",
+      "recycledChunks": [],
+      "newChunks": [
+        "how's it going",
+        "go for a quick ride",
+        "try it out",
+        "works for me",
+        "check in at home",
+        "sounds good"
+      ]
+    },
+    {
+      "id": "002-work-coffee-break",
+      "order": 2,
+      "title": "Quick Coffee Break at Work",
+      "titleEs": "Pausa de café con un compañero de trabajo",
+      "category": "work",
+      "categoryLabel": "Work",
+      "summaryEs": "Charla corta en la cocina de la oficina sobre una mañana pesada y planes para almorzar.",
+      "durationSec": 473,
+      "turnCount": 6,
+      "audioUrl": "/audio/v2/002-work-coffee-break.mp3",
+      "timelineUrl": "/data/v2/lessons/002-work-coffee-break.timeline.json",
+      "recycledChunks": [
+        "how's it going",
+        "sounds good",
+        "works for me"
+      ],
+      "newChunks": [
+        "crazy morning",
+        "grab a bite",
+        "in a bit",
+        "kind of hungry",
+        "catch up later"
+      ]
+    },
+    {
+      "id": "003-supermarket-finding-items",
+      "order": 3,
+      "title": "Finding Things at the Supermarket",
+      "titleEs": "Buscando productos en el supermercado",
+      "category": "supermarket",
+      "categoryLabel": "Supermarket",
+      "summaryEs": "Preguntar a un empleado dónde está un producto, si hay descuento y charlar rápido en la caja.",
+      "durationSec": 524,
+      "turnCount": 6,
+      "audioUrl": "/audio/v2/003-supermarket-finding-items.mp3",
+      "timelineUrl": "/data/v2/lessons/003-supermarket-finding-items.timeline.json",
+      "recycledChunks": [
+        "let me",
+        "sounds good",
+        "kind of"
+      ],
+      "newChunks": [
+        "excuse me",
+        "looking for",
+        "right over there",
+        "on sale",
+        "all set"
+      ]
+    },
+    {
+      "id": "004-mall-ordering-dessert",
+      "order": 4,
+      "title": "Ordering Dessert at the Mall",
+      "titleEs": "Pidiendo un postre en el centro comercial",
+      "category": "mall",
+      "categoryLabel": "Mall & Food",
+      "summaryEs": "Pedir un postre y un café en un centro comercial, pedir recomendación y pagar con tarjeta.",
+      "durationSec": 547,
+      "turnCount": 7,
+      "audioUrl": "/audio/v2/004-mall-ordering-dessert.mp3",
+      "timelineUrl": "/data/v2/lessons/004-mall-ordering-dessert.timeline.json",
+      "recycledChunks": [
+        "how's it going",
+        "try it out",
+        "all set"
+      ],
+      "newChunks": [
+        "what's good here",
+        "can I get",
+        "for here or to go",
+        "tap your card",
+        "have a good one"
+      ]
+    },
+    {
+      "id": "005-neighbors-package-delivery",
+      "order": 5,
+      "title": "Chatting With a Neighbor in the Lobby",
+      "titleEs": "Charla con un vecino en la portería",
+      "category": "neighbors",
+      "categoryLabel": "Neighbors",
+      "summaryEs": "Conversación casual con un vecino recogiendo un paquete y hablando del clima del fin de semana.",
+      "durationSec": 514,
+      "turnCount": 7,
+      "audioUrl": "/audio/v2/005-neighbors-package-delivery.mp3",
+      "timelineUrl": "/data/v2/lessons/005-neighbors-package-delivery.timeline.json",
+      "recycledChunks": [
+        "have a good one",
+        "let me know",
+        "gonna"
+      ],
+      "newChunks": [
+        "looks like rain",
+        "hold the door",
+        "thanks a lot",
+        "any plans for the weekend",
+        "take it easy"
+      ]
+    },
+    {
+      "id": "006-transit-bus-delay",
+      "order": 6,
+      "title": "Waiting for a Late Bus",
+      "titleEs": "Charla con un desconocido esperando el bus",
+      "category": "transit",
+      "categoryLabel": "Transit",
+      "summaryEs": "Conversación breve y amable con un desconocido en la parada del transporte público por un retraso.",
+      "durationSec": 524,
+      "turnCount": 7,
+      "audioUrl": "/audio/v2/006-transit-bus-delay.mp3",
+      "timelineUrl": "/data/v2/lessons/006-transit-bus-delay.timeline.json",
+      "recycledChunks": [
+        "excuse me",
+        "looks like",
+        "thanks a lot"
+      ],
+      "newChunks": [
+        "is this the right stop",
+        "running late",
+        "every single day",
+        "get off at",
+        "good to know"
+      ]
+    },
+    {
+      "id": "007-family-catching-up",
+      "order": 7,
+      "title": "Calling a Relative You Haven't Seen in a While",
+      "titleEs": "Llamando a un familiar que hace tiempo no ves",
+      "category": "family",
+      "categoryLabel": "Family",
+      "summaryEs": "Llamada cálida con un familiar para ponerse al día, preguntar por la mamá y quedar de verse pronto.",
+      "durationSec": 495,
+      "turnCount": 6,
+      "audioUrl": "/audio/v2/007-family-catching-up.mp3",
+      "timelineUrl": "/data/v2/lessons/007-family-catching-up.timeline.json",
+      "recycledChunks": [
+        "how's it going",
+        "for sure",
+        "sounds good"
+      ],
+      "newChunks": [
+        "long time no talk",
+        "how's your mom doing",
+        "much better now",
+        "keep in touch",
+        "say hi to everyone"
+      ]
+    },
+    {
+      "id": "008-errands-pharmacy-cold",
+      "order": 8,
+      "title": "At the Pharmacy for a Sore Throat",
+      "titleEs": "En la farmacia por un dolor de garganta",
+      "category": "errands",
+      "categoryLabel": "Errands",
+      "summaryEs": "Pedir algo sencillo en la farmacia para un resfriado leve y preguntar cómo tomarlo.",
+      "durationSec": 486,
+      "turnCount": 6,
+      "audioUrl": "/audio/v2/008-errands-pharmacy-cold.mp3",
+      "timelineUrl": "/data/v2/lessons/008-errands-pharmacy-cold.timeline.json",
+      "recycledChunks": [
+        "looking for",
+        "got it",
+        "thanks a lot"
+      ],
+      "newChunks": [
+        "sore throat",
+        "make me sleepy",
+        "take two",
+        "feel better soon",
+        "with food"
+      ]
+    },
+    {
+      "id": "009-weekend-running-late",
+      "order": 9,
+      "title": "Running Late in Weekend Traffic",
+      "titleEs": "Llegando tarde por el tráfico del fin de semana",
+      "category": "weekend",
+      "categoryLabel": "Weekend",
+      "summaryEs": "Llamar a un amigo porque hay trancón, avisar en cuánto llegas y coordinar dónde verse.",
+      "durationSec": 509,
+      "turnCount": 6,
+      "audioUrl": "/audio/v2/009-weekend-running-late.mp3",
+      "timelineUrl": "/data/v2/lessons/009-weekend-running-late.timeline.json",
+      "recycledChunks": [
+        "running late",
+        "in a bit",
+        "no problem at all"
+      ],
+      "newChunks": [
+        "stuck in traffic",
+        "on my way",
+        "no rush",
+        "grab a table",
+        "see you in ten"
+      ]
+    },
+    {
+      "id": "010-home-wifi-problem",
+      "order": 10,
+      "title": "Fixing the Wi-Fi at Home",
+      "titleEs": "Resolviendo un problema con el Wi-Fi en casa",
+      "category": "home",
+      "categoryLabel": "Home & Tech",
+      "summaryEs": "Conversación cotidiana en casa cuando se cae el internet y toca reiniciar el router.",
+      "durationSec": 488,
+      "turnCount": 6,
+      "audioUrl": "/audio/v2/010-home-wifi-problem.mp3",
+      "timelineUrl": "/data/v2/lessons/010-home-wifi-problem.timeline.json",
+      "recycledChunks": [
+        "hold on",
+        "let me check",
+        "all set"
+      ],
+      "newChunks": [
+        "acting up",
+        "unplug it",
+        "give it a second",
+        "back online",
+        "weird"
+      ]
+    }
+  ]
+}
