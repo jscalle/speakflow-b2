@@ -58,6 +58,12 @@ function getSpeechRecognitionCtor(): SpeechRecognitionCtor | null {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }
 
+function isIOSSafari(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  const ua = navigator.userAgent;
+  return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+
 export function isSpeechRecognitionAvailable(): boolean {
   return getSpeechRecognitionCtor() !== null;
 }
@@ -98,7 +104,9 @@ export function useSpeechCheck() {
   const [status, setStatus] = useState<SpeechMicStatus>(supported ? 'idle' : 'unsupported');
   const [interimText, setInterimText] = useState('');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [freqBars, setFreqBars] = useState<number[]>(() => new Array(FREQ_BAR_COUNT).fill(0.08));
+
+  // Ref-based frequency bars: zero React re-renders during 60fps mic visualization
+  const freqBarsRef = useRef<number[]>(new Array(FREQ_BAR_COUNT).fill(0.08));
 
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const mediaStreamRef = useRef<MediaStream | null>(null);
@@ -106,6 +114,10 @@ export function useSpeechCheck() {
   const rafRef = useRef<number | null>(null);
   const silenceTimerRef = useRef<number | null>(null);
   const finishNowRef = useRef<(() => void) | null>(null);
+
+  const resetBars = useCallback(() => {
+    freqBarsRef.current = new Array(FREQ_BAR_COUNT).fill(0.08);
+  }, []);
 
   const stopMeter = useCallback(() => {
     if (rafRef.current !== null) {
@@ -120,8 +132,8 @@ export function useSpeechCheck() {
       mediaStreamRef.current.getTracks().forEach((t) => t.stop());
       mediaStreamRef.current = null;
     }
-    setFreqBars(new Array(FREQ_BAR_COUNT).fill(0.08));
-  }, []);
+    resetBars();
+  }, [resetBars]);
 
   const stopListening = useCallback(() => {
     if (silenceTimerRef.current !== null) {
@@ -132,6 +144,7 @@ export function useSpeechCheck() {
     const rec = recognitionRef.current;
     if (rec) {
       try {
+        rec.onstart = null;
         rec.onresult = null;
         rec.onerror = null;
         rec.onend = null;
@@ -145,10 +158,26 @@ export function useSpeechCheck() {
     setStatus(supported ? 'idle' : 'unsupported');
   }, [supported, stopMeter]);
 
+  const pulseBarsFromSpeech = useCallback(() => {
+    const next = new Array<number>(FREQ_BAR_COUNT);
+    for (let i = 0; i < FREQ_BAR_COUNT; i++) {
+      next[i] = 0.35 + Math.random() * 0.55;
+    }
+    freqBarsRef.current = next;
+  }, []);
+
   const startLiveMeter = useCallback(async () => {
+    // On iOS/iPadOS Safari, avoid competing with SpeechRecognition for the AVAudioSession
+    if (isIOSSafari()) return;
     if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) return;
+
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      // Guard if listening was already stopped while awaiting permission
+      if (!recognitionRef.current) {
+        stream.getTracks().forEach((t) => t.stop());
+        return;
+      }
       mediaStreamRef.current = stream;
 
       const AudioCtx =
@@ -168,21 +197,18 @@ export function useSpeechCheck() {
 
       const loop = () => {
         analyser.getByteFrequencyData(data);
-        const bars: number[] = [];
-        // Map lower-mid voice frequencies symmetrically from center outward
         const half = FREQ_BAR_COUNT / 2;
+        const bars = freqBarsRef.current;
         for (let i = 0; i < FREQ_BAR_COUNT; i++) {
           const dist = Math.abs(i - half + 0.5);
           const binIdx = Math.min(data.length - 1, Math.floor(dist * 1.4) + 1);
-          const norm = Math.max(0.08, Math.min(1, data[binIdx] / 190));
-          bars.push(norm);
+          bars[i] = Math.max(0.08, Math.min(1, data[binIdx] / 175));
         }
-        setFreqBars(bars);
         rafRef.current = requestAnimationFrame(loop);
       };
       rafRef.current = requestAnimationFrame(loop);
     } catch {
-      // If getUserMedia fails, SpeechRecognition may still run or report permission-denied
+      // SpeechRecognition can still operate cleanly even without live meter
     }
   }, []);
 
@@ -203,7 +229,7 @@ export function useSpeechCheck() {
         window.location.hostname !== '127.0.0.1'
       ) {
         setStatus('error');
-        setErrorMsg('El micrófono requiere HTTPS (o localhost). Pruébalo en Vercel o localhost.');
+        setErrorMsg('El micrófono requiere HTTPS (o localhost).');
         return false;
       }
 
@@ -238,8 +264,12 @@ export function useSpeechCheck() {
           silenceTimerRef.current = null;
         }
         finishNowRef.current = null;
+        recognitionRef.current = null;
         setStatus('processing');
         try {
+          rec.onresult = null;
+          rec.onerror = null;
+          rec.onend = null;
           rec.stop();
         } catch {
           // Ignore
@@ -248,7 +278,7 @@ export function useSpeechCheck() {
 
         if (!candidate) {
           setStatus('idle');
-          setErrorMsg('No detecté palabras en inglés. Toca el micrófono y habla claro.');
+          setErrorMsg('No detecté palabras en inglés. Toca "Hablar ahora" e intenta de nuevo.');
           return;
         }
 
@@ -273,8 +303,7 @@ export function useSpeechCheck() {
       rec.onstart = () => {
         setStatus('listening');
         void startLiveMeter();
-        // Give user up to 7s to start speaking before timing out
-        bumpSilenceTimer(7000);
+        bumpSilenceTimer(9000);
       };
 
       rec.onresult = (event) => {
@@ -309,8 +338,11 @@ export function useSpeechCheck() {
         const display = `${finalStr}${finalStr && interimStr ? ' ' : ''}${interimStr}`.trim();
         if (display) {
           setInterimText(display);
-          // Once user speaks, evaluate automatically after 1.35s of silence
-          bumpSilenceTimer(1350);
+          if (isIOSSafari() || !mediaStreamRef.current) {
+            pulseBarsFromSpeech();
+          }
+          // Evaluate automatically ~1.4s after user stops speaking
+          bumpSilenceTimer(1400);
         }
       };
 
@@ -318,19 +350,22 @@ export function useSpeechCheck() {
         if (settled) return;
         if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
           settled = true;
+          recognitionRef.current = null;
           stopMeter();
           setStatus('permission-denied');
           setErrorMsg('Permite el acceso al micrófono en tu navegador para evaluar tu voz.');
         } else if (event.error === 'no-speech') {
           settled = true;
+          recognitionRef.current = null;
           stopMeter();
           setStatus('idle');
-          setErrorMsg('No escuché voz. Toca el micrófono e intenta de nuevo.');
+          setErrorMsg('No escuché voz. Toca "Hablar ahora" e intenta de nuevo.');
         } else if (event.error !== 'aborted') {
           settled = true;
+          recognitionRef.current = null;
           stopMeter();
           setStatus('error');
-          setErrorMsg(`Error de micrófono (${event.error}). Toca para reintentar.`);
+          setErrorMsg(`No se pudo iniciar el micrófono (${event.error}). Toca para reintentar.`);
         }
       };
 
@@ -343,17 +378,20 @@ export function useSpeechCheck() {
       recognitionRef.current = rec;
       try {
         rec.start();
+        setStatus('listening');
         return true;
       } catch {
+        recognitionRef.current = null;
         stopMeter();
         setStatus('idle');
-        setErrorMsg('Toca el botón de micrófono para hablar.');
+        setErrorMsg('Toca "Hablar ahora" para activar el micrófono.');
         return false;
       }
     },
-    [stopListening, stopMeter, startLiveMeter]
+    [stopListening, stopMeter, startLiveMeter, pulseBarsFromSpeech]
   );
 
+  // Only clean up when component unmounts
   useEffect(() => {
     return () => {
       stopListening();
@@ -365,7 +403,7 @@ export function useSpeechCheck() {
     status,
     interimText,
     errorMsg,
-    freqBars,
+    freqBarsRef,
     startListening,
     stopListening,
     finishEarly,

@@ -65,6 +65,7 @@ export default function HandsFreePlayer({
 }: HandsFreePlayerProps) {
   const [peekOpen, setPeekOpen] = useState(false);
   const speech = useSpeechCheck();
+  const { startListening, stopListening } = speech;
   const [voiceCheckEnabled, setVoiceCheckEnabled] = useState<boolean>(speech.supported);
 
   // Active voice gate state (pauses lesson and waits for spoken check)
@@ -110,14 +111,14 @@ export default function HandsFreePlayer({
   const resumeAfterCue = useCallback(
     (cue: V2Cue) => {
       clearAutoResume();
-      speech.stopListening();
+      stopListening();
       handledPausesRef.current.add(cue.id);
       setWaitingCue(null);
       setLastEval(null);
       player.seekToMs(cue.endMs + 40);
       void player.playAudio();
     },
-    [clearAutoResume, speech, player]
+    [clearAutoResume, stopListening, player]
   );
 
   const recordEvaluation = useCallback(
@@ -154,7 +155,7 @@ export default function HandsFreePlayer({
       if (!cue.en) return;
       clearAutoResume();
       setLastEval(null);
-      speech.startListening(cue.en, (ev) => {
+      startListening(cue.en, (ev) => {
         setLastEval(ev);
         recordEvaluation(cue, ev);
         if (ev.passed) {
@@ -164,27 +165,32 @@ export default function HandsFreePlayer({
         }
       });
     },
-    [clearAutoResume, speech, recordEvaluation, resumeAfterCue]
+    [clearAutoResume, startListening, recordEvaluation, resumeAfterCue]
   );
 
-  // Intercept every speaking pause when Active Voice Check is ON
+  // Intercept every speaking pause when Active Voice Check is ON and activate mic immediately
+  const pauseAudioRef = useRef(player.pauseAudio);
+  pauseAudioRef.current = player.pauseAudio;
+  const triggerMicRef = useRef(triggerMicForCue);
+  triggerMicRef.current = triggerMicForCue;
+
   useEffect(() => {
     if (!voiceCheckEnabled || !player.isPlaying || waitingCue) return;
     if (!activeCue?.isPause || !activeCue.en) return;
     if (handledPausesRef.current.has(activeCue.id)) return;
 
-    player.pauseAudio();
+    pauseAudioRef.current();
     setWaitingCue(activeCue);
-    triggerMicForCue(activeCue);
-  }, [voiceCheckEnabled, player, waitingCue, activeCue, triggerMicForCue]);
+    triggerMicRef.current(activeCue);
+  }, [voiceCheckEnabled, player.isPlaying, waitingCue, activeCue]);
 
-  // Cleanup timers & mic on unmount
+  // Cleanup timers & mic ONLY on unmount (never on render!)
   useEffect(() => {
     return () => {
       clearAutoResume();
-      speech.stopListening();
+      stopListening();
     };
-  }, [clearAutoResume, speech]);
+  }, [clearAutoResume, stopListening]);
 
   // Compute start/end bounds for each of the 6 Stories segments
   const stageBounds = useMemo(() => {
@@ -453,7 +459,7 @@ export default function HandsFreePlayer({
 
             {/* Real-time Circular Harmonic Frequency Visualizer in the Center */}
             <CircularVoiceWave
-              freqBars={speech.freqBars}
+              freqBarsRef={speech.freqBarsRef}
               isListening={speech.status === 'listening'}
               primaryColor={scene.accentHex}
               secondaryColor={scene.secondaryHex}

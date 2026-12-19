@@ -1,7 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type MutableRefObject } from 'react';
 
 interface CircularVoiceWaveProps {
-  freqBars: number[];
+  freqBarsRef: MutableRefObject<number[]>;
   isListening: boolean;
   primaryColor: string;
   secondaryColor: string;
@@ -21,7 +21,7 @@ function lerp(a: number, b: number, t: number): number {
 }
 
 export default function CircularVoiceWave({
-  freqBars,
+  freqBarsRef,
   isListening,
   primaryColor,
   secondaryColor,
@@ -29,12 +29,7 @@ export default function CircularVoiceWave({
   children,
 }: CircularVoiceWaveProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const freqRef = useRef<number[]>(freqBars);
   const listeningRef = useRef<boolean>(isListening);
-
-  useEffect(() => {
-    freqRef.current = freqBars;
-  }, [freqBars]);
 
   useEffect(() => {
     listeningRef.current = isListening;
@@ -67,7 +62,7 @@ export default function CircularVoiceWave({
 
     const draw = (now: number) => {
       const t = (now - start) * 0.001;
-      const bars = freqRef.current;
+      const bars = freqBarsRef.current;
       const avg =
         bars.length > 0 ? bars.reduce((acc, v) => acc + v, 0) / bars.length : 0.08;
       const peak = bars.length > 0 ? Math.max(...bars) : 0.08;
@@ -138,7 +133,7 @@ export default function CircularVoiceWave({
 
     rafId = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(rafId);
-  }, [primaryColor, secondaryColor, statusColor]);
+  }, [primaryColor, secondaryColor, statusColor, freqBarsRef]);
 
   return (
     <div className="v2-circular-wave-wrap">
