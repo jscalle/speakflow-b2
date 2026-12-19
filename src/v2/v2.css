@@ -3,6 +3,21 @@
    Supports two live themes: `obsidian` (dark metallic) & `pearl` (light crystal)
    ========================================================================== */
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
 /* Shared Top Version Bar */
 .version-bar {
   position: sticky;
