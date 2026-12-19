@@ -26,8 +26,10 @@ import {
   toggleBookmark,
 } from './lib/storage';
 import type { SyncStatus } from './components/DailyFitnessRing';
+import type { PhraseAttemptRecord } from './lib/pronunciation';
 import LibraryView from './components/LibraryView';
 import HandsFreePlayer from './components/HandsFreePlayer';
+import SessionSummary from './components/SessionSummary';
 import AmbientBackdrop from './components/AmbientBackdrop';
 import './v2.css';
 
@@ -40,6 +42,10 @@ export default function AudioFirstApp({ theme, onToggleTheme }: AudioFirstAppPro
   const [catalog, setCatalog] = useState<V2Catalog | null>(null);
   const [catalogError, setCatalogError] = useState<string | null>(null);
   const [activeTimeline, setActiveTimeline] = useState<V2Timeline | null>(null);
+  const [summaryData, setSummaryData] = useState<{
+    timeline: V2Timeline;
+    records: PhraseAttemptRecord[];
+  } | null>(null);
   const [overrideStartMs, setOverrideStartMs] = useState<number | null>(null);
   const [loadingLesson, setLoadingLesson] = useState(false);
 
@@ -192,12 +198,26 @@ export default function AudioFirstApp({ theme, onToggleTheme }: AudioFirstAppPro
   );
 
   const handleCompleted = useCallback(
-    (lessonId: string, durationSec: number) => {
+    (lessonId: string, durationSec: number, records: PhraseAttemptRecord[]) => {
       setProgress(markLessonCompleted(lessonId, durationSec));
       setStreakDays(loadStreakDays());
       void syncPushNow(false);
+      if (activeTimeline) {
+        setSummaryData({ timeline: activeTimeline, records });
+        setActiveTimeline(null);
+      }
     },
-    [syncPushNow]
+    [syncPushNow, activeTimeline]
+  );
+
+  const handleOpenSummary = useCallback(
+    (records: PhraseAttemptRecord[]) => {
+      if (activeTimeline) {
+        setSummaryData({ timeline: activeTimeline, records });
+        setActiveTimeline(null);
+      }
+    },
+    [activeTimeline]
   );
 
   const handleListenSeconds = useCallback(
@@ -253,7 +273,7 @@ export default function AudioFirstApp({ theme, onToggleTheme }: AudioFirstAppPro
     <div className="v2-canvas" data-v2-theme={theme}>
       <AmbientBackdrop theme={theme} />
       <main className="app-shell v2-shell">
-        {!activeTimeline && (
+        {!activeTimeline && !summaryData && (
           <header className="v2-header">
             <div className="v2-header-row">
               <div className="v2-brand">
@@ -289,7 +309,22 @@ export default function AudioFirstApp({ theme, onToggleTheme }: AudioFirstAppPro
 
         {loadingLesson && <p className="v2-loading">Preparando escena de audio...</p>}
 
-        {!loadingLesson && activeTimeline ? (
+        {!loadingLesson && summaryData ? (
+          <SessionSummary
+            timeline={summaryData.timeline}
+            records={summaryData.records}
+            onCloseToLibrary={() => {
+              setSummaryData(null);
+              setOverrideStartMs(null);
+            }}
+            onReplayLesson={() => {
+              const tl = summaryData.timeline;
+              setSummaryData(null);
+              setOverrideStartMs(0);
+              setActiveTimeline(tl);
+            }}
+          />
+        ) : !loadingLesson && activeTimeline ? (
           <HandsFreePlayer
             timeline={activeTimeline}
             initialTimeMs={
@@ -311,6 +346,7 @@ export default function AudioFirstApp({ theme, onToggleTheme }: AudioFirstAppPro
             onSavePosition={handleSavePosition}
             onSaveRate={handleSaveRate}
             onCompleted={handleCompleted}
+            onOpenSummary={handleOpenSummary}
             onListenSeconds={handleListenSeconds}
             onToggleBookmark={handleToggleBookmark}
           />

@@ -61,20 +61,30 @@ export function useAudioLessonPlayer({
     [durationMs, timeline, onSavePosition]
   );
 
+  const pauseAudio = useCallback(() => {
+    audioRef.current?.pause();
+  }, []);
+
+  const playAudio = useCallback(async () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    try {
+      setError(null);
+      await audio.play();
+    } catch {
+      setError('No se pudo iniciar el audio. Toca Play de nuevo.');
+    }
+  }, []);
+
   const togglePlay = useCallback(async () => {
     const audio = audioRef.current;
     if (!audio) return;
     if (audio.paused) {
-      try {
-        setError(null);
-        await audio.play();
-      } catch {
-        setError('No se pudo iniciar el audio. Toca Play de nuevo.');
-      }
+      await playAudio();
     } else {
       audio.pause();
     }
-  }, []);
+  }, [playAudio]);
 
   const prevCue = useCallback(() => {
     const target = getPrevCueStartMs(cues, activeCueIndex, currentTimeMs);
@@ -258,6 +268,8 @@ export function useAudioLessonPlayer({
     activeCueIndex,
     activeStage,
     togglePlay,
+    playAudio,
+    pauseAudio,
     prevCue,
     nextCue,
     repeatCue,

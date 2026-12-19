@@ -1,12 +1,15 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   Bookmark,
   BookmarkCheck,
+  CheckCircle2,
+  ClipboardList,
   Eye,
   EyeOff,
   Gauge,
   Mic,
+  MicOff,
   Moon,
   Pause,
   Play,
@@ -15,12 +18,19 @@ import {
   SkipForward,
   Sun,
 } from 'lucide-react';
-import type { PlaybackSpeed, V2Bookmark, V2Stage, V2Timeline } from '../types';
+import type { PlaybackSpeed, V2Bookmark, V2Cue, V2Stage, V2Timeline } from '../types';
 import type { V2VisualTheme } from '../lib/storage';
 import { getSceneTheme } from '../lib/scenes';
 import { V2_STAGES, formatClock } from '../lib/timeline';
+import {
+  type PhraseAttemptRecord,
+  type PronunciationEvaluation,
+  WEAKNESS_SCORE_THRESHOLD,
+} from '../lib/pronunciation';
 import { PLAYBACK_SPEEDS, useAudioLessonPlayer } from '../hooks/useAudioLessonPlayer';
+import { useSpeechCheck } from '../hooks/useSpeechCheck';
 import AuraCompanions from './AuraCompanions';
+import CircularVoiceWave from './CircularVoiceWave';
 
 interface HandsFreePlayerProps {
   timeline: V2Timeline;
@@ -32,7 +42,8 @@ interface HandsFreePlayerProps {
   onToggleTheme: () => void;
   onSavePosition: (lessonId: string, timeMs: number) => void;
   onSaveRate: (rate: PlaybackSpeed) => void;
-  onCompleted: (lessonId: string, durationSec: number) => void;
+  onCompleted: (lessonId: string, durationSec: number, records: PhraseAttemptRecord[]) => void;
+  onOpenSummary: (records: PhraseAttemptRecord[]) => void;
   onListenSeconds: (seconds: number) => void;
   onToggleBookmark: (bookmark: V2Bookmark) => void;
 }
@@ -48,10 +59,32 @@ export default function HandsFreePlayer({
   onSavePosition,
   onSaveRate,
   onCompleted,
+  onOpenSummary,
   onListenSeconds,
   onToggleBookmark,
 }: HandsFreePlayerProps) {
   const [peekOpen, setPeekOpen] = useState(false);
+  const speech = useSpeechCheck();
+  const [voiceCheckEnabled, setVoiceCheckEnabled] = useState<boolean>(speech.supported);
+
+  // Active voice gate state (pauses lesson and waits for spoken check)
+  const [waitingCue, setWaitingCue] = useState<V2Cue | null>(null);
+  const [lastEval, setLastEval] = useState<PronunciationEvaluation | null>(null);
+  const [attemptsByCue, setAttemptsByCue] = useState<Record<number, PhraseAttemptRecord>>({});
+  const handledPausesRef = useRef<Set<number>>(new Set());
+  const autoResumeTimerRef = useRef<number | null>(null);
+  const attemptsRef = useRef<Record<number, PhraseAttemptRecord>>({});
+
+  useEffect(() => {
+    attemptsRef.current = attemptsByCue;
+  }, [attemptsByCue]);
+
+  const handleLessonEnd = useCallback(
+    (lessonId: string, durationSec: number) => {
+      onCompleted(lessonId, durationSec, Object.values(attemptsRef.current));
+    },
+    [onCompleted]
+  );
 
   const player = useAudioLessonPlayer({
     timeline,
@@ -59,13 +92,99 @@ export default function HandsFreePlayer({
     initialRate,
     onSavePosition,
     onSaveRate,
-    onCompleted,
+    onCompleted: handleLessonEnd,
     onListenSeconds,
   });
 
   const activeCue = player.activeCue;
   const bookmarkId = activeCue?.en ? `${timeline.id}:${activeCue.id}` : null;
   const isBookmarked = bookmarkId ? bookmarks.some((b) => b.id === bookmarkId) : false;
+
+  const clearAutoResume = useCallback(() => {
+    if (autoResumeTimerRef.current !== null) {
+      window.clearTimeout(autoResumeTimerRef.current);
+      autoResumeTimerRef.current = null;
+    }
+  }, []);
+
+  const resumeAfterCue = useCallback(
+    (cue: V2Cue) => {
+      clearAutoResume();
+      speech.stopListening();
+      handledPausesRef.current.add(cue.id);
+      setWaitingCue(null);
+      setLastEval(null);
+      player.seekToMs(cue.endMs + 40);
+      void player.playAudio();
+    },
+    [clearAutoResume, speech, player]
+  );
+
+  const recordEvaluation = useCallback(
+    (cue: V2Cue, ev: PronunciationEvaluation) => {
+      // Also look at the previous cue in case linking metadata lives on the cue right before the pause
+      const cueIdx = timeline.cues.findIndex((c) => c.id === cue.id);
+      const prevCue = cueIdx > 0 ? timeline.cues[cueIdx - 1] : null;
+      const linking = cue.linking ?? prevCue?.linking ?? null;
+
+      setAttemptsByCue((prev) => {
+        const existing = prev[cue.id];
+        const nextScores = existing ? [...existing.scores, ev.score] : [ev.score];
+        const nextRecord: PhraseAttemptRecord = {
+          cueId: cue.id,
+          startMs: cue.startMs,
+          en: cue.en || '',
+          es: cue.es ?? prevCue?.es ?? null,
+          phoneticHint: cue.phoneticHint ?? prevCue?.phoneticHint ?? null,
+          linkingSpoken: linking?.spokenForm ?? null,
+          linkingExplanation: linking?.explanationEs ?? null,
+          scores: nextScores,
+          bestScore: Math.max(existing?.bestScore ?? 0, ev.score),
+          attemptsBelow85:
+            (existing?.attemptsBelow85 ?? 0) + (ev.score < WEAKNESS_SCORE_THRESHOLD ? 1 : 0),
+        };
+        return { ...prev, [cue.id]: nextRecord };
+      });
+    },
+    [timeline.cues]
+  );
+
+  const triggerMicForCue = useCallback(
+    (cue: V2Cue) => {
+      if (!cue.en) return;
+      clearAutoResume();
+      setLastEval(null);
+      speech.startListening(cue.en, (ev) => {
+        setLastEval(ev);
+        recordEvaluation(cue, ev);
+        if (ev.passed) {
+          autoResumeTimerRef.current = window.setTimeout(() => {
+            resumeAfterCue(cue);
+          }, 1150);
+        }
+      });
+    },
+    [clearAutoResume, speech, recordEvaluation, resumeAfterCue]
+  );
+
+  // Intercept every speaking pause when Active Voice Check is ON
+  useEffect(() => {
+    if (!voiceCheckEnabled || !player.isPlaying || waitingCue) return;
+    if (!activeCue?.isPause || !activeCue.en) return;
+    if (handledPausesRef.current.has(activeCue.id)) return;
+
+    player.pauseAudio();
+    setWaitingCue(activeCue);
+    triggerMicForCue(activeCue);
+  }, [voiceCheckEnabled, player, waitingCue, activeCue, triggerMicForCue]);
+
+  // Cleanup timers & mic on unmount
+  useEffect(() => {
+    return () => {
+      clearAutoResume();
+      speech.stopListening();
+    };
+  }, [clearAutoResume, speech]);
 
   // Compute start/end bounds for each of the 6 Stories segments
   const stageBounds = useMemo(() => {
@@ -92,13 +211,14 @@ export default function HandsFreePlayer({
     player.durationMs > 0 ? Math.min(100, (player.currentTimeMs / player.durationMs) * 100) : 0;
 
   const scene = getSceneTheme(timeline.category);
-  const auraMode = activeCue?.isPause
-    ? 'echo'
-    : activeCue?.speaker === 'A'
-      ? 'a'
-      : activeCue?.speaker === 'B'
-        ? 'b'
-        : 'coach';
+  const auraMode =
+    waitingCue || activeCue?.isPause
+      ? 'echo'
+      : activeCue?.speaker === 'A'
+        ? 'a'
+        : activeCue?.speaker === 'B'
+          ? 'b'
+          : 'coach';
 
   const playerStyle = {
     '--v2-orb-a': scene.accentHex,
@@ -123,6 +243,13 @@ export default function HandsFreePlayer({
       savedAt: new Date().toISOString(),
     });
   };
+
+  const practiceCount = Object.keys(attemptsByCue).length;
+  const waitingPrevCue = useMemo(() => {
+    if (!waitingCue) return null;
+    const idx = timeline.cues.findIndex((c) => c.id === waitingCue.id);
+    return idx > 0 ? timeline.cues[idx - 1] : null;
+  }, [waitingCue, timeline.cues]);
 
   return (
     <section
@@ -155,7 +282,11 @@ export default function HandsFreePlayer({
               aria-selected={isCurrent}
               title={stage.label}
               className={`v2-story-seg ${isCurrent ? 'current' : ''}`}
-              onClick={() => player.jumpToStage(stage.key)}
+              onClick={() => {
+                setWaitingCue(null);
+                speech.stopListening();
+                player.jumpToStage(stage.key);
+              }}
             >
               <span className="v2-story-track">
                 <span className="v2-story-fill" style={{ width: `${fillPct}%` }} />
@@ -166,23 +297,49 @@ export default function HandsFreePlayer({
         })}
       </div>
 
-      {/* Top Navigation & Theme Toggle */}
+      {/* Top Navigation, Active Voice Toggle & Theme Toggle */}
       <div className="v2-player-top">
-        <button type="button" className="v2-glass-btn" onClick={onBack}>
+        <button
+          type="button"
+          className="v2-glass-btn"
+          onClick={() => {
+            clearAutoResume();
+            speech.stopListening();
+            onBack();
+          }}
+        >
           <ArrowLeft size={16} />
           <span>Escenas</span>
         </button>
 
         <div className="v2-player-top-meta">
-          <span className="v2-pill-cat">
-            #{timeline.order} · {timeline.categoryLabel}
-          </span>
+          {speech.supported && (
+            <button
+              type="button"
+              className={`v2-glass-btn v2-voice-toggle ${voiceCheckEnabled ? 'active' : ''}`}
+              onClick={() => {
+                const next = !voiceCheckEnabled;
+                setVoiceCheckEnabled(next);
+                if (!next && waitingCue) {
+                  resumeAfterCue(waitingCue);
+                }
+              }}
+              title={
+                voiceCheckEnabled
+                  ? 'Pausa activa con evaluación de voz encendida'
+                  : 'Modo solo escucha (sin pausar para micrófono)'
+              }
+            >
+              {voiceCheckEnabled ? <Mic size={14} /> : <MicOff size={14} />}
+              <span>{voiceCheckEnabled ? 'Voz ON' : 'Voz OFF'}</span>
+            </button>
+          )}
+
           <button
             type="button"
             className="v2-theme-icon-btn"
             onClick={onToggleTheme}
-            aria-label="Cambiar entre Obsidiana y Perla"
-            title={theme === 'obsidian' ? 'Cambiar a Perla claro' : 'Cambiar a Obsidiana oscuro'}
+            aria-label="Cambiar entre Horizonte y Noche"
           >
             {theme === 'obsidian' ? <Sun size={15} /> : <Moon size={15} />}
           </button>
@@ -192,8 +349,12 @@ export default function HandsFreePlayer({
       {/* Title */}
       <div className="v2-player-title-block">
         <h2 className="v2-player-title">{timeline.titleEs}</h2>
-        <span className={`v2-stage-status ${activeCue?.isPause ? 'speak' : ''}`}>
-          {activeCue?.isPause ? (
+        <span className={`v2-stage-status ${waitingCue || activeCue?.isPause ? 'speak' : ''}`}>
+          {waitingCue ? (
+            <>
+              <Mic size={14} /> Te espero · Pronuncia en voz alta
+            </>
+          ) : activeCue?.isPause ? (
             <>
               <Mic size={14} /> ¡Tu turno! Repite en voz alta
             </>
@@ -203,12 +364,12 @@ export default function HandsFreePlayer({
         </span>
       </div>
 
-      {/* VisionOS Dual Liquid-Aura Voice Orbs + Waveform */}
+      {/* Dual Glass Ghost-Skull Companions + Waveform */}
       <AuraCompanions
         speaker={activeCue?.speaker ?? null}
-        isPlaying={player.isPlaying}
-        isPause={Boolean(activeCue?.isPause)}
-        pauseProgress={pauseProgress}
+        isPlaying={player.isPlaying || speech.status === 'listening'}
+        isPause={Boolean(waitingCue || activeCue?.isPause)}
+        pauseProgress={waitingCue ? 1 : pauseProgress}
       />
 
       {/* Compact Active Cue Strip */}
@@ -237,10 +398,167 @@ export default function HandsFreePlayer({
               <span>{isBookmarked ? 'Guardada' : 'Guardar'}</span>
             </button>
           )}
+
+          {practiceCount > 0 && (
+            <button
+              type="button"
+              className="v2-chip-btn"
+              onClick={() => {
+                player.pauseAudio();
+                speech.stopListening();
+                setWaitingCue(null);
+                onOpenSummary(Object.values(attemptsRef.current));
+              }}
+            >
+              <ClipboardList size={14} />
+              <span>Resumen ({practiceCount})</span>
+            </button>
+          )}
         </div>
       </div>
 
-      {/* Peek Overlay Sheet (keeps player strictly 100dvh without scrolling) */}
+      {/* Centered Full-Screen Blurred Voice Frequency Overlay */}
+      {waitingCue && (
+        <div
+          className="v2-voice-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Evaluación de pronunciación"
+        >
+          {/* Skip button: top-right on desktop (>=1024px), bottom on mobile/tablet */}
+          <div className="v2-voice-skip-slot">
+            <button
+              type="button"
+              className="v2-glass-btn v2-voice-skip-btn"
+              onClick={() => resumeAfterCue(waitingCue)}
+            >
+              <span>Saltar →</span>
+            </button>
+          </div>
+
+          <div className="v2-voice-center">
+            <span className="v2-voice-eyebrow">
+              {speech.status === 'listening'
+                ? 'Escuchando tu voz...'
+                : speech.status === 'processing'
+                  ? 'Procesando pronunciación...'
+                  : lastEval
+                    ? lastEval.passed
+                      ? '¡Pronunciación aprobada!'
+                      : 'Intenta de nuevo'
+                    : 'Tu turno · Habla en inglés'}
+            </span>
+
+            {waitingCue.es && <p className="v2-voice-prompt-es">{waitingCue.es}</p>}
+
+            {/* Real-time Circular Harmonic Frequency Visualizer in the Center */}
+            <CircularVoiceWave
+              freqBars={speech.freqBars}
+              isListening={speech.status === 'listening'}
+              primaryColor={scene.accentHex}
+              secondaryColor={scene.secondaryHex}
+              statusColor={
+                lastEval ? (lastEval.passed ? '#10b981' : '#f59e0b') : undefined
+              }
+            >
+              {lastEval ? (
+                <div className="v2-score-center">
+                  {lastEval.passed && <CheckCircle2 size={24} className="v2-pass-icon" />}
+                  <span className="v2-score-giant">{lastEval.score}%</span>
+                  <span className="v2-score-caption">
+                    {lastEval.passed ? '¡Bien!' : 'Meta 70%'}
+                  </span>
+                </div>
+              ) : (
+                <div className="v2-score-center">
+                  <Mic
+                    size={28}
+                    className={`v2-core-mic ${speech.status === 'listening' ? 'active' : ''}`}
+                  />
+                  <span className="v2-score-caption">
+                    {speech.status === 'listening' ? 'Habla' : 'Listo'}
+                  </span>
+                </div>
+              )}
+            </CircularVoiceWave>
+
+            {/* Live transcript while speaking */}
+            {speech.interimText && !lastEval && (
+              <p className="v2-voice-live-text">&quot;{speech.interimText}&quot;</p>
+            )}
+
+            {speech.errorMsg && <p className="v2-voice-error">{speech.errorMsg}</p>}
+
+            {/* Detailed word breakdown + Spanish-sound hint when < 70% */}
+            {lastEval && (
+              <div className="v2-voice-feedback-card">
+                {lastEval.spokenText && (
+                  <p className="v2-heard-line">
+                    Escuché: <strong>&quot;{lastEval.spokenText}&quot;</strong>
+                  </p>
+                )}
+
+                <div className="v2-eval-words">
+                  {lastEval.words.map((w, i) => (
+                    <span
+                      key={`${w.word}-${i}`}
+                      className={`v2-eval-word ${w.matched ? 'ok' : 'miss'}`}
+                    >
+                      {w.word}
+                    </span>
+                  ))}
+                </div>
+
+                {!lastEval.passed && (
+                  <div className="v2-phonetic-coach">
+                    <span className="v2-peek-label">Cómo suena en español</span>
+                    <p className="v2-peek-phonetic">
+                      {waitingCue.linking?.spokenForm ||
+                        waitingPrevCue?.linking?.spokenForm ||
+                        waitingCue.phoneticHint ||
+                        waitingPrevCue?.phoneticHint ||
+                        waitingCue.en}
+                    </p>
+                    {(waitingCue.linking?.explanationEs ||
+                      waitingPrevCue?.linking?.explanationEs) && (
+                      <p className="v2-drill-tip">
+                        {waitingCue.linking?.explanationEs ||
+                          waitingPrevCue?.linking?.explanationEs}
+                      </p>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Center Primary Mic / Retry Action */}
+            {!lastEval?.passed && (
+              <button
+                type="button"
+                className={`v2-mic-action-btn v2-mic-center-btn ${
+                  speech.status === 'listening' ? 'listening' : ''
+                }`}
+                onClick={() =>
+                  speech.status === 'listening'
+                    ? speech.finishEarly()
+                    : triggerMicForCue(waitingCue)
+                }
+              >
+                <Mic size={19} />
+                <span>
+                  {speech.status === 'listening'
+                    ? 'Evaluar ahora'
+                    : lastEval
+                      ? 'Intentar de nuevo'
+                      : 'Hablar ahora'}
+                </span>
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Peek Overlay Sheet */}
       {peekOpen && (
         <div
           className="v2-sheet-backdrop"
