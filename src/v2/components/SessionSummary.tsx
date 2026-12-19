@@ -69,12 +69,20 @@ export default function SessionSummary({
   const handleDrillSpeak = () => {
     if (!currentWeak) return;
     setDrillEval(null);
-    speech.startListening(currentWeak.en, (ev) => {
-      setDrillEval(ev);
-      if (ev.score >= 80) {
-        setClearedIds((prev) => new Set(prev).add(currentWeak.cueId));
+    speech.startListening(
+      currentWeak.en,
+      (ev) => {
+        setDrillEval(ev);
+        if (ev.score >= 80) {
+          setClearedIds((prev) => new Set(prev).add(currentWeak.cueId));
+        }
+      },
+      {
+        linkingSpoken: currentWeak.linkingSpoken ?? currentWeak.phoneticHint,
+        linkingExplanation: currentWeak.linkingExplanation,
+        esMeaning: currentWeak.es,
       }
-    });
+    );
   };
 
   if (drillMode && currentWeak) {
@@ -133,12 +141,19 @@ export default function SessionSummary({
             <button
               type="button"
               className={`v2-mic-action-btn ${speech.status === 'listening' ? 'listening' : ''}`}
+              disabled={speech.status === 'processing'}
               onClick={
-                speech.status === 'listening' ? speech.stopListening : handleDrillSpeak
+                speech.status === 'listening' ? speech.finishEarly : handleDrillSpeak
               }
             >
               <Mic size={18} />
-              <span>{speech.status === 'listening' ? 'Escuchando...' : 'Pronunciar'}</span>
+              <span>
+                {speech.status === 'listening'
+                  ? 'Evaluar ahora'
+                  : speech.status === 'processing'
+                    ? 'Analizando...'
+                    : 'Pronunciar'}
+              </span>
             </button>
           </div>
 
@@ -167,6 +182,7 @@ export default function SessionSummary({
                   </span>
                 ))}
               </div>
+              {drillEval.tipEs && <p className="v2-ai-tip">{drillEval.tipEs}</p>}
             </div>
           )}
         </div>

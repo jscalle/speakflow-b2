@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { type PronunciationEvaluation, evaluatePronunciation } from '../lib/pronunciation';
+import type { PronunciationEvaluation } from '../lib/pronunciation';
 
 export type SpeechMicStatus =
   | 'idle'
@@ -9,63 +9,54 @@ export type SpeechMicStatus =
   | 'permission-denied'
   | 'error';
 
-interface SpeechRecognitionAlternativeLike {
-  transcript: string;
+export interface SpeechCheckContext {
+  linkingSpoken?: string | null;
+  linkingExplanation?: string | null;
+  esMeaning?: string | null;
 }
-
-interface SpeechRecognitionResultLike {
-  isFinal: boolean;
-  length: number;
-  [index: number]: SpeechRecognitionAlternativeLike;
-}
-
-interface SpeechRecognitionEventLike {
-  resultIndex: number;
-  results: {
-    length: number;
-    [index: number]: SpeechRecognitionResultLike;
-  };
-}
-
-interface SpeechRecognitionErrorEventLike {
-  error: string;
-}
-
-interface SpeechRecognitionLike {
-  lang: string;
-  continuous: boolean;
-  interimResults: boolean;
-  maxAlternatives: number;
-  onstart: (() => void) | null;
-  onresult: ((ev: SpeechRecognitionEventLike) => void) | null;
-  onerror: ((ev: SpeechRecognitionErrorEventLike) => void) | null;
-  onend: (() => void) | null;
-  start: () => void;
-  stop: () => void;
-  abort: () => void;
-}
-
-type SpeechRecognitionCtor = new () => SpeechRecognitionLike;
 
 const FREQ_BAR_COUNT = 24;
+const VOICE_RMS_THRESHOLD = 0.032; // Gentle threshold for real voice detection
+const SILENCE_AFTER_SPEECH_MS = 1150; // Auto-submit ~1.15s after user finishes speaking
+const INITIAL_WAIT_TIMEOUT_MS = 7500; // Wait up to 7.5s for user to begin speaking
+const MAX_RECORDING_MS = 6500; // Cap recording length to keep clips small (~15-30 KB)
 
-function getSpeechRecognitionCtor(): SpeechRecognitionCtor | null {
-  if (typeof window === 'undefined') return null;
-  const w = window as unknown as {
-    SpeechRecognition?: SpeechRecognitionCtor;
-    webkitSpeechRecognition?: SpeechRecognitionCtor;
-  };
-  return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
+export function isSpeechRecordingAvailable(): boolean {
+  if (typeof window === 'undefined' || typeof navigator === 'undefined') return false;
+  return (
+    typeof navigator.mediaDevices?.getUserMedia === 'function' &&
+    typeof window.MediaRecorder !== 'undefined'
+  );
 }
 
-function isIOSSafari(): boolean {
-  if (typeof navigator === 'undefined') return false;
-  const ua = navigator.userAgent;
-  return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function pickBestMimeType(): string {
+  if (typeof MediaRecorder === 'undefined' || typeof MediaRecorder.isTypeSupported !== 'function') {
+    return 'audio/webm';
+  }
+  const candidates = [
+    'audio/webm;codecs=opus',
+    'audio/webm',
+    'audio/mp4;codecs=mp4a.40.2',
+    'audio/mp4',
+    'audio/ogg;codecs=opus',
+  ];
+  for (const mime of candidates) {
+    if (MediaRecorder.isTypeSupported(mime)) return mime;
+  }
+  return '';
 }
 
-export function isSpeechRecognitionAvailable(): boolean {
-  return getSpeechRecognitionCtor() !== null;
+function blobToBase64(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      const res = String(reader.result || '');
+      const comma = res.indexOf(',');
+      resolve(comma >= 0 ? res.slice(comma + 1) : res);
+    };
+    reader.onerror = () => reject(new Error('Failed to encode audio'));
+    reader.readAsDataURL(blob);
+  });
 }
 
 export function playPassChime(): void {
@@ -100,7 +91,7 @@ export function playPassChime(): void {
 }
 
 export function useSpeechCheck() {
-  const supported = isSpeechRecognitionAvailable();
+  const supported = isSpeechRecordingAvailable();
   const [status, setStatus] = useState<SpeechMicStatus>(supported ? 'idle' : 'unsupported');
   const [interimText, setInterimText] = useState('');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -108,18 +99,19 @@ export function useSpeechCheck() {
   // Ref-based frequency bars: zero React re-renders during 60fps mic visualization
   const freqBarsRef = useRef<number[]>(new Array(FREQ_BAR_COUNT).fill(0.08));
 
-  const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
+  const recorderRef = useRef<MediaRecorder | null>(null);
   const mediaStreamRef = useRef<MediaStream | null>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
   const rafRef = useRef<number | null>(null);
-  const silenceTimerRef = useRef<number | null>(null);
-  const finishNowRef = useRef<(() => void) | null>(null);
+  const abortControllerRef = useRef<AbortController | null>(null);
+  const finishNowRef = useRef<((forceSubmit?: boolean) => void) | null>(null);
+  const activeRunIdRef = useRef(0);
 
   const resetBars = useCallback(() => {
     freqBarsRef.current = new Array(FREQ_BAR_COUNT).fill(0.08);
   }, []);
 
-  const stopMeter = useCallback(() => {
+  const cleanupHardware = useCallback(() => {
     if (rafRef.current !== null) {
       cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
@@ -136,92 +128,44 @@ export function useSpeechCheck() {
   }, [resetBars]);
 
   const stopListening = useCallback(() => {
-    if (silenceTimerRef.current !== null) {
-      window.clearTimeout(silenceTimerRef.current);
-      silenceTimerRef.current = null;
-    }
+    activeRunIdRef.current += 1;
     finishNowRef.current = null;
-    const rec = recognitionRef.current;
+
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+      abortControllerRef.current = null;
+    }
+
+    const rec = recorderRef.current;
     if (rec) {
+      recorderRef.current = null;
       try {
-        rec.onstart = null;
-        rec.onresult = null;
-        rec.onerror = null;
-        rec.onend = null;
-        rec.abort();
+        rec.ondataavailable = null;
+        rec.onstop = null;
+        if (rec.state !== 'inactive') rec.stop();
       } catch {
-        // Ignore abort errors
+        // Ignore stop errors
       }
-      recognitionRef.current = null;
     }
-    stopMeter();
+
+    cleanupHardware();
     setStatus(supported ? 'idle' : 'unsupported');
-  }, [supported, stopMeter]);
-
-  const pulseBarsFromSpeech = useCallback(() => {
-    const next = new Array<number>(FREQ_BAR_COUNT);
-    for (let i = 0; i < FREQ_BAR_COUNT; i++) {
-      next[i] = 0.35 + Math.random() * 0.55;
-    }
-    freqBarsRef.current = next;
-  }, []);
-
-  const startLiveMeter = useCallback(async () => {
-    // On iOS/iPadOS Safari, avoid competing with SpeechRecognition for the AVAudioSession
-    if (isIOSSafari()) return;
-    if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) return;
-
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      // Guard if listening was already stopped while awaiting permission
-      if (!recognitionRef.current) {
-        stream.getTracks().forEach((t) => t.stop());
-        return;
-      }
-      mediaStreamRef.current = stream;
-
-      const AudioCtx =
-        window.AudioContext ||
-        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-      if (!AudioCtx) return;
-
-      const ctx = new AudioCtx();
-      audioCtxRef.current = ctx;
-      const source = ctx.createMediaStreamSource(stream);
-      const analyser = ctx.createAnalyser();
-      analyser.fftSize = 64;
-      analyser.smoothingTimeConstant = 0.72;
-      source.connect(analyser);
-
-      const data = new Uint8Array(analyser.frequencyBinCount);
-
-      const loop = () => {
-        analyser.getByteFrequencyData(data);
-        const half = FREQ_BAR_COUNT / 2;
-        const bars = freqBarsRef.current;
-        for (let i = 0; i < FREQ_BAR_COUNT; i++) {
-          const dist = Math.abs(i - half + 0.5);
-          const binIdx = Math.min(data.length - 1, Math.floor(dist * 1.4) + 1);
-          bars[i] = Math.max(0.08, Math.min(1, data[binIdx] / 175));
-        }
-        rafRef.current = requestAnimationFrame(loop);
-      };
-      rafRef.current = requestAnimationFrame(loop);
-    } catch {
-      // SpeechRecognition can still operate cleanly even without live meter
-    }
-  }, []);
+  }, [supported, cleanupHardware]);
 
   const finishEarly = useCallback(() => {
     if (finishNowRef.current) {
-      finishNowRef.current();
+      finishNowRef.current(true);
     } else {
       stopListening();
     }
   }, [stopListening]);
 
   const startListening = useCallback(
-    (targetText: string, onEvaluated: (result: PronunciationEvaluation) => void) => {
+    (
+      targetText: string,
+      onEvaluated: (result: PronunciationEvaluation) => void,
+      context?: SpeechCheckContext
+    ) => {
       if (
         typeof window !== 'undefined' &&
         !window.isSecureContext &&
@@ -233,165 +177,221 @@ export function useSpeechCheck() {
         return false;
       }
 
-      const Ctor = getSpeechRecognitionCtor();
-      if (!Ctor) {
+      if (!isSpeechRecordingAvailable()) {
         setStatus('unsupported');
-        setErrorMsg('Tu navegador no soporta reconocimiento de voz.');
+        setErrorMsg('Tu navegador no soporta grabación de audio.');
         return false;
       }
 
       stopListening();
+      const runId = ++activeRunIdRef.current;
       setInterimText('');
       setErrorMsg(null);
+      setStatus('listening');
 
-      const rec = new Ctor();
-      rec.lang = 'en-US';
-      rec.continuous = true;
-      rec.interimResults = true;
-      rec.maxAlternatives = 3;
-
-      let settled = false;
-      let accumulatedFinal = '';
-      let latestInterim = '';
-      let bestAlternative = '';
-
-      const finalizeNow = () => {
-        if (settled) return;
-        const candidate = (accumulatedFinal || bestAlternative || latestInterim).trim();
-        settled = true;
-        if (silenceTimerRef.current !== null) {
-          window.clearTimeout(silenceTimerRef.current);
-          silenceTimerRef.current = null;
-        }
-        finishNowRef.current = null;
-        recognitionRef.current = null;
-        setStatus('processing');
+      void (async () => {
         try {
-          rec.onresult = null;
-          rec.onerror = null;
-          rec.onend = null;
-          rec.stop();
-        } catch {
-          // Ignore
-        }
-        stopMeter();
+          const stream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+              echoCancellation: true,
+              noiseSuppression: true,
+              autoGainControl: true,
+            },
+          });
 
-        if (!candidate) {
-          setStatus('idle');
-          setErrorMsg('No detecté palabras en inglés. Toca "Hablar ahora" e intenta de nuevo.');
-          return;
-        }
+          if (runId !== activeRunIdRef.current) {
+            stream.getTracks().forEach((t) => t.stop());
+            return;
+          }
 
-        const ev = evaluatePronunciation(targetText, candidate);
-        setInterimText(candidate);
-        setStatus('idle');
-        if (ev.passed) playPassChime();
-        onEvaluated(ev);
-      };
+          mediaStreamRef.current = stream;
 
-      finishNowRef.current = finalizeNow;
+          const mimeType = pickBestMimeType();
+          const recorderOptions: MediaRecorderOptions = {
+            audioBitsPerSecond: 24000,
+          };
+          if (mimeType) recorderOptions.mimeType = mimeType;
 
-      const bumpSilenceTimer = (delayMs: number) => {
-        if (silenceTimerRef.current !== null) {
-          window.clearTimeout(silenceTimerRef.current);
-        }
-        silenceTimerRef.current = window.setTimeout(() => {
-          finalizeNow();
-        }, delayMs);
-      };
+          const recorder = new MediaRecorder(stream, recorderOptions);
+          recorderRef.current = recorder;
 
-      rec.onstart = () => {
-        setStatus('listening');
-        void startLiveMeter();
-        bumpSilenceTimer(9000);
-      };
+          const chunks: Blob[] = [];
+          recorder.ondataavailable = (ev) => {
+            if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+          };
 
-      rec.onresult = (event) => {
-        let finalStr = '';
-        let interimStr = '';
-        let bestAltScore = -1;
-        let bestAltText = '';
+          let hasSpoken = false;
+          let lastVoiceAt = performance.now();
+          const startedAt = performance.now();
+          let stopped = false;
 
-        for (let i = 0; i < event.results.length; i++) {
-          const res = event.results[i];
-          if (res.isFinal) {
-            let bestChunk = res[0]?.transcript ?? '';
-            for (let a = 0; a < res.length; a++) {
-              const t = res[a]?.transcript ?? '';
-              const s = evaluatePronunciation(targetText, t).score;
-              if (s > bestAltScore) {
-                bestAltScore = s;
-                bestChunk = t;
+          const finalizeRecording = (forceSubmit = false) => {
+            if (stopped || runId !== activeRunIdRef.current) return;
+            stopped = true;
+            finishNowRef.current = null;
+
+            const shouldSend = forceSubmit || hasSpoken;
+
+            recorder.onstop = async () => {
+              cleanupHardware();
+              if (runId !== activeRunIdRef.current) return;
+
+              if (!shouldSend || chunks.length === 0) {
+                setStatus('idle');
+                setErrorMsg('No escuché voz. Toca "Hablar ahora" y pronuncia la frase.');
+                return;
               }
+
+              const actualMime = recorder.mimeType || mimeType || 'audio/webm';
+              const blob = new Blob(chunks, { type: actualMime });
+
+              if (blob.size < 600) {
+                setStatus('idle');
+                setErrorMsg('El audio fue muy corto. Intenta de nuevo.');
+                return;
+              }
+
+              setStatus('processing');
+              setInterimText('Analizando tu pronunciación con IA...');
+
+              try {
+                const audioBase64 = await blobToBase64(blob);
+                if (runId !== activeRunIdRef.current) return;
+
+                const ctrl = new AbortController();
+                abortControllerRef.current = ctrl;
+
+                const res = await fetch('/api/v2-evaluate', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  signal: ctrl.signal,
+                  body: JSON.stringify({
+                    audioBase64,
+                    mimeType: actualMime,
+                    targetText,
+                    linkingSpoken: context?.linkingSpoken ?? null,
+                    linkingExplanation: context?.linkingExplanation ?? null,
+                    esMeaning: context?.esMeaning ?? null,
+                  }),
+                });
+
+                if (runId !== activeRunIdRef.current) return;
+                abortControllerRef.current = null;
+
+                if (!res.ok) {
+                  throw new Error(`HTTP ${res.status}`);
+                }
+
+                const evalResult = (await res.json()) as PronunciationEvaluation;
+                setInterimText(evalResult.spokenText || '');
+                setStatus('idle');
+                if (evalResult.passed) playPassChime();
+                onEvaluated(evalResult);
+              } catch (err: unknown) {
+                if (runId !== activeRunIdRef.current) return;
+                if ((err as { name?: string })?.name === 'AbortError') return;
+                setStatus('error');
+                setInterimText('');
+                setErrorMsg('No pude conectar para evaluar tu voz. Verifica tu conexión o toca Saltar.');
+              }
+            };
+
+            try {
+              if (recorder.state !== 'inactive') {
+                recorder.stop();
+              } else {
+                cleanupHardware();
+              }
+            } catch {
+              cleanupHardware();
             }
-            finalStr += (finalStr ? ' ' : '') + bestChunk.trim();
-            bestAltText = finalStr;
+          };
+
+          finishNowRef.current = finalizeRecording;
+
+          // Single-stream AnalyserNode: powers BOTH 60fps circular harmonic wave AND silence auto-stop!
+          const AudioCtx =
+            window.AudioContext ||
+            (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+          if (AudioCtx) {
+            const ctx = new AudioCtx();
+            audioCtxRef.current = ctx;
+            const source = ctx.createMediaStreamSource(stream);
+            const analyser = ctx.createAnalyser();
+            analyser.fftSize = 128;
+            analyser.smoothingTimeConstant = 0.72;
+            source.connect(analyser);
+
+            const freqData = new Uint8Array(analyser.frequencyBinCount);
+            const timeData = new Uint8Array(analyser.fftSize);
+
+            const tick = () => {
+              if (stopped || runId !== activeRunIdRef.current) return;
+              analyser.getByteFrequencyData(freqData);
+              analyser.getByteTimeDomainData(timeData);
+
+              // Update 60fps circular wave bars via ref (0 React re-renders)
+              const half = FREQ_BAR_COUNT / 2;
+              const bars = freqBarsRef.current;
+              for (let i = 0; i < FREQ_BAR_COUNT; i++) {
+                const dist = Math.abs(i - half + 0.5);
+                const binIdx = Math.min(freqData.length - 1, Math.floor(dist * 1.5) + 1);
+                bars[i] = Math.max(0.08, Math.min(1, freqData[binIdx] / 165));
+              }
+
+              // Compute RMS voice energy for automatic Voice Activity Detection
+              let sumSq = 0;
+              for (let i = 0; i < timeData.length; i++) {
+                const centered = (timeData[i] - 128) / 128;
+                sumSq += centered * centered;
+              }
+              const rms = Math.sqrt(sumSq / timeData.length);
+              const now = performance.now();
+
+              if (rms > VOICE_RMS_THRESHOLD) {
+                hasSpoken = true;
+                lastVoiceAt = now;
+              }
+
+              const elapsed = now - startedAt;
+              if (hasSpoken && now - lastVoiceAt > SILENCE_AFTER_SPEECH_MS && elapsed > 850) {
+                finalizeRecording(true);
+                return;
+              }
+              if (!hasSpoken && elapsed > INITIAL_WAIT_TIMEOUT_MS) {
+                finalizeRecording(false);
+                return;
+              }
+              if (elapsed > MAX_RECORDING_MS) {
+                finalizeRecording(true);
+                return;
+              }
+
+              rafRef.current = requestAnimationFrame(tick);
+            };
+            rafRef.current = requestAnimationFrame(tick);
+          }
+
+          recorder.start(150);
+        } catch (err: unknown) {
+          if (runId !== activeRunIdRef.current) return;
+          cleanupHardware();
+          const errName = (err as { name?: string })?.name;
+          if (errName === 'NotAllowedError' || errName === 'PermissionDeniedError') {
+            setStatus('permission-denied');
+            setErrorMsg('Permite el acceso al micrófono en tu navegador para evaluar tu voz.');
           } else {
-            interimStr += (interimStr ? ' ' : '') + (res[0]?.transcript ?? '').trim();
+            setStatus('error');
+            setErrorMsg('No se pudo abrir el micrófono. Toca "Hablar ahora" para reintentar.');
           }
         }
+      })();
 
-        accumulatedFinal = finalStr;
-        latestInterim = interimStr;
-        if (bestAltText) bestAlternative = bestAltText;
-
-        const display = `${finalStr}${finalStr && interimStr ? ' ' : ''}${interimStr}`.trim();
-        if (display) {
-          setInterimText(display);
-          if (isIOSSafari() || !mediaStreamRef.current) {
-            pulseBarsFromSpeech();
-          }
-          // Evaluate automatically ~1.4s after user stops speaking
-          bumpSilenceTimer(1400);
-        }
-      };
-
-      rec.onerror = (event) => {
-        if (settled) return;
-        if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-          settled = true;
-          recognitionRef.current = null;
-          stopMeter();
-          setStatus('permission-denied');
-          setErrorMsg('Permite el acceso al micrófono en tu navegador para evaluar tu voz.');
-        } else if (event.error === 'no-speech') {
-          settled = true;
-          recognitionRef.current = null;
-          stopMeter();
-          setStatus('idle');
-          setErrorMsg('No escuché voz. Toca "Hablar ahora" e intenta de nuevo.');
-        } else if (event.error !== 'aborted') {
-          settled = true;
-          recognitionRef.current = null;
-          stopMeter();
-          setStatus('error');
-          setErrorMsg(`No se pudo iniciar el micrófono (${event.error}). Toca para reintentar.`);
-        }
-      };
-
-      rec.onend = () => {
-        if (!settled) {
-          finalizeNow();
-        }
-      };
-
-      recognitionRef.current = rec;
-      try {
-        rec.start();
-        setStatus('listening');
-        return true;
-      } catch {
-        recognitionRef.current = null;
-        stopMeter();
-        setStatus('idle');
-        setErrorMsg('Toca "Hablar ahora" para activar el micrófono.');
-        return false;
-      }
+      return true;
     },
-    [stopListening, stopMeter, startLiveMeter, pulseBarsFromSpeech]
+    [stopListening, cleanupHardware]
   );
 
-  // Only clean up when component unmounts
   useEffect(() => {
     return () => {
       stopListening();

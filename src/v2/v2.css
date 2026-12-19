@@ -1967,6 +1967,24 @@ body,
   color: #fca5a5;
 }
 
+.v2-ai-tip {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: rgba(241, 245, 249, 0.92);
+  text-align: center;
+}
+
+.v2-eval-box .v2-ai-tip {
+  color: var(--v2-text);
+  text-align: left;
+}
+
+.v2-mic-action-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
 .v2-mic-center-btn {
   padding: 13px 26px;
   font-size: 15px;

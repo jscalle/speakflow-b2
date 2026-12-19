@@ -155,17 +155,29 @@ export default function HandsFreePlayer({
       if (!cue.en) return;
       clearAutoResume();
       setLastEval(null);
-      startListening(cue.en, (ev) => {
-        setLastEval(ev);
-        recordEvaluation(cue, ev);
-        if (ev.passed) {
-          autoResumeTimerRef.current = window.setTimeout(() => {
-            resumeAfterCue(cue);
-          }, 1150);
+      const cueIdx = timeline.cues.findIndex((c) => c.id === cue.id);
+      const prevCue = cueIdx > 0 ? timeline.cues[cueIdx - 1] : null;
+      const linking = cue.linking ?? prevCue?.linking ?? null;
+
+      startListening(
+        cue.en,
+        (ev) => {
+          setLastEval(ev);
+          recordEvaluation(cue, ev);
+          if (ev.passed) {
+            autoResumeTimerRef.current = window.setTimeout(() => {
+              resumeAfterCue(cue);
+            }, 1350);
+          }
+        },
+        {
+          linkingSpoken: linking?.spokenForm ?? cue.phoneticHint ?? prevCue?.phoneticHint ?? null,
+          linkingExplanation: linking?.explanationEs ?? null,
+          esMeaning: cue.es ?? prevCue?.es ?? null,
         }
-      });
+      );
     },
-    [clearAutoResume, startListening, recordEvaluation, resumeAfterCue]
+    [clearAutoResume, startListening, recordEvaluation, resumeAfterCue, timeline.cues]
   );
 
   // Intercept every speaking pause when Active Voice Check is ON and activate mic immediately
@@ -495,7 +507,7 @@ export default function HandsFreePlayer({
 
             {speech.errorMsg && <p className="v2-voice-error">{speech.errorMsg}</p>}
 
-            {/* Detailed word breakdown + Spanish-sound hint when < 70% */}
+            {/* Detailed word breakdown + Gemini acoustic tip & Spanish-sound hint */}
             {lastEval && (
               <div className="v2-voice-feedback-card">
                 {lastEval.spokenText && (
@@ -504,16 +516,20 @@ export default function HandsFreePlayer({
                   </p>
                 )}
 
-                <div className="v2-eval-words">
-                  {lastEval.words.map((w, i) => (
-                    <span
-                      key={`${w.word}-${i}`}
-                      className={`v2-eval-word ${w.matched ? 'ok' : 'miss'}`}
-                    >
-                      {w.word}
-                    </span>
-                  ))}
-                </div>
+                {lastEval.words.length > 0 && (
+                  <div className="v2-eval-words">
+                    {lastEval.words.map((w, i) => (
+                      <span
+                        key={`${w.word}-${i}`}
+                        className={`v2-eval-word ${w.matched ? 'ok' : 'miss'}`}
+                      >
+                        {w.word}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                {lastEval.tipEs && <p className="v2-ai-tip">{lastEval.tipEs}</p>}
 
                 {!lastEval.passed && (
                   <div className="v2-phonetic-coach">
@@ -538,7 +554,7 @@ export default function HandsFreePlayer({
             )}
 
             {/* Center Primary Mic / Retry Action */}
-            {!lastEval?.passed && (
+            {!lastEval?.passed && speech.status !== 'processing' && (
               <button
                 type="button"
                 className={`v2-mic-action-btn v2-mic-center-btn ${

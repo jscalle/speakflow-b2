@@ -11,6 +11,7 @@ export interface PronunciationEvaluation {
   targetText: string;
   words: WordMatchResult[];
   missedWords: string[];
+  tipEs?: string;
 }
 
 export interface PhraseAttemptRecord {
