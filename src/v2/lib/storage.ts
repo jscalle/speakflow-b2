@@ -3,6 +3,9 @@ import {
   type V2SyncSnapshot,
   calculateStreakDays,
   mergeV2SyncSnapshots,
+  normalizeIsoTimestamp,
+  sanitizeBookmarks,
+  sanitizeDeletedBookmarkIds,
 } from './sync';
 
 export type V2VisualTheme = 'obsidian' | 'pearl';
@@ -10,9 +13,16 @@ export type V2VisualTheme = 'obsidian' | 'pearl';
 const STORAGE_KEY = 'speakflow_v2_progress_v1';
 const THEME_STORAGE_KEY = 'speakflow_v2_theme_v1';
 const DAILY_MINUTES_KEY = 'speakflow_v2_daily_minutes_v1';
+const DELETED_BOOKMARKS_KEY = 'speakflow_v2_deleted_bookmarks_v1';
 const UPDATED_AT_KEY = 'speakflow_v2_updated_at_v1';
 export const OFFLINE_AUDIO_CACHE = 'speakflow-audio-offline-v1';
 export const DAILY_GOAL_MINUTES = 15;
+
+let localMutationEpoch = 0;
+
+export function getLocalMutationEpoch(): number {
+  return localMutationEpoch;
+}
 
 const DEFAULT_PROGRESS: V2ProgressState = {
   completedIds: [],
@@ -23,6 +33,7 @@ const DEFAULT_PROGRESS: V2ProgressState = {
 };
 
 function touchUpdatedAt(): string {
+  localMutationEpoch += 1;
   const now = new Date().toISOString();
   try {
     localStorage.setItem(UPDATED_AT_KEY, now);
@@ -34,9 +45,27 @@ function touchUpdatedAt(): string {
 
 function getLocalUpdatedAt(): string {
   try {
-    return localStorage.getItem(UPDATED_AT_KEY) || new Date(0).toISOString();
+    return normalizeIsoTimestamp(localStorage.getItem(UPDATED_AT_KEY));
   } catch {
     return new Date(0).toISOString();
+  }
+}
+
+function loadDeletedBookmarkIds(): Record<string, string> {
+  try {
+    const raw = localStorage.getItem(DELETED_BOOKMARKS_KEY);
+    if (!raw) return {};
+    return sanitizeDeletedBookmarkIds(JSON.parse(raw));
+  } catch {
+    return {};
+  }
+}
+
+function saveDeletedBookmarkIds(map: Record<string, string>): void {
+  try {
+    localStorage.setItem(DELETED_BOOKMARKS_KEY, JSON.stringify(sanitizeDeletedBookmarkIds(map)));
+  } catch {
+    // Ignore storage errors
   }
 }
 
@@ -106,9 +135,31 @@ export function loadV2Progress(): V2ProgressState {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return { ...DEFAULT_PROGRESS };
     const parsed = JSON.parse(raw) as Partial<V2ProgressState>;
+    const completedIds = Array.isArray(parsed.completedIds)
+      ? Array.from(
+          new Set(
+            parsed.completedIds
+              .filter((id): id is string => typeof id === 'string')
+              .map((id) => id.trim().slice(0, 120))
+              .filter(Boolean)
+          )
+        ).slice(0, 200)
+      : [];
+    const positionsMs: Record<string, number> = {};
+    if (parsed.positionsMs && typeof parsed.positionsMs === 'object' && !Array.isArray(parsed.positionsMs)) {
+      let count = 0;
+      for (const [k, v] of Object.entries(parsed.positionsMs)) {
+        const key = k.trim().slice(0, 120);
+        if (key && typeof v === 'number' && Number.isFinite(v) && v >= 0) {
+          positionsMs[key] = Math.floor(v);
+          count += 1;
+          if (count >= 200) break;
+        }
+      }
+    }
     return {
-      completedIds: Array.isArray(parsed.completedIds) ? parsed.completedIds : [],
-      positionsMs: parsed.positionsMs && typeof parsed.positionsMs === 'object' ? parsed.positionsMs : {},
+      completedIds,
+      positionsMs,
       playbackRate:
         parsed.playbackRate === 0.7 ||
         parsed.playbackRate === 0.85 ||
@@ -117,8 +168,10 @@ export function loadV2Progress(): V2ProgressState {
           ? parsed.playbackRate
           : 1.0,
       totalMinutesPracticed:
-        typeof parsed.totalMinutesPracticed === 'number' ? parsed.totalMinutesPracticed : 0,
-      bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
+        typeof parsed.totalMinutesPracticed === 'number' && Number.isFinite(parsed.totalMinutesPracticed)
+          ? Math.max(0, Math.round(parsed.totalMinutesPracticed))
+          : 0,
+      bookmarks: sanitizeBookmarks(parsed.bookmarks),
     };
   } catch {
     return { ...DEFAULT_PROGRESS };
@@ -161,17 +214,26 @@ export function savePlaybackSpeed(rate: PlaybackSpeed): V2ProgressState {
 
 export function toggleBookmark(bookmark: V2Bookmark): V2ProgressState {
   const state = loadV2Progress();
+  const deleted = loadDeletedBookmarkIds();
   const exists = state.bookmarks.some((b) => b.id === bookmark.id);
-  state.bookmarks = exists
-    ? state.bookmarks.filter((b) => b.id !== bookmark.id)
-    : [bookmark, ...state.bookmarks];
+  if (exists) {
+    state.bookmarks = state.bookmarks.filter((b) => b.id !== bookmark.id);
+    deleted[bookmark.id] = new Date().toISOString();
+  } else {
+    state.bookmarks = [bookmark, ...state.bookmarks].slice(0, 120);
+    delete deleted[bookmark.id];
+  }
+  saveDeletedBookmarkIds(deleted);
   saveV2Progress(state);
   return state;
 }
 
 export function removeBookmark(bookmarkId: string): V2ProgressState {
   const state = loadV2Progress();
+  const deleted = loadDeletedBookmarkIds();
   state.bookmarks = state.bookmarks.filter((b) => b.id !== bookmarkId);
+  deleted[bookmarkId] = new Date().toISOString();
+  saveDeletedBookmarkIds(deleted);
   saveV2Progress(state);
   return state;
 }
@@ -187,6 +249,7 @@ export function exportLocalV2Snapshot(): V2SyncSnapshot {
     playbackRate: progress.playbackRate,
     totalMinutesPracticed: progress.totalMinutesPracticed,
     bookmarks: progress.bookmarks,
+    deletedBookmarkIds: loadDeletedBookmarkIds(),
     theme: loadV2Theme(),
   };
 }
@@ -197,26 +260,53 @@ export function applyV2SyncSnapshot(snapshot: V2SyncSnapshot): V2ProgressState {
     positionsMs: snapshot.positionsMs,
     playbackRate: snapshot.playbackRate,
     totalMinutesPracticed: snapshot.totalMinutesPracticed,
-    bookmarks: snapshot.bookmarks,
+    bookmarks: sanitizeBookmarks(snapshot.bookmarks),
   };
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(nextProgress));
     localStorage.setItem(DAILY_MINUTES_KEY, JSON.stringify(snapshot.dailyMinutes));
-    localStorage.setItem(UPDATED_AT_KEY, snapshot.updatedAt);
+    localStorage.setItem(
+      DELETED_BOOKMARKS_KEY,
+      JSON.stringify(sanitizeDeletedBookmarkIds(snapshot.deletedBookmarkIds))
+    );
+    localStorage.setItem(UPDATED_AT_KEY, normalizeIsoTimestamp(snapshot.updatedAt));
   } catch {
     // Ignore storage errors
   }
   return nextProgress;
 }
 
-export async function pullV2CloudState(): Promise<V2SyncSnapshot> {
+function snapshotHasUnsyncedLocalData(local: V2SyncSnapshot, remote: V2SyncSnapshot): boolean {
+  const remoteCompleted = new Set(remote.completedIds);
+  if (local.completedIds.some((id) => !remoteCompleted.has(id))) return true;
+
+  for (const [day, mins] of Object.entries(local.dailyMinutes)) {
+    if (mins > (remote.dailyMinutes[day] ?? 0)) return true;
+  }
+
+  const remoteBmIds = new Set(remote.bookmarks.map((b) => b.id));
+  if (local.bookmarks.some((b) => !remoteBmIds.has(b.id))) return true;
+
+  const remoteDeleted = remote.deletedBookmarkIds ?? {};
+  for (const [id, ts] of Object.entries(local.deletedBookmarkIds ?? {})) {
+    if (!remoteDeleted[id] || ts > remoteDeleted[id]) return true;
+  }
+
+  return normalizeIsoTimestamp(local.updatedAt) > normalizeIsoTimestamp(remote.updatedAt);
+}
+
+export async function pullV2CloudState(): Promise<{
+  merged: V2SyncSnapshot;
+  hadLocalChanges: boolean;
+}> {
   const res = await fetch('/api/v2-state', { method: 'GET', cache: 'no-store' });
   if (!res.ok) throw new Error(`Cloud pull failed (${res.status})`);
   const remote = (await res.json()) as V2SyncSnapshot;
   const local = exportLocalV2Snapshot();
+  const hadLocalChanges = snapshotHasUnsyncedLocalData(local, remote);
   const merged = mergeV2SyncSnapshots(local, remote);
   applyV2SyncSnapshot(merged);
-  return merged;
+  return { merged, hadLocalChanges };
 }
 
 export async function pushV2CloudState(keepalive = false): Promise<V2SyncSnapshot> {
@@ -228,9 +318,12 @@ export async function pushV2CloudState(keepalive = false): Promise<V2SyncSnapsho
     keepalive,
   });
   if (!res.ok) throw new Error(`Cloud push failed (${res.status})`);
-  const merged = (await res.json()) as V2SyncSnapshot;
-  applyV2SyncSnapshot(merged);
-  return merged;
+  const serverMerged = (await res.json()) as V2SyncSnapshot;
+  // Re-merge with current localStorage so mutations made while PUT was in flight are never reverted
+  const latestLocal = exportLocalV2Snapshot();
+  const finalMerged = mergeV2SyncSnapshots(latestLocal, serverMerged);
+  applyV2SyncSnapshot(finalMerged);
+  return finalMerged;
 }
 
 export async function getOfflineCachedLessonIds(lessons: V2CatalogItem[]): Promise<Set<string>> {

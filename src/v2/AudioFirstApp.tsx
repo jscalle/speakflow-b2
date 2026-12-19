@@ -12,6 +12,7 @@ import {
   type V2VisualTheme,
   addTodaySeconds,
   downloadLessonOffline,
+  getLocalMutationEpoch,
   getOfflineCachedLessonIds,
   loadStreakDays,
   loadTodayMinutes,
@@ -58,6 +59,8 @@ export default function AudioFirstApp({ theme, onToggleTheme }: AudioFirstAppPro
 
   const pushTimerRef = useRef<number | null>(null);
   const dirtyRef = useRef(false);
+  const inFlightPushRef = useRef(false);
+  const pendingPushRef = useRef(false);
 
   const refreshLocalDerived = useCallback(() => {
     setProgress(loadV2Progress());
@@ -71,14 +74,30 @@ export default function AudioFirstApp({ theme, onToggleTheme }: AudioFirstAppPro
         window.clearTimeout(pushTimerRef.current);
         pushTimerRef.current = null;
       }
+      if (inFlightPushRef.current) {
+        pendingPushRef.current = true;
+        return;
+      }
+      inFlightPushRef.current = true;
       setSyncStatus('syncing');
       try {
-        await pushV2CloudState(keepalive);
-        dirtyRef.current = false;
-        refreshLocalDerived();
-        setSyncStatus('synced');
+        do {
+          pendingPushRef.current = false;
+          const epochBeforePush = getLocalMutationEpoch();
+          await pushV2CloudState(keepalive);
+          if (getLocalMutationEpoch() === epochBeforePush) {
+            dirtyRef.current = false;
+          } else {
+            dirtyRef.current = true;
+            pendingPushRef.current = true;
+          }
+          refreshLocalDerived();
+        } while (pendingPushRef.current && !keepalive);
+        setSyncStatus(dirtyRef.current ? 'syncing' : 'synced');
       } catch {
         setSyncStatus('offline');
+      } finally {
+        inFlightPushRef.current = false;
       }
     },
     [refreshLocalDerived]
@@ -98,18 +117,18 @@ export default function AudioFirstApp({ theme, onToggleTheme }: AudioFirstAppPro
   const syncPullNow = useCallback(async () => {
     setSyncStatus('syncing');
     try {
-      await pullV2CloudState();
+      const { hadLocalChanges } = await pullV2CloudState();
       refreshLocalDerived();
-      if (dirtyRef.current) {
-        await pushV2CloudState(false);
-        dirtyRef.current = false;
-        refreshLocalDerived();
+      if (dirtyRef.current || hadLocalChanges) {
+        dirtyRef.current = true;
+        await syncPushNow(false);
+      } else {
+        setSyncStatus('synced');
       }
-      setSyncStatus('synced');
     } catch {
       setSyncStatus('offline');
     }
-  }, [refreshLocalDerived]);
+  }, [refreshLocalDerived, syncPushNow]);
 
   // Auto-sync across PC, iPad, and phone on load, tab resume, and reconnect
   useEffect(() => {

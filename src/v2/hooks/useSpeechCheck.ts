@@ -18,8 +18,8 @@ export interface SpeechCheckContext {
 const FREQ_BAR_COUNT = 24;
 const VOICE_RMS_THRESHOLD = 0.032; // Gentle threshold for real voice detection
 const SILENCE_AFTER_SPEECH_MS = 1150; // Auto-submit ~1.15s after user finishes speaking
-const INITIAL_WAIT_TIMEOUT_MS = 7500; // Wait up to 7.5s for user to begin speaking
-const MAX_RECORDING_MS = 6500; // Cap recording length to keep clips small (~15-30 KB)
+const INITIAL_WAIT_TIMEOUT_MS = 5500; // Wait up to 5.5s for user to begin speaking
+const MAX_RECORDING_MS = 7500; // Cap recording length to keep clips small (~15-35 KB)
 
 export function isSpeechRecordingAvailable(): boolean {
   if (typeof window === 'undefined' || typeof navigator === 'undefined') return false;
@@ -103,6 +103,7 @@ export function useSpeechCheck() {
   const mediaStreamRef = useRef<MediaStream | null>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
   const rafRef = useRef<number | null>(null);
+  const maxDurationTimerRef = useRef<number | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
   const finishNowRef = useRef<((forceSubmit?: boolean) => void) | null>(null);
   const activeRunIdRef = useRef(0);
@@ -112,6 +113,10 @@ export function useSpeechCheck() {
   }, []);
 
   const cleanupHardware = useCallback(() => {
+    if (maxDurationTimerRef.current !== null) {
+      window.clearTimeout(maxDurationTimerRef.current);
+      maxDurationTimerRef.current = null;
+    }
     if (rafRef.current !== null) {
       cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
@@ -141,6 +146,7 @@ export function useSpeechCheck() {
       recorderRef.current = null;
       try {
         rec.ondataavailable = null;
+        rec.onerror = null;
         rec.onstop = null;
         if (rec.state !== 'inactive') rec.stop();
       } catch {
@@ -301,13 +307,34 @@ export function useSpeechCheck() {
                 recorder.stop();
               } else {
                 cleanupHardware();
+                setStatus('error');
+                setInterimText('');
+                setErrorMsg('No se pudo detener la grabación. Toca "Hablar ahora" para reintentar.');
               }
             } catch {
               cleanupHardware();
+              setStatus('error');
+              setInterimText('');
+              setErrorMsg('No se pudo detener la grabación. Toca "Hablar ahora" para reintentar.');
             }
           };
 
+          recorder.onerror = () => {
+            if (runId !== activeRunIdRef.current) return;
+            stopped = true;
+            finishNowRef.current = null;
+            cleanupHardware();
+            setStatus('error');
+            setInterimText('');
+            setErrorMsg('Ocurrió un error al grabar tu voz. Intenta de nuevo.');
+          };
+
           finishNowRef.current = finalizeRecording;
+
+          // Hard cap timer outside rAF so recording always finishes even if AudioContext is unavailable or throttled
+          maxDurationTimerRef.current = window.setTimeout(() => {
+            finalizeRecording(true);
+          }, MAX_RECORDING_MS);
 
           // Single-stream AnalyserNode: powers BOTH 60fps circular harmonic wave AND silence auto-stop!
           const AudioCtx =
@@ -316,6 +343,7 @@ export function useSpeechCheck() {
           if (AudioCtx) {
             const ctx = new AudioCtx();
             audioCtxRef.current = ctx;
+            ctx.resume().catch(() => {});
             const source = ctx.createMediaStreamSource(stream);
             const analyser = ctx.createAnalyser();
             analyser.fftSize = 128;
@@ -324,9 +352,30 @@ export function useSpeechCheck() {
 
             const freqData = new Uint8Array(analyser.frequencyBinCount);
             const timeData = new Uint8Array(analyser.fftSize);
+            let lastResumeAttemptAt = performance.now();
 
             const tick = () => {
               if (stopped || runId !== activeRunIdRef.current) return;
+              const now = performance.now();
+              const elapsed = now - startedAt;
+
+              if (elapsed > MAX_RECORDING_MS) {
+                finalizeRecording(true);
+                return;
+              }
+
+              // On iOS/iPadOS Safari, AudioContext started outside a direct tap may remain suspended.
+              // Retry resume at most once per second (never when closed) and never falsely abort while suspended.
+              if (ctx.state === 'closed') return;
+              if (ctx.state !== 'running') {
+                if (now - lastResumeAttemptAt > 1000) {
+                  lastResumeAttemptAt = now;
+                  ctx.resume().catch(() => {});
+                }
+                rafRef.current = requestAnimationFrame(tick);
+                return;
+              }
+
               analyser.getByteFrequencyData(freqData);
               analyser.getByteTimeDomainData(timeData);
 
@@ -346,24 +395,18 @@ export function useSpeechCheck() {
                 sumSq += centered * centered;
               }
               const rms = Math.sqrt(sumSq / timeData.length);
-              const now = performance.now();
 
               if (rms > VOICE_RMS_THRESHOLD) {
                 hasSpoken = true;
                 lastVoiceAt = now;
               }
 
-              const elapsed = now - startedAt;
               if (hasSpoken && now - lastVoiceAt > SILENCE_AFTER_SPEECH_MS && elapsed > 850) {
                 finalizeRecording(true);
                 return;
               }
               if (!hasSpoken && elapsed > INITIAL_WAIT_TIMEOUT_MS) {
                 finalizeRecording(false);
-                return;
-              }
-              if (elapsed > MAX_RECORDING_MS) {
-                finalizeRecording(true);
                 return;
               }
 
