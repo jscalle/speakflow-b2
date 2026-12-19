@@ -16,6 +16,15 @@ test('evaluatePronunciation scores exact & contraction-equivalent speech >= 90%'
   const gonnaRes = evaluatePronunciation('Are you gonna grab a bite?', 'Are you going to grab a bite');
   assert.equal(gonnaRes.score, 100);
   assert.equal(gonnaRes.passed, true);
+
+  // Connected-speech homophones ("if you're" === "If your", "for a" === "four a")
+  const ifYourRes = evaluatePronunciation("if you're", 'If your');
+  assert.equal(ifYourRes.score, 100);
+  assert.equal(ifYourRes.passed, true);
+
+  const fourRes = evaluatePronunciation('for a quick ride', 'four a quick ride');
+  assert.equal(fourRes.score, 100);
+  assert.equal(fourRes.passed, true);
 });
 
 test('evaluatePronunciation fails below 70% and lists missed words', () => {

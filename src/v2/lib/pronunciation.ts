@@ -30,33 +30,107 @@ export const PASS_THRESHOLD = 70;
 export const WEAKNESS_SCORE_THRESHOLD = 85;
 export const WEAKNESS_MIN_ATTEMPTS = 3;
 
-const SPOKEN_EQUIVALENTS: [RegExp, string][] = [
-  [/\bgonna\b/g, 'going to'],
-  [/\bwanna\b/g, 'want to'],
-  [/\bgotta\b/g, 'got to'],
-  [/\blemme\b/g, 'let me'],
-  [/\bgimme\b/g, 'give me'],
-  [/\bkinda\b/g, 'kind of'],
-  [/\bsorta\b/g, 'sort of'],
-  [/\byep\b/g, 'yes'],
-  [/\byeah\b/g, 'yes'],
-  [/\bhow's\b/g, 'how is'],
-  [/\bit's\b/g, 'it is'],
-  [/\bi'm\b/g, 'i am'],
-  [/\byou're\b/g, 'you are'],
-  [/\bwe're\b/g, 'we are'],
-  [/\bthey're\b/g, 'they are'],
-  [/\bshe's\b/g, 'she is'],
-  [/\bhe's\b/g, 'he is'],
-  [/\bthat's\b/g, 'that is'],
-  [/\bwhat's\b/g, 'what is'],
-  [/\bi'll\b/g, 'i will'],
-  [/\bwon't\b/g, 'will not'],
-  [/\bdon't\b/g, 'do not'],
-  [/\bcan't\b/g, 'cannot'],
-  [/\blet's\b/g, 'let us'],
-  [/\beverything's\b/g, 'everything is'],
+/**
+ * Collapse multi-word spoken forms and contractions into single phonetic-canonical tokens
+ * so natural linking & homophones (e.g., "if you're" == "if your" == "if you are") score 100%.
+ */
+const MULTIWORD_CANONICAL: [RegExp, string][] = [
+  [/\bgoing to\b/g, 'gonna'],
+  [/\bwant to\b/g, 'wanna'],
+  [/\bgot to\b/g, 'gotta'],
+  [/\bhave got to\b/g, 'gotta'],
+  [/\blet me\b/g, 'lemme'],
+  [/\bgive me\b/g, 'gimme'],
+  [/\bkind of\b/g, 'kinda'],
+  [/\bsort of\b/g, 'sorta'],
+  [/\bout of\b/g, 'outta'],
+  [/\byou are\b/g, 'youre'],
+  [/\bthey are\b/g, 'theyre'],
+  [/\bwe are\b/g, 'were'],
+  [/\bit is\b/g, 'its'],
+  [/\bi am\b/g, 'im'],
+  [/\bhow is\b/g, 'hows'],
+  [/\bthat is\b/g, 'thats'],
+  [/\bwhat is\b/g, 'whats'],
+  [/\bshe is\b/g, 'shes'],
+  [/\bhe is\b/g, 'hes'],
+  [/\bi will\b/g, 'ill'],
+  [/\bwill not\b/g, 'wont'],
+  [/\bdo not\b/g, 'dont'],
+  [/\bcan not\b/g, 'cant'],
+  [/\bcannot\b/g, 'cant'],
+  [/\blet us\b/g, 'lets'],
+  [/\beverything is\b/g, 'everythings'],
 ];
+
+/** Single-word homophones & casual speech equivalents that sound identical in English */
+const HOMOPHONE_MAP: Record<string, string> = {
+  your: 'youre',
+  youre: 'youre',
+  ur: 'youre',
+  their: 'theyre',
+  there: 'theyre',
+  theyre: 'theyre',
+  its: 'its',
+  were: 'were',
+  two: 'to',
+  too: 'to',
+  to: 'to',
+  four: 'for',
+  for: 'for',
+  hear: 'here',
+  here: 'here',
+  no: 'know',
+  know: 'know',
+  write: 'right',
+  right: 'right',
+  won: 'one',
+  one: 'one',
+  weight: 'wait',
+  wait: 'wait',
+  buy: 'by',
+  bye: 'by',
+  by: 'by',
+  hour: 'our',
+  our: 'our',
+  high: 'hi',
+  hi: 'hi',
+  sea: 'see',
+  see: 'see',
+  yep: 'yes',
+  yeah: 'yes',
+  ya: 'yes',
+  yes: 'yes',
+  goin: 'going',
+  going: 'going',
+  doin: 'doing',
+  doing: 'doing',
+  runnin: 'running',
+  running: 'running',
+  lookin: 'looking',
+  looking: 'looking',
+  askin: 'asking',
+  asking: 'asking',
+  actin: 'acting',
+  acting: 'acting',
+  cuttin: 'cutting',
+  cutting: 'cutting',
+  workin: 'working',
+  working: 'working',
+  feelin: 'feeling',
+  feeling: 'feeling',
+  keepin: 'keeping',
+  keeping: 'keeping',
+  havin: 'having',
+  having: 'having',
+  men: 'man',
+  man: 'man',
+};
+
+function canonicalizeToken(token: string): string {
+  const cleaned = token.replace(/'/g, '');
+  return HOMOPHONE_MAP[cleaned] ?? cleaned;
+}
 
 export function normalizeEnglishForSpeech(text: string): string[] {
   let clean = text
@@ -65,14 +139,23 @@ export function normalizeEnglishForSpeech(text: string): string[] {
     .replace(/[^a-z0-9'\s-]/g, ' ')
     .replace(/-/g, ' ');
 
-  for (const [pattern, replacement] of SPOKEN_EQUIVALENTS) {
+  for (const [pattern, replacement] of MULTIWORD_CANONICAL) {
     clean = clean.replace(pattern, replacement);
   }
 
   return clean
-    .replace(/'/g, '')
     .split(/\s+/)
+    .map(canonicalizeToken)
     .filter((w) => w.length > 0 && w !== 'haha');
+}
+
+function displayTokens(text: string): string[] {
+  return text
+    .replace(/[’‘]/g, "'")
+    .replace(/[^a-zA-Z0-9'\s-]/g, ' ')
+    .replace(/-/g, ' ')
+    .split(/\s+/)
+    .filter((w) => w.length > 0 && w.toLowerCase() !== 'haha');
 }
 
 function levenshtein(a: string, b: string): number {
@@ -104,7 +187,7 @@ function wordSimilarity(target: string, spoken: string): number {
 
 /**
  * Evaluate spoken transcript against target English phrase.
- * Gives fair partial credit for near-misses while identifying exact missed words.
+ * Respects natural connected speech / linking & homophones ("if you're" === "if your").
  */
 export function evaluatePronunciation(
   targetText: string,
@@ -112,6 +195,7 @@ export function evaluatePronunciation(
 ): PronunciationEvaluation {
   const targetTokens = normalizeEnglishForSpeech(targetText);
   const spokenTokens = normalizeEnglishForSpeech(spokenText);
+  const labels = displayTokens(targetText);
 
   if (targetTokens.length === 0) {
     return {
@@ -130,7 +214,11 @@ export function evaluatePronunciation(
       passed: false,
       spokenText,
       targetText,
-      words: targetTokens.map((w) => ({ word: w, matched: false, similarity: 0 })),
+      words: targetTokens.map((w, idx) => ({
+        word: labels[idx] ?? w,
+        matched: false,
+        similarity: 0,
+      })),
       missedWords: targetTokens,
     };
   }
@@ -138,7 +226,8 @@ export function evaluatePronunciation(
   const usedSpoken = new Set<number>();
   const results: WordMatchResult[] = [];
 
-  for (const tWord of targetTokens) {
+  for (let i = 0; i < targetTokens.length; i++) {
+    const tWord = targetTokens[i];
     let bestSim = 0;
     let bestIdx = -1;
     for (let j = 0; j < spokenTokens.length; j++) {
@@ -153,14 +242,21 @@ export function evaluatePronunciation(
       usedSpoken.add(bestIdx);
     }
     results.push({
-      word: tWord,
+      word: labels.length === targetTokens.length ? labels[i] : tWord,
       matched: bestSim >= 0.72,
       similarity: bestSim,
     });
   }
 
-  const avgSim = results.reduce((acc, r) => acc + r.similarity, 0) / results.length;
-  const score = Math.round(Math.max(0, Math.min(100, avgSim * 100)));
+  const avgWordSim = results.reduce((acc, r) => acc + r.similarity, 0) / results.length;
+
+  // Also compare joined phonetic strings so linked phrases glued by ASR ("grababite", "ifyour") get fair credit
+  const joinedTarget = targetTokens.join('');
+  const joinedSpoken = spokenTokens.join('');
+  const joinedSim = wordSimilarity(joinedTarget, joinedSpoken);
+
+  const combinedSim = Math.max(avgWordSim, joinedSim * 0.96);
+  const score = Math.round(Math.max(0, Math.min(100, combinedSim * 100)));
   const missedWords = results.filter((r) => !r.matched).map((r) => r.word);
 
   return {
@@ -174,11 +270,14 @@ export function evaluatePronunciation(
 }
 
 /**
- * A phrase is flagged as a weakness if the learner had > 3 attempts below 85%
- * (or 3+ attempts below 85% / never reached 80%).
+ * A phrase is flagged as a weakness if the learner had 3+ attempts below 85%
+ * or never reached 80%.
  */
 export function isWeakPhrase(record: PhraseAttemptRecord): boolean {
-  return record.attemptsBelow85 >= WEAKNESS_MIN_ATTEMPTS || (record.scores.length > 0 && record.bestScore < 80);
+  return (
+    record.attemptsBelow85 >= WEAKNESS_MIN_ATTEMPTS ||
+    (record.scores.length > 0 && record.bestScore < 80)
+  );
 }
 
 export function buildSessionRecommendations(records: PhraseAttemptRecord[]): string[] {
@@ -188,14 +287,14 @@ export function buildSessionRecommendations(records: PhraseAttemptRecord[]): str
     ];
   }
 
-  const avg = Math.round(
-    records.reduce((acc, r) => acc + r.bestScore, 0) / records.length
-  );
+  const avg = Math.round(records.reduce((acc, r) => acc + r.bestScore, 0) / records.length);
   const weaknesses = records.filter(isWeakPhrase);
   const recs: string[] = [];
 
   if (avg >= 88) {
-    recs.push('¡Excelente precisión! Ya puedes probar subir la velocidad a 1.15x para entrenar oído rápido.');
+    recs.push(
+      '¡Excelente precisión! Ya puedes probar subir la velocidad a 1.15x para entrenar oído rápido.'
+    );
   } else if (avg >= 75) {
     recs.push('Buen ritmo general. Enfócate en conectar las palabras sin pausar entre sí (linking).');
   } else {
