@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { PronunciationEvaluation } from '../lib/pronunciation';
+import { loadV2AccessPin } from '../lib/storage';
 
 export type SpeechMicStatus =
   | 'idle'
@@ -267,9 +268,22 @@ export function useSpeechCheck() {
                 const ctrl = new AbortController();
                 abortControllerRef.current = ctrl;
 
+                const pin = loadV2AccessPin();
+                if (!pin) {
+                  setStatus('error');
+                  setInterimText('');
+                  setErrorMsg(
+                    'Activa tu PIN (ícono de candado en Inicio) para evaluar tu pronunciación con IA.'
+                  );
+                  return;
+                }
+
                 const res = await fetch('/api/v2-evaluate', {
                   method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
+                  headers: {
+                    'Content-Type': 'application/json',
+                    'X-SpeakFlow-Pin': pin,
+                  },
                   signal: ctrl.signal,
                   body: JSON.stringify({
                     audioBase64,
@@ -283,6 +297,15 @@ export function useSpeechCheck() {
 
                 if (runId !== activeRunIdRef.current) return;
                 abortControllerRef.current = null;
+
+                if (res.status === 401) {
+                  setStatus('error');
+                  setInterimText('');
+                  setErrorMsg(
+                    'PIN incorrecto o vencido. Actualízalo en el candado de Inicio para evaluar con IA.'
+                  );
+                  return;
+                }
 
                 if (!res.ok) {
                   throw new Error(`HTTP ${res.status}`);

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Headphones, Moon, Sun } from 'lucide-react';
+import { Headphones, Lock, Moon, Sun, Unlock } from 'lucide-react';
 import type {
   PlaybackSpeed,
   V2Bookmark,
@@ -11,11 +11,13 @@ import type {
 import {
   type V2VisualTheme,
   addTodaySeconds,
+  clearV2AccessPin,
   downloadLessonOffline,
   getLocalMutationEpoch,
   getOfflineCachedLessonIds,
   loadStreakDays,
   loadTodayMinutes,
+  loadV2AccessPin,
   loadV2Progress,
   markLessonCompleted,
   pullV2CloudState,
@@ -24,6 +26,7 @@ import {
   removeLessonOffline,
   saveLessonPosition,
   savePlaybackSpeed,
+  saveV2AccessPin,
   toggleBookmark,
 } from './lib/storage';
 import type { SyncStatus } from './components/DailyFitnessRing';
@@ -56,6 +59,10 @@ export default function AudioFirstApp({ theme, onToggleTheme }: AudioFirstAppPro
   const [syncStatus, setSyncStatus] = useState<SyncStatus>('syncing');
   const [offlineIds, setOfflineIds] = useState<Set<string>>(new Set());
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
+  const [hasPin, setHasPin] = useState<boolean>(() => Boolean(loadV2AccessPin()));
+  const [pinModalOpen, setPinModalOpen] = useState(false);
+  const [pinDraft, setPinDraft] = useState('');
+  const [pinError, setPinError] = useState<string | null>(null);
 
   const pushTimerRef = useRef<number | null>(null);
   const dirtyRef = useRef(false);
@@ -115,6 +122,10 @@ export default function AudioFirstApp({ theme, onToggleTheme }: AudioFirstAppPro
   }, [syncPushNow]);
 
   const syncPullNow = useCallback(async () => {
+    if (!loadV2AccessPin()) {
+      setSyncStatus('offline');
+      return;
+    }
     setSyncStatus('syncing');
     try {
       const { hadLocalChanges } = await pullV2CloudState();
@@ -125,10 +136,48 @@ export default function AudioFirstApp({ theme, onToggleTheme }: AudioFirstAppPro
       } else {
         setSyncStatus('synced');
       }
-    } catch {
+    } catch (err: unknown) {
+      if ((err as Error)?.message === 'PIN_INVALID') {
+        setPinError('PIN incorrecto. Verifica e intenta de nuevo.');
+      }
       setSyncStatus('offline');
     }
   }, [refreshLocalDerived, syncPushNow]);
+
+  const handleSavePinSubmit = useCallback(
+    async (e: React.FormEvent) => {
+      e.preventDefault();
+      const trimmed = pinDraft.trim();
+      if (!trimmed) return;
+      setPinError(null);
+      saveV2AccessPin(trimmed);
+      setHasPin(true);
+      try {
+        const { hadLocalChanges } = await pullV2CloudState();
+        refreshLocalDerived();
+        if (dirtyRef.current || hadLocalChanges) {
+          dirtyRef.current = true;
+          await syncPushNow(false);
+        } else {
+          setSyncStatus('synced');
+        }
+        setPinDraft('');
+        setPinModalOpen(false);
+      } catch (err: unknown) {
+        if ((err as Error)?.message === 'PIN_INVALID') {
+          clearV2AccessPin();
+          setHasPin(false);
+          setPinError('PIN incorrecto.');
+          setSyncStatus('offline');
+        } else {
+          setPinDraft('');
+          setPinModalOpen(false);
+          setSyncStatus('offline');
+        }
+      }
+    },
+    [pinDraft, refreshLocalDerived, syncPushNow]
+  );
 
   // Auto-sync across PC, iPad, and phone on load, tab resume, and reconnect
   useEffect(() => {
@@ -302,26 +351,102 @@ export default function AudioFirstApp({ theme, onToggleTheme }: AudioFirstAppPro
                 </span>
               </div>
 
-              <button
-                type="button"
-                className="v2-theme-toggle"
-                onClick={onToggleTheme}
-                aria-label="Cambiar tema visual entre Horizonte y Noche"
-              >
-                {theme === 'obsidian' ? (
-                  <>
-                    <Sun size={14} />
-                    <span>Horizonte</span>
-                  </>
-                ) : (
-                  <>
-                    <Moon size={14} />
-                    <span>Noche</span>
-                  </>
-                )}
-              </button>
+              <div className="v2-header-actions">
+                <button
+                  type="button"
+                  className={`v2-theme-toggle ${hasPin ? 'v2-pin-active' : ''}`}
+                  onClick={() => {
+                    setPinError(null);
+                    setPinModalOpen(true);
+                  }}
+                  aria-label={hasPin ? 'Acceso personal activado' : 'Activar PIN de sincronización e IA'}
+                  title={hasPin ? 'PIN activo (Sync + IA)' : 'Activar PIN (Sync + IA)'}
+                >
+                  {hasPin ? <Unlock size={14} /> : <Lock size={14} />}
+                </button>
+
+                <button
+                  type="button"
+                  className="v2-theme-toggle"
+                  onClick={onToggleTheme}
+                  aria-label="Cambiar tema visual entre Horizonte y Noche"
+                >
+                  {theme === 'obsidian' ? (
+                    <>
+                      <Sun size={14} />
+                      <span>Horizonte</span>
+                    </>
+                  ) : (
+                    <>
+                      <Moon size={14} />
+                      <span>Noche</span>
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
           </header>
+        )}
+
+        {pinModalOpen && (
+          <div
+            className="v2-sheet-backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-label="PIN de acceso personal"
+            onClick={() => setPinModalOpen(false)}
+          >
+            <form
+              className="v2-glass-panel v2-sheet-card v2-pin-card"
+              onClick={(e) => e.stopPropagation()}
+              onSubmit={handleSavePinSubmit}
+            >
+              <div className="v2-panel-header">
+                <h3>Acceso personal (Sync + IA)</h3>
+                <button
+                  type="button"
+                  className="v2-glass-btn"
+                  onClick={() => setPinModalOpen(false)}
+                >
+                  Cerrar
+                </button>
+              </div>
+              <p className="v2-pin-desc">
+                Ingresa tu PIN una sola vez en este dispositivo para activar la sincronización en la
+                nube y la evaluación de pronunciación con IA. Sin PIN puedes escuchar todas las
+                escenas en modo local.
+              </p>
+              <input
+                type="password"
+                className="v2-pin-input"
+                placeholder="Tu PIN de acceso"
+                value={pinDraft}
+                onChange={(e) => setPinDraft(e.target.value)}
+                autoComplete="current-password"
+                autoFocus
+              />
+              {pinError && <p className="v2-drill-error">{pinError}</p>}
+              <div className="v2-pin-actions">
+                {hasPin && (
+                  <button
+                    type="button"
+                    className="v2-glass-btn"
+                    onClick={() => {
+                      clearV2AccessPin();
+                      setHasPin(false);
+                      setSyncStatus('offline');
+                      setPinModalOpen(false);
+                    }}
+                  >
+                    Desconectar dispositivo
+                  </button>
+                )}
+                <button type="submit" className="v2-glass-btn v2-btn-primary">
+                  Activar
+                </button>
+              </div>
+            </form>
+          </div>
         )}
 
         {catalogError && <div className="v2-error-banner">{catalogError}</div>}

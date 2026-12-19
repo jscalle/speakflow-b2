@@ -1,6 +1,15 @@
+import crypto from 'node:crypto';
+
 const GIST_FILENAME = 'speakflow-v2-sync.json';
 const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,6})?(Z|[+-]\d{2}:\d{2})$/;
 const EPOCH_ISO = new Date(0).toISOString();
+
+function safeEqualPin(provided: string, expected: string): boolean {
+  const bufA = Buffer.from(provided, 'utf8');
+  const bufB = Buffer.from(expected, 'utf8');
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
 
 interface V2BookmarkPayload {
   id: string;
@@ -249,11 +258,23 @@ export default async function handler(req: any, res: any) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
+  const expectedPin = process.env.APP_ACCESS_PIN?.trim();
   const gistId = process.env.SYNC_GIST_ID?.trim();
   const ghToken = process.env.SYNC_GH_TOKEN?.trim();
 
-  if (!gistId || !ghToken) {
+  if (!expectedPin || !gistId || !ghToken) {
     return res.status(500).json({ error: 'Cloud sync is not configured on the server' });
+  }
+
+  res.setHeader('Cache-Control', 'no-store');
+
+  const rawHeaderPin = req.headers?.['x-speakflow-pin'];
+  const providedPin = Array.isArray(rawHeaderPin)
+    ? String(rawHeaderPin[0] || '').trim()
+    : String(rawHeaderPin || '').trim();
+
+  if (!providedPin || !safeEqualPin(providedPin, expectedPin)) {
+    return res.status(401).json({ error: 'Unauthorized: valid access PIN required' });
   }
 
   const gistUrl = `https://api.github.com/gists/${gistId}`;
@@ -262,8 +283,6 @@ export default async function handler(req: any, res: any) {
     Accept: 'application/vnd.github+json',
     'User-Agent': 'speakflow-v2-sync',
   };
-
-  res.setHeader('Cache-Control', 'no-store');
 
   try {
     let incoming: V2CloudPayload | null = null;

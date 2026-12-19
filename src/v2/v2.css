@@ -2374,6 +2374,49 @@ body,
   }
 }
 
+.v2-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.v2-pin-active {
+  border-color: rgba(16, 185, 129, 0.5);
+  color: #10b981;
+}
+
+.v2-pin-card {
+  max-width: 420px;
+}
+
+.v2-pin-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--v2-text-muted);
+}
+
+.v2-pin-input {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--v2-glass-border);
+  background: var(--v2-glass);
+  color: var(--v2-text);
+  padding: 11px 14px;
+  font-size: 15px;
+  outline: none;
+}
+
+.v2-pin-input:focus {
+  border-color: var(--v2-accent);
+}
+
+.v2-pin-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .v2-bot-body,
   .v2-smoke-cw,

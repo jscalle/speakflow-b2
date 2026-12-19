@@ -1,3 +1,5 @@
+import crypto from 'node:crypto';
+
 interface V2EvaluateBody {
   audioBase64?: string;
   mimeType?: string;
@@ -11,6 +13,13 @@ interface WordScore {
   word: string;
   matched: boolean;
   similarity: number;
+}
+
+function safeEqualPin(provided: string, expected: string): boolean {
+  const bufA = Buffer.from(provided, 'utf8');
+  const bufB = Buffer.from(expected, 'utf8');
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
 }
 
 function normalizeMimeType(raw?: string): string {
@@ -28,41 +37,77 @@ function normalizeMimeType(raw?: string): string {
   return 'audio/webm';
 }
 
+function cleanPromptField(raw: unknown, maxLen: number): string {
+  if (typeof raw !== 'string') return '';
+  return raw.replace(/[\r\n\t]+/g, ' ').replace(/"/g, "'").trim().slice(0, maxLen);
+}
+
+const BASE64_RE = /^[A-Za-z0-9+/]+={0,2}$/;
+
 export default async function handler(req: any, res: any) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
+  const expectedPin = process.env.APP_ACCESS_PIN?.trim();
   const apiKey = process.env.GEMINI_API_KEY?.trim();
-  if (!apiKey) {
-    return res.status(500).json({ error: 'GEMINI_API_KEY is not configured on the server' });
+
+  if (!expectedPin || !apiKey) {
+    return res.status(500).json({ error: 'Server environment is not configured' });
   }
 
   res.setHeader('Cache-Control', 'no-store');
 
-  try {
-    const body: V2EvaluateBody =
-      typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {};
+  const rawHeaderPin = req.headers?.['x-speakflow-pin'];
+  const providedPin = Array.isArray(rawHeaderPin)
+    ? String(rawHeaderPin[0] || '').trim()
+    : String(rawHeaderPin || '').trim();
 
-    const audioBase64 = String(body.audioBase64 || '').trim();
-    const targetText = String(body.targetText || '').trim();
+  if (!providedPin || !safeEqualPin(providedPin, expectedPin)) {
+    return res.status(401).json({ error: 'Unauthorized: valid access PIN required' });
+  }
+
+  try {
+    let body: V2EvaluateBody = {};
+    if (typeof req.body === 'string') {
+      if (req.body.length > 2_200_000) {
+        return res.status(413).json({ error: 'Audio clip too long' });
+      }
+      try {
+        body = JSON.parse(req.body);
+      } catch {
+        return res.status(400).json({ error: 'Invalid JSON body' });
+      }
+    } else if (req.body && typeof req.body === 'object') {
+      body = req.body;
+    }
+
+    const audioBase64 = typeof body.audioBase64 === 'string' ? body.audioBase64.trim() : '';
+    const targetText = cleanPromptField(body.targetText, 240);
     const mimeType = normalizeMimeType(body.mimeType);
 
     if (!audioBase64 || !targetText) {
       return res.status(400).json({ error: 'Missing audioBase64 or targetText' });
     }
 
-    // Short 2-6s clips should be well under 1.5 MB base64
     if (audioBase64.length > 2_000_000) {
       return res.status(413).json({ error: 'Audio clip too long' });
     }
 
-    const linkingContext = body.linkingSpoken
-      ? `- Expected connected speech / linking sound (in Spanish phonetics): "${body.linkingSpoken}"${
-          body.linkingExplanation ? ` (${body.linkingExplanation})` : ''
+    if (!BASE64_RE.test(audioBase64)) {
+      return res.status(400).json({ error: 'Invalid base64 audio payload' });
+    }
+
+    const linkingSpoken = cleanPromptField(body.linkingSpoken, 160);
+    const linkingExplanation = cleanPromptField(body.linkingExplanation, 240);
+    const esMeaning = cleanPromptField(body.esMeaning, 240);
+
+    const linkingContext = linkingSpoken
+      ? `- Expected connected speech / linking sound (in Spanish phonetics): "${linkingSpoken}"${
+          linkingExplanation ? ` (${linkingExplanation})` : ''
         }`
       : '';
-    const meaningContext = body.esMeaning ? `- Intended meaning (Spanish): "${body.esMeaning}"` : '';
+    const meaningContext = esMeaning ? `- Intended meaning (Spanish): "${esMeaning}"` : '';
 
     const prompt = `You are a friendly, sharp English Pronunciation & Connected-Speech Coach evaluating a Spanish-speaking learner.
 The learner was asked to say this EXACT English phrase/chunk aloud:
@@ -90,10 +135,14 @@ Return ONLY valid JSON with this exact schema:
 }`;
 
     const geminiRes = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${apiKey}`,
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent',
       {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey,
+        },
+        signal: AbortSignal.timeout(15000),
         body: JSON.stringify({
           contents: [
             {
@@ -112,23 +161,33 @@ Return ONLY valid JSON with this exact schema:
     );
 
     if (!geminiRes.ok) {
-      const errText = await geminiRes.text();
-      return res.status(502).json({ error: `Gemini error (${geminiRes.status}): ${errText}` });
+      return res.status(502).json({ error: `Upstream evaluation error (${geminiRes.status})` });
     }
 
     const data = await geminiRes.json();
     const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!rawText) {
-      return res.status(502).json({ error: 'Gemini returned empty evaluation' });
+    if (typeof rawText !== 'string' || !rawText.trim()) {
+      return res.status(502).json({ error: 'Upstream returned empty evaluation' });
     }
 
-    const parsed = JSON.parse(rawText);
+    let parsed: Record<string, unknown>;
+    try {
+      const candidate = JSON.parse(rawText);
+      if (!candidate || typeof candidate !== 'object' || Array.isArray(candidate)) {
+        return res.status(502).json({ error: 'Invalid evaluation response shape' });
+      }
+      parsed = candidate as Record<string, unknown>;
+    } catch {
+      return res.status(502).json({ error: 'Malformed evaluation JSON' });
+    }
+
     const score = Math.max(0, Math.min(100, Math.round(Number(parsed.score) || 0)));
     const rawWords = Array.isArray(parsed.words) ? parsed.words : [];
     const words: WordScore[] = rawWords
       .filter((w: any) => w && typeof w.word === 'string')
+      .slice(0, 40)
       .map((w: any) => ({
-        word: w.word,
+        word: String(w.word).slice(0, 60),
         matched: Boolean(w.matched),
         similarity: w.matched ? 1 : 0.35,
       }));
@@ -136,13 +195,13 @@ Return ONLY valid JSON with this exact schema:
     return res.status(200).json({
       score,
       passed: score >= 70,
-      spokenText: typeof parsed.heard === 'string' ? parsed.heard : '',
+      spokenText: typeof parsed.heard === 'string' ? parsed.heard.slice(0, 240) : '',
       targetText,
       words,
       missedWords: words.filter((w) => !w.matched).map((w) => w.word),
-      tipEs: typeof parsed.tipEs === 'string' ? parsed.tipEs : '',
+      tipEs: typeof parsed.tipEs === 'string' ? parsed.tipEs.slice(0, 240) : '',
     });
-  } catch (err: any) {
-    return res.status(500).json({ error: err?.message || 'Evaluation error' });
+  } catch {
+    return res.status(500).json({ error: 'Evaluation error' });
   }
 }

@@ -15,8 +15,45 @@ const THEME_STORAGE_KEY = 'speakflow_v2_theme_v1';
 const DAILY_MINUTES_KEY = 'speakflow_v2_daily_minutes_v1';
 const DELETED_BOOKMARKS_KEY = 'speakflow_v2_deleted_bookmarks_v1';
 const UPDATED_AT_KEY = 'speakflow_v2_updated_at_v1';
+const ACCESS_PIN_KEY = 'speakflow_v2_access_pin_v1';
 export const OFFLINE_AUDIO_CACHE = 'speakflow-audio-offline-v1';
 export const DAILY_GOAL_MINUTES = 15;
+
+export function loadV2AccessPin(): string {
+  try {
+    if (typeof window !== 'undefined' && window.location.hash.startsWith('#pin=')) {
+      const hashPin = decodeURIComponent(window.location.hash.slice(5)).trim();
+      if (hashPin) {
+        localStorage.setItem(ACCESS_PIN_KEY, hashPin);
+      }
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    return (localStorage.getItem(ACCESS_PIN_KEY) || '').trim();
+  } catch {
+    return '';
+  }
+}
+
+export function saveV2AccessPin(pin: string): void {
+  try {
+    const clean = pin.trim();
+    if (clean) {
+      localStorage.setItem(ACCESS_PIN_KEY, clean);
+    } else {
+      localStorage.removeItem(ACCESS_PIN_KEY);
+    }
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+export function clearV2AccessPin(): void {
+  try {
+    localStorage.removeItem(ACCESS_PIN_KEY);
+  } catch {
+    // Ignore storage errors
+  }
+}
 
 let localMutationEpoch = 0;
 
@@ -299,7 +336,14 @@ export async function pullV2CloudState(): Promise<{
   merged: V2SyncSnapshot;
   hadLocalChanges: boolean;
 }> {
-  const res = await fetch('/api/v2-state', { method: 'GET', cache: 'no-store' });
+  const pin = loadV2AccessPin();
+  if (!pin) throw new Error('PIN_REQUIRED');
+  const res = await fetch('/api/v2-state', {
+    method: 'GET',
+    cache: 'no-store',
+    headers: { 'X-SpeakFlow-Pin': pin },
+  });
+  if (res.status === 401) throw new Error('PIN_INVALID');
   if (!res.ok) throw new Error(`Cloud pull failed (${res.status})`);
   const remote = (await res.json()) as V2SyncSnapshot;
   const local = exportLocalV2Snapshot();
@@ -310,13 +354,19 @@ export async function pullV2CloudState(): Promise<{
 }
 
 export async function pushV2CloudState(keepalive = false): Promise<V2SyncSnapshot> {
+  const pin = loadV2AccessPin();
+  if (!pin) throw new Error('PIN_REQUIRED');
   const snapshot = exportLocalV2Snapshot();
   const res = await fetch('/api/v2-state', {
     method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      'X-SpeakFlow-Pin': pin,
+    },
     body: JSON.stringify(snapshot),
     keepalive,
   });
+  if (res.status === 401) throw new Error('PIN_INVALID');
   if (!res.ok) throw new Error(`Cloud push failed (${res.status})`);
   const serverMerged = (await res.json()) as V2SyncSnapshot;
   // Re-merge with current localStorage so mutations made while PUT was in flight are never reverted
