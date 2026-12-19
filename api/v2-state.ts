@@ -1,15 +1,8 @@
-import crypto from 'node:crypto';
+import { checkAccessKey, checkBodySize } from './_auth.js';
 
 const GIST_FILENAME = 'speakflow-v2-sync.json';
 const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,6})?(Z|[+-]\d{2}:\d{2})$/;
 const EPOCH_ISO = new Date(0).toISOString();
-
-function safeEqualPin(provided: string, expected: string): boolean {
-  const bufA = Buffer.from(provided, 'utf8');
-  const bufB = Buffer.from(expected, 'utf8');
-  if (bufA.length !== bufB.length) return false;
-  return crypto.timingSafeEqual(bufA, bufB);
-}
 
 interface V2BookmarkPayload {
   id: string;
@@ -258,23 +251,21 @@ export default async function handler(req: any, res: any) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const expectedPin = process.env.APP_ACCESS_PIN?.trim();
   const gistId = process.env.SYNC_GIST_ID?.trim();
   const ghToken = process.env.SYNC_GH_TOKEN?.trim();
 
-  if (!expectedPin || !gistId || !ghToken) {
-    return res.status(500).json({ error: 'Cloud sync is not configured on the server' });
-  }
-
   res.setHeader('Cache-Control', 'no-store');
 
-  const rawHeaderPin = req.headers?.['x-speakflow-pin'];
-  const providedPin = Array.isArray(rawHeaderPin)
-    ? String(rawHeaderPin[0] || '').trim()
-    : String(rawHeaderPin || '').trim();
-
-  if (!providedPin || !safeEqualPin(providedPin, expectedPin)) {
+  const access = checkAccessKey(req);
+  if (access === 'misconfigured' || !gistId || !ghToken) {
+    return res.status(500).json({ error: 'Cloud sync is not configured on the server' });
+  }
+  if (access !== 'ok') {
     return res.status(401).json({ error: 'Unauthorized: valid access PIN required' });
+  }
+
+  if (req.method === 'PUT' && !checkBodySize(req, 512_000)) {
+    return res.status(413).json({ error: 'Sync payload too large' });
   }
 
   const gistUrl = `https://api.github.com/gists/${gistId}`;
@@ -289,9 +280,6 @@ export default async function handler(req: any, res: any) {
     if (req.method === 'PUT') {
       let body: unknown = {};
       if (typeof req.body === 'string') {
-        if (req.body.length > 512_000) {
-          return res.status(413).json({ error: 'Sync payload too large' });
-        }
         try {
           body = JSON.parse(req.body);
         } catch {

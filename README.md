@@ -48,7 +48,7 @@ Copy `.env.example` to `.env.local` for local serverless testing (never commit r
 
 | Variable | Description |
 |---|---|
-| `APP_ACCESS_PIN` | Secret PIN checked via `X-SpeakFlow-Pin` header on `/api/v2-evaluate` and `/api/v2-state` |
+| `APP_ACCESS_PIN` | Secret access key (at least 32 random characters; the server rejects shorter values and returns 500) checked via `X-SpeakFlow-Pin` header on `/api/v2-evaluate` and `/api/v2-state`. Generate one with `openssl rand -base64 32` |
 | `GEMINI_API_KEY` | Google AI Studio / Gemini API key used server-side by `/api/v2-evaluate` |
 | `SYNC_GIST_ID` | Private GitHub Gist ID storing `speakflow-v2-sync.json` |
 | `SYNC_GH_TOKEN` | Fine-grained GitHub token with `gist` scope for reading/updating the sync Gist |

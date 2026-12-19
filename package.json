@@ -8,7 +8,7 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "generate:v2": "uv run --project generator python generator/build_library.py",
-    "test:v2": "node --test src/v2/lib/timeline.test.ts src/v2/lib/sync.test.ts src/v2/lib/pronunciation.test.ts"
+    "test:v2": "node --test src/v2/lib/timeline.test.ts src/v2/lib/sync.test.ts src/v2/lib/pronunciation.test.ts api/_auth.test.ts"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",

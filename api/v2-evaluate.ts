@@ -1,4 +1,4 @@
-import crypto from 'node:crypto';
+import { checkAccessKey, checkBodySize } from './_auth.js';
 
 interface V2EvaluateBody {
   audioBase64?: string;
@@ -13,13 +13,6 @@ interface WordScore {
   word: string;
   matched: boolean;
   similarity: number;
-}
-
-function safeEqualPin(provided: string, expected: string): boolean {
-  const bufA = Buffer.from(provided, 'utf8');
-  const bufB = Buffer.from(expected, 'utf8');
-  if (bufA.length !== bufB.length) return false;
-  return crypto.timingSafeEqual(bufA, bufB);
 }
 
 function normalizeMimeType(raw?: string): string {
@@ -49,30 +42,25 @@ export default async function handler(req: any, res: any) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const expectedPin = process.env.APP_ACCESS_PIN?.trim();
   const apiKey = process.env.GEMINI_API_KEY?.trim();
-
-  if (!expectedPin || !apiKey) {
-    return res.status(500).json({ error: 'Server environment is not configured' });
-  }
 
   res.setHeader('Cache-Control', 'no-store');
 
-  const rawHeaderPin = req.headers?.['x-speakflow-pin'];
-  const providedPin = Array.isArray(rawHeaderPin)
-    ? String(rawHeaderPin[0] || '').trim()
-    : String(rawHeaderPin || '').trim();
-
-  if (!providedPin || !safeEqualPin(providedPin, expectedPin)) {
+  const access = checkAccessKey(req);
+  if (access === 'misconfigured' || !apiKey) {
+    return res.status(500).json({ error: 'Server environment is not configured' });
+  }
+  if (access !== 'ok') {
     return res.status(401).json({ error: 'Unauthorized: valid access PIN required' });
+  }
+
+  if (!checkBodySize(req, 2_200_000)) {
+    return res.status(413).json({ error: 'Audio clip too long' });
   }
 
   try {
     let body: V2EvaluateBody = {};
     if (typeof req.body === 'string') {
-      if (req.body.length > 2_200_000) {
-        return res.status(413).json({ error: 'Audio clip too long' });
-      }
       try {
         body = JSON.parse(req.body);
       } catch {
