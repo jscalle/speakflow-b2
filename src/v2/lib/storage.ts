@@ -6,7 +6,7 @@ import {
   normalizeIsoTimestamp,
   sanitizeBookmarks,
   sanitizeDeletedBookmarkIds,
-} from './sync';
+} from './sync.ts';
 
 export type V2VisualTheme = 'obsidian' | 'pearl';
 
@@ -22,10 +22,7 @@ export const DAILY_GOAL_MINUTES = 15;
 export function loadV2AccessPin(): string {
   try {
     if (typeof window !== 'undefined' && window.location.hash.startsWith('#pin=')) {
-      const hashPin = decodeURIComponent(window.location.hash.slice(5)).trim();
-      if (hashPin) {
-        localStorage.setItem(ACCESS_PIN_KEY, hashPin);
-      }
+      // Never persist a key supplied through the URL: only strip it so it does not linger.
       window.history.replaceState(null, '', window.location.pathname + window.location.search);
     }
     return (localStorage.getItem(ACCESS_PIN_KEY) || '').trim();

@@ -9,3 +9,4 @@ generator/.cache
 generator/.venv
 generator/__pycache__
 generator/.pytest_cache
+.atl/
