@@ -71,6 +71,7 @@ export default function HandsFreePlayer({
   // Active voice gate state (pauses lesson and waits for spoken check)
   const [waitingCue, setWaitingCue] = useState<V2Cue | null>(null);
   const [lastEval, setLastEval] = useState<PronunciationEvaluation | null>(null);
+  const [revealTextForCue, setRevealTextForCue] = useState(false);
   const [attemptsByCue, setAttemptsByCue] = useState<Record<number, PhraseAttemptRecord>>({});
   const handledPausesRef = useRef<Set<number>>(new Set());
   const autoResumeTimerRef = useRef<number | null>(null);
@@ -115,6 +116,7 @@ export default function HandsFreePlayer({
       handledPausesRef.current.add(cue.id);
       setWaitingCue(null);
       setLastEval(null);
+      setRevealTextForCue(false);
       player.seekToMs(cue.endMs + 40);
       void player.playAudio();
     },
@@ -436,149 +438,194 @@ export default function HandsFreePlayer({
       </div>
 
       {/* Centered Full-Screen Blurred Voice Frequency Overlay */}
-      {waitingCue && (
-        <div
-          className="v2-voice-overlay"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Evaluación de pronunciación"
-        >
-          {/* Skip button: top-right on desktop (>=1024px), bottom on mobile/tablet */}
-          <div className="v2-voice-skip-slot">
-            <button
-              type="button"
-              className="v2-glass-btn v2-voice-skip-btn"
-              onClick={() => resumeAfterCue(waitingCue)}
-            >
-              <span>Saltar →</span>
-            </button>
-          </div>
+      {waitingCue && (() => {
+        const cueRecord = attemptsByCue[waitingCue.id];
+        const failedAttempts = cueRecord
+          ? cueRecord.scores.filter((s) => s < 70).length
+          : 0;
+        const autoRevealText = failedAttempts >= 3;
+        const showEnglishSupport = Boolean(waitingCue.en && (autoRevealText || revealTextForCue));
 
-          <div className="v2-voice-center">
-            <span className="v2-voice-eyebrow">
-              {speech.status === 'listening'
-                ? 'Escuchando tu voz...'
-                : speech.status === 'processing'
-                  ? 'Procesando pronunciación...'
-                  : lastEval
-                    ? lastEval.passed
-                      ? '¡Pronunciación aprobada!'
-                      : 'Intenta de nuevo'
-                    : 'Tu turno · Habla en inglés'}
-            </span>
-
-            {waitingCue.es && <p className="v2-voice-prompt-es">{waitingCue.es}</p>}
-
-            {/* Real-time Circular Harmonic Frequency Visualizer in the Center */}
-            <CircularVoiceWave
-              freqBarsRef={speech.freqBarsRef}
-              isListening={speech.status === 'listening'}
-              primaryColor={scene.accentHex}
-              secondaryColor={scene.secondaryHex}
-              statusColor={
-                lastEval ? (lastEval.passed ? '#10b981' : '#f59e0b') : undefined
-              }
-            >
-              {lastEval ? (
-                <div className="v2-score-center">
-                  {lastEval.passed && <CheckCircle2 size={24} className="v2-pass-icon" />}
-                  <span className="v2-score-giant">{lastEval.score}%</span>
-                  <span className="v2-score-caption">
-                    {lastEval.passed ? '¡Bien!' : 'Meta 70%'}
-                  </span>
-                </div>
-              ) : (
-                <div className="v2-score-center">
-                  <Mic
-                    size={28}
-                    className={`v2-core-mic ${speech.status === 'listening' ? 'active' : ''}`}
-                  />
-                  <span className="v2-score-caption">
-                    {speech.status === 'listening' ? 'Habla' : 'Listo'}
-                  </span>
-                </div>
-              )}
-            </CircularVoiceWave>
-
-            {/* Live transcript while speaking */}
-            {speech.interimText && !lastEval && (
-              <p className="v2-voice-live-text">&quot;{speech.interimText}&quot;</p>
-            )}
-
-            {speech.errorMsg && <p className="v2-voice-error">{speech.errorMsg}</p>}
-
-            {/* Detailed word breakdown + Gemini acoustic tip & Spanish-sound hint */}
-            {lastEval && (
-              <div className="v2-voice-feedback-card">
-                {lastEval.spokenText && (
-                  <p className="v2-heard-line">
-                    Escuché: <strong>&quot;{lastEval.spokenText}&quot;</strong>
-                  </p>
-                )}
-
-                {lastEval.words.length > 0 && (
-                  <div className="v2-eval-words">
-                    {lastEval.words.map((w, i) => (
-                      <span
-                        key={`${w.word}-${i}`}
-                        className={`v2-eval-word ${w.matched ? 'ok' : 'miss'}`}
-                      >
-                        {w.word}
-                      </span>
-                    ))}
-                  </div>
-                )}
-
-                {lastEval.tipEs && <p className="v2-ai-tip">{lastEval.tipEs}</p>}
-
-                {!lastEval.passed && (
-                  <div className="v2-phonetic-coach">
-                    <span className="v2-peek-label">Cómo suena en español</span>
-                    <p className="v2-peek-phonetic">
-                      {waitingCue.linking?.spokenForm ||
-                        waitingPrevCue?.linking?.spokenForm ||
-                        waitingCue.phoneticHint ||
-                        waitingPrevCue?.phoneticHint ||
-                        waitingCue.en}
-                    </p>
-                    {(waitingCue.linking?.explanationEs ||
-                      waitingPrevCue?.linking?.explanationEs) && (
-                      <p className="v2-drill-tip">
-                        {waitingCue.linking?.explanationEs ||
-                          waitingPrevCue?.linking?.explanationEs}
-                      </p>
-                    )}
-                  </div>
-                )}
-              </div>
-            )}
-
-            {/* Center Primary Mic / Retry Action */}
-            {!lastEval?.passed && speech.status !== 'processing' && (
+        return (
+          <div
+            className="v2-voice-overlay"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Evaluación de pronunciación"
+          >
+            {/* Desktop top-right Skip button (>=1024px) */}
+            <div className="v2-voice-skip-desktop">
               <button
                 type="button"
-                className={`v2-mic-action-btn v2-mic-center-btn ${
-                  speech.status === 'listening' ? 'listening' : ''
-                }`}
-                onClick={() =>
-                  speech.status === 'listening'
-                    ? speech.finishEarly()
-                    : triggerMicForCue(waitingCue)
+                className="v2-glass-btn v2-voice-skip-btn"
+                onClick={() => resumeAfterCue(waitingCue)}
+              >
+                <span>Saltar →</span>
+              </button>
+            </div>
+
+            <div className="v2-voice-center">
+              <span className="v2-voice-eyebrow">
+                {speech.status === 'listening'
+                  ? 'Escuchando tu voz...'
+                  : speech.status === 'processing'
+                    ? 'Procesando pronunciación...'
+                    : lastEval
+                      ? lastEval.passed
+                        ? '¡Pronunciación aprobada!'
+                        : 'Intenta de nuevo'
+                      : 'Tu turno · Habla en inglés'}
+              </span>
+
+              {waitingCue.es && <p className="v2-voice-prompt-es">{waitingCue.es}</p>}
+
+              {/* Progressive English text support: optional after 1st miss, auto-shown from 3rd miss */}
+              {waitingCue.en && failedAttempts >= 1 && !lastEval?.passed && (
+                <div className="v2-voice-support-wrap">
+                  {showEnglishSupport ? (
+                    <div className="v2-voice-target-box">
+                      <span className="v2-voice-target-label">
+                        {autoRevealText
+                          ? `Apoyo en inglés (intento ${failedAttempts + 1})`
+                          : 'Texto en inglés'}
+                      </span>
+                      <p className="v2-voice-target-en">{waitingCue.en}</p>
+                    </div>
+                  ) : null}
+                  {!autoRevealText && (
+                    <button
+                      type="button"
+                      className="v2-voice-peek-toggle"
+                      onClick={() => setRevealTextForCue((prev) => !prev)}
+                    >
+                      {revealTextForCue ? <EyeOff size={14} /> : <Eye size={14} />}
+                      <span>{revealTextForCue ? 'Ocultar texto' : 'Ver texto en inglés'}</span>
+                    </button>
+                  )}
+                </div>
+              )}
+
+              {/* Real-time Circular Harmonic Frequency Visualizer in the Center */}
+              <CircularVoiceWave
+                freqBarsRef={speech.freqBarsRef}
+                isListening={speech.status === 'listening'}
+                primaryColor={scene.accentHex}
+                secondaryColor={scene.secondaryHex}
+                statusColor={
+                  lastEval ? (lastEval.passed ? '#10b981' : '#f59e0b') : undefined
                 }
               >
-                <Mic size={19} />
-                <span>
-                  {speech.status === 'listening'
-                    ? 'Evaluar ahora'
-                    : lastEval
-                      ? 'Intentar de nuevo'
-                      : 'Hablar ahora'}
-                </span>
-              </button>
-            )}
+                {lastEval ? (
+                  <div className="v2-score-center">
+                    {lastEval.passed && <CheckCircle2 size={24} className="v2-pass-icon" />}
+                    <span className="v2-score-giant">{lastEval.score}%</span>
+                    <span className="v2-score-caption">
+                      {lastEval.passed ? '¡Bien!' : 'Meta 70%'}
+                    </span>
+                  </div>
+                ) : (
+                  <div className="v2-score-center">
+                    <Mic
+                      size={28}
+                      className={`v2-core-mic ${speech.status === 'listening' ? 'active' : ''}`}
+                    />
+                    <span className="v2-score-caption">
+                      {speech.status === 'listening' ? 'Habla' : 'Listo'}
+                    </span>
+                  </div>
+                )}
+              </CircularVoiceWave>
+
+              {/* Live transcript while speaking */}
+              {speech.interimText && !lastEval && (
+                <p className="v2-voice-live-text">&quot;{speech.interimText}&quot;</p>
+              )}
+
+              {speech.errorMsg && <p className="v2-voice-error">{speech.errorMsg}</p>}
+
+              {/* Detailed word breakdown + Gemini acoustic tip & Spanish-sound hint */}
+              {lastEval && (
+                <div className="v2-voice-feedback-card">
+                  {lastEval.spokenText && (
+                    <p className="v2-heard-line">
+                      Escuché: <strong>&quot;{lastEval.spokenText}&quot;</strong>
+                    </p>
+                  )}
+
+                  {lastEval.words.length > 0 && (
+                    <div className="v2-eval-words">
+                      {lastEval.words.map((w, i) => (
+                        <span
+                          key={`${w.word}-${i}`}
+                          className={`v2-eval-word ${w.matched ? 'ok' : 'miss'}`}
+                        >
+                          {w.word}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  {lastEval.tipEs && <p className="v2-ai-tip">{lastEval.tipEs}</p>}
+
+                  {!lastEval.passed && (
+                    <div className="v2-phonetic-coach">
+                      <span className="v2-peek-label">Cómo suena en español</span>
+                      <p className="v2-peek-phonetic">
+                        {waitingCue.linking?.spokenForm ||
+                          waitingPrevCue?.linking?.spokenForm ||
+                          waitingCue.phoneticHint ||
+                          waitingPrevCue?.phoneticHint ||
+                          waitingCue.en}
+                      </p>
+                      {(waitingCue.linking?.explanationEs ||
+                        waitingPrevCue?.linking?.explanationEs) && (
+                        <p className="v2-drill-tip">
+                          {waitingCue.linking?.explanationEs ||
+                            waitingPrevCue?.linking?.explanationEs}
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* In-flow Action Row: Primary Mic/Retry + Mobile/Tablet Skip (zero overlap!) */}
+              <div className="v2-voice-action-row">
+                {!lastEval?.passed && speech.status !== 'processing' && (
+                  <button
+                    type="button"
+                    className={`v2-mic-action-btn v2-mic-center-btn ${
+                      speech.status === 'listening' ? 'listening' : ''
+                    }`}
+                    onClick={() =>
+                      speech.status === 'listening'
+                        ? speech.finishEarly()
+                        : triggerMicForCue(waitingCue)
+                    }
+                  >
+                    <Mic size={18} />
+                    <span>
+                      {speech.status === 'listening'
+                        ? 'Evaluar ahora'
+                        : lastEval
+                          ? 'Intentar de nuevo'
+                          : 'Hablar ahora'}
+                    </span>
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  className="v2-glass-btn v2-voice-skip-btn v2-voice-skip-inline"
+                  onClick={() => resumeAfterCue(waitingCue)}
+                >
+                  <span>Saltar →</span>
+                </button>
+              </div>
+            </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
 
       {/* Peek Overlay Sheet */}
       {peekOpen && (

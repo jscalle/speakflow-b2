@@ -63,6 +63,8 @@ export default function AudioFirstApp({ theme, onToggleTheme }: AudioFirstAppPro
   const [pinModalOpen, setPinModalOpen] = useState(false);
   const [pinDraft, setPinDraft] = useState('');
   const [pinError, setPinError] = useState<string | null>(null);
+  const isLegacyDomain =
+    typeof window !== 'undefined' && window.location.hostname === 'speakflow-b2.vercel.app';
 
   const pushTimerRef = useRef<number | null>(null);
   const dirtyRef = useRef(false);
@@ -446,6 +448,40 @@ export default function AudioFirstApp({ theme, onToggleTheme }: AudioFirstAppPro
                 </button>
               </div>
             </form>
+          </div>
+        )}
+
+        {!activeTimeline && !summaryData && isLegacyDomain && (
+          <div className="v2-migration-banner">
+            <span className="v2-migration-text">
+              {syncStatus === 'synced'
+                ? 'Progreso respaldado en la nube. Ya puedes pasarte al nuevo dominio:'
+                : 'Migración a speakflow.jscalle.site: sincroniza primero para llevar tu avance.'}
+            </span>
+            <div className="v2-migration-actions">
+              {syncStatus !== 'synced' && (
+                <button
+                  type="button"
+                  className="v2-glass-btn"
+                  onClick={() => {
+                    if (!hasPin) {
+                      setPinModalOpen(true);
+                    } else {
+                      dirtyRef.current = true;
+                      void syncPullNow();
+                    }
+                  }}
+                >
+                  {hasPin ? 'Sincronizar ahora' : 'Activar clave'}
+                </button>
+              )}
+              <a
+                href="https://speakflow.jscalle.site"
+                className="v2-glass-btn v2-btn-primary"
+              >
+                Ir a speakflow.jscalle.site →
+              </a>
+            </div>
           </div>
         )}
 
