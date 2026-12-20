@@ -50,9 +50,17 @@ Copy `.env.example` to `.env.local` for local serverless testing (never commit r
 |---|---|
 | `APP_ACCESS_PIN` | Secret access key (at least 32 random characters; the server rejects shorter values and returns 500) checked via `X-SpeakFlow-Pin` header on `/api/v2-evaluate` and `/api/v2-state`. Generate one with `openssl rand -base64 32` |
 | `GEMINI_API_KEY` | Google AI Studio / Gemini API key used server-side by `/api/v2-evaluate` |
-| `SYNC_GIST_ID` | Private GitHub Gist ID storing `speakflow-v2-sync.json` |
+| `SYNC_GIST_ID` | Secret GitHub Gist ID storing `speakflow-v2-sync.json` (secret gists are unlisted, not private: anyone with the ID can read them, so keep it out of the repo) |
 | `SYNC_GH_TOKEN` | Fine-grained GitHub token with `gist` scope for reading/updating the sync Gist |
 
 ## Security
 
 See [SECURITY.md](SECURITY.md) for how to report vulnerabilities privately.
+
+If you deploy your own copy, generate your own access key, never reuse someone else's, and set a budget cap on your Gemini API key in Google Cloud.
+
+## License
+
+Code and lesson content are released under the [MIT License](LICENSE).
+
+The lesson audio in `public/audio/v2/` was synthesized with Microsoft Edge neural voices through [edge-tts](https://github.com/rany2/edge-tts). Rights in those synthetic voices belong to their provider and are not covered by this license; regenerate the audio with your own TTS setup if you need different terms.
