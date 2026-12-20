@@ -52,3 +52,7 @@ Copy `.env.example` to `.env.local` for local serverless testing (never commit r
 | `GEMINI_API_KEY` | Google AI Studio / Gemini API key used server-side by `/api/v2-evaluate` |
 | `SYNC_GIST_ID` | Private GitHub Gist ID storing `speakflow-v2-sync.json` |
 | `SYNC_GH_TOKEN` | Fine-grained GitHub token with `gist` scope for reading/updating the sync Gist |
+
+## Security
+
+See [SECURITY.md](SECURITY.md) for how to report vulnerabilities privately.
