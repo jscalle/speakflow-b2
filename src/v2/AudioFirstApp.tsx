@@ -140,6 +140,8 @@ export default function AudioFirstApp({ theme, onToggleTheme }: AudioFirstAppPro
       }
     } catch (err: unknown) {
       if ((err as Error)?.message === 'PIN_INVALID') {
+        clearV2AccessPin();
+        setHasPin(false);
         setPinError('PIN incorrecto. Verifica e intenta de nuevo.');
       }
       setSyncStatus('offline');

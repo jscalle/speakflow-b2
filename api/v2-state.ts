@@ -322,8 +322,7 @@ export default async function handler(req: any, res: any) {
       }
       const headVersion: string | null =
         typeof gistData?.history?.[0]?.version === 'string' ? gistData.history[0].version : null;
-      const etag = ghRead.headers.get('etag');
-      return { ok: true as const, payload: parsed.payload, headVersion, etag };
+      return { ok: true as const, payload: parsed.payload, headVersion };
     };
 
     const initial = await readGistSnapshot();
@@ -335,10 +334,11 @@ export default async function handler(req: any, res: any) {
       return res.status(200).json(initial.payload);
     }
 
-    // Optimistic concurrency control with post-PATCH parent-version verification and bounded retry
+    // Optimistic concurrency control with post-PATCH parent-version verification and bounded retry.
+    // Note: GitHub Gists return weak ETags (W/"..."), which fail RFC 9110 If-Match strong comparison
+    // with HTTP 412, so we rely on Gist revision history verification instead of If-Match.
     let currentExisting = initial.payload;
     let baseVersion = initial.headVersion;
-    let baseEtag = initial.etag;
     const MAX_ATTEMPTS = 3;
 
     for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt += 1) {
@@ -351,17 +351,12 @@ export default async function handler(req: any, res: any) {
         return res.status(200).json(merged);
       }
 
-      const patchHeaders: Record<string, string> = {
-        ...ghHeaders,
-        'Content-Type': 'application/json',
-      };
-      if (baseEtag) {
-        patchHeaders['If-Match'] = baseEtag;
-      }
-
       const ghWrite = await fetch(gistUrl, {
         method: 'PATCH',
-        headers: patchHeaders,
+        headers: {
+          ...ghHeaders,
+          'Content-Type': 'application/json',
+        },
         signal: AbortSignal.timeout(8000),
         body: JSON.stringify({
           files: {
@@ -371,20 +366,6 @@ export default async function handler(req: any, res: any) {
           },
         }),
       });
-
-      if (ghWrite.status === 412 || ghWrite.status === 409) {
-        if (attempt === MAX_ATTEMPTS - 1) {
-          return res.status(409).json({ error: 'Concurrent sync conflict; please retry' });
-        }
-        const refreshed = await readGistSnapshot();
-        if (!refreshed.ok) {
-          return res.status(refreshed.status).json({ error: refreshed.error });
-        }
-        currentExisting = refreshed.payload;
-        baseVersion = refreshed.headVersion;
-        baseEtag = refreshed.etag;
-        continue;
-      }
 
       if (!ghWrite.ok) {
         return res.status(502).json({ error: `GitHub Gist write error (${ghWrite.status})` });
@@ -414,7 +395,6 @@ export default async function handler(req: any, res: any) {
         }
         currentExisting = mergePayloads(concurrentRev.payload, merged);
         baseVersion = newHeadVersion;
-        baseEtag = ghWrite.headers.get('etag');
         if (attempt === MAX_ATTEMPTS - 1) {
           return res.status(409).json({ error: 'Concurrent sync conflict; please retry' });
         }
