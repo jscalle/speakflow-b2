@@ -112,15 +112,15 @@ export default function AudioFirstApp({ theme, onToggleTheme }: AudioFirstAppPro
     [refreshLocalDerived]
   );
 
+  // Throttle periodic playback pushes to once every 45s so we never trip GitHub Gist's
+  // secondary mutation rate limit; bookmarks, completions, exit, and tab-hide still flush immediately.
   const scheduleCloudPush = useCallback(() => {
     dirtyRef.current = true;
-    if (pushTimerRef.current !== null) {
-      window.clearTimeout(pushTimerRef.current);
-    }
+    if (pushTimerRef.current !== null) return;
     pushTimerRef.current = window.setTimeout(() => {
       pushTimerRef.current = null;
       void syncPushNow(false);
-    }, 2200);
+    }, 45_000);
   }, [syncPushNow]);
 
   const syncPullNow = useCallback(async () => {
