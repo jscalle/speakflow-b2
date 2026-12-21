@@ -745,7 +745,8 @@
       "linking": {
         "chunk": "Long time no talk",
         "spokenForm": "long taim nou tok",
-        "explanationEs": "Frase fija muy cariñosa cuando llevas tiempo sin hablar con alguien."
+        "explanationEs": "Frase fija muy cariñosa cuando llevas tiempo sin hablar con alguien.",
+        "meaningEs": "¡cuánto tiempo sin hablar!"
       },
       "phoneticHint": "long taim nou tok"
     },
@@ -765,7 +766,8 @@
       "linking": {
         "chunk": "Long time no talk",
         "spokenForm": "long taim nou tok",
-        "explanationEs": "Frase fija muy cariñosa cuando llevas tiempo sin hablar con alguien."
+        "explanationEs": "Frase fija muy cariñosa cuando llevas tiempo sin hablar con alguien.",
+        "meaningEs": "¡cuánto tiempo sin hablar!"
       },
       "phoneticHint": "long taim nou tok"
     },
@@ -785,7 +787,8 @@
       "linking": {
         "chunk": "Long time no talk",
         "spokenForm": "long taim nou tok",
-        "explanationEs": "Frase fija muy cariñosa cuando llevas tiempo sin hablar con alguien."
+        "explanationEs": "Frase fija muy cariñosa cuando llevas tiempo sin hablar con alguien.",
+        "meaningEs": "¡cuánto tiempo sin hablar!"
       },
       "phoneticHint": "long taim nou tok"
     },
@@ -802,7 +805,12 @@
       "en": "Long time no talk",
       "es": "¡Hola! ¡Cuánto tiempo sin hablar! ¿Cómo va todo por allá?",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "Long time no talk",
+        "spokenForm": "long taim nou tok",
+        "explanationEs": "Frase fija muy cariñosa cuando llevas tiempo sin hablar con alguien.",
+        "meaningEs": "¡cuánto tiempo sin hablar!"
+      },
       "phoneticHint": "long taim nou tok"
     },
     {
@@ -821,7 +829,8 @@
       "linking": {
         "chunk": "Long time no talk",
         "spokenForm": "long taim nou tok",
-        "explanationEs": "Frase fija muy cariñosa cuando llevas tiempo sin hablar con alguien."
+        "explanationEs": "Frase fija muy cariñosa cuando llevas tiempo sin hablar con alguien.",
+        "meaningEs": "¡cuánto tiempo sin hablar!"
       },
       "phoneticHint": "long taim nou tok"
     },
@@ -841,7 +850,8 @@
       "linking": {
         "chunk": "over there",
         "spokenForm": "ou-ver der",
-        "explanationEs": "Significa 'por allá'."
+        "explanationEs": "Significa 'por allá'.",
+        "meaningEs": "por allá"
       },
       "phoneticHint": "ou-ver der"
     },
@@ -861,7 +871,8 @@
       "linking": {
         "chunk": "over there",
         "spokenForm": "ou-ver der",
-        "explanationEs": "Significa 'por allá'."
+        "explanationEs": "Significa 'por allá'.",
+        "meaningEs": "por allá"
       },
       "phoneticHint": "ou-ver der"
     },
@@ -881,7 +892,8 @@
       "linking": {
         "chunk": "over there",
         "spokenForm": "ou-ver der",
-        "explanationEs": "Significa 'por allá'."
+        "explanationEs": "Significa 'por allá'.",
+        "meaningEs": "por allá"
       },
       "phoneticHint": "ou-ver der"
     },
@@ -898,7 +910,12 @@
       "en": "over there",
       "es": "¡Hola! ¡Cuánto tiempo sin hablar! ¿Cómo va todo por allá?",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "over there",
+        "spokenForm": "ou-ver der",
+        "explanationEs": "Significa 'por allá'.",
+        "meaningEs": "por allá"
+      },
       "phoneticHint": "ou-ver der"
     },
     {
@@ -917,7 +934,8 @@
       "linking": {
         "chunk": "over there",
         "spokenForm": "ou-ver der",
-        "explanationEs": "Significa 'por allá'."
+        "explanationEs": "Significa 'por allá'.",
+        "meaningEs": "por allá"
       },
       "phoneticHint": "ou-ver der"
     },
@@ -937,7 +955,8 @@
       "linking": {
         "chunk": "It's been",
         "spokenForm": "its bin",
-        "explanationEs": "Been se pronuncia corto como 'bin', no largo."
+        "explanationEs": "Been se pronuncia corto como 'bin', no largo.",
+        "meaningEs": "ha sido / ha pasado..."
       },
       "phoneticHint": "its bin"
     },
@@ -957,7 +976,8 @@
       "linking": {
         "chunk": "It's been",
         "spokenForm": "its bin",
-        "explanationEs": "Been se pronuncia corto como 'bin', no largo."
+        "explanationEs": "Been se pronuncia corto como 'bin', no largo.",
+        "meaningEs": "ha sido / ha pasado..."
       },
       "phoneticHint": "its bin"
     },
@@ -977,7 +997,8 @@
       "linking": {
         "chunk": "It's been",
         "spokenForm": "its bin",
-        "explanationEs": "Been se pronuncia corto como 'bin', no largo."
+        "explanationEs": "Been se pronuncia corto como 'bin', no largo.",
+        "meaningEs": "ha sido / ha pasado..."
       },
       "phoneticHint": "its bin"
     },
@@ -994,7 +1015,12 @@
       "en": "It's been",
       "es": "¡Sí, qué pena! ¡Ya hacía demasiado tiempo! Todo bien, por acá ocupado.",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "It's been",
+        "spokenForm": "its bin",
+        "explanationEs": "Been se pronuncia corto como 'bin', no largo.",
+        "meaningEs": "ha sido / ha pasado..."
+      },
       "phoneticHint": "its bin"
     },
     {
@@ -1013,7 +1039,8 @@
       "linking": {
         "chunk": "It's been",
         "spokenForm": "its bin",
-        "explanationEs": "Been se pronuncia corto como 'bin', no largo."
+        "explanationEs": "Been se pronuncia corto como 'bin', no largo.",
+        "meaningEs": "ha sido / ha pasado..."
       },
       "phoneticHint": "its bin"
     },
@@ -1033,7 +1060,8 @@
       "linking": {
         "chunk": "How's your mom",
         "spokenForm": "hauz-yur mam",
-        "explanationEs": "How's y your se conectan sin pausa: 'hauz-yur'."
+        "explanationEs": "How's y your se conectan sin pausa: 'hauz-yur'.",
+        "meaningEs": "¿cómo está tu mamá?"
       },
       "phoneticHint": "hauz-yur mam"
     },
@@ -1053,7 +1081,8 @@
       "linking": {
         "chunk": "How's your mom",
         "spokenForm": "hauz-yur mam",
-        "explanationEs": "How's y your se conectan sin pausa: 'hauz-yur'."
+        "explanationEs": "How's y your se conectan sin pausa: 'hauz-yur'.",
+        "meaningEs": "¿cómo está tu mamá?"
       },
       "phoneticHint": "hauz-yur mam"
     },
@@ -1073,7 +1102,8 @@
       "linking": {
         "chunk": "How's your mom",
         "spokenForm": "hauz-yur mam",
-        "explanationEs": "How's y your se conectan sin pausa: 'hauz-yur'."
+        "explanationEs": "How's y your se conectan sin pausa: 'hauz-yur'.",
+        "meaningEs": "¿cómo está tu mamá?"
       },
       "phoneticHint": "hauz-yur mam"
     },
@@ -1090,7 +1120,12 @@
       "en": "How's your mom",
       "es": "¿Cómo está tu mamá? ¿Ya se siente mejor?",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "How's your mom",
+        "spokenForm": "hauz-yur mam",
+        "explanationEs": "How's y your se conectan sin pausa: 'hauz-yur'.",
+        "meaningEs": "¿cómo está tu mamá?"
+      },
       "phoneticHint": "hauz-yur mam"
     },
     {
@@ -1109,7 +1144,8 @@
       "linking": {
         "chunk": "How's your mom",
         "spokenForm": "hauz-yur mam",
-        "explanationEs": "How's y your se conectan sin pausa: 'hauz-yur'."
+        "explanationEs": "How's y your se conectan sin pausa: 'hauz-yur'.",
+        "meaningEs": "¿cómo está tu mamá?"
       },
       "phoneticHint": "hauz-yur mam"
     },
@@ -1129,7 +1165,8 @@
       "linking": {
         "chunk": "feeling better",
         "spokenForm": "fi-lin be-rer",
-        "explanationEs": "La tt de better suena como r suave: 'be-rer'."
+        "explanationEs": "La tt de better suena como r suave: 'be-rer'.",
+        "meaningEs": "sintiéndose mejor"
       },
       "phoneticHint": "fi-lin be-rer"
     },
@@ -1149,7 +1186,8 @@
       "linking": {
         "chunk": "feeling better",
         "spokenForm": "fi-lin be-rer",
-        "explanationEs": "La tt de better suena como r suave: 'be-rer'."
+        "explanationEs": "La tt de better suena como r suave: 'be-rer'.",
+        "meaningEs": "sintiéndose mejor"
       },
       "phoneticHint": "fi-lin be-rer"
     },
@@ -1169,7 +1207,8 @@
       "linking": {
         "chunk": "feeling better",
         "spokenForm": "fi-lin be-rer",
-        "explanationEs": "La tt de better suena como r suave: 'be-rer'."
+        "explanationEs": "La tt de better suena como r suave: 'be-rer'.",
+        "meaningEs": "sintiéndose mejor"
       },
       "phoneticHint": "fi-lin be-rer"
     },
@@ -1186,7 +1225,12 @@
       "en": "feeling better",
       "es": "¿Cómo está tu mamá? ¿Ya se siente mejor?",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "feeling better",
+        "spokenForm": "fi-lin be-rer",
+        "explanationEs": "La tt de better suena como r suave: 'be-rer'.",
+        "meaningEs": "sintiéndose mejor"
+      },
       "phoneticHint": "fi-lin be-rer"
     },
     {
@@ -1205,7 +1249,8 @@
       "linking": {
         "chunk": "feeling better",
         "spokenForm": "fi-lin be-rer",
-        "explanationEs": "La tt de better suena como r suave: 'be-rer'."
+        "explanationEs": "La tt de better suena como r suave: 'be-rer'.",
+        "meaningEs": "sintiéndose mejor"
       },
       "phoneticHint": "fi-lin be-rer"
     },
@@ -1225,7 +1270,8 @@
       "linking": {
         "chunk": "thanks for asking",
         "spokenForm": "thenks fo-ras-kin",
-        "explanationEs": "For y asking se pegan directo: 'fo-ras-kin'. Ojo: siempre va 'asking' con -ing después de for."
+        "explanationEs": "For y asking se pegan directo: 'fo-ras-kin'. Ojo: siempre va 'asking' con -ing después de for.",
+        "meaningEs": "gracias por preguntar"
       },
       "phoneticHint": "thenks fo-ras-kin"
     },
@@ -1245,7 +1291,8 @@
       "linking": {
         "chunk": "thanks for asking",
         "spokenForm": "thenks fo-ras-kin",
-        "explanationEs": "For y asking se pegan directo: 'fo-ras-kin'. Ojo: siempre va 'asking' con -ing después de for."
+        "explanationEs": "For y asking se pegan directo: 'fo-ras-kin'. Ojo: siempre va 'asking' con -ing después de for.",
+        "meaningEs": "gracias por preguntar"
       },
       "phoneticHint": "thenks fo-ras-kin"
     },
@@ -1265,7 +1312,8 @@
       "linking": {
         "chunk": "thanks for asking",
         "spokenForm": "thenks fo-ras-kin",
-        "explanationEs": "For y asking se pegan directo: 'fo-ras-kin'. Ojo: siempre va 'asking' con -ing después de for."
+        "explanationEs": "For y asking se pegan directo: 'fo-ras-kin'. Ojo: siempre va 'asking' con -ing después de for.",
+        "meaningEs": "gracias por preguntar"
       },
       "phoneticHint": "thenks fo-ras-kin"
     },
@@ -1282,7 +1330,12 @@
       "en": "thanks for asking",
       "es": "¡Sí, gracias por preguntar! Ya está mucho mejor y volvió a su rutina normal.",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "thanks for asking",
+        "spokenForm": "thenks fo-ras-kin",
+        "explanationEs": "For y asking se pegan directo: 'fo-ras-kin'. Ojo: siempre va 'asking' con -ing después de for.",
+        "meaningEs": "gracias por preguntar"
+      },
       "phoneticHint": "thenks fo-ras-kin"
     },
     {
@@ -1301,7 +1354,8 @@
       "linking": {
         "chunk": "thanks for asking",
         "spokenForm": "thenks fo-ras-kin",
-        "explanationEs": "For y asking se pegan directo: 'fo-ras-kin'. Ojo: siempre va 'asking' con -ing después de for."
+        "explanationEs": "For y asking se pegan directo: 'fo-ras-kin'. Ojo: siempre va 'asking' con -ing después de for.",
+        "meaningEs": "gracias por preguntar"
       },
       "phoneticHint": "thenks fo-ras-kin"
     },
@@ -1321,7 +1375,8 @@
       "linking": {
         "chunk": "get together",
         "spokenForm": "get tu-ge-der",
-        "explanationEs": "Las dos t se juntan en una sola pausa corta. Significa 'reunirse'."
+        "explanationEs": "Las dos t se juntan en una sola pausa corta. Significa 'reunirse'.",
+        "meaningEs": "reunirse / verse"
       },
       "phoneticHint": "get tu-ge-der"
     },
@@ -1341,7 +1396,8 @@
       "linking": {
         "chunk": "get together",
         "spokenForm": "get tu-ge-der",
-        "explanationEs": "Las dos t se juntan en una sola pausa corta. Significa 'reunirse'."
+        "explanationEs": "Las dos t se juntan en una sola pausa corta. Significa 'reunirse'.",
+        "meaningEs": "reunirse / verse"
       },
       "phoneticHint": "get tu-ge-der"
     },
@@ -1361,7 +1417,8 @@
       "linking": {
         "chunk": "get together",
         "spokenForm": "get tu-ge-der",
-        "explanationEs": "Las dos t se juntan en una sola pausa corta. Significa 'reunirse'."
+        "explanationEs": "Las dos t se juntan en una sola pausa corta. Significa 'reunirse'.",
+        "meaningEs": "reunirse / verse"
       },
       "phoneticHint": "get tu-ge-der"
     },
@@ -1378,7 +1435,12 @@
       "en": "get together",
       "es": "¡Qué alegría escuchar eso! Deberíamos reunirnos a cenar pronto.",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "get together",
+        "spokenForm": "get tu-ge-der",
+        "explanationEs": "Las dos t se juntan en una sola pausa corta. Significa 'reunirse'.",
+        "meaningEs": "reunirse / verse"
+      },
       "phoneticHint": "get tu-ge-der"
     },
     {
@@ -1397,7 +1459,8 @@
       "linking": {
         "chunk": "get together",
         "spokenForm": "get tu-ge-der",
-        "explanationEs": "Las dos t se juntan en una sola pausa corta. Significa 'reunirse'."
+        "explanationEs": "Las dos t se juntan en una sola pausa corta. Significa 'reunirse'.",
+        "meaningEs": "reunirse / verse"
       },
       "phoneticHint": "get tu-ge-der"
     },
@@ -1417,7 +1480,8 @@
       "linking": {
         "chunk": "keep in touch",
         "spokenForm": "ki-pin tach",
-        "explanationEs": "Keep e in se pegan como 'ki-pin'. Significa 'mantenerse en contacto'."
+        "explanationEs": "Keep e in se pegan como 'ki-pin'. Significa 'mantenerse en contacto'.",
+        "meaningEs": "mantenerse en contacto"
       },
       "phoneticHint": "ki-pin tach"
     },
@@ -1437,7 +1501,8 @@
       "linking": {
         "chunk": "keep in touch",
         "spokenForm": "ki-pin tach",
-        "explanationEs": "Keep e in se pegan como 'ki-pin'. Significa 'mantenerse en contacto'."
+        "explanationEs": "Keep e in se pegan como 'ki-pin'. Significa 'mantenerse en contacto'.",
+        "meaningEs": "mantenerse en contacto"
       },
       "phoneticHint": "ki-pin tach"
     },
@@ -1457,7 +1522,8 @@
       "linking": {
         "chunk": "keep in touch",
         "spokenForm": "ki-pin tach",
-        "explanationEs": "Keep e in se pegan como 'ki-pin'. Significa 'mantenerse en contacto'."
+        "explanationEs": "Keep e in se pegan como 'ki-pin'. Significa 'mantenerse en contacto'.",
+        "meaningEs": "mantenerse en contacto"
       },
       "phoneticHint": "ki-pin tach"
     },
@@ -1474,7 +1540,12 @@
       "en": "keep in touch",
       "es": "¡De una! Sigamos en contacto esta semana y escogemos un día. ¡Salúdame a todos por allá!",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "keep in touch",
+        "spokenForm": "ki-pin tach",
+        "explanationEs": "Keep e in se pegan como 'ki-pin'. Significa 'mantenerse en contacto'.",
+        "meaningEs": "mantenerse en contacto"
+      },
       "phoneticHint": "ki-pin tach"
     },
     {
@@ -1493,7 +1564,8 @@
       "linking": {
         "chunk": "keep in touch",
         "spokenForm": "ki-pin tach",
-        "explanationEs": "Keep e in se pegan como 'ki-pin'. Significa 'mantenerse en contacto'."
+        "explanationEs": "Keep e in se pegan como 'ki-pin'. Significa 'mantenerse en contacto'.",
+        "meaningEs": "mantenerse en contacto"
       },
       "phoneticHint": "ki-pin tach"
     },
@@ -1513,7 +1585,8 @@
       "linking": {
         "chunk": "pick a day",
         "spokenForm": "pi-ka dei",
-        "explanationEs": "Pick y a suenan juntos como 'pi-ka'."
+        "explanationEs": "Pick y a suenan juntos como 'pi-ka'.",
+        "meaningEs": "escoger un día"
       },
       "phoneticHint": "pi-ka dei"
     },
@@ -1533,7 +1606,8 @@
       "linking": {
         "chunk": "pick a day",
         "spokenForm": "pi-ka dei",
-        "explanationEs": "Pick y a suenan juntos como 'pi-ka'."
+        "explanationEs": "Pick y a suenan juntos como 'pi-ka'.",
+        "meaningEs": "escoger un día"
       },
       "phoneticHint": "pi-ka dei"
     },
@@ -1553,7 +1627,8 @@
       "linking": {
         "chunk": "pick a day",
         "spokenForm": "pi-ka dei",
-        "explanationEs": "Pick y a suenan juntos como 'pi-ka'."
+        "explanationEs": "Pick y a suenan juntos como 'pi-ka'.",
+        "meaningEs": "escoger un día"
       },
       "phoneticHint": "pi-ka dei"
     },
@@ -1570,7 +1645,12 @@
       "en": "pick a day",
       "es": "¡De una! Sigamos en contacto esta semana y escogemos un día. ¡Salúdame a todos por allá!",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "pick a day",
+        "spokenForm": "pi-ka dei",
+        "explanationEs": "Pick y a suenan juntos como 'pi-ka'.",
+        "meaningEs": "escoger un día"
+      },
       "phoneticHint": "pi-ka dei"
     },
     {
@@ -1589,7 +1669,8 @@
       "linking": {
         "chunk": "pick a day",
         "spokenForm": "pi-ka dei",
-        "explanationEs": "Pick y a suenan juntos como 'pi-ka'."
+        "explanationEs": "Pick y a suenan juntos como 'pi-ka'.",
+        "meaningEs": "escoger un día"
       },
       "phoneticHint": "pi-ka dei"
     },

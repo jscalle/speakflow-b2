@@ -1599,6 +1599,21 @@ body,
   max-width: 100%;
 }
 
+.v2-linking-meaning-pill {
+  margin: 0;
+  font-size: 13px;
+  color: var(--v2-text-muted);
+  background: var(--v2-glass-strong);
+  border: 1px solid var(--v2-glass-border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  max-width: 100%;
+}
+
+.v2-linking-meaning-pill strong {
+  color: var(--v2-text);
+}
+
 .v2-peek-box {
   width: 100%;
   text-align: left;
@@ -1870,6 +1885,13 @@ body,
   font-weight: 700;
   line-height: 1.28;
   color: #ffffff;
+}
+
+.v2-voice-context-es {
+  margin: -4px 0 0;
+  font-size: 12px;
+  line-height: 1.35;
+  color: rgba(226, 232, 240, 0.78);
 }
 
 .v2-voice-support-wrap {

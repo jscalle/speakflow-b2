@@ -11,7 +11,11 @@
     "B": "en-US-AndrewNeural",
     "coach": "es-CO-GonzaloNeural"
   },
-  "recycledChunks": ["how's it going", "try it out", "all set"],
+  "recycledChunks": [
+    "how's it going",
+    "try it out",
+    "all set"
+  ],
   "newChunks": [
     "what's good here",
     "can I get",
@@ -24,12 +28,26 @@
       "speaker": "A",
       "en": "Hi there! How's it going? What can I get for you today?",
       "es": "¡Hola! ¿Cómo vas? ¿Qué te puedo ofrecer hoy?",
-      "words": ["Hi", "there", "How's", "it", "going", "What", "can", "I", "get", "for", "you", "today"],
+      "words": [
+        "Hi",
+        "there",
+        "How's",
+        "it",
+        "going",
+        "What",
+        "can",
+        "I",
+        "get",
+        "for",
+        "you",
+        "today"
+      ],
       "linking": [
         {
           "chunk": "can I get",
           "spokenForm": "ke-nai get",
-          "explanationEs": "Can e I se pegan en 'ke-nai'. Es la estructura estrella para pedir comida o bebida."
+          "explanationEs": "Can e I se pegan en 'ke-nai'. Es la estructura estrella para pedir comida o bebida.",
+          "meaningEs": "¿me das / puedo pedir...?"
         }
       ],
       "phoneticHint": "jai der! hau-zit goin? wat ke-nai get for-yu tu-dei?"
@@ -38,17 +56,34 @@
       "speaker": "B",
       "en": "Hey! Everything looks great. What's good here if I want something not too sweet?",
       "es": "¡Hola! Todo se ve buenísimo. ¿Qué me recomiendas que no sea muy dulce?",
-      "words": ["Hey", "Everything", "looks", "great", "What's", "good", "here", "if", "I", "want", "something", "not", "too", "sweet"],
+      "words": [
+        "Hey",
+        "Everything",
+        "looks",
+        "great",
+        "What's",
+        "good",
+        "here",
+        "if",
+        "I",
+        "want",
+        "something",
+        "not",
+        "too",
+        "sweet"
+      ],
       "linking": [
         {
           "chunk": "What's good here",
           "spokenForm": "wats gud jir",
-          "explanationEs": "Forma súper natural de preguntar qué recomiendan en un lugar de comida."
+          "explanationEs": "Forma súper natural de preguntar qué recomiendan en un lugar de comida.",
+          "meaningEs": "¿qué es rico / bueno aquí?"
         },
         {
           "chunk": "if I want",
           "spokenForm": "i-fai want",
-          "explanationEs": "If e I se juntan como 'i-fai'."
+          "explanationEs": "If e I se juntan como 'i-fai'.",
+          "meaningEs": "si quiero..."
         }
       ],
       "phoneticHint": "jei! ev-ri-thing luks greit. wats gud jir i-fai want sam-thing not tu swit?"
@@ -57,12 +92,28 @@
       "speaker": "A",
       "en": "Our lemon pie is super popular, and the dark chocolate cake is awesome too.",
       "es": "Nuestro pie de limón se vende muchísimo, y la torta de chocolate oscuro también es brutal.",
-      "words": ["Our", "lemon", "pie", "is", "super", "popular", "and", "the", "dark", "chocolate", "cake", "is", "awesome", "too"],
+      "words": [
+        "Our",
+        "lemon",
+        "pie",
+        "is",
+        "super",
+        "popular",
+        "and",
+        "the",
+        "dark",
+        "chocolate",
+        "cake",
+        "is",
+        "awesome",
+        "too"
+      ],
       "linking": [
         {
           "chunk": "is awesome",
           "spokenForm": "i-zo-som",
-          "explanationEs": "La s de is vibra como z y se pega a awesome: 'i-zo-som'."
+          "explanationEs": "La s de is vibra como z y se pega a awesome: 'i-zo-som'.",
+          "meaningEs": "es buenísima / increíble"
         }
       ],
       "phoneticHint": "aur le-mon pai iz su-per po-piu-lar, an da dark chok-lat keik i-zo-som tu."
@@ -71,17 +122,38 @@
       "speaker": "B",
       "en": "Let me try it out! Can I get a slice of lemon pie and a small iced coffee?",
       "es": "¡Vamos a probarlo! ¿Me das una porción de pie de limón y un café frío pequeño?",
-      "words": ["Let", "me", "try", "it", "out", "Can", "I", "get", "a", "slice", "of", "lemon", "pie", "and", "a", "small", "iced", "coffee"],
+      "words": [
+        "Let",
+        "me",
+        "try",
+        "it",
+        "out",
+        "Can",
+        "I",
+        "get",
+        "a",
+        "slice",
+        "of",
+        "lemon",
+        "pie",
+        "and",
+        "a",
+        "small",
+        "iced",
+        "coffee"
+      ],
       "linking": [
         {
           "chunk": "Can I get a",
           "spokenForm": "ke-nai ge-ra",
-          "explanationEs": "Cuatro palabras que suenan como dos bloques: 'ke-nai ge-ra'."
+          "explanationEs": "Cuatro palabras que suenan como dos bloques: 'ke-nai ge-ra'.",
+          "meaningEs": "¿me das un / una...?"
         },
         {
           "chunk": "slice of",
           "spokenForm": "slai-sov",
-          "explanationEs": "Slice y of se unen sin pausa: 'slai-sov'."
+          "explanationEs": "Slice y of se unen sin pausa: 'slai-sov'.",
+          "meaningEs": "porción / tajada de"
         }
       ],
       "phoneticHint": "le-mi trai-i-raut! ke-nai ge-ra slai-sov le-mon pai a-na smol aist ko-fi?"
@@ -90,17 +162,30 @@
       "speaker": "A",
       "en": "You got it! Is that for here or to go?",
       "es": "¡Claro que sí! ¿Es para comer aquí o para llevar?",
-      "words": ["You", "got", "it", "Is", "that", "for", "here", "or", "to", "go"],
+      "words": [
+        "You",
+        "got",
+        "it",
+        "Is",
+        "that",
+        "for",
+        "here",
+        "or",
+        "to",
+        "go"
+      ],
       "linking": [
         {
           "chunk": "You got it",
           "spokenForm": "yu ga-rit",
-          "explanationEs": "Got e it se unen con r suave: 'ga-rit'. Significa 'claro, enseguida'."
+          "explanationEs": "Got e it se unen con r suave: 'ga-rit'. Significa 'claro, enseguida'.",
+          "meaningEs": "con gusto / listo"
         },
         {
           "chunk": "for here or to go",
           "spokenForm": "for jir or tu gou",
-          "explanationEs": "Pregunta fija en casi todos los restaurantes y cafeterías."
+          "explanationEs": "Pregunta fija en casi todos los restaurantes y cafeterías.",
+          "meaningEs": "¿para comer aquí o para llevar?"
         }
       ],
       "phoneticHint": "yu ga-rit! iz dat for jir or tu gou?"
@@ -109,12 +194,22 @@
       "speaker": "B",
       "en": "For here, please. Can I pay with card?",
       "es": "Para aquí, por favor. ¿Puedo pagar con tarjeta?",
-      "words": ["For", "here", "please", "Can", "I", "pay", "with", "card"],
+      "words": [
+        "For",
+        "here",
+        "please",
+        "Can",
+        "I",
+        "pay",
+        "with",
+        "card"
+      ],
       "linking": [
         {
           "chunk": "Can I pay",
           "spokenForm": "ke-nai pei",
-          "explanationEs": "De nuevo, can e I se pegan en 'ke-nai'."
+          "explanationEs": "De nuevo, can e I se pegan en 'ke-nai'.",
+          "meaningEs": "¿puedo pagar...?"
         }
       ],
       "phoneticHint": "for jir, pliz. ke-nai pei wid kard?"
@@ -123,12 +218,27 @@
       "speaker": "A",
       "en": "Yep, just tap your card right here. All set! Have a good one!",
       "es": "Sí, solo acerca tu tarjeta aquí. ¡Listo! ¡Que tengas un buen día!",
-      "words": ["Yep", "just", "tap", "your", "card", "right", "here", "All", "set", "Have", "a", "good", "one"],
+      "words": [
+        "Yep",
+        "just",
+        "tap",
+        "your",
+        "card",
+        "right",
+        "here",
+        "All",
+        "set",
+        "Have",
+        "a",
+        "good",
+        "one"
+      ],
       "linking": [
         {
           "chunk": "Have a good one",
           "spokenForm": "ja-va gud wan",
-          "explanationEs": "Have y a suenan 'ja-va'. Es la despedida más natural y común del día a día."
+          "explanationEs": "Have y a suenan 'ja-va'. Es la despedida más natural y común del día a día.",
+          "meaningEs": "que tengas un buen día / que te vaya bien"
         }
       ],
       "phoneticHint": "yep, yast tap yur kard rait jir. ol set! ja-va gud wan!"

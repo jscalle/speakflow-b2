@@ -827,7 +827,8 @@
       "linking": {
         "chunk": "Hold on",
         "spokenForm": "joul-don",
-        "explanationEs": "La d de hold se pega directo a on: 'joul-don'. Significa 'espera un segundo'."
+        "explanationEs": "La d de hold se pega directo a on: 'joul-don'. Significa 'espera un segundo'.",
+        "meaningEs": "espera un segundo"
       },
       "phoneticHint": "joul-don"
     },
@@ -847,7 +848,8 @@
       "linking": {
         "chunk": "Hold on",
         "spokenForm": "joul-don",
-        "explanationEs": "La d de hold se pega directo a on: 'joul-don'. Significa 'espera un segundo'."
+        "explanationEs": "La d de hold se pega directo a on: 'joul-don'. Significa 'espera un segundo'.",
+        "meaningEs": "espera un segundo"
       },
       "phoneticHint": "joul-don"
     },
@@ -867,7 +869,8 @@
       "linking": {
         "chunk": "Hold on",
         "spokenForm": "joul-don",
-        "explanationEs": "La d de hold se pega directo a on: 'joul-don'. Significa 'espera un segundo'."
+        "explanationEs": "La d de hold se pega directo a on: 'joul-don'. Significa 'espera un segundo'.",
+        "meaningEs": "espera un segundo"
       },
       "phoneticHint": "joul-don"
     },
@@ -884,7 +887,12 @@
       "en": "Hold on",
       "es": "¡Hola! Espera, te tengo la puerta. ¡Esa caja se ve pesada!",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "Hold on",
+        "spokenForm": "joul-don",
+        "explanationEs": "La d de hold se pega directo a on: 'joul-don'. Significa 'espera un segundo'.",
+        "meaningEs": "espera un segundo"
+      },
       "phoneticHint": "joul-don"
     },
     {
@@ -903,7 +911,8 @@
       "linking": {
         "chunk": "Hold on",
         "spokenForm": "joul-don",
-        "explanationEs": "La d de hold se pega directo a on: 'joul-don'. Significa 'espera un segundo'."
+        "explanationEs": "La d de hold se pega directo a on: 'joul-don'. Significa 'espera un segundo'.",
+        "meaningEs": "espera un segundo"
       },
       "phoneticHint": "joul-don"
     },
@@ -923,7 +932,8 @@
       "linking": {
         "chunk": "thanks a lot",
         "spokenForm": "thenk-sa-lot",
-        "explanationEs": "Thanks, a y lot se unen como una sola palabra: 'thenk-sa-lot'."
+        "explanationEs": "Thanks, a y lot se unen como una sola palabra: 'thenk-sa-lot'.",
+        "meaningEs": "muchas gracias"
       },
       "phoneticHint": "thenk-sa-lot"
     },
@@ -943,7 +953,8 @@
       "linking": {
         "chunk": "thanks a lot",
         "spokenForm": "thenk-sa-lot",
-        "explanationEs": "Thanks, a y lot se unen como una sola palabra: 'thenk-sa-lot'."
+        "explanationEs": "Thanks, a y lot se unen como una sola palabra: 'thenk-sa-lot'.",
+        "meaningEs": "muchas gracias"
       },
       "phoneticHint": "thenk-sa-lot"
     },
@@ -963,7 +974,8 @@
       "linking": {
         "chunk": "thanks a lot",
         "spokenForm": "thenk-sa-lot",
-        "explanationEs": "Thanks, a y lot se unen como una sola palabra: 'thenk-sa-lot'."
+        "explanationEs": "Thanks, a y lot se unen como una sola palabra: 'thenk-sa-lot'.",
+        "meaningEs": "muchas gracias"
       },
       "phoneticHint": "thenk-sa-lot"
     },
@@ -980,7 +992,12 @@
       "en": "thanks a lot",
       "es": "¡Uy, muchas gracias! Tenía las manos completamente llenas.",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "thanks a lot",
+        "spokenForm": "thenk-sa-lot",
+        "explanationEs": "Thanks, a y lot se unen como una sola palabra: 'thenk-sa-lot'.",
+        "meaningEs": "muchas gracias"
+      },
       "phoneticHint": "thenk-sa-lot"
     },
     {
@@ -999,7 +1016,8 @@
       "linking": {
         "chunk": "thanks a lot",
         "spokenForm": "thenk-sa-lot",
-        "explanationEs": "Thanks, a y lot se unen como una sola palabra: 'thenk-sa-lot'."
+        "explanationEs": "Thanks, a y lot se unen como una sola palabra: 'thenk-sa-lot'.",
+        "meaningEs": "muchas gracias"
       },
       "phoneticHint": "thenk-sa-lot"
     },
@@ -1019,7 +1037,8 @@
       "linking": {
         "chunk": "at all",
         "spokenForm": "a-rol",
-        "explanationEs": "At y all se unen con r suave: 'a-rol'. 'No problem at all' es 'para nada, con gusto'."
+        "explanationEs": "At y all se unen con r suave: 'a-rol'. 'No problem at all' es 'para nada, con gusto'.",
+        "meaningEs": "para nada / en absoluto"
       },
       "phoneticHint": "a-rol"
     },
@@ -1039,7 +1058,8 @@
       "linking": {
         "chunk": "at all",
         "spokenForm": "a-rol",
-        "explanationEs": "At y all se unen con r suave: 'a-rol'. 'No problem at all' es 'para nada, con gusto'."
+        "explanationEs": "At y all se unen con r suave: 'a-rol'. 'No problem at all' es 'para nada, con gusto'.",
+        "meaningEs": "para nada / en absoluto"
       },
       "phoneticHint": "a-rol"
     },
@@ -1059,7 +1079,8 @@
       "linking": {
         "chunk": "at all",
         "spokenForm": "a-rol",
-        "explanationEs": "At y all se unen con r suave: 'a-rol'. 'No problem at all' es 'para nada, con gusto'."
+        "explanationEs": "At y all se unen con r suave: 'a-rol'. 'No problem at all' es 'para nada, con gusto'.",
+        "meaningEs": "para nada / en absoluto"
       },
       "phoneticHint": "a-rol"
     },
@@ -1076,7 +1097,12 @@
       "en": "at all",
       "es": "¡Con mucho gusto! Parece que va a llover afuera, ¿cierto?",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "at all",
+        "spokenForm": "a-rol",
+        "explanationEs": "At y all se unen con r suave: 'a-rol'. 'No problem at all' es 'para nada, con gusto'.",
+        "meaningEs": "para nada / en absoluto"
+      },
       "phoneticHint": "a-rol"
     },
     {
@@ -1095,7 +1121,8 @@
       "linking": {
         "chunk": "at all",
         "spokenForm": "a-rol",
-        "explanationEs": "At y all se unen con r suave: 'a-rol'. 'No problem at all' es 'para nada, con gusto'."
+        "explanationEs": "At y all se unen con r suave: 'a-rol'. 'No problem at all' es 'para nada, con gusto'.",
+        "meaningEs": "para nada / en absoluto"
       },
       "phoneticHint": "a-rol"
     },
@@ -1115,7 +1142,8 @@
       "linking": {
         "chunk": "made it back",
         "spokenForm": "mei-rit bak",
-        "explanationEs": "Made e it se conectan como 'mei-rit'. Significa 'alcancé a volver'."
+        "explanationEs": "Made e it se conectan como 'mei-rit'. Significa 'alcancé a volver'.",
+        "meaningEs": "volviste / lograste regresar"
       },
       "phoneticHint": "mei-rit bak"
     },
@@ -1135,7 +1163,8 @@
       "linking": {
         "chunk": "made it back",
         "spokenForm": "mei-rit bak",
-        "explanationEs": "Made e it se conectan como 'mei-rit'. Significa 'alcancé a volver'."
+        "explanationEs": "Made e it se conectan como 'mei-rit'. Significa 'alcancé a volver'.",
+        "meaningEs": "volviste / lograste regresar"
       },
       "phoneticHint": "mei-rit bak"
     },
@@ -1155,7 +1184,8 @@
       "linking": {
         "chunk": "made it back",
         "spokenForm": "mei-rit bak",
-        "explanationEs": "Made e it se conectan como 'mei-rit'. Significa 'alcancé a volver'."
+        "explanationEs": "Made e it se conectan como 'mei-rit'. Significa 'alcancé a volver'.",
+        "meaningEs": "volviste / lograste regresar"
       },
       "phoneticHint": "mei-rit bak"
     },
@@ -1172,7 +1202,12 @@
       "en": "made it back",
       "es": "Sí, está súper nublado. Menos mal alcancé a llegar antes de que empezara.",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "made it back",
+        "spokenForm": "mei-rit bak",
+        "explanationEs": "Made e it se conectan como 'mei-rit'. Significa 'alcancé a volver'.",
+        "meaningEs": "volviste / lograste regresar"
+      },
       "phoneticHint": "mei-rit bak"
     },
     {
@@ -1191,7 +1226,8 @@
       "linking": {
         "chunk": "made it back",
         "spokenForm": "mei-rit bak",
-        "explanationEs": "Made e it se conectan como 'mei-rit'. Significa 'alcancé a volver'."
+        "explanationEs": "Made e it se conectan como 'mei-rit'. Significa 'alcancé a volver'.",
+        "meaningEs": "volviste / lograste regresar"
       },
       "phoneticHint": "mei-rit bak"
     },
@@ -1211,7 +1247,8 @@
       "linking": {
         "chunk": "For sure",
         "spokenForm": "for shur",
-        "explanationEs": "Muy usada para estar de acuerdo: 'totalmente' o 'de fijo'."
+        "explanationEs": "Muy usada para estar de acuerdo: 'totalmente' o 'de fijo'.",
+        "meaningEs": "claro que sí / seguro"
       },
       "phoneticHint": "for shur"
     },
@@ -1231,7 +1268,8 @@
       "linking": {
         "chunk": "For sure",
         "spokenForm": "for shur",
-        "explanationEs": "Muy usada para estar de acuerdo: 'totalmente' o 'de fijo'."
+        "explanationEs": "Muy usada para estar de acuerdo: 'totalmente' o 'de fijo'.",
+        "meaningEs": "claro que sí / seguro"
       },
       "phoneticHint": "for shur"
     },
@@ -1251,7 +1289,8 @@
       "linking": {
         "chunk": "For sure",
         "spokenForm": "for shur",
-        "explanationEs": "Muy usada para estar de acuerdo: 'totalmente' o 'de fijo'."
+        "explanationEs": "Muy usada para estar de acuerdo: 'totalmente' o 'de fijo'.",
+        "meaningEs": "claro que sí / seguro"
       },
       "phoneticHint": "for shur"
     },
@@ -1268,7 +1307,12 @@
       "en": "For sure",
       "es": "Total. ¿Tienes algún plan para el fin de semana?",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "For sure",
+        "spokenForm": "for shur",
+        "explanationEs": "Muy usada para estar de acuerdo: 'totalmente' o 'de fijo'.",
+        "meaningEs": "claro que sí / seguro"
+      },
       "phoneticHint": "for shur"
     },
     {
@@ -1287,7 +1331,8 @@
       "linking": {
         "chunk": "For sure",
         "spokenForm": "for shur",
-        "explanationEs": "Muy usada para estar de acuerdo: 'totalmente' o 'de fijo'."
+        "explanationEs": "Muy usada para estar de acuerdo: 'totalmente' o 'de fijo'.",
+        "meaningEs": "claro que sí / seguro"
       },
       "phoneticHint": "for shur"
     },
@@ -1307,7 +1352,8 @@
       "linking": {
         "chunk": "take it easy",
         "spokenForm": "tei-ki-ri-zi",
-        "explanationEs": "Take, it y easy se funden en una cadena fluida: significa 'relajarse / tomárselo con calma'."
+        "explanationEs": "Take, it y easy se funden en una cadena fluida: significa 'relajarse / tomárselo con calma'.",
+        "meaningEs": "tómalo con calma / descansa"
       },
       "phoneticHint": "tei-ki-ri-zi"
     },
@@ -1327,7 +1373,8 @@
       "linking": {
         "chunk": "take it easy",
         "spokenForm": "tei-ki-ri-zi",
-        "explanationEs": "Take, it y easy se funden en una cadena fluida: significa 'relajarse / tomárselo con calma'."
+        "explanationEs": "Take, it y easy se funden en una cadena fluida: significa 'relajarse / tomárselo con calma'.",
+        "meaningEs": "tómalo con calma / descansa"
       },
       "phoneticHint": "tei-ki-ri-zi"
     },
@@ -1347,7 +1394,8 @@
       "linking": {
         "chunk": "take it easy",
         "spokenForm": "tei-ki-ri-zi",
-        "explanationEs": "Take, it y easy se funden en una cadena fluida: significa 'relajarse / tomárselo con calma'."
+        "explanationEs": "Take, it y easy se funden en una cadena fluida: significa 'relajarse / tomárselo con calma'.",
+        "meaningEs": "tómalo con calma / descansa"
       },
       "phoneticHint": "tei-ki-ri-zi"
     },
@@ -1364,7 +1412,12 @@
       "en": "take it easy",
       "es": "No mucho, solo descansar y ver una película. ¡Me avisas si necesitas algo!",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "take it easy",
+        "spokenForm": "tei-ki-ri-zi",
+        "explanationEs": "Take, it y easy se funden en una cadena fluida: significa 'relajarse / tomárselo con calma'.",
+        "meaningEs": "tómalo con calma / descansa"
+      },
       "phoneticHint": "tei-ki-ri-zi"
     },
     {
@@ -1383,7 +1436,8 @@
       "linking": {
         "chunk": "take it easy",
         "spokenForm": "tei-ki-ri-zi",
-        "explanationEs": "Take, it y easy se funden en una cadena fluida: significa 'relajarse / tomárselo con calma'."
+        "explanationEs": "Take, it y easy se funden en una cadena fluida: significa 'relajarse / tomárselo con calma'.",
+        "meaningEs": "tómalo con calma / descansa"
       },
       "phoneticHint": "tei-ki-ri-zi"
     },
@@ -1403,7 +1457,8 @@
       "linking": {
         "chunk": "watch a movie",
         "spokenForm": "wa-cha mu-vi",
-        "explanationEs": "Watch y a se pegan como 'wa-cha'."
+        "explanationEs": "Watch y a se pegan como 'wa-cha'.",
+        "meaningEs": "ver una película"
       },
       "phoneticHint": "wa-cha mu-vi"
     },
@@ -1423,7 +1478,8 @@
       "linking": {
         "chunk": "watch a movie",
         "spokenForm": "wa-cha mu-vi",
-        "explanationEs": "Watch y a se pegan como 'wa-cha'."
+        "explanationEs": "Watch y a se pegan como 'wa-cha'.",
+        "meaningEs": "ver una película"
       },
       "phoneticHint": "wa-cha mu-vi"
     },
@@ -1443,7 +1499,8 @@
       "linking": {
         "chunk": "watch a movie",
         "spokenForm": "wa-cha mu-vi",
-        "explanationEs": "Watch y a se pegan como 'wa-cha'."
+        "explanationEs": "Watch y a se pegan como 'wa-cha'.",
+        "meaningEs": "ver una película"
       },
       "phoneticHint": "wa-cha mu-vi"
     },
@@ -1460,7 +1517,12 @@
       "en": "watch a movie",
       "es": "No mucho, solo descansar y ver una película. ¡Me avisas si necesitas algo!",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "watch a movie",
+        "spokenForm": "wa-cha mu-vi",
+        "explanationEs": "Watch y a se pegan como 'wa-cha'.",
+        "meaningEs": "ver una película"
+      },
       "phoneticHint": "wa-cha mu-vi"
     },
     {
@@ -1479,7 +1541,8 @@
       "linking": {
         "chunk": "watch a movie",
         "spokenForm": "wa-cha mu-vi",
-        "explanationEs": "Watch y a se pegan como 'wa-cha'."
+        "explanationEs": "Watch y a se pegan como 'wa-cha'.",
+        "meaningEs": "ver una película"
       },
       "phoneticHint": "wa-cha mu-vi"
     },
@@ -1499,7 +1562,8 @@
       "linking": {
         "chunk": "Will do",
         "spokenForm": "wil du",
-        "explanationEs": "Respuesta corta y natural que significa 'sí, así lo haré'."
+        "explanationEs": "Respuesta corta y natural que significa 'sí, así lo haré'.",
+        "meaningEs": "así lo haré / listo"
       },
       "phoneticHint": "wil du"
     },
@@ -1519,7 +1583,8 @@
       "linking": {
         "chunk": "Will do",
         "spokenForm": "wil du",
-        "explanationEs": "Respuesta corta y natural que significa 'sí, así lo haré'."
+        "explanationEs": "Respuesta corta y natural que significa 'sí, así lo haré'.",
+        "meaningEs": "así lo haré / listo"
       },
       "phoneticHint": "wil du"
     },
@@ -1539,7 +1604,8 @@
       "linking": {
         "chunk": "Will do",
         "spokenForm": "wil du",
-        "explanationEs": "Respuesta corta y natural que significa 'sí, así lo haré'."
+        "explanationEs": "Respuesta corta y natural que significa 'sí, así lo haré'.",
+        "meaningEs": "así lo haré / listo"
       },
       "phoneticHint": "wil du"
     },
@@ -1556,7 +1622,12 @@
       "en": "Will do",
       "es": "¡Así haré! ¡Que tengas un buen día!",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "Will do",
+        "spokenForm": "wil du",
+        "explanationEs": "Respuesta corta y natural que significa 'sí, así lo haré'.",
+        "meaningEs": "así lo haré / listo"
+      },
       "phoneticHint": "wil du"
     },
     {
@@ -1575,7 +1646,8 @@
       "linking": {
         "chunk": "Will do",
         "spokenForm": "wil du",
-        "explanationEs": "Respuesta corta y natural que significa 'sí, así lo haré'."
+        "explanationEs": "Respuesta corta y natural que significa 'sí, así lo haré'.",
+        "meaningEs": "así lo haré / listo"
       },
       "phoneticHint": "wil du"
     },

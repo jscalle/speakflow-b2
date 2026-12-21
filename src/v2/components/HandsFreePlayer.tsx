@@ -398,6 +398,12 @@ export default function HandsFreePlayer({
           {activeCue ? activeCue.label : 'Toca Play y disfruta sin mirar la pantalla'}
         </p>
 
+        {activeCue?.stage === 'linking' && activeCue.linking?.meaningEs && (
+          <p className="v2-linking-meaning-pill">
+            Significa: <strong>{activeCue.linking.meaningEs}</strong>
+          </p>
+        )}
+
         <div className="v2-focus-actions">
           <button
             type="button"
@@ -445,6 +451,10 @@ export default function HandsFreePlayer({
           : 0;
         const autoRevealText = failedAttempts >= 3;
         const showEnglishSupport = Boolean(waitingCue.en && (autoRevealText || revealTextForCue));
+        const linkingMeaningEs =
+          waitingCue.stage === 'linking'
+            ? waitingCue.linking?.meaningEs ?? waitingPrevCue?.linking?.meaningEs ?? null
+            : null;
 
         return (
           <div
@@ -477,7 +487,16 @@ export default function HandsFreePlayer({
                       : 'Tu turno · Habla en inglés'}
               </span>
 
-              {waitingCue.es && <p className="v2-voice-prompt-es">{waitingCue.es}</p>}
+              {linkingMeaningEs ? (
+                <>
+                  <p className="v2-voice-prompt-es">&laquo;{linkingMeaningEs}&raquo;</p>
+                  {waitingCue.es && (
+                    <p className="v2-voice-context-es">En la frase: {waitingCue.es}</p>
+                  )}
+                </>
+              ) : (
+                waitingCue.es && <p className="v2-voice-prompt-es">{waitingCue.es}</p>
+              )}
 
               {/* Progressive English text support: optional after 1st miss, auto-shown from 3rd miss */}
               {waitingCue.en && failedAttempts >= 1 && !lastEval?.passed && (

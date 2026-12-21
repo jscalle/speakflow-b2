@@ -11,7 +11,11 @@
     "B": "en-US-BrianNeural",
     "coach": "es-CO-GonzaloNeural"
   },
-  "recycledChunks": ["how's it going", "for sure", "sounds good"],
+  "recycledChunks": [
+    "how's it going",
+    "for sure",
+    "sounds good"
+  ],
   "newChunks": [
     "long time no talk",
     "how's your mom doing",
@@ -24,17 +28,30 @@
       "speaker": "A",
       "en": "Hey! Long time no talk! How's it going over there?",
       "es": "¡Hola! ¡Cuánto tiempo sin hablar! ¿Cómo va todo por allá?",
-      "words": ["Hey", "Long", "time", "no", "talk", "How's", "it", "going", "over", "there"],
+      "words": [
+        "Hey",
+        "Long",
+        "time",
+        "no",
+        "talk",
+        "How's",
+        "it",
+        "going",
+        "over",
+        "there"
+      ],
       "linking": [
         {
           "chunk": "Long time no talk",
           "spokenForm": "long taim nou tok",
-          "explanationEs": "Frase fija muy cariñosa cuando llevas tiempo sin hablar con alguien."
+          "explanationEs": "Frase fija muy cariñosa cuando llevas tiempo sin hablar con alguien.",
+          "meaningEs": "¡cuánto tiempo sin hablar!"
         },
         {
           "chunk": "over there",
           "spokenForm": "ou-ver der",
-          "explanationEs": "Significa 'por allá'."
+          "explanationEs": "Significa 'por allá'.",
+          "meaningEs": "por allá"
         }
       ],
       "phoneticHint": "jei! long taim nou tok! hau-zit goin ou-ver der?"
@@ -43,12 +60,27 @@
       "speaker": "B",
       "en": "I know, right? It's been way too long! Everything's good, just keeping busy.",
       "es": "¡Sí, qué pena! ¡Ya hacía demasiado tiempo! Todo bien, por acá ocupado.",
-      "words": ["I", "know", "right", "It's", "been", "way", "too", "long", "Everything's", "good", "just", "keeping", "busy"],
+      "words": [
+        "I",
+        "know",
+        "right",
+        "It's",
+        "been",
+        "way",
+        "too",
+        "long",
+        "Everything's",
+        "good",
+        "just",
+        "keeping",
+        "busy"
+      ],
       "linking": [
         {
           "chunk": "It's been",
           "spokenForm": "its bin",
-          "explanationEs": "Been se pronuncia corto como 'bin', no largo."
+          "explanationEs": "Been se pronuncia corto como 'bin', no largo.",
+          "meaningEs": "ha sido / ha pasado..."
         }
       ],
       "phoneticHint": "ai nou, rait? its bin wei tu long! ev-ri-thingz gud, yast ki-pin bi-zi."
@@ -57,17 +89,28 @@
       "speaker": "A",
       "en": "How's your mom doing? Is she feeling better?",
       "es": "¿Cómo está tu mamá? ¿Ya se siente mejor?",
-      "words": ["How's", "your", "mom", "doing", "Is", "she", "feeling", "better"],
+      "words": [
+        "How's",
+        "your",
+        "mom",
+        "doing",
+        "Is",
+        "she",
+        "feeling",
+        "better"
+      ],
       "linking": [
         {
           "chunk": "How's your mom",
           "spokenForm": "hauz-yur mam",
-          "explanationEs": "How's y your se conectan sin pausa: 'hauz-yur'."
+          "explanationEs": "How's y your se conectan sin pausa: 'hauz-yur'.",
+          "meaningEs": "¿cómo está tu mamá?"
         },
         {
           "chunk": "feeling better",
           "spokenForm": "fi-lin be-rer",
-          "explanationEs": "La tt de better suena como r suave: 'be-rer'."
+          "explanationEs": "La tt de better suena como r suave: 'be-rer'.",
+          "meaningEs": "sintiéndose mejor"
         }
       ],
       "phoneticHint": "hauz-yur mam duin? iz shi fi-lin be-rer?"
@@ -76,12 +119,28 @@
       "speaker": "B",
       "en": "Yes, thanks for asking! She's much better now and back to her normal routine.",
       "es": "¡Sí, gracias por preguntar! Ya está mucho mejor y volvió a su rutina normal.",
-      "words": ["Yes", "thanks", "for", "asking", "She's", "much", "better", "now", "and", "back", "to", "her", "normal", "routine"],
+      "words": [
+        "Yes",
+        "thanks",
+        "for",
+        "asking",
+        "She's",
+        "much",
+        "better",
+        "now",
+        "and",
+        "back",
+        "to",
+        "her",
+        "normal",
+        "routine"
+      ],
       "linking": [
         {
           "chunk": "thanks for asking",
           "spokenForm": "thenks fo-ras-kin",
-          "explanationEs": "For y asking se pegan directo: 'fo-ras-kin'. Ojo: siempre va 'asking' con -ing después de for."
+          "explanationEs": "For y asking se pegan directo: 'fo-ras-kin'. Ojo: siempre va 'asking' con -ing después de for.",
+          "meaningEs": "gracias por preguntar"
         }
       ],
       "phoneticHint": "yes, thenks fo-ras-kin! shiz mach be-rer nau an bak tu jer nor-mal ru-tin."
@@ -90,12 +149,27 @@
       "speaker": "A",
       "en": "I'm so glad to hear that! We should get together for dinner soon.",
       "es": "¡Qué alegría escuchar eso! Deberíamos reunirnos a cenar pronto.",
-      "words": ["I'm", "so", "glad", "to", "hear", "that", "We", "should", "get", "together", "for", "dinner", "soon"],
+      "words": [
+        "I'm",
+        "so",
+        "glad",
+        "to",
+        "hear",
+        "that",
+        "We",
+        "should",
+        "get",
+        "together",
+        "for",
+        "dinner",
+        "soon"
+      ],
       "linking": [
         {
           "chunk": "get together",
           "spokenForm": "get tu-ge-der",
-          "explanationEs": "Las dos t se juntan en una sola pausa corta. Significa 'reunirse'."
+          "explanationEs": "Las dos t se juntan en una sola pausa corta. Significa 'reunirse'.",
+          "meaningEs": "reunirse / verse"
         }
       ],
       "phoneticHint": "aim sou glad tu jir dat! wi shud get tu-ge-der for di-ner sun."
@@ -104,17 +178,38 @@
       "speaker": "B",
       "en": "For sure! Let's keep in touch this week and pick a day. Say hi to everyone for me!",
       "es": "¡De una! Sigamos en contacto esta semana y escogemos un día. ¡Salúdame a todos por allá!",
-      "words": ["For", "sure", "Let's", "keep", "in", "touch", "this", "week", "and", "pick", "a", "day", "Say", "hi", "to", "everyone", "for", "me"],
+      "words": [
+        "For",
+        "sure",
+        "Let's",
+        "keep",
+        "in",
+        "touch",
+        "this",
+        "week",
+        "and",
+        "pick",
+        "a",
+        "day",
+        "Say",
+        "hi",
+        "to",
+        "everyone",
+        "for",
+        "me"
+      ],
       "linking": [
         {
           "chunk": "keep in touch",
           "spokenForm": "ki-pin tach",
-          "explanationEs": "Keep e in se pegan como 'ki-pin'. Significa 'mantenerse en contacto'."
+          "explanationEs": "Keep e in se pegan como 'ki-pin'. Significa 'mantenerse en contacto'.",
+          "meaningEs": "mantenerse en contacto"
         },
         {
           "chunk": "pick a day",
           "spokenForm": "pi-ka dei",
-          "explanationEs": "Pick y a suenan juntos como 'pi-ka'."
+          "explanationEs": "Pick y a suenan juntos como 'pi-ka'.",
+          "meaningEs": "escoger un día"
         }
       ],
       "phoneticHint": "for shur! lets ki-pin tach dis wik an pi-ka dei. sei jai tu ev-ri-wan for mi!"

@@ -761,7 +761,8 @@
       "linking": {
         "chunk": "for a sore throat",
         "spokenForm": "fo-ra sor throut",
-        "explanationEs": "Reciclamos 'for a' como 'fo-ra' pegado a sore throat (dolor de garganta)."
+        "explanationEs": "Reciclamos 'for a' como 'fo-ra' pegado a sore throat (dolor de garganta).",
+        "meaningEs": "para el dolor de garganta"
       },
       "phoneticHint": "fo-ra sor throut"
     },
@@ -781,7 +782,8 @@
       "linking": {
         "chunk": "for a sore throat",
         "spokenForm": "fo-ra sor throut",
-        "explanationEs": "Reciclamos 'for a' como 'fo-ra' pegado a sore throat (dolor de garganta)."
+        "explanationEs": "Reciclamos 'for a' como 'fo-ra' pegado a sore throat (dolor de garganta).",
+        "meaningEs": "para el dolor de garganta"
       },
       "phoneticHint": "fo-ra sor throut"
     },
@@ -801,7 +803,8 @@
       "linking": {
         "chunk": "for a sore throat",
         "spokenForm": "fo-ra sor throut",
-        "explanationEs": "Reciclamos 'for a' como 'fo-ra' pegado a sore throat (dolor de garganta)."
+        "explanationEs": "Reciclamos 'for a' como 'fo-ra' pegado a sore throat (dolor de garganta).",
+        "meaningEs": "para el dolor de garganta"
       },
       "phoneticHint": "fo-ra sor throut"
     },
@@ -818,7 +821,12 @@
       "en": "for a sore throat",
       "es": "¡Hola! Estoy buscando algo sencillo para el dolor de garganta y un resfriado leve.",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "for a sore throat",
+        "spokenForm": "fo-ra sor throut",
+        "explanationEs": "Reciclamos 'for a' como 'fo-ra' pegado a sore throat (dolor de garganta).",
+        "meaningEs": "para el dolor de garganta"
+      },
       "phoneticHint": "fo-ra sor throut"
     },
     {
@@ -837,7 +845,8 @@
       "linking": {
         "chunk": "for a sore throat",
         "spokenForm": "fo-ra sor throut",
-        "explanationEs": "Reciclamos 'for a' como 'fo-ra' pegado a sore throat (dolor de garganta)."
+        "explanationEs": "Reciclamos 'for a' como 'fo-ra' pegado a sore throat (dolor de garganta).",
+        "meaningEs": "para el dolor de garganta"
       },
       "phoneticHint": "fo-ra sor throut"
     },
@@ -857,7 +866,8 @@
       "linking": {
         "chunk": "won't make you",
         "spokenForm": "wount mei-kiu",
-        "explanationEs": "Make y you se enlazan suave como 'mei-kiu'."
+        "explanationEs": "Make y you se enlazan suave como 'mei-kiu'.",
+        "meaningEs": "no te va a hacer..."
       },
       "phoneticHint": "wount mei-kiu"
     },
@@ -877,7 +887,8 @@
       "linking": {
         "chunk": "won't make you",
         "spokenForm": "wount mei-kiu",
-        "explanationEs": "Make y you se enlazan suave como 'mei-kiu'."
+        "explanationEs": "Make y you se enlazan suave como 'mei-kiu'.",
+        "meaningEs": "no te va a hacer..."
       },
       "phoneticHint": "wount mei-kiu"
     },
@@ -897,7 +908,8 @@
       "linking": {
         "chunk": "won't make you",
         "spokenForm": "wount mei-kiu",
-        "explanationEs": "Make y you se enlazan suave como 'mei-kiu'."
+        "explanationEs": "Make y you se enlazan suave como 'mei-kiu'.",
+        "meaningEs": "no te va a hacer..."
       },
       "phoneticHint": "wount mei-kiu"
     },
@@ -914,7 +926,12 @@
       "en": "won't make you",
       "es": "¡Con gusto! ¿Quieres algo para el día que no te dé sueño?",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "won't make you",
+        "spokenForm": "wount mei-kiu",
+        "explanationEs": "Make y you se enlazan suave como 'mei-kiu'.",
+        "meaningEs": "no te va a hacer..."
+      },
       "phoneticHint": "wount mei-kiu"
     },
     {
@@ -933,7 +950,8 @@
       "linking": {
         "chunk": "won't make you",
         "spokenForm": "wount mei-kiu",
-        "explanationEs": "Make y you se enlazan suave como 'mei-kiu'."
+        "explanationEs": "Make y you se enlazan suave como 'mei-kiu'.",
+        "meaningEs": "no te va a hacer..."
       },
       "phoneticHint": "wount mei-kiu"
     },
@@ -953,7 +971,8 @@
       "linking": {
         "chunk": "have to",
         "spokenForm": "jaf-ta",
-        "explanationEs": "Have to se pronuncia con f suave y to reducido: 'jaf-ta' (tengo que)."
+        "explanationEs": "Have to se pronuncia con f suave y to reducido: 'jaf-ta' (tengo que).",
+        "meaningEs": "tener que"
       },
       "phoneticHint": "jaf-ta"
     },
@@ -973,7 +992,8 @@
       "linking": {
         "chunk": "have to",
         "spokenForm": "jaf-ta",
-        "explanationEs": "Have to se pronuncia con f suave y to reducido: 'jaf-ta' (tengo que)."
+        "explanationEs": "Have to se pronuncia con f suave y to reducido: 'jaf-ta' (tengo que).",
+        "meaningEs": "tener que"
       },
       "phoneticHint": "jaf-ta"
     },
@@ -993,7 +1013,8 @@
       "linking": {
         "chunk": "have to",
         "spokenForm": "jaf-ta",
-        "explanationEs": "Have to se pronuncia con f suave y to reducido: 'jaf-ta' (tengo que)."
+        "explanationEs": "Have to se pronuncia con f suave y to reducido: 'jaf-ta' (tengo que).",
+        "meaningEs": "tener que"
       },
       "phoneticHint": "jaf-ta"
     },
@@ -1010,7 +1031,12 @@
       "en": "have to",
       "es": "¡Sí, por favor! Todavía tengo que trabajar hoy, así que necesito estar despierto.",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "have to",
+        "spokenForm": "jaf-ta",
+        "explanationEs": "Have to se pronuncia con f suave y to reducido: 'jaf-ta' (tengo que).",
+        "meaningEs": "tener que"
+      },
       "phoneticHint": "jaf-ta"
     },
     {
@@ -1029,7 +1055,8 @@
       "linking": {
         "chunk": "have to",
         "spokenForm": "jaf-ta",
-        "explanationEs": "Have to se pronuncia con f suave y to reducido: 'jaf-ta' (tengo que)."
+        "explanationEs": "Have to se pronuncia con f suave y to reducido: 'jaf-ta' (tengo que).",
+        "meaningEs": "tener que"
       },
       "phoneticHint": "jaf-ta"
     },
@@ -1049,7 +1076,8 @@
       "linking": {
         "chunk": "work really well",
         "spokenForm": "werk ri-li wel",
-        "explanationEs": "Expresión clave para decir 'funciona muy bien'."
+        "explanationEs": "Expresión clave para decir 'funciona muy bien'.",
+        "meaningEs": "funcionan súper bien"
       },
       "phoneticHint": "werk ri-li wel"
     },
@@ -1069,7 +1097,8 @@
       "linking": {
         "chunk": "work really well",
         "spokenForm": "werk ri-li wel",
-        "explanationEs": "Expresión clave para decir 'funciona muy bien'."
+        "explanationEs": "Expresión clave para decir 'funciona muy bien'.",
+        "meaningEs": "funcionan súper bien"
       },
       "phoneticHint": "werk ri-li wel"
     },
@@ -1089,7 +1118,8 @@
       "linking": {
         "chunk": "work really well",
         "spokenForm": "werk ri-li wel",
-        "explanationEs": "Expresión clave para decir 'funciona muy bien'."
+        "explanationEs": "Expresión clave para decir 'funciona muy bien'.",
+        "meaningEs": "funcionan súper bien"
       },
       "phoneticHint": "werk ri-li wel"
     },
@@ -1106,7 +1136,12 @@
       "en": "work really well",
       "es": "Entonces estas pastillas de día y este té con miel funcionan súper bien.",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "work really well",
+        "spokenForm": "werk ri-li wel",
+        "explanationEs": "Expresión clave para decir 'funciona muy bien'.",
+        "meaningEs": "funcionan súper bien"
+      },
       "phoneticHint": "werk ri-li wel"
     },
     {
@@ -1125,7 +1160,8 @@
       "linking": {
         "chunk": "work really well",
         "spokenForm": "werk ri-li wel",
-        "explanationEs": "Expresión clave para decir 'funciona muy bien'."
+        "explanationEs": "Expresión clave para decir 'funciona muy bien'.",
+        "meaningEs": "funcionan súper bien"
       },
       "phoneticHint": "werk ri-li wel"
     },
@@ -1145,7 +1181,8 @@
       "linking": {
         "chunk": "should I",
         "spokenForm": "shu-dai",
-        "explanationEs": "Should e I se unen directo como 'shu-dai'."
+        "explanationEs": "Should e I se unen directo como 'shu-dai'.",
+        "meaningEs": "¿debería yo...?"
       },
       "phoneticHint": "shu-dai"
     },
@@ -1165,7 +1202,8 @@
       "linking": {
         "chunk": "should I",
         "spokenForm": "shu-dai",
-        "explanationEs": "Should e I se unen directo como 'shu-dai'."
+        "explanationEs": "Should e I se unen directo como 'shu-dai'.",
+        "meaningEs": "¿debería yo...?"
       },
       "phoneticHint": "shu-dai"
     },
@@ -1185,7 +1223,8 @@
       "linking": {
         "chunk": "should I",
         "spokenForm": "shu-dai",
-        "explanationEs": "Should e I se unen directo como 'shu-dai'."
+        "explanationEs": "Should e I se unen directo como 'shu-dai'.",
+        "meaningEs": "¿debería yo...?"
       },
       "phoneticHint": "shu-dai"
     },
@@ -1202,7 +1241,12 @@
       "en": "should I",
       "es": "Genial. ¿Cada cuánto debo tomarlas? ¿Debo tomarlas con comida?",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "should I",
+        "spokenForm": "shu-dai",
+        "explanationEs": "Should e I se unen directo como 'shu-dai'.",
+        "meaningEs": "¿debería yo...?"
+      },
       "phoneticHint": "shu-dai"
     },
     {
@@ -1221,7 +1265,8 @@
       "linking": {
         "chunk": "should I",
         "spokenForm": "shu-dai",
-        "explanationEs": "Should e I se unen directo como 'shu-dai'."
+        "explanationEs": "Should e I se unen directo como 'shu-dai'.",
+        "meaningEs": "¿debería yo...?"
       },
       "phoneticHint": "shu-dai"
     },
@@ -1241,7 +1286,8 @@
       "linking": {
         "chunk": "take them",
         "spokenForm": "tei-kem",
-        "explanationEs": "En inglés hablado rápido, them suele reducirse a 'em': 'tei-kem'."
+        "explanationEs": "En inglés hablado rápido, them suele reducirse a 'em': 'tei-kem'.",
+        "meaningEs": "tomarlas"
       },
       "phoneticHint": "tei-kem"
     },
@@ -1261,7 +1307,8 @@
       "linking": {
         "chunk": "take them",
         "spokenForm": "tei-kem",
-        "explanationEs": "En inglés hablado rápido, them suele reducirse a 'em': 'tei-kem'."
+        "explanationEs": "En inglés hablado rápido, them suele reducirse a 'em': 'tei-kem'.",
+        "meaningEs": "tomarlas"
       },
       "phoneticHint": "tei-kem"
     },
@@ -1281,7 +1328,8 @@
       "linking": {
         "chunk": "take them",
         "spokenForm": "tei-kem",
-        "explanationEs": "En inglés hablado rápido, them suele reducirse a 'em': 'tei-kem'."
+        "explanationEs": "En inglés hablado rápido, them suele reducirse a 'em': 'tei-kem'.",
+        "meaningEs": "tomarlas"
       },
       "phoneticHint": "tei-kem"
     },
@@ -1298,7 +1346,12 @@
       "en": "take them",
       "es": "Genial. ¿Cada cuánto debo tomarlas? ¿Debo tomarlas con comida?",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "take them",
+        "spokenForm": "tei-kem",
+        "explanationEs": "En inglés hablado rápido, them suele reducirse a 'em': 'tei-kem'.",
+        "meaningEs": "tomarlas"
+      },
       "phoneticHint": "tei-kem"
     },
     {
@@ -1317,7 +1370,8 @@
       "linking": {
         "chunk": "take them",
         "spokenForm": "tei-kem",
-        "explanationEs": "En inglés hablado rápido, them suele reducirse a 'em': 'tei-kem'."
+        "explanationEs": "En inglés hablado rápido, them suele reducirse a 'em': 'tei-kem'.",
+        "meaningEs": "tomarlas"
       },
       "phoneticHint": "tei-kem"
     },
@@ -1337,7 +1391,8 @@
       "linking": {
         "chunk": "plenty of water",
         "spokenForm": "plen-ti-ov wa-rer",
-        "explanationEs": "Plenty of significa 'bastante'; la t de water suena como r suave: 'wa-rer'."
+        "explanationEs": "Plenty of significa 'bastante'; la t de water suena como r suave: 'wa-rer'.",
+        "meaningEs": "bastante agua"
       },
       "phoneticHint": "plen-ti-ov wa-rer"
     },
@@ -1357,7 +1412,8 @@
       "linking": {
         "chunk": "plenty of water",
         "spokenForm": "plen-ti-ov wa-rer",
-        "explanationEs": "Plenty of significa 'bastante'; la t de water suena como r suave: 'wa-rer'."
+        "explanationEs": "Plenty of significa 'bastante'; la t de water suena como r suave: 'wa-rer'.",
+        "meaningEs": "bastante agua"
       },
       "phoneticHint": "plen-ti-ov wa-rer"
     },
@@ -1377,7 +1433,8 @@
       "linking": {
         "chunk": "plenty of water",
         "spokenForm": "plen-ti-ov wa-rer",
-        "explanationEs": "Plenty of significa 'bastante'; la t de water suena como r suave: 'wa-rer'."
+        "explanationEs": "Plenty of significa 'bastante'; la t de water suena como r suave: 'wa-rer'.",
+        "meaningEs": "bastante agua"
       },
       "phoneticHint": "plen-ti-ov wa-rer"
     },
@@ -1394,7 +1451,12 @@
       "en": "plenty of water",
       "es": "Toma dos cada seis horas, y sí, es mejor con comida y bastante agua. ¡Que te mejores pronto!",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "plenty of water",
+        "spokenForm": "plen-ti-ov wa-rer",
+        "explanationEs": "Plenty of significa 'bastante'; la t de water suena como r suave: 'wa-rer'.",
+        "meaningEs": "bastante agua"
+      },
       "phoneticHint": "plen-ti-ov wa-rer"
     },
     {
@@ -1413,7 +1475,8 @@
       "linking": {
         "chunk": "plenty of water",
         "spokenForm": "plen-ti-ov wa-rer",
-        "explanationEs": "Plenty of significa 'bastante'; la t de water suena como r suave: 'wa-rer'."
+        "explanationEs": "Plenty of significa 'bastante'; la t de water suena como r suave: 'wa-rer'.",
+        "meaningEs": "bastante agua"
       },
       "phoneticHint": "plen-ti-ov wa-rer"
     },

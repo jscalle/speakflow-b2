@@ -25,12 +25,21 @@
       "speaker": "A",
       "en": "Hey man, how's it going? Everything good?",
       "es": "Hola, ¿cómo vas? ¿Todo bien?",
-      "words": ["Hey", "man", "how's", "it", "going", "Everything", "good"],
+      "words": [
+        "Hey",
+        "man",
+        "how's",
+        "it",
+        "going",
+        "Everything",
+        "good"
+      ],
       "linking": [
         {
           "chunk": "how's it going",
           "spokenForm": "hau-zit goin",
-          "explanationEs": "How's e it se pegan como 'hau-zit', y en conversación diaria la g final de going casi no suena."
+          "explanationEs": "How's e it se pegan como 'hau-zit', y en conversación diaria la g final de going casi no suena.",
+          "meaningEs": "¿cómo vas? / ¿cómo va todo?"
         }
       ],
       "phoneticHint": "jei men, hau-zit goin? ev-ri-thing gud?"
@@ -39,17 +48,32 @@
       "speaker": "B",
       "en": "Doing great! How about you? How did it go with your bike?",
       "es": "¡Todo súper bien! ¿Y tú qué? ¿Cómo te fue con lo de la moto?",
-      "words": ["Doing", "great", "How", "about", "you", "How", "did", "it", "go", "with", "your", "bike"],
+      "words": [
+        "Doing",
+        "great",
+        "How",
+        "about",
+        "you",
+        "How",
+        "did",
+        "it",
+        "go",
+        "with",
+        "your",
+        "bike"
+      ],
       "linking": [
         {
           "chunk": "How about you",
           "spokenForm": "hau-baut-chu",
-          "explanationEs": "How y about se unen en 'hau-baut', y la t de about más you suena parecido a 'chu'."
+          "explanationEs": "How y about se unen en 'hau-baut', y la t de about más you suena parecido a 'chu'.",
+          "meaningEs": "¿y tú qué? / ¿qué tal tú?"
         },
         {
           "chunk": "did it go",
           "spokenForm": "di-rit gou",
-          "explanationEs": "Did e it se pegan con una r suave entre vocales: 'di-rit'."
+          "explanationEs": "Did e it se pegan con una r suave entre vocales: 'di-rit'.",
+          "meaningEs": "¿cómo te fue?"
         }
       ],
       "phoneticHint": "duin greit! hau-baut-chu? hau di-rit gou wid yur baik?"
@@ -58,17 +82,39 @@
       "speaker": "A",
       "en": "All good! It runs great now. We should go for a quick ride so you can try it out.",
       "es": "¡Todo en orden! Quedó andando perfecto. Deberíamos salir a rodar un rato para que la ensayes.",
-      "words": ["All", "good", "It", "runs", "great", "now", "We", "should", "go", "for", "a", "quick", "ride", "so", "you", "can", "try", "it", "out"],
+      "words": [
+        "All",
+        "good",
+        "It",
+        "runs",
+        "great",
+        "now",
+        "We",
+        "should",
+        "go",
+        "for",
+        "a",
+        "quick",
+        "ride",
+        "so",
+        "you",
+        "can",
+        "try",
+        "it",
+        "out"
+      ],
       "linking": [
         {
           "chunk": "for a quick ride",
           "spokenForm": "fo-ra kuik raid",
-          "explanationEs": "For y a nunca se separan al hablar rápido: suenan juntos como 'fo-ra'."
+          "explanationEs": "For y a nunca se separan al hablar rápido: suenan juntos como 'fo-ra'.",
+          "meaningEs": "a dar una vuelta rápida"
         },
         {
           "chunk": "try it out",
           "spokenForm": "trai-i-raut",
-          "explanationEs": "Try, it y out se encadenan en un solo bloque: la t entre vocales suena como r suave."
+          "explanationEs": "Try, it y out se encadenan en un solo bloque: la t entre vocales suena como r suave.",
+          "meaningEs": "probarla / ensayarla"
         }
       ],
       "phoneticHint": "ol gud! it ranz greit nau. wi shud gou fo-ra kuik raid so yu ken trai-i-raut."
@@ -77,17 +123,32 @@
       "speaker": "B",
       "en": "I'm in! Next Saturday around four works for me. How about you?",
       "es": "¡De una! El próximo sábado tipo cuatro me queda fácil. ¿A ti cómo te queda?",
-      "words": ["I'm", "in", "Next", "Saturday", "around", "four", "works", "for", "me", "How", "about", "you"],
+      "words": [
+        "I'm",
+        "in",
+        "Next",
+        "Saturday",
+        "around",
+        "four",
+        "works",
+        "for",
+        "me",
+        "How",
+        "about",
+        "you"
+      ],
       "linking": [
         {
           "chunk": "I'm in",
           "spokenForm": "ai-min",
-          "explanationEs": "La m de I'm se pega directo a in: suena como una sola palabra 'ai-min'."
+          "explanationEs": "La m de I'm se pega directo a in: suena como una sola palabra 'ai-min'.",
+          "meaningEs": "me apunto / de una"
         },
         {
           "chunk": "works for me",
           "spokenForm": "werks for mi",
-          "explanationEs": "Es la forma más natural de decir 'me queda bien' o 'me sirve ese horario'."
+          "explanationEs": "Es la forma más natural de decir 'me queda bien' o 'me sirve ese horario'.",
+          "meaningEs": "me queda bien / me sirve"
         }
       ],
       "phoneticHint": "ai-min! nekst sa-ter-dei a-raund for werks for mi. hau-baut-chu?"
@@ -96,12 +157,27 @@
       "speaker": "A",
       "en": "Sounds good! Let me save the date before someone gives me another chore.",
       "es": "¡Firme! Déjame apartar el espacio antes de que me pongan a hacer otra cosa.",
-      "words": ["Sounds", "good", "Let", "me", "save", "the", "date", "before", "someone", "gives", "me", "another", "chore"],
+      "words": [
+        "Sounds",
+        "good",
+        "Let",
+        "me",
+        "save",
+        "the",
+        "date",
+        "before",
+        "someone",
+        "gives",
+        "me",
+        "another",
+        "chore"
+      ],
       "linking": [
         {
           "chunk": "Let me",
           "spokenForm": "le-mi",
-          "explanationEs": "Let y me se funden casi siempre en 'le-mi', sin marcar fuerte la t."
+          "explanationEs": "Let y me se funden casi siempre en 'le-mi', sin marcar fuerte la t.",
+          "meaningEs": "déjame"
         }
       ],
       "phoneticHint": "saundz gud! le-mi seiv da deit bi-for sam-wan givz mi a-na-der chor."
@@ -110,17 +186,36 @@
       "speaker": "B",
       "en": "Haha, right? We gotta check in at home early just to get out of the house.",
       "es": "Jaja, ¿cierto? Toca avisar en la casa con tiempo solo para que nos dejen salir.",
-      "words": ["Haha", "right", "We", "gotta", "check", "in", "at", "home", "early", "just", "to", "get", "out", "of", "the", "house"],
+      "words": [
+        "Haha",
+        "right",
+        "We",
+        "gotta",
+        "check",
+        "in",
+        "at",
+        "home",
+        "early",
+        "just",
+        "to",
+        "get",
+        "out",
+        "of",
+        "the",
+        "house"
+      ],
       "linking": [
         {
           "chunk": "gotta check in",
           "spokenForm": "ga-ra che-kin",
-          "explanationEs": "Gotta es la forma hablada de 'have got to' (toca / hay que). Check e in se unen en 'che-kin'."
+          "explanationEs": "Gotta es la forma hablada de 'have got to' (toca / hay que). Check e in se unen en 'che-kin'.",
+          "meaningEs": "toca avisar / reportarse"
         },
         {
           "chunk": "get out of",
           "spokenForm": "ge-rau-ra",
-          "explanationEs": "Get, out y of se suavizan y se pegan: suena fluido como 'ge-rau-ra'."
+          "explanationEs": "Get, out y of se suavizan y se pegan: suena fluido como 'ge-rau-ra'.",
+          "meaningEs": "salir de"
         }
       ],
       "phoneticHint": "jaja, rait? wi ga-ra che-kin at houm er-li yast tu ge-rau-ra da haus."
@@ -129,17 +224,33 @@
       "speaker": "A",
       "en": "And we thought being an adult meant we could do whatever we want!",
       "es": "¡Y uno creyendo que ser adulto significaba hacer lo que uno quisiera!",
-      "words": ["And", "we", "thought", "being", "an", "adult", "meant", "we", "could", "do", "whatever", "we", "want"],
+      "words": [
+        "And",
+        "we",
+        "thought",
+        "being",
+        "an",
+        "adult",
+        "meant",
+        "we",
+        "could",
+        "do",
+        "whatever",
+        "we",
+        "want"
+      ],
       "linking": [
         {
           "chunk": "being an adult",
           "spokenForm": "bi-in a-na-dalt",
-          "explanationEs": "An y adult se pegan con la n: suena 'a-na-dalt' en un solo flujo."
+          "explanationEs": "An y adult se pegan con la n: suena 'a-na-dalt' en un solo flujo.",
+          "meaningEs": "ser adulto"
         },
         {
           "chunk": "whatever we want",
           "spokenForm": "wa-re-ver wi want",
-          "explanationEs": "La t de whatever suena como una r suave: 'wa-re-ver'."
+          "explanationEs": "La t de whatever suena como una r suave: 'wa-re-ver'.",
+          "meaningEs": "lo que queramos"
         }
       ],
       "phoneticHint": "an wi thot bi-in a-na-dalt ment wi kud du wa-re-ver wi want!"

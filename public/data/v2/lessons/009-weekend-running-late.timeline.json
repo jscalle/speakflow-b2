@@ -751,7 +751,8 @@
       "linking": {
         "chunk": "stuck in traffic",
         "spokenForm": "sta-kin tra-fik",
-        "explanationEs": "Stuck e in se pegan como 'sta-kin'. Significa 'atrapado en el tráfico'."
+        "explanationEs": "Stuck e in se pegan como 'sta-kin'. Significa 'atrapado en el tráfico'.",
+        "meaningEs": "atrapado en el trancón / tráfico"
       },
       "phoneticHint": "sta-kin tra-fik"
     },
@@ -771,7 +772,8 @@
       "linking": {
         "chunk": "stuck in traffic",
         "spokenForm": "sta-kin tra-fik",
-        "explanationEs": "Stuck e in se pegan como 'sta-kin'. Significa 'atrapado en el tráfico'."
+        "explanationEs": "Stuck e in se pegan como 'sta-kin'. Significa 'atrapado en el tráfico'.",
+        "meaningEs": "atrapado en el trancón / tráfico"
       },
       "phoneticHint": "sta-kin tra-fik"
     },
@@ -791,7 +793,8 @@
       "linking": {
         "chunk": "stuck in traffic",
         "spokenForm": "sta-kin tra-fik",
-        "explanationEs": "Stuck e in se pegan como 'sta-kin'. Significa 'atrapado en el tráfico'."
+        "explanationEs": "Stuck e in se pegan como 'sta-kin'. Significa 'atrapado en el tráfico'.",
+        "meaningEs": "atrapado en el trancón / tráfico"
       },
       "phoneticHint": "sta-kin tra-fik"
     },
@@ -808,7 +811,12 @@
       "en": "stuck in traffic",
       "es": "¡Hola, qué pena! Voy llegando un poco tarde. Estoy completamente metida en un trancón.",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "stuck in traffic",
+        "spokenForm": "sta-kin tra-fik",
+        "explanationEs": "Stuck e in se pegan como 'sta-kin'. Significa 'atrapado en el tráfico'.",
+        "meaningEs": "atrapado en el trancón / tráfico"
+      },
       "phoneticHint": "sta-kin tra-fik"
     },
     {
@@ -827,7 +835,8 @@
       "linking": {
         "chunk": "stuck in traffic",
         "spokenForm": "sta-kin tra-fik",
-        "explanationEs": "Stuck e in se pegan como 'sta-kin'. Significa 'atrapado en el tráfico'."
+        "explanationEs": "Stuck e in se pegan como 'sta-kin'. Significa 'atrapado en el tráfico'.",
+        "meaningEs": "atrapado en el trancón / tráfico"
       },
       "phoneticHint": "sta-kin tra-fik"
     },
@@ -847,7 +856,8 @@
       "linking": {
         "chunk": "Where are you at",
         "spokenForm": "we-rar-yu at",
-        "explanationEs": "Forma súper cotidiana de preguntar '¿por dónde vas / dónde estás?'."
+        "explanationEs": "Forma súper cotidiana de preguntar '¿por dónde vas / dónde estás?'.",
+        "meaningEs": "¿dónde estás / por dónde vas?"
       },
       "phoneticHint": "we-rar-yu at"
     },
@@ -867,7 +877,8 @@
       "linking": {
         "chunk": "Where are you at",
         "spokenForm": "we-rar-yu at",
-        "explanationEs": "Forma súper cotidiana de preguntar '¿por dónde vas / dónde estás?'."
+        "explanationEs": "Forma súper cotidiana de preguntar '¿por dónde vas / dónde estás?'.",
+        "meaningEs": "¿dónde estás / por dónde vas?"
       },
       "phoneticHint": "we-rar-yu at"
     },
@@ -887,7 +898,8 @@
       "linking": {
         "chunk": "Where are you at",
         "spokenForm": "we-rar-yu at",
-        "explanationEs": "Forma súper cotidiana de preguntar '¿por dónde vas / dónde estás?'."
+        "explanationEs": "Forma súper cotidiana de preguntar '¿por dónde vas / dónde estás?'.",
+        "meaningEs": "¿dónde estás / por dónde vas?"
       },
       "phoneticHint": "we-rar-yu at"
     },
@@ -904,7 +916,12 @@
       "en": "Where are you at",
       "es": "¡Tranquila, no pasa nada! Tómate tu tiempo. ¿Por dónde vas ahorita?",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "Where are you at",
+        "spokenForm": "we-rar-yu at",
+        "explanationEs": "Forma súper cotidiana de preguntar '¿por dónde vas / dónde estás?'.",
+        "meaningEs": "¿dónde estás / por dónde vas?"
+      },
       "phoneticHint": "we-rar-yu at"
     },
     {
@@ -923,7 +940,8 @@
       "linking": {
         "chunk": "Where are you at",
         "spokenForm": "we-rar-yu at",
-        "explanationEs": "Forma súper cotidiana de preguntar '¿por dónde vas / dónde estás?'."
+        "explanationEs": "Forma súper cotidiana de preguntar '¿por dónde vas / dónde estás?'.",
+        "meaningEs": "¿dónde estás / por dónde vas?"
       },
       "phoneticHint": "we-rar-yu at"
     },
@@ -943,7 +961,8 @@
       "linking": {
         "chunk": "I'm about",
         "spokenForm": "ai-ma-baut",
-        "explanationEs": "I'm y about se funden en 'ai-ma-baut'."
+        "explanationEs": "I'm y about se funden en 'ai-ma-baut'.",
+        "meaningEs": "estoy a unos..."
       },
       "phoneticHint": "ai-ma-baut"
     },
@@ -963,7 +982,8 @@
       "linking": {
         "chunk": "I'm about",
         "spokenForm": "ai-ma-baut",
-        "explanationEs": "I'm y about se funden en 'ai-ma-baut'."
+        "explanationEs": "I'm y about se funden en 'ai-ma-baut'.",
+        "meaningEs": "estoy a unos..."
       },
       "phoneticHint": "ai-ma-baut"
     },
@@ -983,7 +1003,8 @@
       "linking": {
         "chunk": "I'm about",
         "spokenForm": "ai-ma-baut",
-        "explanationEs": "I'm y about se funden en 'ai-ma-baut'."
+        "explanationEs": "I'm y about se funden en 'ai-ma-baut'.",
+        "meaningEs": "estoy a unos..."
       },
       "phoneticHint": "ai-ma-baut"
     },
@@ -1000,7 +1021,12 @@
       "en": "I'm about",
       "es": "Estoy como a diez minutos. Voy en camino lo más rápido que puedo.",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "I'm about",
+        "spokenForm": "ai-ma-baut",
+        "explanationEs": "I'm y about se funden en 'ai-ma-baut'.",
+        "meaningEs": "estoy a unos..."
+      },
       "phoneticHint": "ai-ma-baut"
     },
     {
@@ -1019,7 +1045,8 @@
       "linking": {
         "chunk": "I'm about",
         "spokenForm": "ai-ma-baut",
-        "explanationEs": "I'm y about se funden en 'ai-ma-baut'."
+        "explanationEs": "I'm y about se funden en 'ai-ma-baut'.",
+        "meaningEs": "estoy a unos..."
       },
       "phoneticHint": "ai-ma-baut"
     },
@@ -1039,7 +1066,8 @@
       "linking": {
         "chunk": "as fast as I can",
         "spokenForm": "az fas-ta-zai ken",
-        "explanationEs": "Todas las palabras pequeñas se pegan en un ritmo continuo: 'az fas-ta-zai ken'."
+        "explanationEs": "Todas las palabras pequeñas se pegan en un ritmo continuo: 'az fas-ta-zai ken'.",
+        "meaningEs": "lo más rápido que puedo"
       },
       "phoneticHint": "az fas-ta-zai ken"
     },
@@ -1059,7 +1087,8 @@
       "linking": {
         "chunk": "as fast as I can",
         "spokenForm": "az fas-ta-zai ken",
-        "explanationEs": "Todas las palabras pequeñas se pegan en un ritmo continuo: 'az fas-ta-zai ken'."
+        "explanationEs": "Todas las palabras pequeñas se pegan en un ritmo continuo: 'az fas-ta-zai ken'.",
+        "meaningEs": "lo más rápido que puedo"
       },
       "phoneticHint": "az fas-ta-zai ken"
     },
@@ -1079,7 +1108,8 @@
       "linking": {
         "chunk": "as fast as I can",
         "spokenForm": "az fas-ta-zai ken",
-        "explanationEs": "Todas las palabras pequeñas se pegan en un ritmo continuo: 'az fas-ta-zai ken'."
+        "explanationEs": "Todas las palabras pequeñas se pegan en un ritmo continuo: 'az fas-ta-zai ken'.",
+        "meaningEs": "lo más rápido que puedo"
       },
       "phoneticHint": "az fas-ta-zai ken"
     },
@@ -1096,7 +1126,12 @@
       "en": "as fast as I can",
       "es": "Estoy como a diez minutos. Voy en camino lo más rápido que puedo.",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "as fast as I can",
+        "spokenForm": "az fas-ta-zai ken",
+        "explanationEs": "Todas las palabras pequeñas se pegan en un ritmo continuo: 'az fas-ta-zai ken'.",
+        "meaningEs": "lo más rápido que puedo"
+      },
       "phoneticHint": "az fas-ta-zai ken"
     },
     {
@@ -1115,7 +1150,8 @@
       "linking": {
         "chunk": "as fast as I can",
         "spokenForm": "az fas-ta-zai ken",
-        "explanationEs": "Todas las palabras pequeñas se pegan en un ritmo continuo: 'az fas-ta-zai ken'."
+        "explanationEs": "Todas las palabras pequeñas se pegan en un ritmo continuo: 'az fas-ta-zai ken'.",
+        "meaningEs": "lo más rápido que puedo"
       },
       "phoneticHint": "az fas-ta-zai ken"
     },
@@ -1135,7 +1171,8 @@
       "linking": {
         "chunk": "go ahead",
         "spokenForm": "gou-a-jed",
-        "explanationEs": "Significa 'adelantarse / seguir adelante'. Se pronuncia pegado."
+        "explanationEs": "Significa 'adelantarse / seguir adelante'. Se pronuncia pegado.",
+        "meaningEs": "adelántate / sigue adelante"
       },
       "phoneticHint": "gou-a-jed"
     },
@@ -1155,7 +1192,8 @@
       "linking": {
         "chunk": "go ahead",
         "spokenForm": "gou-a-jed",
-        "explanationEs": "Significa 'adelantarse / seguir adelante'. Se pronuncia pegado."
+        "explanationEs": "Significa 'adelantarse / seguir adelante'. Se pronuncia pegado.",
+        "meaningEs": "adelántate / sigue adelante"
       },
       "phoneticHint": "gou-a-jed"
     },
@@ -1175,7 +1213,8 @@
       "linking": {
         "chunk": "go ahead",
         "spokenForm": "gou-a-jed",
-        "explanationEs": "Significa 'adelantarse / seguir adelante'. Se pronuncia pegado."
+        "explanationEs": "Significa 'adelantarse / seguir adelante'. Se pronuncia pegado.",
+        "meaningEs": "adelántate / sigue adelante"
       },
       "phoneticHint": "gou-a-jed"
     },
@@ -1192,7 +1231,12 @@
       "en": "go ahead",
       "es": "¡En serio, sin afán! Igual acabo de llegar. Voy entrando a conseguir mesa.",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "go ahead",
+        "spokenForm": "gou-a-jed",
+        "explanationEs": "Significa 'adelantarse / seguir adelante'. Se pronuncia pegado.",
+        "meaningEs": "adelántate / sigue adelante"
+      },
       "phoneticHint": "gou-a-jed"
     },
     {
@@ -1211,7 +1255,8 @@
       "linking": {
         "chunk": "go ahead",
         "spokenForm": "gou-a-jed",
-        "explanationEs": "Significa 'adelantarse / seguir adelante'. Se pronuncia pegado."
+        "explanationEs": "Significa 'adelantarse / seguir adelante'. Se pronuncia pegado.",
+        "meaningEs": "adelántate / sigue adelante"
       },
       "phoneticHint": "gou-a-jed"
     },
@@ -1231,7 +1276,8 @@
       "linking": {
         "chunk": "grab a table",
         "spokenForm": "gra-ba tei-bol",
-        "explanationEs": "Grab y a se enlazan como 'gra-ba'."
+        "explanationEs": "Grab y a se enlazan como 'gra-ba'.",
+        "meaningEs": "apartar / agarrar una mesa"
       },
       "phoneticHint": "gra-ba tei-bol"
     },
@@ -1251,7 +1297,8 @@
       "linking": {
         "chunk": "grab a table",
         "spokenForm": "gra-ba tei-bol",
-        "explanationEs": "Grab y a se enlazan como 'gra-ba'."
+        "explanationEs": "Grab y a se enlazan como 'gra-ba'.",
+        "meaningEs": "apartar / agarrar una mesa"
       },
       "phoneticHint": "gra-ba tei-bol"
     },
@@ -1271,7 +1318,8 @@
       "linking": {
         "chunk": "grab a table",
         "spokenForm": "gra-ba tei-bol",
-        "explanationEs": "Grab y a se enlazan como 'gra-ba'."
+        "explanationEs": "Grab y a se enlazan como 'gra-ba'.",
+        "meaningEs": "apartar / agarrar una mesa"
       },
       "phoneticHint": "gra-ba tei-bol"
     },
@@ -1288,7 +1336,12 @@
       "en": "grab a table",
       "es": "¡En serio, sin afán! Igual acabo de llegar. Voy entrando a conseguir mesa.",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "grab a table",
+        "spokenForm": "gra-ba tei-bol",
+        "explanationEs": "Grab y a se enlazan como 'gra-ba'.",
+        "meaningEs": "apartar / agarrar una mesa"
+      },
       "phoneticHint": "gra-ba tei-bol"
     },
     {
@@ -1307,7 +1360,8 @@
       "linking": {
         "chunk": "grab a table",
         "spokenForm": "gra-ba tei-bol",
-        "explanationEs": "Grab y a se enlazan como 'gra-ba'."
+        "explanationEs": "Grab y a se enlazan como 'gra-ba'.",
+        "meaningEs": "apartar / agarrar una mesa"
       },
       "phoneticHint": "gra-ba tei-bol"
     },
@@ -1327,7 +1381,8 @@
       "linking": {
         "chunk": "while you wait",
         "spokenForm": "wail-yu weit",
-        "explanationEs": "While y you se conectan directo sin pausa."
+        "explanationEs": "While y you se conectan directo sin pausa.",
+        "meaningEs": "mientras esperas"
       },
       "phoneticHint": "wail-yu weit"
     },
@@ -1347,7 +1402,8 @@
       "linking": {
         "chunk": "while you wait",
         "spokenForm": "wail-yu weit",
-        "explanationEs": "While y you se conectan directo sin pausa."
+        "explanationEs": "While y you se conectan directo sin pausa.",
+        "meaningEs": "mientras esperas"
       },
       "phoneticHint": "wail-yu weit"
     },
@@ -1367,7 +1423,8 @@
       "linking": {
         "chunk": "while you wait",
         "spokenForm": "wail-yu weit",
-        "explanationEs": "While y you se conectan directo sin pausa."
+        "explanationEs": "While y you se conectan directo sin pausa.",
+        "meaningEs": "mientras esperas"
       },
       "phoneticHint": "wail-yu weit"
     },
@@ -1384,7 +1441,12 @@
       "en": "while you wait",
       "es": "¡Eres lo máximo! ¿Quieres ir pidiendo agua o algo de picar mientras esperas?",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "while you wait",
+        "spokenForm": "wail-yu weit",
+        "explanationEs": "While y you se conectan directo sin pausa.",
+        "meaningEs": "mientras esperas"
+      },
       "phoneticHint": "wail-yu weit"
     },
     {
@@ -1403,7 +1465,8 @@
       "linking": {
         "chunk": "while you wait",
         "spokenForm": "wail-yu weit",
-        "explanationEs": "While y you se conectan directo sin pausa."
+        "explanationEs": "While y you se conectan directo sin pausa.",
+        "meaningEs": "mientras esperas"
       },
       "phoneticHint": "wail-yu weit"
     },
@@ -1423,7 +1486,8 @@
       "linking": {
         "chunk": "get us",
         "spokenForm": "ge-ras",
-        "explanationEs": "Get y us se unen con r suave: 'ge-ras'."
+        "explanationEs": "Get y us se unen con r suave: 'ge-ras'.",
+        "meaningEs": "pedirnos / traernos"
       },
       "phoneticHint": "ge-ras"
     },
@@ -1443,7 +1507,8 @@
       "linking": {
         "chunk": "get us",
         "spokenForm": "ge-ras",
-        "explanationEs": "Get y us se unen con r suave: 'ge-ras'."
+        "explanationEs": "Get y us se unen con r suave: 'ge-ras'.",
+        "meaningEs": "pedirnos / traernos"
       },
       "phoneticHint": "ge-ras"
     },
@@ -1463,7 +1528,8 @@
       "linking": {
         "chunk": "get us",
         "spokenForm": "ge-ras",
-        "explanationEs": "Get y us se unen con r suave: 'ge-ras'."
+        "explanationEs": "Get y us se unen con r suave: 'ge-ras'.",
+        "meaningEs": "pedirnos / traernos"
       },
       "phoneticHint": "ge-ras"
     },
@@ -1480,7 +1546,12 @@
       "en": "get us",
       "es": "Sí, nos pido agua. ¡Maneja con cuidado y nos vemos en diez!",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "get us",
+        "spokenForm": "ge-ras",
+        "explanationEs": "Get y us se unen con r suave: 'ge-ras'.",
+        "meaningEs": "pedirnos / traernos"
+      },
       "phoneticHint": "ge-ras"
     },
     {
@@ -1499,7 +1570,8 @@
       "linking": {
         "chunk": "get us",
         "spokenForm": "ge-ras",
-        "explanationEs": "Get y us se unen con r suave: 'ge-ras'."
+        "explanationEs": "Get y us se unen con r suave: 'ge-ras'.",
+        "meaningEs": "pedirnos / traernos"
       },
       "phoneticHint": "ge-ras"
     },
@@ -1519,7 +1591,8 @@
       "linking": {
         "chunk": "see you in ten",
         "spokenForm": "si-yu-in ten",
-        "explanationEs": "See, you e in fluyen juntos: 'nos vemos en diez minutos'."
+        "explanationEs": "See, you e in fluyen juntos: 'nos vemos en diez minutos'.",
+        "meaningEs": "nos vemos en diez"
       },
       "phoneticHint": "si-yu-in ten"
     },
@@ -1539,7 +1612,8 @@
       "linking": {
         "chunk": "see you in ten",
         "spokenForm": "si-yu-in ten",
-        "explanationEs": "See, you e in fluyen juntos: 'nos vemos en diez minutos'."
+        "explanationEs": "See, you e in fluyen juntos: 'nos vemos en diez minutos'.",
+        "meaningEs": "nos vemos en diez"
       },
       "phoneticHint": "si-yu-in ten"
     },
@@ -1559,7 +1633,8 @@
       "linking": {
         "chunk": "see you in ten",
         "spokenForm": "si-yu-in ten",
-        "explanationEs": "See, you e in fluyen juntos: 'nos vemos en diez minutos'."
+        "explanationEs": "See, you e in fluyen juntos: 'nos vemos en diez minutos'.",
+        "meaningEs": "nos vemos en diez"
       },
       "phoneticHint": "si-yu-in ten"
     },
@@ -1576,7 +1651,12 @@
       "en": "see you in ten",
       "es": "Sí, nos pido agua. ¡Maneja con cuidado y nos vemos en diez!",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "see you in ten",
+        "spokenForm": "si-yu-in ten",
+        "explanationEs": "See, you e in fluyen juntos: 'nos vemos en diez minutos'.",
+        "meaningEs": "nos vemos en diez"
+      },
       "phoneticHint": "si-yu-in ten"
     },
     {
@@ -1595,7 +1675,8 @@
       "linking": {
         "chunk": "see you in ten",
         "spokenForm": "si-yu-in ten",
-        "explanationEs": "See, you e in fluyen juntos: 'nos vemos en diez minutos'."
+        "explanationEs": "See, you e in fluyen juntos: 'nos vemos en diez minutos'.",
+        "meaningEs": "nos vemos en diez"
       },
       "phoneticHint": "si-yu-in ten"
     },

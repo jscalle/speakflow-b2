@@ -721,7 +721,8 @@
       "linking": {
         "chunk": "Having a",
         "spokenForm": "ja-vin-a",
-        "explanationEs": "Having y a se pegan sin pausa: suena fluido como 'ja-vin-a'."
+        "explanationEs": "Having y a se pegan sin pausa: suena fluido como 'ja-vin-a'.",
+        "meaningEs": "teniendo una..."
       },
       "phoneticHint": "ja-vin-a"
     },
@@ -741,7 +742,8 @@
       "linking": {
         "chunk": "Having a",
         "spokenForm": "ja-vin-a",
-        "explanationEs": "Having y a se pegan sin pausa: suena fluido como 'ja-vin-a'."
+        "explanationEs": "Having y a se pegan sin pausa: suena fluido como 'ja-vin-a'.",
+        "meaningEs": "teniendo una..."
       },
       "phoneticHint": "ja-vin-a"
     },
@@ -761,7 +763,8 @@
       "linking": {
         "chunk": "Having a",
         "spokenForm": "ja-vin-a",
-        "explanationEs": "Having y a se pegan sin pausa: suena fluido como 'ja-vin-a'."
+        "explanationEs": "Having y a se pegan sin pausa: suena fluido como 'ja-vin-a'.",
+        "meaningEs": "teniendo una..."
       },
       "phoneticHint": "ja-vin-a"
     },
@@ -778,7 +781,12 @@
       "en": "Having a",
       "es": "Hola, ¿cómo vas? ¿También tienes una mañana pesada?",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "Having a",
+        "spokenForm": "ja-vin-a",
+        "explanationEs": "Having y a se pegan sin pausa: suena fluido como 'ja-vin-a'.",
+        "meaningEs": "teniendo una..."
+      },
       "phoneticHint": "ja-vin-a"
     },
     {
@@ -797,7 +805,8 @@
       "linking": {
         "chunk": "Having a",
         "spokenForm": "ja-vin-a",
-        "explanationEs": "Having y a se pegan sin pausa: suena fluido como 'ja-vin-a'."
+        "explanationEs": "Having y a se pegan sin pausa: suena fluido como 'ja-vin-a'.",
+        "meaningEs": "teniendo una..."
       },
       "phoneticHint": "ja-vin-a"
     },
@@ -817,7 +826,8 @@
       "linking": {
         "chunk": "need this",
         "spokenForm": "ni-dis",
-        "explanationEs": "La d de need y el sonido th de this se fusionan sin hacer doble pausa."
+        "explanationEs": "La d de need y el sonido th de this se fusionan sin hacer doble pausa.",
+        "meaningEs": "necesito esto"
       },
       "phoneticHint": "ni-dis"
     },
@@ -837,7 +847,8 @@
       "linking": {
         "chunk": "need this",
         "spokenForm": "ni-dis",
-        "explanationEs": "La d de need y el sonido th de this se fusionan sin hacer doble pausa."
+        "explanationEs": "La d de need y el sonido th de this se fusionan sin hacer doble pausa.",
+        "meaningEs": "necesito esto"
       },
       "phoneticHint": "ni-dis"
     },
@@ -857,7 +868,8 @@
       "linking": {
         "chunk": "need this",
         "spokenForm": "ni-dis",
-        "explanationEs": "La d de need y el sonido th de this se fusionan sin hacer doble pausa."
+        "explanationEs": "La d de need y el sonido th de this se fusionan sin hacer doble pausa.",
+        "meaningEs": "necesito esto"
       },
       "phoneticHint": "ni-dis"
     },
@@ -874,7 +886,12 @@
       "en": "need this",
       "es": "Sí, llamadas sin parar desde las nueve. De verdad necesito este café.",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "need this",
+        "spokenForm": "ni-dis",
+        "explanationEs": "La d de need y el sonido th de this se fusionan sin hacer doble pausa.",
+        "meaningEs": "necesito esto"
+      },
       "phoneticHint": "ni-dis"
     },
     {
@@ -893,7 +910,8 @@
       "linking": {
         "chunk": "need this",
         "spokenForm": "ni-dis",
-        "explanationEs": "La d de need y el sonido th de this se fusionan sin hacer doble pausa."
+        "explanationEs": "La d de need y el sonido th de this se fusionan sin hacer doble pausa.",
+        "meaningEs": "necesito esto"
       },
       "phoneticHint": "ni-dis"
     },
@@ -913,7 +931,8 @@
       "linking": {
         "chunk": "Are you gonna",
         "spokenForm": "ar-yu ga-na",
-        "explanationEs": "Gonna reemplaza a 'going to' en el habla cotidiana; se dice rápido y relajado."
+        "explanationEs": "Gonna reemplaza a 'going to' en el habla cotidiana; se dice rápido y relajado.",
+        "meaningEs": "¿vas a...?"
       },
       "phoneticHint": "ar-yu ga-na"
     },
@@ -933,7 +952,8 @@
       "linking": {
         "chunk": "Are you gonna",
         "spokenForm": "ar-yu ga-na",
-        "explanationEs": "Gonna reemplaza a 'going to' en el habla cotidiana; se dice rápido y relajado."
+        "explanationEs": "Gonna reemplaza a 'going to' en el habla cotidiana; se dice rápido y relajado.",
+        "meaningEs": "¿vas a...?"
       },
       "phoneticHint": "ar-yu ga-na"
     },
@@ -953,7 +973,8 @@
       "linking": {
         "chunk": "Are you gonna",
         "spokenForm": "ar-yu ga-na",
-        "explanationEs": "Gonna reemplaza a 'going to' en el habla cotidiana; se dice rápido y relajado."
+        "explanationEs": "Gonna reemplaza a 'going to' en el habla cotidiana; se dice rápido y relajado.",
+        "meaningEs": "¿vas a...?"
       },
       "phoneticHint": "ar-yu ga-na"
     },
@@ -970,7 +991,12 @@
       "en": "Are you gonna",
       "es": "Igual yo. ¿Vas a salir a comer algo tipo mediodía?",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "Are you gonna",
+        "spokenForm": "ar-yu ga-na",
+        "explanationEs": "Gonna reemplaza a 'going to' en el habla cotidiana; se dice rápido y relajado.",
+        "meaningEs": "¿vas a...?"
+      },
       "phoneticHint": "ar-yu ga-na"
     },
     {
@@ -989,7 +1015,8 @@
       "linking": {
         "chunk": "Are you gonna",
         "spokenForm": "ar-yu ga-na",
-        "explanationEs": "Gonna reemplaza a 'going to' en el habla cotidiana; se dice rápido y relajado."
+        "explanationEs": "Gonna reemplaza a 'going to' en el habla cotidiana; se dice rápido y relajado.",
+        "meaningEs": "¿vas a...?"
       },
       "phoneticHint": "ar-yu ga-na"
     },
@@ -1009,7 +1036,8 @@
       "linking": {
         "chunk": "grab a bite",
         "spokenForm": "gra-ba bait",
-        "explanationEs": "Grab y a se pegan como 'gra-ba'. Significa 'comer algo rápido'."
+        "explanationEs": "Grab y a se pegan como 'gra-ba'. Significa 'comer algo rápido'.",
+        "meaningEs": "comer algo rápido"
       },
       "phoneticHint": "gra-ba bait"
     },
@@ -1029,7 +1057,8 @@
       "linking": {
         "chunk": "grab a bite",
         "spokenForm": "gra-ba bait",
-        "explanationEs": "Grab y a se pegan como 'gra-ba'. Significa 'comer algo rápido'."
+        "explanationEs": "Grab y a se pegan como 'gra-ba'. Significa 'comer algo rápido'.",
+        "meaningEs": "comer algo rápido"
       },
       "phoneticHint": "gra-ba bait"
     },
@@ -1049,7 +1078,8 @@
       "linking": {
         "chunk": "grab a bite",
         "spokenForm": "gra-ba bait",
-        "explanationEs": "Grab y a se pegan como 'gra-ba'. Significa 'comer algo rápido'."
+        "explanationEs": "Grab y a se pegan como 'gra-ba'. Significa 'comer algo rápido'.",
+        "meaningEs": "comer algo rápido"
       },
       "phoneticHint": "gra-ba bait"
     },
@@ -1066,7 +1096,12 @@
       "en": "grab a bite",
       "es": "Igual yo. ¿Vas a salir a comer algo tipo mediodía?",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "grab a bite",
+        "spokenForm": "gra-ba bait",
+        "explanationEs": "Grab y a se pegan como 'gra-ba'. Significa 'comer algo rápido'.",
+        "meaningEs": "comer algo rápido"
+      },
       "phoneticHint": "gra-ba bait"
     },
     {
@@ -1085,7 +1120,8 @@
       "linking": {
         "chunk": "grab a bite",
         "spokenForm": "gra-ba bait",
-        "explanationEs": "Grab y a se pegan como 'gra-ba'. Significa 'comer algo rápido'."
+        "explanationEs": "Grab y a se pegan como 'gra-ba'. Significa 'comer algo rápido'.",
+        "meaningEs": "comer algo rápido"
       },
       "phoneticHint": "gra-ba bait"
     },
@@ -1105,7 +1141,8 @@
       "linking": {
         "chunk": "kind of",
         "spokenForm": "kain-da",
-        "explanationEs": "Kind of casi siempre se reduce a 'kain-da' y significa 'un poco' o 'algo'."
+        "explanationEs": "Kind of casi siempre se reduce a 'kain-da' y significa 'un poco' o 'algo'.",
+        "meaningEs": "algo de / medio"
       },
       "phoneticHint": "kain-da"
     },
@@ -1125,7 +1162,8 @@
       "linking": {
         "chunk": "kind of",
         "spokenForm": "kain-da",
-        "explanationEs": "Kind of casi siempre se reduce a 'kain-da' y significa 'un poco' o 'algo'."
+        "explanationEs": "Kind of casi siempre se reduce a 'kain-da' y significa 'un poco' o 'algo'.",
+        "meaningEs": "algo de / medio"
       },
       "phoneticHint": "kain-da"
     },
@@ -1145,7 +1183,8 @@
       "linking": {
         "chunk": "kind of",
         "spokenForm": "kain-da",
-        "explanationEs": "Kind of casi siempre se reduce a 'kain-da' y significa 'un poco' o 'algo'."
+        "explanationEs": "Kind of casi siempre se reduce a 'kain-da' y significa 'un poco' o 'algo'.",
+        "meaningEs": "algo de / medio"
       },
       "phoneticHint": "kain-da"
     },
@@ -1162,7 +1201,12 @@
       "en": "kind of",
       "es": "Sí, ya tengo algo de hambre. ¿Quieres probar ese sitio nuevo de tacos?",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "kind of",
+        "spokenForm": "kain-da",
+        "explanationEs": "Kind of casi siempre se reduce a 'kain-da' y significa 'un poco' o 'algo'.",
+        "meaningEs": "algo de / medio"
+      },
       "phoneticHint": "kain-da"
     },
     {
@@ -1181,7 +1225,8 @@
       "linking": {
         "chunk": "kind of",
         "spokenForm": "kain-da",
-        "explanationEs": "Kind of casi siempre se reduce a 'kain-da' y significa 'un poco' o 'algo'."
+        "explanationEs": "Kind of casi siempre se reduce a 'kain-da' y significa 'un poco' o 'algo'.",
+        "meaningEs": "algo de / medio"
       },
       "phoneticHint": "kain-da"
     },
@@ -1201,7 +1246,8 @@
       "linking": {
         "chunk": "Wanna try",
         "spokenForm": "wa-na trai",
-        "explanationEs": "Wanna es 'want to' unido; se usa muchísimo para proponer planes informales."
+        "explanationEs": "Wanna es 'want to' unido; se usa muchísimo para proponer planes informales.",
+        "meaningEs": "¿quieres probar...?"
       },
       "phoneticHint": "wa-na trai"
     },
@@ -1221,7 +1267,8 @@
       "linking": {
         "chunk": "Wanna try",
         "spokenForm": "wa-na trai",
-        "explanationEs": "Wanna es 'want to' unido; se usa muchísimo para proponer planes informales."
+        "explanationEs": "Wanna es 'want to' unido; se usa muchísimo para proponer planes informales.",
+        "meaningEs": "¿quieres probar...?"
       },
       "phoneticHint": "wa-na trai"
     },
@@ -1241,7 +1288,8 @@
       "linking": {
         "chunk": "Wanna try",
         "spokenForm": "wa-na trai",
-        "explanationEs": "Wanna es 'want to' unido; se usa muchísimo para proponer planes informales."
+        "explanationEs": "Wanna es 'want to' unido; se usa muchísimo para proponer planes informales.",
+        "meaningEs": "¿quieres probar...?"
       },
       "phoneticHint": "wa-na trai"
     },
@@ -1258,7 +1306,12 @@
       "en": "Wanna try",
       "es": "Sí, ya tengo algo de hambre. ¿Quieres probar ese sitio nuevo de tacos?",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "Wanna try",
+        "spokenForm": "wa-na trai",
+        "explanationEs": "Wanna es 'want to' unido; se usa muchísimo para proponer planes informales.",
+        "meaningEs": "¿quieres probar...?"
+      },
       "phoneticHint": "wa-na trai"
     },
     {
@@ -1277,7 +1330,8 @@
       "linking": {
         "chunk": "Wanna try",
         "spokenForm": "wa-na trai",
-        "explanationEs": "Wanna es 'want to' unido; se usa muchísimo para proponer planes informales."
+        "explanationEs": "Wanna es 'want to' unido; se usa muchísimo para proponer planes informales.",
+        "meaningEs": "¿quieres probar...?"
       },
       "phoneticHint": "wa-na trai"
     },
@@ -1297,7 +1351,8 @@
       "linking": {
         "chunk": "if you're",
         "spokenForm": "if-yur",
-        "explanationEs": "If y you're se dicen juntos en un solo golpe: 'if-yur'."
+        "explanationEs": "If y you're se dicen juntos en un solo golpe: 'if-yur'.",
+        "meaningEs": "si estás"
       },
       "phoneticHint": "if-yur"
     },
@@ -1317,7 +1372,8 @@
       "linking": {
         "chunk": "if you're",
         "spokenForm": "if-yur",
-        "explanationEs": "If y you're se dicen juntos en un solo golpe: 'if-yur'."
+        "explanationEs": "If y you're se dicen juntos en un solo golpe: 'if-yur'.",
+        "meaningEs": "si estás"
       },
       "phoneticHint": "if-yur"
     },
@@ -1337,7 +1393,8 @@
       "linking": {
         "chunk": "if you're",
         "spokenForm": "if-yur",
-        "explanationEs": "If y you're se dicen juntos en un solo golpe: 'if-yur'."
+        "explanationEs": "If y you're se dicen juntos en un solo golpe: 'if-yur'.",
+        "meaningEs": "si estás"
       },
       "phoneticHint": "if-yur"
     },
@@ -1354,7 +1411,12 @@
       "en": "if you're",
       "es": "¡Suena súper! A las doce y media me queda bien si estás libre a esa hora.",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "if you're",
+        "spokenForm": "if-yur",
+        "explanationEs": "If y you're se dicen juntos en un solo golpe: 'if-yur'.",
+        "meaningEs": "si estás"
+      },
       "phoneticHint": "if-yur"
     },
     {
@@ -1373,7 +1435,8 @@
       "linking": {
         "chunk": "if you're",
         "spokenForm": "if-yur",
-        "explanationEs": "If y you're se dicen juntos en un solo golpe: 'if-yur'."
+        "explanationEs": "If y you're se dicen juntos en un solo golpe: 'if-yur'.",
+        "meaningEs": "si estás"
       },
       "phoneticHint": "if-yur"
     },
@@ -1393,7 +1456,8 @@
       "linking": {
         "chunk": "in a bit",
         "spokenForm": "i-na bit",
-        "explanationEs": "In y a se unen como 'i-na'. 'In a bit' es una forma muy común de decir 'en un rato'."
+        "explanationEs": "In y a se unen como 'i-na'. 'In a bit' es una forma muy común de decir 'en un rato'.",
+        "meaningEs": "en un rato"
       },
       "phoneticHint": "i-na bit"
     },
@@ -1413,7 +1477,8 @@
       "linking": {
         "chunk": "in a bit",
         "spokenForm": "i-na bit",
-        "explanationEs": "In y a se unen como 'i-na'. 'In a bit' es una forma muy común de decir 'en un rato'."
+        "explanationEs": "In y a se unen como 'i-na'. 'In a bit' es una forma muy común de decir 'en un rato'.",
+        "meaningEs": "en un rato"
       },
       "phoneticHint": "i-na bit"
     },
@@ -1433,7 +1498,8 @@
       "linking": {
         "chunk": "in a bit",
         "spokenForm": "i-na bit",
-        "explanationEs": "In y a se unen como 'i-na'. 'In a bit' es una forma muy común de decir 'en un rato'."
+        "explanationEs": "In y a se unen como 'i-na'. 'In a bit' es una forma muy común de decir 'en un rato'.",
+        "meaningEs": "en un rato"
       },
       "phoneticHint": "i-na bit"
     },
@@ -1450,7 +1516,12 @@
       "en": "in a bit",
       "es": "Perfecto, paso por tu puesto en un rato. ¡Hablamos ahorita!",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "in a bit",
+        "spokenForm": "i-na bit",
+        "explanationEs": "In y a se unen como 'i-na'. 'In a bit' es una forma muy común de decir 'en un rato'.",
+        "meaningEs": "en un rato"
+      },
       "phoneticHint": "i-na bit"
     },
     {
@@ -1469,7 +1540,8 @@
       "linking": {
         "chunk": "in a bit",
         "spokenForm": "i-na bit",
-        "explanationEs": "In y a se unen como 'i-na'. 'In a bit' es una forma muy común de decir 'en un rato'."
+        "explanationEs": "In y a se unen como 'i-na'. 'In a bit' es una forma muy común de decir 'en un rato'.",
+        "meaningEs": "en un rato"
       },
       "phoneticHint": "i-na bit"
     },
@@ -1489,7 +1561,8 @@
       "linking": {
         "chunk": "Catch up",
         "spokenForm": "ka-chap",
-        "explanationEs": "Catch y up se pegan: 'ka-chap'."
+        "explanationEs": "Catch y up se pegan: 'ka-chap'.",
+        "meaningEs": "ponerse al día"
       },
       "phoneticHint": "ka-chap"
     },
@@ -1509,7 +1582,8 @@
       "linking": {
         "chunk": "Catch up",
         "spokenForm": "ka-chap",
-        "explanationEs": "Catch y up se pegan: 'ka-chap'."
+        "explanationEs": "Catch y up se pegan: 'ka-chap'.",
+        "meaningEs": "ponerse al día"
       },
       "phoneticHint": "ka-chap"
     },
@@ -1529,7 +1603,8 @@
       "linking": {
         "chunk": "Catch up",
         "spokenForm": "ka-chap",
-        "explanationEs": "Catch y up se pegan: 'ka-chap'."
+        "explanationEs": "Catch y up se pegan: 'ka-chap'.",
+        "meaningEs": "ponerse al día"
       },
       "phoneticHint": "ka-chap"
     },
@@ -1546,7 +1621,12 @@
       "en": "Catch up",
       "es": "Perfecto, paso por tu puesto en un rato. ¡Hablamos ahorita!",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "Catch up",
+        "spokenForm": "ka-chap",
+        "explanationEs": "Catch y up se pegan: 'ka-chap'.",
+        "meaningEs": "ponerse al día"
+      },
       "phoneticHint": "ka-chap"
     },
     {
@@ -1565,7 +1645,8 @@
       "linking": {
         "chunk": "Catch up",
         "spokenForm": "ka-chap",
-        "explanationEs": "Catch y up se pegan: 'ka-chap'."
+        "explanationEs": "Catch y up se pegan: 'ka-chap'.",
+        "meaningEs": "ponerse al día"
       },
       "phoneticHint": "ka-chap"
     },

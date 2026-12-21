@@ -11,7 +11,11 @@
     "B": "en-US-EmmaNeural",
     "coach": "es-CO-GonzaloNeural"
   },
-  "recycledChunks": ["let me", "sounds good", "kind of"],
+  "recycledChunks": [
+    "let me",
+    "sounds good",
+    "kind of"
+  ],
   "newChunks": [
     "excuse me",
     "looking for",
@@ -24,17 +28,33 @@
       "speaker": "A",
       "en": "Excuse me, could you help me out? I'm looking for the olive oil.",
       "es": "Disculpa, ¿me podrías ayudar? Estoy buscando el aceite de oliva.",
-      "words": ["Excuse", "me", "could", "you", "help", "me", "out", "I'm", "looking", "for", "the", "olive", "oil"],
+      "words": [
+        "Excuse",
+        "me",
+        "could",
+        "you",
+        "help",
+        "me",
+        "out",
+        "I'm",
+        "looking",
+        "for",
+        "the",
+        "olive",
+        "oil"
+      ],
       "linking": [
         {
           "chunk": "could you",
           "spokenForm": "ku-yu",
-          "explanationEs": "La d de could y la y de you se mezclan en un sonido suave tipo 'ku-yu'."
+          "explanationEs": "La d de could y la y de you se mezclan en un sonido suave tipo 'ku-yu'.",
+          "meaningEs": "¿podrías...?"
         },
         {
           "chunk": "help me out",
           "spokenForm": "jelp mi-aut",
-          "explanationEs": "Me y out se conectan sin cortar el aire: 'mi-aut'."
+          "explanationEs": "Me y out se conectan sin cortar el aire: 'mi-aut'.",
+          "meaningEs": "ayudarme / echarme una mano"
         }
       ],
       "phoneticHint": "eks-kiuz mi, ku-yu jelp mi-aut? aim lu-kin for di o-liv oil."
@@ -43,17 +63,33 @@
       "speaker": "B",
       "en": "Sure thing! It's in aisle four, right over there next to the pasta.",
       "es": "¡Claro que sí! Está en el pasillo cuatro, justo allá al lado de la pasta.",
-      "words": ["Sure", "thing", "It's", "in", "aisle", "four", "right", "over", "there", "next", "to", "the", "pasta"],
+      "words": [
+        "Sure",
+        "thing",
+        "It's",
+        "in",
+        "aisle",
+        "four",
+        "right",
+        "over",
+        "there",
+        "next",
+        "to",
+        "the",
+        "pasta"
+      ],
       "linking": [
         {
           "chunk": "It's in aisle",
           "spokenForm": "it-si-nail",
-          "explanationEs": "It's, in y aisle se enlazan de corrido; ojo que la s de aisle es muda ('ail')."
+          "explanationEs": "It's, in y aisle se enlazan de corrido; ojo que la s de aisle es muda ('ail').",
+          "meaningEs": "está en el pasillo..."
         },
         {
           "chunk": "right over there",
           "spokenForm": "rai-rou-ver der",
-          "explanationEs": "La t de right entre vocales suena como r suave pegada a over: 'rai-rou-ver'."
+          "explanationEs": "La t de right entre vocales suena como r suave pegada a over: 'rai-rou-ver'.",
+          "meaningEs": "justo allá / ahí mismo"
         }
       ],
       "phoneticHint": "shur thing! it-si-nail for, rai-rou-ver der nekst tu da pas-ta."
@@ -62,17 +98,34 @@
       "speaker": "A",
       "en": "Awesome, thanks! Oh, do you know if the coffee bags are on sale today?",
       "es": "¡Genial, gracias! Oye, ¿sabes si las bolsas de café están en descuento hoy?",
-      "words": ["Awesome", "thanks", "Oh", "do", "you", "know", "if", "the", "coffee", "bags", "are", "on", "sale", "today"],
+      "words": [
+        "Awesome",
+        "thanks",
+        "Oh",
+        "do",
+        "you",
+        "know",
+        "if",
+        "the",
+        "coffee",
+        "bags",
+        "are",
+        "on",
+        "sale",
+        "today"
+      ],
       "linking": [
         {
           "chunk": "do you know",
           "spokenForm": "du-yu nou",
-          "explanationEs": "Do y you suenan súper cortos y juntos antes de know: 'du-yu nou'."
+          "explanationEs": "Do y you suenan súper cortos y juntos antes de know: 'du-yu nou'.",
+          "meaningEs": "¿sabes...?"
         },
         {
           "chunk": "are on sale",
           "spokenForm": "a-ron seil",
-          "explanationEs": "Are y on se pegan en 'a-ron'. 'On sale' significa 'en oferta'."
+          "explanationEs": "Are y on se pegan en 'a-ron'. 'On sale' significa 'en oferta'.",
+          "meaningEs": "están en descuento / en oferta"
         }
       ],
       "phoneticHint": "o-som, thenks! ou, du-yu nou if da ko-fi bagz a-ron seil tu-dei?"
@@ -81,12 +134,27 @@
       "speaker": "B",
       "en": "Let me check real quick. Yes, the big bags are twenty percent off.",
       "es": "Déjame revisar rápido. Sí, las bolsas grandes tienen veinte por ciento de descuento.",
-      "words": ["Let", "me", "check", "real", "quick", "Yes", "the", "big", "bags", "are", "twenty", "percent", "off"],
+      "words": [
+        "Let",
+        "me",
+        "check",
+        "real",
+        "quick",
+        "Yes",
+        "the",
+        "big",
+        "bags",
+        "are",
+        "twenty",
+        "percent",
+        "off"
+      ],
       "linking": [
         {
           "chunk": "Let me check",
           "spokenForm": "le-mi chek",
-          "explanationEs": "Reciclamos 'let me' como 'le-mi', pegado directo a check."
+          "explanationEs": "Reciclamos 'let me' como 'le-mi', pegado directo a check.",
+          "meaningEs": "déjame revisar"
         }
       ],
       "phoneticHint": "le-mi chek ril kuik. yes, da big bagz ar twen-ti per-sent of."
@@ -95,17 +163,34 @@
       "speaker": "A",
       "en": "Nice! I'll grab two of those then. I'm kind of running low at home.",
       "es": "¡Súper! Entonces llevo dos de esas. Ya casi me quedo sin café en la casa.",
-      "words": ["Nice", "I'll", "grab", "two", "of", "those", "then", "I'm", "kind", "of", "running", "low", "at", "home"],
+      "words": [
+        "Nice",
+        "I'll",
+        "grab",
+        "two",
+        "of",
+        "those",
+        "then",
+        "I'm",
+        "kind",
+        "of",
+        "running",
+        "low",
+        "at",
+        "home"
+      ],
       "linking": [
         {
           "chunk": "two of those",
           "spokenForm": "tu-ov douz",
-          "explanationEs": "Two y of se enlazan suave, sin cortar el sonido entre vocales."
+          "explanationEs": "Two y of se enlazan suave, sin cortar el sonido entre vocales.",
+          "meaningEs": "dos de esos"
         },
         {
           "chunk": "running low",
           "spokenForm": "ra-nin lou",
-          "explanationEs": "Expresión cotidiana que significa 'quedarse casi sin algo'."
+          "explanationEs": "Expresión cotidiana que significa 'quedarse casi sin algo'.",
+          "meaningEs": "quedándose sin / ya casi se acaba"
         }
       ],
       "phoneticHint": "nais! ail grab tu-ov douz den. aim kain-da ra-nin lou at houm."
@@ -114,17 +199,33 @@
       "speaker": "B",
       "en": "Sounds good! Let me know if you need anything else. You're all set!",
       "es": "¡Perfecto! Me avisas si necesitas algo más. ¡Ya quedaste listo!",
-      "words": ["Sounds", "good", "Let", "me", "know", "if", "you", "need", "anything", "else", "You're", "all", "set"],
+      "words": [
+        "Sounds",
+        "good",
+        "Let",
+        "me",
+        "know",
+        "if",
+        "you",
+        "need",
+        "anything",
+        "else",
+        "You're",
+        "all",
+        "set"
+      ],
       "linking": [
         {
           "chunk": "Let me know",
           "spokenForm": "le-mi nou",
-          "explanationEs": "Una de las frases más usadas en inglés: 'avísame'."
+          "explanationEs": "Una de las frases más usadas en inglés: 'avísame'.",
+          "meaningEs": "avísame / dime"
         },
         {
           "chunk": "You're all set",
           "spokenForm": "yur-ol set",
-          "explanationEs": "You're y all se unen en 'yur-ol'. Significa 'ya está todo listo'."
+          "explanationEs": "You're y all se unen en 'yur-ol'. Significa 'ya está todo listo'.",
+          "meaningEs": "ya quedaste listo"
         }
       ],
       "phoneticHint": "saundz gud! le-mi nou if-yu nid e-ni-thing els. yur-ol set!"

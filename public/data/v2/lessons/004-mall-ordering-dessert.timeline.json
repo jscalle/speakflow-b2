@@ -853,7 +853,8 @@
       "linking": {
         "chunk": "can I get",
         "spokenForm": "ke-nai get",
-        "explanationEs": "Can e I se pegan en 'ke-nai'. Es la estructura estrella para pedir comida o bebida."
+        "explanationEs": "Can e I se pegan en 'ke-nai'. Es la estructura estrella para pedir comida o bebida.",
+        "meaningEs": "¿me das / puedo pedir...?"
       },
       "phoneticHint": "ke-nai get"
     },
@@ -873,7 +874,8 @@
       "linking": {
         "chunk": "can I get",
         "spokenForm": "ke-nai get",
-        "explanationEs": "Can e I se pegan en 'ke-nai'. Es la estructura estrella para pedir comida o bebida."
+        "explanationEs": "Can e I se pegan en 'ke-nai'. Es la estructura estrella para pedir comida o bebida.",
+        "meaningEs": "¿me das / puedo pedir...?"
       },
       "phoneticHint": "ke-nai get"
     },
@@ -893,7 +895,8 @@
       "linking": {
         "chunk": "can I get",
         "spokenForm": "ke-nai get",
-        "explanationEs": "Can e I se pegan en 'ke-nai'. Es la estructura estrella para pedir comida o bebida."
+        "explanationEs": "Can e I se pegan en 'ke-nai'. Es la estructura estrella para pedir comida o bebida.",
+        "meaningEs": "¿me das / puedo pedir...?"
       },
       "phoneticHint": "ke-nai get"
     },
@@ -910,7 +913,12 @@
       "en": "can I get",
       "es": "¡Hola! ¿Cómo vas? ¿Qué te puedo ofrecer hoy?",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "can I get",
+        "spokenForm": "ke-nai get",
+        "explanationEs": "Can e I se pegan en 'ke-nai'. Es la estructura estrella para pedir comida o bebida.",
+        "meaningEs": "¿me das / puedo pedir...?"
+      },
       "phoneticHint": "ke-nai get"
     },
     {
@@ -929,7 +937,8 @@
       "linking": {
         "chunk": "can I get",
         "spokenForm": "ke-nai get",
-        "explanationEs": "Can e I se pegan en 'ke-nai'. Es la estructura estrella para pedir comida o bebida."
+        "explanationEs": "Can e I se pegan en 'ke-nai'. Es la estructura estrella para pedir comida o bebida.",
+        "meaningEs": "¿me das / puedo pedir...?"
       },
       "phoneticHint": "ke-nai get"
     },
@@ -949,7 +958,8 @@
       "linking": {
         "chunk": "What's good here",
         "spokenForm": "wats gud jir",
-        "explanationEs": "Forma súper natural de preguntar qué recomiendan en un lugar de comida."
+        "explanationEs": "Forma súper natural de preguntar qué recomiendan en un lugar de comida.",
+        "meaningEs": "¿qué es rico / bueno aquí?"
       },
       "phoneticHint": "wats gud jir"
     },
@@ -969,7 +979,8 @@
       "linking": {
         "chunk": "What's good here",
         "spokenForm": "wats gud jir",
-        "explanationEs": "Forma súper natural de preguntar qué recomiendan en un lugar de comida."
+        "explanationEs": "Forma súper natural de preguntar qué recomiendan en un lugar de comida.",
+        "meaningEs": "¿qué es rico / bueno aquí?"
       },
       "phoneticHint": "wats gud jir"
     },
@@ -989,7 +1000,8 @@
       "linking": {
         "chunk": "What's good here",
         "spokenForm": "wats gud jir",
-        "explanationEs": "Forma súper natural de preguntar qué recomiendan en un lugar de comida."
+        "explanationEs": "Forma súper natural de preguntar qué recomiendan en un lugar de comida.",
+        "meaningEs": "¿qué es rico / bueno aquí?"
       },
       "phoneticHint": "wats gud jir"
     },
@@ -1006,7 +1018,12 @@
       "en": "What's good here",
       "es": "¡Hola! Todo se ve buenísimo. ¿Qué me recomiendas que no sea muy dulce?",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "What's good here",
+        "spokenForm": "wats gud jir",
+        "explanationEs": "Forma súper natural de preguntar qué recomiendan en un lugar de comida.",
+        "meaningEs": "¿qué es rico / bueno aquí?"
+      },
       "phoneticHint": "wats gud jir"
     },
     {
@@ -1025,7 +1042,8 @@
       "linking": {
         "chunk": "What's good here",
         "spokenForm": "wats gud jir",
-        "explanationEs": "Forma súper natural de preguntar qué recomiendan en un lugar de comida."
+        "explanationEs": "Forma súper natural de preguntar qué recomiendan en un lugar de comida.",
+        "meaningEs": "¿qué es rico / bueno aquí?"
       },
       "phoneticHint": "wats gud jir"
     },
@@ -1045,7 +1063,8 @@
       "linking": {
         "chunk": "if I want",
         "spokenForm": "i-fai want",
-        "explanationEs": "If e I se juntan como 'i-fai'."
+        "explanationEs": "If e I se juntan como 'i-fai'.",
+        "meaningEs": "si quiero..."
       },
       "phoneticHint": "i-fai want"
     },
@@ -1065,7 +1084,8 @@
       "linking": {
         "chunk": "if I want",
         "spokenForm": "i-fai want",
-        "explanationEs": "If e I se juntan como 'i-fai'."
+        "explanationEs": "If e I se juntan como 'i-fai'.",
+        "meaningEs": "si quiero..."
       },
       "phoneticHint": "i-fai want"
     },
@@ -1085,7 +1105,8 @@
       "linking": {
         "chunk": "if I want",
         "spokenForm": "i-fai want",
-        "explanationEs": "If e I se juntan como 'i-fai'."
+        "explanationEs": "If e I se juntan como 'i-fai'.",
+        "meaningEs": "si quiero..."
       },
       "phoneticHint": "i-fai want"
     },
@@ -1102,7 +1123,12 @@
       "en": "if I want",
       "es": "¡Hola! Todo se ve buenísimo. ¿Qué me recomiendas que no sea muy dulce?",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "if I want",
+        "spokenForm": "i-fai want",
+        "explanationEs": "If e I se juntan como 'i-fai'.",
+        "meaningEs": "si quiero..."
+      },
       "phoneticHint": "i-fai want"
     },
     {
@@ -1121,7 +1147,8 @@
       "linking": {
         "chunk": "if I want",
         "spokenForm": "i-fai want",
-        "explanationEs": "If e I se juntan como 'i-fai'."
+        "explanationEs": "If e I se juntan como 'i-fai'.",
+        "meaningEs": "si quiero..."
       },
       "phoneticHint": "i-fai want"
     },
@@ -1141,7 +1168,8 @@
       "linking": {
         "chunk": "is awesome",
         "spokenForm": "i-zo-som",
-        "explanationEs": "La s de is vibra como z y se pega a awesome: 'i-zo-som'."
+        "explanationEs": "La s de is vibra como z y se pega a awesome: 'i-zo-som'.",
+        "meaningEs": "es buenísima / increíble"
       },
       "phoneticHint": "i-zo-som"
     },
@@ -1161,7 +1189,8 @@
       "linking": {
         "chunk": "is awesome",
         "spokenForm": "i-zo-som",
-        "explanationEs": "La s de is vibra como z y se pega a awesome: 'i-zo-som'."
+        "explanationEs": "La s de is vibra como z y se pega a awesome: 'i-zo-som'.",
+        "meaningEs": "es buenísima / increíble"
       },
       "phoneticHint": "i-zo-som"
     },
@@ -1181,7 +1210,8 @@
       "linking": {
         "chunk": "is awesome",
         "spokenForm": "i-zo-som",
-        "explanationEs": "La s de is vibra como z y se pega a awesome: 'i-zo-som'."
+        "explanationEs": "La s de is vibra como z y se pega a awesome: 'i-zo-som'.",
+        "meaningEs": "es buenísima / increíble"
       },
       "phoneticHint": "i-zo-som"
     },
@@ -1198,7 +1228,12 @@
       "en": "is awesome",
       "es": "Nuestro pie de limón se vende muchísimo, y la torta de chocolate oscuro también es brutal.",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "is awesome",
+        "spokenForm": "i-zo-som",
+        "explanationEs": "La s de is vibra como z y se pega a awesome: 'i-zo-som'.",
+        "meaningEs": "es buenísima / increíble"
+      },
       "phoneticHint": "i-zo-som"
     },
     {
@@ -1217,7 +1252,8 @@
       "linking": {
         "chunk": "is awesome",
         "spokenForm": "i-zo-som",
-        "explanationEs": "La s de is vibra como z y se pega a awesome: 'i-zo-som'."
+        "explanationEs": "La s de is vibra como z y se pega a awesome: 'i-zo-som'.",
+        "meaningEs": "es buenísima / increíble"
       },
       "phoneticHint": "i-zo-som"
     },
@@ -1237,7 +1273,8 @@
       "linking": {
         "chunk": "Can I get a",
         "spokenForm": "ke-nai ge-ra",
-        "explanationEs": "Cuatro palabras que suenan como dos bloques: 'ke-nai ge-ra'."
+        "explanationEs": "Cuatro palabras que suenan como dos bloques: 'ke-nai ge-ra'.",
+        "meaningEs": "¿me das un / una...?"
       },
       "phoneticHint": "ke-nai ge-ra"
     },
@@ -1257,7 +1294,8 @@
       "linking": {
         "chunk": "Can I get a",
         "spokenForm": "ke-nai ge-ra",
-        "explanationEs": "Cuatro palabras que suenan como dos bloques: 'ke-nai ge-ra'."
+        "explanationEs": "Cuatro palabras que suenan como dos bloques: 'ke-nai ge-ra'.",
+        "meaningEs": "¿me das un / una...?"
       },
       "phoneticHint": "ke-nai ge-ra"
     },
@@ -1277,7 +1315,8 @@
       "linking": {
         "chunk": "Can I get a",
         "spokenForm": "ke-nai ge-ra",
-        "explanationEs": "Cuatro palabras que suenan como dos bloques: 'ke-nai ge-ra'."
+        "explanationEs": "Cuatro palabras que suenan como dos bloques: 'ke-nai ge-ra'.",
+        "meaningEs": "¿me das un / una...?"
       },
       "phoneticHint": "ke-nai ge-ra"
     },
@@ -1294,7 +1333,12 @@
       "en": "Can I get a",
       "es": "¡Vamos a probarlo! ¿Me das una porción de pie de limón y un café frío pequeño?",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "Can I get a",
+        "spokenForm": "ke-nai ge-ra",
+        "explanationEs": "Cuatro palabras que suenan como dos bloques: 'ke-nai ge-ra'.",
+        "meaningEs": "¿me das un / una...?"
+      },
       "phoneticHint": "ke-nai ge-ra"
     },
     {
@@ -1313,7 +1357,8 @@
       "linking": {
         "chunk": "Can I get a",
         "spokenForm": "ke-nai ge-ra",
-        "explanationEs": "Cuatro palabras que suenan como dos bloques: 'ke-nai ge-ra'."
+        "explanationEs": "Cuatro palabras que suenan como dos bloques: 'ke-nai ge-ra'.",
+        "meaningEs": "¿me das un / una...?"
       },
       "phoneticHint": "ke-nai ge-ra"
     },
@@ -1333,7 +1378,8 @@
       "linking": {
         "chunk": "slice of",
         "spokenForm": "slai-sov",
-        "explanationEs": "Slice y of se unen sin pausa: 'slai-sov'."
+        "explanationEs": "Slice y of se unen sin pausa: 'slai-sov'.",
+        "meaningEs": "porción / tajada de"
       },
       "phoneticHint": "slai-sov"
     },
@@ -1353,7 +1399,8 @@
       "linking": {
         "chunk": "slice of",
         "spokenForm": "slai-sov",
-        "explanationEs": "Slice y of se unen sin pausa: 'slai-sov'."
+        "explanationEs": "Slice y of se unen sin pausa: 'slai-sov'.",
+        "meaningEs": "porción / tajada de"
       },
       "phoneticHint": "slai-sov"
     },
@@ -1373,7 +1420,8 @@
       "linking": {
         "chunk": "slice of",
         "spokenForm": "slai-sov",
-        "explanationEs": "Slice y of se unen sin pausa: 'slai-sov'."
+        "explanationEs": "Slice y of se unen sin pausa: 'slai-sov'.",
+        "meaningEs": "porción / tajada de"
       },
       "phoneticHint": "slai-sov"
     },
@@ -1390,7 +1438,12 @@
       "en": "slice of",
       "es": "¡Vamos a probarlo! ¿Me das una porción de pie de limón y un café frío pequeño?",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "slice of",
+        "spokenForm": "slai-sov",
+        "explanationEs": "Slice y of se unen sin pausa: 'slai-sov'.",
+        "meaningEs": "porción / tajada de"
+      },
       "phoneticHint": "slai-sov"
     },
     {
@@ -1409,7 +1462,8 @@
       "linking": {
         "chunk": "slice of",
         "spokenForm": "slai-sov",
-        "explanationEs": "Slice y of se unen sin pausa: 'slai-sov'."
+        "explanationEs": "Slice y of se unen sin pausa: 'slai-sov'.",
+        "meaningEs": "porción / tajada de"
       },
       "phoneticHint": "slai-sov"
     },
@@ -1429,7 +1483,8 @@
       "linking": {
         "chunk": "You got it",
         "spokenForm": "yu ga-rit",
-        "explanationEs": "Got e it se unen con r suave: 'ga-rit'. Significa 'claro, enseguida'."
+        "explanationEs": "Got e it se unen con r suave: 'ga-rit'. Significa 'claro, enseguida'.",
+        "meaningEs": "con gusto / listo"
       },
       "phoneticHint": "yu ga-rit"
     },
@@ -1449,7 +1504,8 @@
       "linking": {
         "chunk": "You got it",
         "spokenForm": "yu ga-rit",
-        "explanationEs": "Got e it se unen con r suave: 'ga-rit'. Significa 'claro, enseguida'."
+        "explanationEs": "Got e it se unen con r suave: 'ga-rit'. Significa 'claro, enseguida'.",
+        "meaningEs": "con gusto / listo"
       },
       "phoneticHint": "yu ga-rit"
     },
@@ -1469,7 +1525,8 @@
       "linking": {
         "chunk": "You got it",
         "spokenForm": "yu ga-rit",
-        "explanationEs": "Got e it se unen con r suave: 'ga-rit'. Significa 'claro, enseguida'."
+        "explanationEs": "Got e it se unen con r suave: 'ga-rit'. Significa 'claro, enseguida'.",
+        "meaningEs": "con gusto / listo"
       },
       "phoneticHint": "yu ga-rit"
     },
@@ -1486,7 +1543,12 @@
       "en": "You got it",
       "es": "¡Claro que sí! ¿Es para comer aquí o para llevar?",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "You got it",
+        "spokenForm": "yu ga-rit",
+        "explanationEs": "Got e it se unen con r suave: 'ga-rit'. Significa 'claro, enseguida'.",
+        "meaningEs": "con gusto / listo"
+      },
       "phoneticHint": "yu ga-rit"
     },
     {
@@ -1505,7 +1567,8 @@
       "linking": {
         "chunk": "You got it",
         "spokenForm": "yu ga-rit",
-        "explanationEs": "Got e it se unen con r suave: 'ga-rit'. Significa 'claro, enseguida'."
+        "explanationEs": "Got e it se unen con r suave: 'ga-rit'. Significa 'claro, enseguida'.",
+        "meaningEs": "con gusto / listo"
       },
       "phoneticHint": "yu ga-rit"
     },
@@ -1525,7 +1588,8 @@
       "linking": {
         "chunk": "for here or to go",
         "spokenForm": "for jir or tu gou",
-        "explanationEs": "Pregunta fija en casi todos los restaurantes y cafeterías."
+        "explanationEs": "Pregunta fija en casi todos los restaurantes y cafeterías.",
+        "meaningEs": "¿para comer aquí o para llevar?"
       },
       "phoneticHint": "for jir or tu gou"
     },
@@ -1545,7 +1609,8 @@
       "linking": {
         "chunk": "for here or to go",
         "spokenForm": "for jir or tu gou",
-        "explanationEs": "Pregunta fija en casi todos los restaurantes y cafeterías."
+        "explanationEs": "Pregunta fija en casi todos los restaurantes y cafeterías.",
+        "meaningEs": "¿para comer aquí o para llevar?"
       },
       "phoneticHint": "for jir or tu gou"
     },
@@ -1565,7 +1630,8 @@
       "linking": {
         "chunk": "for here or to go",
         "spokenForm": "for jir or tu gou",
-        "explanationEs": "Pregunta fija en casi todos los restaurantes y cafeterías."
+        "explanationEs": "Pregunta fija en casi todos los restaurantes y cafeterías.",
+        "meaningEs": "¿para comer aquí o para llevar?"
       },
       "phoneticHint": "for jir or tu gou"
     },
@@ -1582,7 +1648,12 @@
       "en": "for here or to go",
       "es": "¡Claro que sí! ¿Es para comer aquí o para llevar?",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "for here or to go",
+        "spokenForm": "for jir or tu gou",
+        "explanationEs": "Pregunta fija en casi todos los restaurantes y cafeterías.",
+        "meaningEs": "¿para comer aquí o para llevar?"
+      },
       "phoneticHint": "for jir or tu gou"
     },
     {
@@ -1601,7 +1672,8 @@
       "linking": {
         "chunk": "for here or to go",
         "spokenForm": "for jir or tu gou",
-        "explanationEs": "Pregunta fija en casi todos los restaurantes y cafeterías."
+        "explanationEs": "Pregunta fija en casi todos los restaurantes y cafeterías.",
+        "meaningEs": "¿para comer aquí o para llevar?"
       },
       "phoneticHint": "for jir or tu gou"
     },
@@ -1621,7 +1693,8 @@
       "linking": {
         "chunk": "Can I pay",
         "spokenForm": "ke-nai pei",
-        "explanationEs": "De nuevo, can e I se pegan en 'ke-nai'."
+        "explanationEs": "De nuevo, can e I se pegan en 'ke-nai'.",
+        "meaningEs": "¿puedo pagar...?"
       },
       "phoneticHint": "ke-nai pei"
     },
@@ -1641,7 +1714,8 @@
       "linking": {
         "chunk": "Can I pay",
         "spokenForm": "ke-nai pei",
-        "explanationEs": "De nuevo, can e I se pegan en 'ke-nai'."
+        "explanationEs": "De nuevo, can e I se pegan en 'ke-nai'.",
+        "meaningEs": "¿puedo pagar...?"
       },
       "phoneticHint": "ke-nai pei"
     },
@@ -1661,7 +1735,8 @@
       "linking": {
         "chunk": "Can I pay",
         "spokenForm": "ke-nai pei",
-        "explanationEs": "De nuevo, can e I se pegan en 'ke-nai'."
+        "explanationEs": "De nuevo, can e I se pegan en 'ke-nai'.",
+        "meaningEs": "¿puedo pagar...?"
       },
       "phoneticHint": "ke-nai pei"
     },
@@ -1678,7 +1753,12 @@
       "en": "Can I pay",
       "es": "Para aquí, por favor. ¿Puedo pagar con tarjeta?",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "Can I pay",
+        "spokenForm": "ke-nai pei",
+        "explanationEs": "De nuevo, can e I se pegan en 'ke-nai'.",
+        "meaningEs": "¿puedo pagar...?"
+      },
       "phoneticHint": "ke-nai pei"
     },
     {
@@ -1697,7 +1777,8 @@
       "linking": {
         "chunk": "Can I pay",
         "spokenForm": "ke-nai pei",
-        "explanationEs": "De nuevo, can e I se pegan en 'ke-nai'."
+        "explanationEs": "De nuevo, can e I se pegan en 'ke-nai'.",
+        "meaningEs": "¿puedo pagar...?"
       },
       "phoneticHint": "ke-nai pei"
     },
@@ -1717,7 +1798,8 @@
       "linking": {
         "chunk": "Have a good one",
         "spokenForm": "ja-va gud wan",
-        "explanationEs": "Have y a suenan 'ja-va'. Es la despedida más natural y común del día a día."
+        "explanationEs": "Have y a suenan 'ja-va'. Es la despedida más natural y común del día a día.",
+        "meaningEs": "que tengas un buen día / que te vaya bien"
       },
       "phoneticHint": "ja-va gud wan"
     },
@@ -1737,7 +1819,8 @@
       "linking": {
         "chunk": "Have a good one",
         "spokenForm": "ja-va gud wan",
-        "explanationEs": "Have y a suenan 'ja-va'. Es la despedida más natural y común del día a día."
+        "explanationEs": "Have y a suenan 'ja-va'. Es la despedida más natural y común del día a día.",
+        "meaningEs": "que tengas un buen día / que te vaya bien"
       },
       "phoneticHint": "ja-va gud wan"
     },
@@ -1757,7 +1840,8 @@
       "linking": {
         "chunk": "Have a good one",
         "spokenForm": "ja-va gud wan",
-        "explanationEs": "Have y a suenan 'ja-va'. Es la despedida más natural y común del día a día."
+        "explanationEs": "Have y a suenan 'ja-va'. Es la despedida más natural y común del día a día.",
+        "meaningEs": "que tengas un buen día / que te vaya bien"
       },
       "phoneticHint": "ja-va gud wan"
     },
@@ -1774,7 +1858,12 @@
       "en": "Have a good one",
       "es": "Sí, solo acerca tu tarjeta aquí. ¡Listo! ¡Que tengas un buen día!",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "Have a good one",
+        "spokenForm": "ja-va gud wan",
+        "explanationEs": "Have y a suenan 'ja-va'. Es la despedida más natural y común del día a día.",
+        "meaningEs": "que tengas un buen día / que te vaya bien"
+      },
       "phoneticHint": "ja-va gud wan"
     },
     {
@@ -1793,7 +1882,8 @@
       "linking": {
         "chunk": "Have a good one",
         "spokenForm": "ja-va gud wan",
-        "explanationEs": "Have y a suenan 'ja-va'. Es la despedida más natural y común del día a día."
+        "explanationEs": "Have y a suenan 'ja-va'. Es la despedida más natural y común del día a día.",
+        "meaningEs": "que tengas un buen día / que te vaya bien"
       },
       "phoneticHint": "ja-va gud wan"
     },

@@ -743,7 +743,8 @@
       "linking": {
         "chunk": "cutting out",
         "spokenForm": "ka-rin-aut",
-        "explanationEs": "La tt de cutting suena como r suave y se pega a out: 'ka-rin-aut' (se corta / se cae)."
+        "explanationEs": "La tt de cutting suena como r suave y se pega a out: 'ka-rin-aut' (se corta / se cae).",
+        "meaningEs": "cortándose / fallando"
       },
       "phoneticHint": "ka-rin-aut"
     },
@@ -763,7 +764,8 @@
       "linking": {
         "chunk": "cutting out",
         "spokenForm": "ka-rin-aut",
-        "explanationEs": "La tt de cutting suena como r suave y se pega a out: 'ka-rin-aut' (se corta / se cae)."
+        "explanationEs": "La tt de cutting suena como r suave y se pega a out: 'ka-rin-aut' (se corta / se cae).",
+        "meaningEs": "cortándose / fallando"
       },
       "phoneticHint": "ka-rin-aut"
     },
@@ -783,7 +785,8 @@
       "linking": {
         "chunk": "cutting out",
         "spokenForm": "ka-rin-aut",
-        "explanationEs": "La tt de cutting suena como r suave y se pega a out: 'ka-rin-aut' (se corta / se cae)."
+        "explanationEs": "La tt de cutting suena como r suave y se pega a out: 'ka-rin-aut' (se corta / se cae).",
+        "meaningEs": "cortándose / fallando"
       },
       "phoneticHint": "ka-rin-aut"
     },
@@ -800,7 +803,12 @@
       "en": "cutting out",
       "es": "Oye, ¿a ti te está sirviendo el Wi-Fi? El mío se vive cayendo.",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "cutting out",
+        "spokenForm": "ka-rin-aut",
+        "explanationEs": "La tt de cutting suena como r suave y se pega a out: 'ka-rin-aut' (se corta / se cae).",
+        "meaningEs": "cortándose / fallando"
+      },
       "phoneticHint": "ka-rin-aut"
     },
     {
@@ -819,7 +827,8 @@
       "linking": {
         "chunk": "cutting out",
         "spokenForm": "ka-rin-aut",
-        "explanationEs": "La tt de cutting suena como r suave y se pega a out: 'ka-rin-aut' (se corta / se cae)."
+        "explanationEs": "La tt de cutting suena como r suave y se pega a out: 'ka-rin-aut' (se corta / se cae).",
+        "meaningEs": "cortándose / fallando"
       },
       "phoneticHint": "ka-rin-aut"
     },
@@ -839,7 +848,8 @@
       "linking": {
         "chunk": "acting up",
         "spokenForm": "ak-tin-ap",
-        "explanationEs": "Acting y up se pegan: expresión diaria para cuando un aparato 'molesta o falla'."
+        "explanationEs": "Acting y up se pegan: expresión diaria para cuando un aparato 'molesta o falla'.",
+        "meaningEs": "fallando / portándose mal"
       },
       "phoneticHint": "ak-tin-ap"
     },
@@ -859,7 +869,8 @@
       "linking": {
         "chunk": "acting up",
         "spokenForm": "ak-tin-ap",
-        "explanationEs": "Acting y up se pegan: expresión diaria para cuando un aparato 'molesta o falla'."
+        "explanationEs": "Acting y up se pegan: expresión diaria para cuando un aparato 'molesta o falla'.",
+        "meaningEs": "fallando / portándose mal"
       },
       "phoneticHint": "ak-tin-ap"
     },
@@ -879,7 +890,8 @@
       "linking": {
         "chunk": "acting up",
         "spokenForm": "ak-tin-ap",
-        "explanationEs": "Acting y up se pegan: expresión diaria para cuando un aparato 'molesta o falla'."
+        "explanationEs": "Acting y up se pegan: expresión diaria para cuando un aparato 'molesta o falla'.",
+        "meaningEs": "fallando / portándose mal"
       },
       "phoneticHint": "ak-tin-ap"
     },
@@ -896,7 +908,12 @@
       "en": "acting up",
       "es": "No, a mí también me va súper lento. Ha estado molestando toda la mañana.",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "acting up",
+        "spokenForm": "ak-tin-ap",
+        "explanationEs": "Acting y up se pegan: expresión diaria para cuando un aparato 'molesta o falla'.",
+        "meaningEs": "fallando / portándose mal"
+      },
       "phoneticHint": "ak-tin-ap"
     },
     {
@@ -915,7 +932,8 @@
       "linking": {
         "chunk": "acting up",
         "spokenForm": "ak-tin-ap",
-        "explanationEs": "Acting y up se pegan: expresión diaria para cuando un aparato 'molesta o falla'."
+        "explanationEs": "Acting y up se pegan: expresión diaria para cuando un aparato 'molesta o falla'.",
+        "meaningEs": "fallando / portándose mal"
       },
       "phoneticHint": "ak-tin-ap"
     },
@@ -935,7 +953,8 @@
       "linking": {
         "chunk": "Hold on, let me check",
         "spokenForm": "joul-don, le-mi chek",
-        "explanationEs": "Reciclamos dos bloques clave seguidos: 'joul-don' + 'le-mi chek'."
+        "explanationEs": "Reciclamos dos bloques clave seguidos: 'joul-don' + 'le-mi chek'.",
+        "meaningEs": "espera, déjame revisar"
       },
       "phoneticHint": "joul-don, le-mi chek"
     },
@@ -955,7 +974,8 @@
       "linking": {
         "chunk": "Hold on, let me check",
         "spokenForm": "joul-don, le-mi chek",
-        "explanationEs": "Reciclamos dos bloques clave seguidos: 'joul-don' + 'le-mi chek'."
+        "explanationEs": "Reciclamos dos bloques clave seguidos: 'joul-don' + 'le-mi chek'.",
+        "meaningEs": "espera, déjame revisar"
       },
       "phoneticHint": "joul-don, le-mi chek"
     },
@@ -975,7 +995,8 @@
       "linking": {
         "chunk": "Hold on, let me check",
         "spokenForm": "joul-don, le-mi chek",
-        "explanationEs": "Reciclamos dos bloques clave seguidos: 'joul-don' + 'le-mi chek'."
+        "explanationEs": "Reciclamos dos bloques clave seguidos: 'joul-don' + 'le-mi chek'.",
+        "meaningEs": "espera, déjame revisar"
       },
       "phoneticHint": "joul-don, le-mi chek"
     },
@@ -992,7 +1013,12 @@
       "en": "Hold on, let me check",
       "es": "Qué raro. Espera un segundo, déjame revisar el router en la sala.",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "Hold on, let me check",
+        "spokenForm": "joul-don, le-mi chek",
+        "explanationEs": "Reciclamos dos bloques clave seguidos: 'joul-don' + 'le-mi chek'.",
+        "meaningEs": "espera, déjame revisar"
+      },
       "phoneticHint": "joul-don, le-mi chek"
     },
     {
@@ -1011,7 +1037,8 @@
       "linking": {
         "chunk": "Hold on, let me check",
         "spokenForm": "joul-don, le-mi chek",
-        "explanationEs": "Reciclamos dos bloques clave seguidos: 'joul-don' + 'le-mi chek'."
+        "explanationEs": "Reciclamos dos bloques clave seguidos: 'joul-don' + 'le-mi chek'.",
+        "meaningEs": "espera, déjame revisar"
       },
       "phoneticHint": "joul-don, le-mi chek"
     },
@@ -1031,7 +1058,8 @@
       "linking": {
         "chunk": "unplug it",
         "spokenForm": "an-pla-git",
-        "explanationEs": "Unplug e it se pegan en 'an-pla-git'."
+        "explanationEs": "Unplug e it se pegan en 'an-pla-git'.",
+        "meaningEs": "desconectarlo"
       },
       "phoneticHint": "an-pla-git"
     },
@@ -1051,7 +1079,8 @@
       "linking": {
         "chunk": "unplug it",
         "spokenForm": "an-pla-git",
-        "explanationEs": "Unplug e it se pegan en 'an-pla-git'."
+        "explanationEs": "Unplug e it se pegan en 'an-pla-git'.",
+        "meaningEs": "desconectarlo"
       },
       "phoneticHint": "an-pla-git"
     },
@@ -1071,7 +1100,8 @@
       "linking": {
         "chunk": "unplug it",
         "spokenForm": "an-pla-git",
-        "explanationEs": "Unplug e it se pegan en 'an-pla-git'."
+        "explanationEs": "Unplug e it se pegan en 'an-pla-git'.",
+        "meaningEs": "desconectarlo"
       },
       "phoneticHint": "an-pla-git"
     },
@@ -1088,7 +1118,12 @@
       "en": "unplug it",
       "es": "¿Lo desconectamos un minuto y lo volvemos a conectar?",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "unplug it",
+        "spokenForm": "an-pla-git",
+        "explanationEs": "Unplug e it se pegan en 'an-pla-git'.",
+        "meaningEs": "desconectarlo"
+      },
       "phoneticHint": "an-pla-git"
     },
     {
@@ -1107,7 +1142,8 @@
       "linking": {
         "chunk": "unplug it",
         "spokenForm": "an-pla-git",
-        "explanationEs": "Unplug e it se pegan en 'an-pla-git'."
+        "explanationEs": "Unplug e it se pegan en 'an-pla-git'.",
+        "meaningEs": "desconectarlo"
       },
       "phoneticHint": "an-pla-git"
     },
@@ -1127,7 +1163,8 @@
       "linking": {
         "chunk": "plug it back in",
         "spokenForm": "pla-git ba-kin",
-        "explanationEs": "Back e in se unen como 'ba-kin'. Significa 'volver a conectarlo'."
+        "explanationEs": "Back e in se unen como 'ba-kin'. Significa 'volver a conectarlo'.",
+        "meaningEs": "volverlo a conectar"
       },
       "phoneticHint": "pla-git ba-kin"
     },
@@ -1147,7 +1184,8 @@
       "linking": {
         "chunk": "plug it back in",
         "spokenForm": "pla-git ba-kin",
-        "explanationEs": "Back e in se unen como 'ba-kin'. Significa 'volver a conectarlo'."
+        "explanationEs": "Back e in se unen como 'ba-kin'. Significa 'volver a conectarlo'.",
+        "meaningEs": "volverlo a conectar"
       },
       "phoneticHint": "pla-git ba-kin"
     },
@@ -1167,7 +1205,8 @@
       "linking": {
         "chunk": "plug it back in",
         "spokenForm": "pla-git ba-kin",
-        "explanationEs": "Back e in se unen como 'ba-kin'. Significa 'volver a conectarlo'."
+        "explanationEs": "Back e in se unen como 'ba-kin'. Significa 'volver a conectarlo'.",
+        "meaningEs": "volverlo a conectar"
       },
       "phoneticHint": "pla-git ba-kin"
     },
@@ -1184,7 +1223,12 @@
       "en": "plug it back in",
       "es": "¿Lo desconectamos un minuto y lo volvemos a conectar?",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "plug it back in",
+        "spokenForm": "pla-git ba-kin",
+        "explanationEs": "Back e in se unen como 'ba-kin'. Significa 'volver a conectarlo'.",
+        "meaningEs": "volverlo a conectar"
+      },
       "phoneticHint": "pla-git ba-kin"
     },
     {
@@ -1203,7 +1247,8 @@
       "linking": {
         "chunk": "plug it back in",
         "spokenForm": "pla-git ba-kin",
-        "explanationEs": "Back e in se unen como 'ba-kin'. Significa 'volver a conectarlo'."
+        "explanationEs": "Back e in se unen como 'ba-kin'. Significa 'volver a conectarlo'.",
+        "meaningEs": "volverlo a conectar"
       },
       "phoneticHint": "pla-git ba-kin"
     },
@@ -1223,7 +1268,8 @@
       "linking": {
         "chunk": "Give it a second",
         "spokenForm": "gi-vi-ra se-kond",
-        "explanationEs": "Give, it y a se funden en 'gi-vi-ra'. Frase oro para decir 'dale un segundo'."
+        "explanationEs": "Give, it y a se funden en 'gi-vi-ra'. Frase oro para decir 'dale un segundo'.",
+        "meaningEs": "dale un segundo"
       },
       "phoneticHint": "gi-vi-ra se-kond"
     },
@@ -1243,7 +1289,8 @@
       "linking": {
         "chunk": "Give it a second",
         "spokenForm": "gi-vi-ra se-kond",
-        "explanationEs": "Give, it y a se funden en 'gi-vi-ra'. Frase oro para decir 'dale un segundo'."
+        "explanationEs": "Give, it y a se funden en 'gi-vi-ra'. Frase oro para decir 'dale un segundo'.",
+        "meaningEs": "dale un segundo"
       },
       "phoneticHint": "gi-vi-ra se-kond"
     },
@@ -1263,7 +1310,8 @@
       "linking": {
         "chunk": "Give it a second",
         "spokenForm": "gi-vi-ra se-kond",
-        "explanationEs": "Give, it y a se funden en 'gi-vi-ra'. Frase oro para decir 'dale un segundo'."
+        "explanationEs": "Give, it y a se funden en 'gi-vi-ra'. Frase oro para decir 'dale un segundo'.",
+        "meaningEs": "dale un segundo"
       },
       "phoneticHint": "gi-vi-ra se-kond"
     },
@@ -1280,7 +1328,12 @@
       "en": "Give it a second",
       "es": "Sí, ya lo hice. Dale un segundo para que vuelva a prender.",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "Give it a second",
+        "spokenForm": "gi-vi-ra se-kond",
+        "explanationEs": "Give, it y a se funden en 'gi-vi-ra'. Frase oro para decir 'dale un segundo'.",
+        "meaningEs": "dale un segundo"
+      },
       "phoneticHint": "gi-vi-ra se-kond"
     },
     {
@@ -1299,7 +1352,8 @@
       "linking": {
         "chunk": "Give it a second",
         "spokenForm": "gi-vi-ra se-kond",
-        "explanationEs": "Give, it y a se funden en 'gi-vi-ra'. Frase oro para decir 'dale un segundo'."
+        "explanationEs": "Give, it y a se funden en 'gi-vi-ra'. Frase oro para decir 'dale un segundo'.",
+        "meaningEs": "dale un segundo"
       },
       "phoneticHint": "gi-vi-ra se-kond"
     },
@@ -1319,7 +1373,8 @@
       "linking": {
         "chunk": "turn back on",
         "spokenForm": "tern ba-kon",
-        "explanationEs": "Back y on se conectan: 'ba-kon'."
+        "explanationEs": "Back y on se conectan: 'ba-kon'.",
+        "meaningEs": "volver a encender"
       },
       "phoneticHint": "tern ba-kon"
     },
@@ -1339,7 +1394,8 @@
       "linking": {
         "chunk": "turn back on",
         "spokenForm": "tern ba-kon",
-        "explanationEs": "Back y on se conectan: 'ba-kon'."
+        "explanationEs": "Back y on se conectan: 'ba-kon'.",
+        "meaningEs": "volver a encender"
       },
       "phoneticHint": "tern ba-kon"
     },
@@ -1359,7 +1415,8 @@
       "linking": {
         "chunk": "turn back on",
         "spokenForm": "tern ba-kon",
-        "explanationEs": "Back y on se conectan: 'ba-kon'."
+        "explanationEs": "Back y on se conectan: 'ba-kon'.",
+        "meaningEs": "volver a encender"
       },
       "phoneticHint": "tern ba-kon"
     },
@@ -1376,7 +1433,12 @@
       "en": "turn back on",
       "es": "Sí, ya lo hice. Dale un segundo para que vuelva a prender.",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "turn back on",
+        "spokenForm": "tern ba-kon",
+        "explanationEs": "Back y on se conectan: 'ba-kon'.",
+        "meaningEs": "volver a encender"
+      },
       "phoneticHint": "tern ba-kon"
     },
     {
@@ -1395,7 +1457,8 @@
       "linking": {
         "chunk": "turn back on",
         "spokenForm": "tern ba-kon",
-        "explanationEs": "Back y on se conectan: 'ba-kon'."
+        "explanationEs": "Back y on se conectan: 'ba-kon'.",
+        "meaningEs": "volver a encender"
       },
       "phoneticHint": "tern ba-kon"
     },
@@ -1415,7 +1478,8 @@
       "linking": {
         "chunk": "light is on",
         "spokenForm": "lai-ri-zon",
-        "explanationEs": "Light, is y on se enlazan en una sola cadena fluida: 'lai-ri-zon'."
+        "explanationEs": "Light, is y on se enlazan en una sola cadena fluida: 'lai-ri-zon'.",
+        "meaningEs": "la luz está encendida"
       },
       "phoneticHint": "lai-ri-zon"
     },
@@ -1435,7 +1499,8 @@
       "linking": {
         "chunk": "light is on",
         "spokenForm": "lai-ri-zon",
-        "explanationEs": "Light, is y on se enlazan en una sola cadena fluida: 'lai-ri-zon'."
+        "explanationEs": "Light, is y on se enlazan en una sola cadena fluida: 'lai-ri-zon'.",
+        "meaningEs": "la luz está encendida"
       },
       "phoneticHint": "lai-ri-zon"
     },
@@ -1455,7 +1520,8 @@
       "linking": {
         "chunk": "light is on",
         "spokenForm": "lai-ri-zon",
-        "explanationEs": "Light, is y on se enlazan en una sola cadena fluida: 'lai-ri-zon'."
+        "explanationEs": "Light, is y on se enlazan en una sola cadena fluida: 'lai-ri-zon'.",
+        "meaningEs": "la luz está encendida"
       },
       "phoneticHint": "lai-ri-zon"
     },
@@ -1472,7 +1538,12 @@
       "en": "light is on",
       "es": "¡Uy, genial! Ya prendió la luz verde y volví a tener internet. ¡Ya quedamos listos!",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "light is on",
+        "spokenForm": "lai-ri-zon",
+        "explanationEs": "Light, is y on se enlazan en una sola cadena fluida: 'lai-ri-zon'.",
+        "meaningEs": "la luz está encendida"
+      },
       "phoneticHint": "lai-ri-zon"
     },
     {
@@ -1491,7 +1562,8 @@
       "linking": {
         "chunk": "light is on",
         "spokenForm": "lai-ri-zon",
-        "explanationEs": "Light, is y on se enlazan en una sola cadena fluida: 'lai-ri-zon'."
+        "explanationEs": "Light, is y on se enlazan en una sola cadena fluida: 'lai-ri-zon'.",
+        "meaningEs": "la luz está encendida"
       },
       "phoneticHint": "lai-ri-zon"
     },
@@ -1511,7 +1583,8 @@
       "linking": {
         "chunk": "We're all set",
         "spokenForm": "wi-rol set",
-        "explanationEs": "We're y all se pegan como 'wi-rol'. Reciclamos 'all set'."
+        "explanationEs": "We're y all se pegan como 'wi-rol'. Reciclamos 'all set'.",
+        "meaningEs": "ya quedamos listos"
       },
       "phoneticHint": "wi-rol set"
     },
@@ -1531,7 +1604,8 @@
       "linking": {
         "chunk": "We're all set",
         "spokenForm": "wi-rol set",
-        "explanationEs": "We're y all se pegan como 'wi-rol'. Reciclamos 'all set'."
+        "explanationEs": "We're y all se pegan como 'wi-rol'. Reciclamos 'all set'.",
+        "meaningEs": "ya quedamos listos"
       },
       "phoneticHint": "wi-rol set"
     },
@@ -1551,7 +1625,8 @@
       "linking": {
         "chunk": "We're all set",
         "spokenForm": "wi-rol set",
-        "explanationEs": "We're y all se pegan como 'wi-rol'. Reciclamos 'all set'."
+        "explanationEs": "We're y all se pegan como 'wi-rol'. Reciclamos 'all set'.",
+        "meaningEs": "ya quedamos listos"
       },
       "phoneticHint": "wi-rol set"
     },
@@ -1568,7 +1643,12 @@
       "en": "We're all set",
       "es": "¡Uy, genial! Ya prendió la luz verde y volví a tener internet. ¡Ya quedamos listos!",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "We're all set",
+        "spokenForm": "wi-rol set",
+        "explanationEs": "We're y all se pegan como 'wi-rol'. Reciclamos 'all set'.",
+        "meaningEs": "ya quedamos listos"
+      },
       "phoneticHint": "wi-rol set"
     },
     {
@@ -1587,7 +1667,8 @@
       "linking": {
         "chunk": "We're all set",
         "spokenForm": "wi-rol set",
-        "explanationEs": "We're y all se pegan como 'wi-rol'. Reciclamos 'all set'."
+        "explanationEs": "We're y all se pegan como 'wi-rol'. Reciclamos 'all set'.",
+        "meaningEs": "ya quedamos listos"
       },
       "phoneticHint": "wi-rol set"
     },

@@ -11,7 +11,11 @@
     "B": "en-US-EmmaNeural",
     "coach": "es-CO-GonzaloNeural"
   },
-  "recycledChunks": ["hold on", "let me check", "all set"],
+  "recycledChunks": [
+    "hold on",
+    "let me check",
+    "all set"
+  ],
   "newChunks": [
     "acting up",
     "unplug it",
@@ -24,12 +28,25 @@
       "speaker": "A",
       "en": "Hey, is the Wi-Fi working for you? Mine keeps cutting out.",
       "es": "Oye, ¿a ti te está sirviendo el Wi-Fi? El mío se vive cayendo.",
-      "words": ["Hey", "is", "the", "Wi-Fi", "working", "for", "you", "Mine", "keeps", "cutting", "out"],
+      "words": [
+        "Hey",
+        "is",
+        "the",
+        "Wi-Fi",
+        "working",
+        "for",
+        "you",
+        "Mine",
+        "keeps",
+        "cutting",
+        "out"
+      ],
       "linking": [
         {
           "chunk": "cutting out",
           "spokenForm": "ka-rin-aut",
-          "explanationEs": "La tt de cutting suena como r suave y se pega a out: 'ka-rin-aut' (se corta / se cae)."
+          "explanationEs": "La tt de cutting suena como r suave y se pega a out: 'ka-rin-aut' (se corta / se cae).",
+          "meaningEs": "cortándose / fallando"
         }
       ],
       "phoneticHint": "jei, iz da wai-fai wer-kin for-yu? main kips ka-rin-aut."
@@ -38,12 +55,27 @@
       "speaker": "B",
       "en": "No, it's super slow for me too. It's been acting up all morning.",
       "es": "No, a mí también me va súper lento. Ha estado molestando toda la mañana.",
-      "words": ["No", "it's", "super", "slow", "for", "me", "too", "It's", "been", "acting", "up", "all", "morning"],
+      "words": [
+        "No",
+        "it's",
+        "super",
+        "slow",
+        "for",
+        "me",
+        "too",
+        "It's",
+        "been",
+        "acting",
+        "up",
+        "all",
+        "morning"
+      ],
       "linking": [
         {
           "chunk": "acting up",
           "spokenForm": "ak-tin-ap",
-          "explanationEs": "Acting y up se pegan: expresión diaria para cuando un aparato 'molesta o falla'."
+          "explanationEs": "Acting y up se pegan: expresión diaria para cuando un aparato 'molesta o falla'.",
+          "meaningEs": "fallando / portándose mal"
         }
       ],
       "phoneticHint": "nou, its su-per slou for mi tu. its bin ak-tin-ap ol mor-nin."
@@ -52,12 +84,27 @@
       "speaker": "A",
       "en": "That's weird. Hold on, let me check the router in the living room.",
       "es": "Qué raro. Espera un segundo, déjame revisar el router en la sala.",
-      "words": ["That's", "weird", "Hold", "on", "let", "me", "check", "the", "router", "in", "the", "living", "room"],
+      "words": [
+        "That's",
+        "weird",
+        "Hold",
+        "on",
+        "let",
+        "me",
+        "check",
+        "the",
+        "router",
+        "in",
+        "the",
+        "living",
+        "room"
+      ],
       "linking": [
         {
           "chunk": "Hold on, let me check",
           "spokenForm": "joul-don, le-mi chek",
-          "explanationEs": "Reciclamos dos bloques clave seguidos: 'joul-don' + 'le-mi chek'."
+          "explanationEs": "Reciclamos dos bloques clave seguidos: 'joul-don' + 'le-mi chek'.",
+          "meaningEs": "espera, déjame revisar"
         }
       ],
       "phoneticHint": "dats wird. joul-don, le-mi chek da rau-rer in da li-vin rum."
@@ -66,17 +113,32 @@
       "speaker": "B",
       "en": "Should we unplug it for a minute and plug it back in?",
       "es": "¿Lo desconectamos un minuto y lo volvemos a conectar?",
-      "words": ["Should", "we", "unplug", "it", "for", "a", "minute", "and", "plug", "it", "back", "in"],
+      "words": [
+        "Should",
+        "we",
+        "unplug",
+        "it",
+        "for",
+        "a",
+        "minute",
+        "and",
+        "plug",
+        "it",
+        "back",
+        "in"
+      ],
       "linking": [
         {
           "chunk": "unplug it",
           "spokenForm": "an-pla-git",
-          "explanationEs": "Unplug e it se pegan en 'an-pla-git'."
+          "explanationEs": "Unplug e it se pegan en 'an-pla-git'.",
+          "meaningEs": "desconectarlo"
         },
         {
           "chunk": "plug it back in",
           "spokenForm": "pla-git ba-kin",
-          "explanationEs": "Back e in se unen como 'ba-kin'. Significa 'volver a conectarlo'."
+          "explanationEs": "Back e in se unen como 'ba-kin'. Significa 'volver a conectarlo'.",
+          "meaningEs": "volverlo a conectar"
         }
       ],
       "phoneticHint": "shud wi an-pla-git fo-ra mi-nit an pla-git ba-kin?"
@@ -85,17 +147,32 @@
       "speaker": "A",
       "en": "Yeah, I just did. Give it a second to turn back on.",
       "es": "Sí, ya lo hice. Dale un segundo para que vuelva a prender.",
-      "words": ["Yeah", "I", "just", "did", "Give", "it", "a", "second", "to", "turn", "back", "on"],
+      "words": [
+        "Yeah",
+        "I",
+        "just",
+        "did",
+        "Give",
+        "it",
+        "a",
+        "second",
+        "to",
+        "turn",
+        "back",
+        "on"
+      ],
       "linking": [
         {
           "chunk": "Give it a second",
           "spokenForm": "gi-vi-ra se-kond",
-          "explanationEs": "Give, it y a se funden en 'gi-vi-ra'. Frase oro para decir 'dale un segundo'."
+          "explanationEs": "Give, it y a se funden en 'gi-vi-ra'. Frase oro para decir 'dale un segundo'.",
+          "meaningEs": "dale un segundo"
         },
         {
           "chunk": "turn back on",
           "spokenForm": "tern ba-kon",
-          "explanationEs": "Back y on se conectan: 'ba-kon'."
+          "explanationEs": "Back y on se conectan: 'ba-kon'.",
+          "meaningEs": "volver a encender"
         }
       ],
       "phoneticHint": "ye, ai yast did. gi-vi-ra se-kond tu tern ba-kon."
@@ -104,17 +181,34 @@
       "speaker": "B",
       "en": "Oh, nice! The green light is on and I'm back online. We're all set!",
       "es": "¡Uy, genial! Ya prendió la luz verde y volví a tener internet. ¡Ya quedamos listos!",
-      "words": ["Oh", "nice", "The", "green", "light", "is", "on", "and", "I'm", "back", "online", "We're", "all", "set"],
+      "words": [
+        "Oh",
+        "nice",
+        "The",
+        "green",
+        "light",
+        "is",
+        "on",
+        "and",
+        "I'm",
+        "back",
+        "online",
+        "We're",
+        "all",
+        "set"
+      ],
       "linking": [
         {
           "chunk": "light is on",
           "spokenForm": "lai-ri-zon",
-          "explanationEs": "Light, is y on se enlazan en una sola cadena fluida: 'lai-ri-zon'."
+          "explanationEs": "Light, is y on se enlazan en una sola cadena fluida: 'lai-ri-zon'.",
+          "meaningEs": "la luz está encendida"
         },
         {
           "chunk": "We're all set",
           "spokenForm": "wi-rol set",
-          "explanationEs": "We're y all se pegan como 'wi-rol'. Reciclamos 'all set'."
+          "explanationEs": "We're y all se pegan como 'wi-rol'. Reciclamos 'all set'.",
+          "meaningEs": "ya quedamos listos"
         }
       ],
       "phoneticHint": "ou, nais! da grin lai-ri-zon an aim bak on-lain. wi-rol set!"

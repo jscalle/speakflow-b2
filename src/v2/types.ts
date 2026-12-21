@@ -10,6 +10,7 @@ export interface V2LinkingInfo {
   chunk: string;
   spokenForm: string | null;
   explanationEs: string | null;
+  meaningEs?: string | null;
 }
 
 export interface V2Cue {

@@ -849,7 +849,8 @@
       "linking": {
         "chunk": "is this the",
         "spokenForm": "iz-dis da",
-        "explanationEs": "Is y this se unen rápido; la s final de is se conecta con el sonido th."
+        "explanationEs": "Is y this se unen rápido; la s final de is se conecta con el sonido th.",
+        "meaningEs": "¿es este el...?"
       },
       "phoneticHint": "iz-dis da"
     },
@@ -869,7 +870,8 @@
       "linking": {
         "chunk": "is this the",
         "spokenForm": "iz-dis da",
-        "explanationEs": "Is y this se unen rápido; la s final de is se conecta con el sonido th."
+        "explanationEs": "Is y this se unen rápido; la s final de is se conecta con el sonido th.",
+        "meaningEs": "¿es este el...?"
       },
       "phoneticHint": "iz-dis da"
     },
@@ -889,7 +891,8 @@
       "linking": {
         "chunk": "is this the",
         "spokenForm": "iz-dis da",
-        "explanationEs": "Is y this se unen rápido; la s final de is se conecta con el sonido th."
+        "explanationEs": "Is y this se unen rápido; la s final de is se conecta con el sonido th.",
+        "meaningEs": "¿es este el...?"
       },
       "phoneticHint": "iz-dis da"
     },
@@ -906,7 +909,12 @@
       "en": "is this the",
       "es": "Disculpa, ¿esta es la parada correcta para el bus que va al centro?",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "is this the",
+        "spokenForm": "iz-dis da",
+        "explanationEs": "Is y this se unen rápido; la s final de is se conecta con el sonido th.",
+        "meaningEs": "¿es este el...?"
+      },
       "phoneticHint": "iz-dis da"
     },
     {
@@ -925,7 +933,8 @@
       "linking": {
         "chunk": "is this the",
         "spokenForm": "iz-dis da",
-        "explanationEs": "Is y this se unen rápido; la s final de is se conecta con el sonido th."
+        "explanationEs": "Is y this se unen rápido; la s final de is se conecta con el sonido th.",
+        "meaningEs": "¿es este el...?"
       },
       "phoneticHint": "iz-dis da"
     },
@@ -945,7 +954,8 @@
       "linking": {
         "chunk": "you're in",
         "spokenForm": "yu-rin",
-        "explanationEs": "You're e in se pegan como 'yu-rin'."
+        "explanationEs": "You're e in se pegan como 'yu-rin'.",
+        "meaningEs": "estás en..."
       },
       "phoneticHint": "yu-rin"
     },
@@ -965,7 +975,8 @@
       "linking": {
         "chunk": "you're in",
         "spokenForm": "yu-rin",
-        "explanationEs": "You're e in se pegan como 'yu-rin'."
+        "explanationEs": "You're e in se pegan como 'yu-rin'.",
+        "meaningEs": "estás en..."
       },
       "phoneticHint": "yu-rin"
     },
@@ -985,7 +996,8 @@
       "linking": {
         "chunk": "you're in",
         "spokenForm": "yu-rin",
-        "explanationEs": "You're e in se pegan como 'yu-rin'."
+        "explanationEs": "You're e in se pegan como 'yu-rin'.",
+        "meaningEs": "estás en..."
       },
       "phoneticHint": "yu-rin"
     },
@@ -1002,7 +1014,12 @@
       "en": "you're in",
       "es": "Sí, estás en el lugar correcto. Solo viene un poco retrasado hoy.",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "you're in",
+        "spokenForm": "yu-rin",
+        "explanationEs": "You're e in se pegan como 'yu-rin'.",
+        "meaningEs": "estás en..."
+      },
       "phoneticHint": "yu-rin"
     },
     {
@@ -1021,7 +1038,8 @@
       "linking": {
         "chunk": "you're in",
         "spokenForm": "yu-rin",
-        "explanationEs": "You're e in se pegan como 'yu-rin'."
+        "explanationEs": "You're e in se pegan como 'yu-rin'.",
+        "meaningEs": "estás en..."
       },
       "phoneticHint": "yu-rin"
     },
@@ -1041,7 +1059,8 @@
       "linking": {
         "chunk": "a little late",
         "spokenForm": "a li-rol leit",
-        "explanationEs": "La tt de little suena suave como r: 'li-rol'."
+        "explanationEs": "La tt de little suena suave como r: 'li-rol'.",
+        "meaningEs": "un poco tarde / retrasado"
       },
       "phoneticHint": "a li-rol leit"
     },
@@ -1061,7 +1080,8 @@
       "linking": {
         "chunk": "a little late",
         "spokenForm": "a li-rol leit",
-        "explanationEs": "La tt de little suena suave como r: 'li-rol'."
+        "explanationEs": "La tt de little suena suave como r: 'li-rol'.",
+        "meaningEs": "un poco tarde / retrasado"
       },
       "phoneticHint": "a li-rol leit"
     },
@@ -1081,7 +1101,8 @@
       "linking": {
         "chunk": "a little late",
         "spokenForm": "a li-rol leit",
-        "explanationEs": "La tt de little suena suave como r: 'li-rol'."
+        "explanationEs": "La tt de little suena suave como r: 'li-rol'.",
+        "meaningEs": "un poco tarde / retrasado"
       },
       "phoneticHint": "a li-rol leit"
     },
@@ -1098,7 +1119,12 @@
       "en": "a little late",
       "es": "Sí, estás en el lugar correcto. Solo viene un poco retrasado hoy.",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "a little late",
+        "spokenForm": "a li-rol leit",
+        "explanationEs": "La tt de little suena suave como r: 'li-rol'.",
+        "meaningEs": "un poco tarde / retrasado"
+      },
       "phoneticHint": "a li-rol leit"
     },
     {
@@ -1117,7 +1143,8 @@
       "linking": {
         "chunk": "a little late",
         "spokenForm": "a li-rol leit",
-        "explanationEs": "La tt de little suena suave como r: 'li-rol'."
+        "explanationEs": "La tt de little suena suave como r: 'li-rol'.",
+        "meaningEs": "un poco tarde / retrasado"
       },
       "phoneticHint": "a li-rol leit"
     },
@@ -1137,7 +1164,8 @@
       "linking": {
         "chunk": "Does it",
         "spokenForm": "da-zit",
-        "explanationEs": "Does e it se juntan en un solo bloque: 'da-zit'."
+        "explanationEs": "Does e it se juntan en un solo bloque: 'da-zit'.",
+        "meaningEs": "¿acaso...? (pregunta)"
       },
       "phoneticHint": "da-zit"
     },
@@ -1157,7 +1185,8 @@
       "linking": {
         "chunk": "Does it",
         "spokenForm": "da-zit",
-        "explanationEs": "Does e it se juntan en un solo bloque: 'da-zit'."
+        "explanationEs": "Does e it se juntan en un solo bloque: 'da-zit'.",
+        "meaningEs": "¿acaso...? (pregunta)"
       },
       "phoneticHint": "da-zit"
     },
@@ -1177,7 +1206,8 @@
       "linking": {
         "chunk": "Does it",
         "spokenForm": "da-zit",
-        "explanationEs": "Does e it se juntan en un solo bloque: 'da-zit'."
+        "explanationEs": "Does e it se juntan en un solo bloque: 'da-zit'.",
+        "meaningEs": "¿acaso...? (pregunta)"
       },
       "phoneticHint": "da-zit"
     },
@@ -1194,7 +1224,12 @@
       "en": "Does it",
       "es": "¡Uy, qué bueno saber! ¿Siempre se demora tanto en la tarde?",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "Does it",
+        "spokenForm": "da-zit",
+        "explanationEs": "Does e it se juntan en un solo bloque: 'da-zit'.",
+        "meaningEs": "¿acaso...? (pregunta)"
+      },
       "phoneticHint": "da-zit"
     },
     {
@@ -1213,7 +1248,8 @@
       "linking": {
         "chunk": "Does it",
         "spokenForm": "da-zit",
-        "explanationEs": "Does e it se juntan en un solo bloque: 'da-zit'."
+        "explanationEs": "Does e it se juntan en un solo bloque: 'da-zit'.",
+        "meaningEs": "¿acaso...? (pregunta)"
       },
       "phoneticHint": "da-zit"
     },
@@ -1233,7 +1269,8 @@
       "linking": {
         "chunk": "Pretty much",
         "spokenForm": "pri-ri mach",
-        "explanationEs": "Significa 'prácticamente' o 'casi siempre'. La tt suena como r suave."
+        "explanationEs": "Significa 'prácticamente' o 'casi siempre'. La tt suena como r suave.",
+        "meaningEs": "básicamente / más o menos"
       },
       "phoneticHint": "pri-ri mach"
     },
@@ -1253,7 +1290,8 @@
       "linking": {
         "chunk": "Pretty much",
         "spokenForm": "pri-ri mach",
-        "explanationEs": "Significa 'prácticamente' o 'casi siempre'. La tt suena como r suave."
+        "explanationEs": "Significa 'prácticamente' o 'casi siempre'. La tt suena como r suave.",
+        "meaningEs": "básicamente / más o menos"
       },
       "phoneticHint": "pri-ri mach"
     },
@@ -1273,7 +1311,8 @@
       "linking": {
         "chunk": "Pretty much",
         "spokenForm": "pri-ri mach",
-        "explanationEs": "Significa 'prácticamente' o 'casi siempre'. La tt suena como r suave."
+        "explanationEs": "Significa 'prácticamente' o 'casi siempre'. La tt suena como r suave.",
+        "meaningEs": "básicamente / más o menos"
       },
       "phoneticHint": "pri-ri mach"
     },
@@ -1290,7 +1329,12 @@
       "en": "Pretty much",
       "es": "Casi todos los días tipo cinco. El tráfico se pone terrible en la calle principal.",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "Pretty much",
+        "spokenForm": "pri-ri mach",
+        "explanationEs": "Significa 'prácticamente' o 'casi siempre'. La tt suena como r suave.",
+        "meaningEs": "básicamente / más o menos"
+      },
       "phoneticHint": "pri-ri mach"
     },
     {
@@ -1309,7 +1353,8 @@
       "linking": {
         "chunk": "Pretty much",
         "spokenForm": "pri-ri mach",
-        "explanationEs": "Significa 'prácticamente' o 'casi siempre'. La tt suena como r suave."
+        "explanationEs": "Significa 'prácticamente' o 'casi siempre'. La tt suena como r suave.",
+        "meaningEs": "básicamente / más o menos"
       },
       "phoneticHint": "pri-ri mach"
     },
@@ -1329,7 +1374,8 @@
       "linking": {
         "chunk": "Got it",
         "spokenForm": "ga-rit",
-        "explanationEs": "Forma súper común de decir 'entendido' o 'listo'."
+        "explanationEs": "Forma súper común de decir 'entendido' o 'listo'.",
+        "meaningEs": "entendido / listo"
       },
       "phoneticHint": "ga-rit"
     },
@@ -1349,7 +1395,8 @@
       "linking": {
         "chunk": "Got it",
         "spokenForm": "ga-rit",
-        "explanationEs": "Forma súper común de decir 'entendido' o 'listo'."
+        "explanationEs": "Forma súper común de decir 'entendido' o 'listo'.",
+        "meaningEs": "entendido / listo"
       },
       "phoneticHint": "ga-rit"
     },
@@ -1369,7 +1416,8 @@
       "linking": {
         "chunk": "Got it",
         "spokenForm": "ga-rit",
-        "explanationEs": "Forma súper común de decir 'entendido' o 'listo'."
+        "explanationEs": "Forma súper común de decir 'entendido' o 'listo'.",
+        "meaningEs": "entendido / listo"
       },
       "phoneticHint": "ga-rit"
     },
@@ -1386,7 +1434,12 @@
       "en": "Got it",
       "es": "Entendido. ¿Sabes dónde me debo bajar para ir al parque central?",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "Got it",
+        "spokenForm": "ga-rit",
+        "explanationEs": "Forma súper común de decir 'entendido' o 'listo'.",
+        "meaningEs": "entendido / listo"
+      },
       "phoneticHint": "ga-rit"
     },
     {
@@ -1405,7 +1458,8 @@
       "linking": {
         "chunk": "Got it",
         "spokenForm": "ga-rit",
-        "explanationEs": "Forma súper común de decir 'entendido' o 'listo'."
+        "explanationEs": "Forma súper común de decir 'entendido' o 'listo'.",
+        "meaningEs": "entendido / listo"
       },
       "phoneticHint": "ga-rit"
     },
@@ -1425,7 +1479,8 @@
       "linking": {
         "chunk": "get off",
         "spokenForm": "ge-rof",
-        "explanationEs": "Get y off se unen con r suave: 'ge-rof'. Significa 'bajarse del bus o tren'."
+        "explanationEs": "Get y off se unen con r suave: 'ge-rof'. Significa 'bajarse del bus o tren'.",
+        "meaningEs": "bajarse (del bus)"
       },
       "phoneticHint": "ge-rof"
     },
@@ -1445,7 +1500,8 @@
       "linking": {
         "chunk": "get off",
         "spokenForm": "ge-rof",
-        "explanationEs": "Get y off se unen con r suave: 'ge-rof'. Significa 'bajarse del bus o tren'."
+        "explanationEs": "Get y off se unen con r suave: 'ge-rof'. Significa 'bajarse del bus o tren'.",
+        "meaningEs": "bajarse (del bus)"
       },
       "phoneticHint": "ge-rof"
     },
@@ -1465,7 +1521,8 @@
       "linking": {
         "chunk": "get off",
         "spokenForm": "ge-rof",
-        "explanationEs": "Get y off se unen con r suave: 'ge-rof'. Significa 'bajarse del bus o tren'."
+        "explanationEs": "Get y off se unen con r suave: 'ge-rof'. Significa 'bajarse del bus o tren'.",
+        "meaningEs": "bajarse (del bus)"
       },
       "phoneticHint": "ge-rof"
     },
@@ -1482,7 +1539,12 @@
       "en": "get off",
       "es": "Entendido. ¿Sabes dónde me debo bajar para ir al parque central?",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "get off",
+        "spokenForm": "ge-rof",
+        "explanationEs": "Get y off se unen con r suave: 'ge-rof'. Significa 'bajarse del bus o tren'.",
+        "meaningEs": "bajarse (del bus)"
+      },
       "phoneticHint": "ge-rof"
     },
     {
@@ -1501,7 +1563,8 @@
       "linking": {
         "chunk": "get off",
         "spokenForm": "ge-rof",
-        "explanationEs": "Get y off se unen con r suave: 'ge-rof'. Significa 'bajarse del bus o tren'."
+        "explanationEs": "Get y off se unen con r suave: 'ge-rof'. Significa 'bajarse del bus o tren'.",
+        "meaningEs": "bajarse (del bus)"
       },
       "phoneticHint": "ge-rof"
     },
@@ -1521,7 +1584,8 @@
       "linking": {
         "chunk": "here comes",
         "spokenForm": "jir kamz",
-        "explanationEs": "Se usa muchísimo para decir 'ahí viene'."
+        "explanationEs": "Se usa muchísimo para decir 'ahí viene'.",
+        "meaningEs": "aquí viene"
       },
       "phoneticHint": "jir kamz"
     },
@@ -1541,7 +1605,8 @@
       "linking": {
         "chunk": "here comes",
         "spokenForm": "jir kamz",
-        "explanationEs": "Se usa muchísimo para decir 'ahí viene'."
+        "explanationEs": "Se usa muchísimo para decir 'ahí viene'.",
+        "meaningEs": "aquí viene"
       },
       "phoneticHint": "jir kamz"
     },
@@ -1561,7 +1626,8 @@
       "linking": {
         "chunk": "here comes",
         "spokenForm": "jir kamz",
-        "explanationEs": "Se usa muchísimo para decir 'ahí viene'."
+        "explanationEs": "Se usa muchísimo para decir 'ahí viene'.",
+        "meaningEs": "aquí viene"
       },
       "phoneticHint": "jir kamz"
     },
@@ -1578,7 +1644,12 @@
       "en": "here comes",
       "es": "Sí, son tres paradas desde aquí. ¡Mira, ahí viene el bus ya!",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "here comes",
+        "spokenForm": "jir kamz",
+        "explanationEs": "Se usa muchísimo para decir 'ahí viene'.",
+        "meaningEs": "aquí viene"
+      },
       "phoneticHint": "jir kamz"
     },
     {
@@ -1597,7 +1668,8 @@
       "linking": {
         "chunk": "here comes",
         "spokenForm": "jir kamz",
-        "explanationEs": "Se usa muchísimo para decir 'ahí viene'."
+        "explanationEs": "Se usa muchísimo para decir 'ahí viene'.",
+        "meaningEs": "aquí viene"
       },
       "phoneticHint": "jir kamz"
     },
@@ -1617,7 +1689,8 @@
       "linking": {
         "chunk": "Have a great",
         "spokenForm": "ja-va greit",
-        "explanationEs": "Have y a vuelven a pegarse como 'ja-va'."
+        "explanationEs": "Have y a vuelven a pegarse como 'ja-va'.",
+        "meaningEs": "que tengas un gran..."
       },
       "phoneticHint": "ja-va greit"
     },
@@ -1637,7 +1710,8 @@
       "linking": {
         "chunk": "Have a great",
         "spokenForm": "ja-va greit",
-        "explanationEs": "Have y a vuelven a pegarse como 'ja-va'."
+        "explanationEs": "Have y a vuelven a pegarse como 'ja-va'.",
+        "meaningEs": "que tengas un gran..."
       },
       "phoneticHint": "ja-va greit"
     },
@@ -1657,7 +1731,8 @@
       "linking": {
         "chunk": "Have a great",
         "spokenForm": "ja-va greit",
-        "explanationEs": "Have y a vuelven a pegarse como 'ja-va'."
+        "explanationEs": "Have y a vuelven a pegarse como 'ja-va'.",
+        "meaningEs": "que tengas un gran..."
       },
       "phoneticHint": "ja-va greit"
     },
@@ -1674,7 +1749,12 @@
       "en": "Have a great",
       "es": "¡Muchas gracias por la ayuda! Que tengas una excelente tarde.",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "Have a great",
+        "spokenForm": "ja-va greit",
+        "explanationEs": "Have y a vuelven a pegarse como 'ja-va'.",
+        "meaningEs": "que tengas un gran..."
+      },
       "phoneticHint": "ja-va greit"
     },
     {
@@ -1693,7 +1773,8 @@
       "linking": {
         "chunk": "Have a great",
         "spokenForm": "ja-va greit",
-        "explanationEs": "Have y a vuelven a pegarse como 'ja-va'."
+        "explanationEs": "Have y a vuelven a pegarse como 'ja-va'.",
+        "meaningEs": "que tengas un gran..."
       },
       "phoneticHint": "ja-va greit"
     },

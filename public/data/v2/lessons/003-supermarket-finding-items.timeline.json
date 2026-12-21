@@ -753,7 +753,8 @@
       "linking": {
         "chunk": "could you",
         "spokenForm": "ku-yu",
-        "explanationEs": "La d de could y la y de you se mezclan en un sonido suave tipo 'ku-yu'."
+        "explanationEs": "La d de could y la y de you se mezclan en un sonido suave tipo 'ku-yu'.",
+        "meaningEs": "¿podrías...?"
       },
       "phoneticHint": "ku-yu"
     },
@@ -773,7 +774,8 @@
       "linking": {
         "chunk": "could you",
         "spokenForm": "ku-yu",
-        "explanationEs": "La d de could y la y de you se mezclan en un sonido suave tipo 'ku-yu'."
+        "explanationEs": "La d de could y la y de you se mezclan en un sonido suave tipo 'ku-yu'.",
+        "meaningEs": "¿podrías...?"
       },
       "phoneticHint": "ku-yu"
     },
@@ -793,7 +795,8 @@
       "linking": {
         "chunk": "could you",
         "spokenForm": "ku-yu",
-        "explanationEs": "La d de could y la y de you se mezclan en un sonido suave tipo 'ku-yu'."
+        "explanationEs": "La d de could y la y de you se mezclan en un sonido suave tipo 'ku-yu'.",
+        "meaningEs": "¿podrías...?"
       },
       "phoneticHint": "ku-yu"
     },
@@ -810,7 +813,12 @@
       "en": "could you",
       "es": "Disculpa, ¿me podrías ayudar? Estoy buscando el aceite de oliva.",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "could you",
+        "spokenForm": "ku-yu",
+        "explanationEs": "La d de could y la y de you se mezclan en un sonido suave tipo 'ku-yu'.",
+        "meaningEs": "¿podrías...?"
+      },
       "phoneticHint": "ku-yu"
     },
     {
@@ -829,7 +837,8 @@
       "linking": {
         "chunk": "could you",
         "spokenForm": "ku-yu",
-        "explanationEs": "La d de could y la y de you se mezclan en un sonido suave tipo 'ku-yu'."
+        "explanationEs": "La d de could y la y de you se mezclan en un sonido suave tipo 'ku-yu'.",
+        "meaningEs": "¿podrías...?"
       },
       "phoneticHint": "ku-yu"
     },
@@ -849,7 +858,8 @@
       "linking": {
         "chunk": "help me out",
         "spokenForm": "jelp mi-aut",
-        "explanationEs": "Me y out se conectan sin cortar el aire: 'mi-aut'."
+        "explanationEs": "Me y out se conectan sin cortar el aire: 'mi-aut'.",
+        "meaningEs": "ayudarme / echarme una mano"
       },
       "phoneticHint": "jelp mi-aut"
     },
@@ -869,7 +879,8 @@
       "linking": {
         "chunk": "help me out",
         "spokenForm": "jelp mi-aut",
-        "explanationEs": "Me y out se conectan sin cortar el aire: 'mi-aut'."
+        "explanationEs": "Me y out se conectan sin cortar el aire: 'mi-aut'.",
+        "meaningEs": "ayudarme / echarme una mano"
       },
       "phoneticHint": "jelp mi-aut"
     },
@@ -889,7 +900,8 @@
       "linking": {
         "chunk": "help me out",
         "spokenForm": "jelp mi-aut",
-        "explanationEs": "Me y out se conectan sin cortar el aire: 'mi-aut'."
+        "explanationEs": "Me y out se conectan sin cortar el aire: 'mi-aut'.",
+        "meaningEs": "ayudarme / echarme una mano"
       },
       "phoneticHint": "jelp mi-aut"
     },
@@ -906,7 +918,12 @@
       "en": "help me out",
       "es": "Disculpa, ¿me podrías ayudar? Estoy buscando el aceite de oliva.",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "help me out",
+        "spokenForm": "jelp mi-aut",
+        "explanationEs": "Me y out se conectan sin cortar el aire: 'mi-aut'.",
+        "meaningEs": "ayudarme / echarme una mano"
+      },
       "phoneticHint": "jelp mi-aut"
     },
     {
@@ -925,7 +942,8 @@
       "linking": {
         "chunk": "help me out",
         "spokenForm": "jelp mi-aut",
-        "explanationEs": "Me y out se conectan sin cortar el aire: 'mi-aut'."
+        "explanationEs": "Me y out se conectan sin cortar el aire: 'mi-aut'.",
+        "meaningEs": "ayudarme / echarme una mano"
       },
       "phoneticHint": "jelp mi-aut"
     },
@@ -945,7 +963,8 @@
       "linking": {
         "chunk": "It's in aisle",
         "spokenForm": "it-si-nail",
-        "explanationEs": "It's, in y aisle se enlazan de corrido; ojo que la s de aisle es muda ('ail')."
+        "explanationEs": "It's, in y aisle se enlazan de corrido; ojo que la s de aisle es muda ('ail').",
+        "meaningEs": "está en el pasillo..."
       },
       "phoneticHint": "it-si-nail"
     },
@@ -965,7 +984,8 @@
       "linking": {
         "chunk": "It's in aisle",
         "spokenForm": "it-si-nail",
-        "explanationEs": "It's, in y aisle se enlazan de corrido; ojo que la s de aisle es muda ('ail')."
+        "explanationEs": "It's, in y aisle se enlazan de corrido; ojo que la s de aisle es muda ('ail').",
+        "meaningEs": "está en el pasillo..."
       },
       "phoneticHint": "it-si-nail"
     },
@@ -985,7 +1005,8 @@
       "linking": {
         "chunk": "It's in aisle",
         "spokenForm": "it-si-nail",
-        "explanationEs": "It's, in y aisle se enlazan de corrido; ojo que la s de aisle es muda ('ail')."
+        "explanationEs": "It's, in y aisle se enlazan de corrido; ojo que la s de aisle es muda ('ail').",
+        "meaningEs": "está en el pasillo..."
       },
       "phoneticHint": "it-si-nail"
     },
@@ -1002,7 +1023,12 @@
       "en": "It's in aisle",
       "es": "¡Claro que sí! Está en el pasillo cuatro, justo allá al lado de la pasta.",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "It's in aisle",
+        "spokenForm": "it-si-nail",
+        "explanationEs": "It's, in y aisle se enlazan de corrido; ojo que la s de aisle es muda ('ail').",
+        "meaningEs": "está en el pasillo..."
+      },
       "phoneticHint": "it-si-nail"
     },
     {
@@ -1021,7 +1047,8 @@
       "linking": {
         "chunk": "It's in aisle",
         "spokenForm": "it-si-nail",
-        "explanationEs": "It's, in y aisle se enlazan de corrido; ojo que la s de aisle es muda ('ail')."
+        "explanationEs": "It's, in y aisle se enlazan de corrido; ojo que la s de aisle es muda ('ail').",
+        "meaningEs": "está en el pasillo..."
       },
       "phoneticHint": "it-si-nail"
     },
@@ -1041,7 +1068,8 @@
       "linking": {
         "chunk": "right over there",
         "spokenForm": "rai-rou-ver der",
-        "explanationEs": "La t de right entre vocales suena como r suave pegada a over: 'rai-rou-ver'."
+        "explanationEs": "La t de right entre vocales suena como r suave pegada a over: 'rai-rou-ver'.",
+        "meaningEs": "justo allá / ahí mismo"
       },
       "phoneticHint": "rai-rou-ver der"
     },
@@ -1061,7 +1089,8 @@
       "linking": {
         "chunk": "right over there",
         "spokenForm": "rai-rou-ver der",
-        "explanationEs": "La t de right entre vocales suena como r suave pegada a over: 'rai-rou-ver'."
+        "explanationEs": "La t de right entre vocales suena como r suave pegada a over: 'rai-rou-ver'.",
+        "meaningEs": "justo allá / ahí mismo"
       },
       "phoneticHint": "rai-rou-ver der"
     },
@@ -1081,7 +1110,8 @@
       "linking": {
         "chunk": "right over there",
         "spokenForm": "rai-rou-ver der",
-        "explanationEs": "La t de right entre vocales suena como r suave pegada a over: 'rai-rou-ver'."
+        "explanationEs": "La t de right entre vocales suena como r suave pegada a over: 'rai-rou-ver'.",
+        "meaningEs": "justo allá / ahí mismo"
       },
       "phoneticHint": "rai-rou-ver der"
     },
@@ -1098,7 +1128,12 @@
       "en": "right over there",
       "es": "¡Claro que sí! Está en el pasillo cuatro, justo allá al lado de la pasta.",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "right over there",
+        "spokenForm": "rai-rou-ver der",
+        "explanationEs": "La t de right entre vocales suena como r suave pegada a over: 'rai-rou-ver'.",
+        "meaningEs": "justo allá / ahí mismo"
+      },
       "phoneticHint": "rai-rou-ver der"
     },
     {
@@ -1117,7 +1152,8 @@
       "linking": {
         "chunk": "right over there",
         "spokenForm": "rai-rou-ver der",
-        "explanationEs": "La t de right entre vocales suena como r suave pegada a over: 'rai-rou-ver'."
+        "explanationEs": "La t de right entre vocales suena como r suave pegada a over: 'rai-rou-ver'.",
+        "meaningEs": "justo allá / ahí mismo"
       },
       "phoneticHint": "rai-rou-ver der"
     },
@@ -1137,7 +1173,8 @@
       "linking": {
         "chunk": "do you know",
         "spokenForm": "du-yu nou",
-        "explanationEs": "Do y you suenan súper cortos y juntos antes de know: 'du-yu nou'."
+        "explanationEs": "Do y you suenan súper cortos y juntos antes de know: 'du-yu nou'.",
+        "meaningEs": "¿sabes...?"
       },
       "phoneticHint": "du-yu nou"
     },
@@ -1157,7 +1194,8 @@
       "linking": {
         "chunk": "do you know",
         "spokenForm": "du-yu nou",
-        "explanationEs": "Do y you suenan súper cortos y juntos antes de know: 'du-yu nou'."
+        "explanationEs": "Do y you suenan súper cortos y juntos antes de know: 'du-yu nou'.",
+        "meaningEs": "¿sabes...?"
       },
       "phoneticHint": "du-yu nou"
     },
@@ -1177,7 +1215,8 @@
       "linking": {
         "chunk": "do you know",
         "spokenForm": "du-yu nou",
-        "explanationEs": "Do y you suenan súper cortos y juntos antes de know: 'du-yu nou'."
+        "explanationEs": "Do y you suenan súper cortos y juntos antes de know: 'du-yu nou'.",
+        "meaningEs": "¿sabes...?"
       },
       "phoneticHint": "du-yu nou"
     },
@@ -1194,7 +1233,12 @@
       "en": "do you know",
       "es": "¡Genial, gracias! Oye, ¿sabes si las bolsas de café están en descuento hoy?",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "do you know",
+        "spokenForm": "du-yu nou",
+        "explanationEs": "Do y you suenan súper cortos y juntos antes de know: 'du-yu nou'.",
+        "meaningEs": "¿sabes...?"
+      },
       "phoneticHint": "du-yu nou"
     },
     {
@@ -1213,7 +1257,8 @@
       "linking": {
         "chunk": "do you know",
         "spokenForm": "du-yu nou",
-        "explanationEs": "Do y you suenan súper cortos y juntos antes de know: 'du-yu nou'."
+        "explanationEs": "Do y you suenan súper cortos y juntos antes de know: 'du-yu nou'.",
+        "meaningEs": "¿sabes...?"
       },
       "phoneticHint": "du-yu nou"
     },
@@ -1233,7 +1278,8 @@
       "linking": {
         "chunk": "are on sale",
         "spokenForm": "a-ron seil",
-        "explanationEs": "Are y on se pegan en 'a-ron'. 'On sale' significa 'en oferta'."
+        "explanationEs": "Are y on se pegan en 'a-ron'. 'On sale' significa 'en oferta'.",
+        "meaningEs": "están en descuento / en oferta"
       },
       "phoneticHint": "a-ron seil"
     },
@@ -1253,7 +1299,8 @@
       "linking": {
         "chunk": "are on sale",
         "spokenForm": "a-ron seil",
-        "explanationEs": "Are y on se pegan en 'a-ron'. 'On sale' significa 'en oferta'."
+        "explanationEs": "Are y on se pegan en 'a-ron'. 'On sale' significa 'en oferta'.",
+        "meaningEs": "están en descuento / en oferta"
       },
       "phoneticHint": "a-ron seil"
     },
@@ -1273,7 +1320,8 @@
       "linking": {
         "chunk": "are on sale",
         "spokenForm": "a-ron seil",
-        "explanationEs": "Are y on se pegan en 'a-ron'. 'On sale' significa 'en oferta'."
+        "explanationEs": "Are y on se pegan en 'a-ron'. 'On sale' significa 'en oferta'.",
+        "meaningEs": "están en descuento / en oferta"
       },
       "phoneticHint": "a-ron seil"
     },
@@ -1290,7 +1338,12 @@
       "en": "are on sale",
       "es": "¡Genial, gracias! Oye, ¿sabes si las bolsas de café están en descuento hoy?",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "are on sale",
+        "spokenForm": "a-ron seil",
+        "explanationEs": "Are y on se pegan en 'a-ron'. 'On sale' significa 'en oferta'.",
+        "meaningEs": "están en descuento / en oferta"
+      },
       "phoneticHint": "a-ron seil"
     },
     {
@@ -1309,7 +1362,8 @@
       "linking": {
         "chunk": "are on sale",
         "spokenForm": "a-ron seil",
-        "explanationEs": "Are y on se pegan en 'a-ron'. 'On sale' significa 'en oferta'."
+        "explanationEs": "Are y on se pegan en 'a-ron'. 'On sale' significa 'en oferta'.",
+        "meaningEs": "están en descuento / en oferta"
       },
       "phoneticHint": "a-ron seil"
     },
@@ -1329,7 +1383,8 @@
       "linking": {
         "chunk": "Let me check",
         "spokenForm": "le-mi chek",
-        "explanationEs": "Reciclamos 'let me' como 'le-mi', pegado directo a check."
+        "explanationEs": "Reciclamos 'let me' como 'le-mi', pegado directo a check.",
+        "meaningEs": "déjame revisar"
       },
       "phoneticHint": "le-mi chek"
     },
@@ -1349,7 +1404,8 @@
       "linking": {
         "chunk": "Let me check",
         "spokenForm": "le-mi chek",
-        "explanationEs": "Reciclamos 'let me' como 'le-mi', pegado directo a check."
+        "explanationEs": "Reciclamos 'let me' como 'le-mi', pegado directo a check.",
+        "meaningEs": "déjame revisar"
       },
       "phoneticHint": "le-mi chek"
     },
@@ -1369,7 +1425,8 @@
       "linking": {
         "chunk": "Let me check",
         "spokenForm": "le-mi chek",
-        "explanationEs": "Reciclamos 'let me' como 'le-mi', pegado directo a check."
+        "explanationEs": "Reciclamos 'let me' como 'le-mi', pegado directo a check.",
+        "meaningEs": "déjame revisar"
       },
       "phoneticHint": "le-mi chek"
     },
@@ -1386,7 +1443,12 @@
       "en": "Let me check",
       "es": "Déjame revisar rápido. Sí, las bolsas grandes tienen veinte por ciento de descuento.",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "Let me check",
+        "spokenForm": "le-mi chek",
+        "explanationEs": "Reciclamos 'let me' como 'le-mi', pegado directo a check.",
+        "meaningEs": "déjame revisar"
+      },
       "phoneticHint": "le-mi chek"
     },
     {
@@ -1405,7 +1467,8 @@
       "linking": {
         "chunk": "Let me check",
         "spokenForm": "le-mi chek",
-        "explanationEs": "Reciclamos 'let me' como 'le-mi', pegado directo a check."
+        "explanationEs": "Reciclamos 'let me' como 'le-mi', pegado directo a check.",
+        "meaningEs": "déjame revisar"
       },
       "phoneticHint": "le-mi chek"
     },
@@ -1425,7 +1488,8 @@
       "linking": {
         "chunk": "two of those",
         "spokenForm": "tu-ov douz",
-        "explanationEs": "Two y of se enlazan suave, sin cortar el sonido entre vocales."
+        "explanationEs": "Two y of se enlazan suave, sin cortar el sonido entre vocales.",
+        "meaningEs": "dos de esos"
       },
       "phoneticHint": "tu-ov douz"
     },
@@ -1445,7 +1509,8 @@
       "linking": {
         "chunk": "two of those",
         "spokenForm": "tu-ov douz",
-        "explanationEs": "Two y of se enlazan suave, sin cortar el sonido entre vocales."
+        "explanationEs": "Two y of se enlazan suave, sin cortar el sonido entre vocales.",
+        "meaningEs": "dos de esos"
       },
       "phoneticHint": "tu-ov douz"
     },
@@ -1465,7 +1530,8 @@
       "linking": {
         "chunk": "two of those",
         "spokenForm": "tu-ov douz",
-        "explanationEs": "Two y of se enlazan suave, sin cortar el sonido entre vocales."
+        "explanationEs": "Two y of se enlazan suave, sin cortar el sonido entre vocales.",
+        "meaningEs": "dos de esos"
       },
       "phoneticHint": "tu-ov douz"
     },
@@ -1482,7 +1548,12 @@
       "en": "two of those",
       "es": "¡Súper! Entonces llevo dos de esas. Ya casi me quedo sin café en la casa.",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "two of those",
+        "spokenForm": "tu-ov douz",
+        "explanationEs": "Two y of se enlazan suave, sin cortar el sonido entre vocales.",
+        "meaningEs": "dos de esos"
+      },
       "phoneticHint": "tu-ov douz"
     },
     {
@@ -1501,7 +1572,8 @@
       "linking": {
         "chunk": "two of those",
         "spokenForm": "tu-ov douz",
-        "explanationEs": "Two y of se enlazan suave, sin cortar el sonido entre vocales."
+        "explanationEs": "Two y of se enlazan suave, sin cortar el sonido entre vocales.",
+        "meaningEs": "dos de esos"
       },
       "phoneticHint": "tu-ov douz"
     },
@@ -1521,7 +1593,8 @@
       "linking": {
         "chunk": "running low",
         "spokenForm": "ra-nin lou",
-        "explanationEs": "Expresión cotidiana que significa 'quedarse casi sin algo'."
+        "explanationEs": "Expresión cotidiana que significa 'quedarse casi sin algo'.",
+        "meaningEs": "quedándose sin / ya casi se acaba"
       },
       "phoneticHint": "ra-nin lou"
     },
@@ -1541,7 +1614,8 @@
       "linking": {
         "chunk": "running low",
         "spokenForm": "ra-nin lou",
-        "explanationEs": "Expresión cotidiana que significa 'quedarse casi sin algo'."
+        "explanationEs": "Expresión cotidiana que significa 'quedarse casi sin algo'.",
+        "meaningEs": "quedándose sin / ya casi se acaba"
       },
       "phoneticHint": "ra-nin lou"
     },
@@ -1561,7 +1635,8 @@
       "linking": {
         "chunk": "running low",
         "spokenForm": "ra-nin lou",
-        "explanationEs": "Expresión cotidiana que significa 'quedarse casi sin algo'."
+        "explanationEs": "Expresión cotidiana que significa 'quedarse casi sin algo'.",
+        "meaningEs": "quedándose sin / ya casi se acaba"
       },
       "phoneticHint": "ra-nin lou"
     },
@@ -1578,7 +1653,12 @@
       "en": "running low",
       "es": "¡Súper! Entonces llevo dos de esas. Ya casi me quedo sin café en la casa.",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "running low",
+        "spokenForm": "ra-nin lou",
+        "explanationEs": "Expresión cotidiana que significa 'quedarse casi sin algo'.",
+        "meaningEs": "quedándose sin / ya casi se acaba"
+      },
       "phoneticHint": "ra-nin lou"
     },
     {
@@ -1597,7 +1677,8 @@
       "linking": {
         "chunk": "running low",
         "spokenForm": "ra-nin lou",
-        "explanationEs": "Expresión cotidiana que significa 'quedarse casi sin algo'."
+        "explanationEs": "Expresión cotidiana que significa 'quedarse casi sin algo'.",
+        "meaningEs": "quedándose sin / ya casi se acaba"
       },
       "phoneticHint": "ra-nin lou"
     },
@@ -1617,7 +1698,8 @@
       "linking": {
         "chunk": "Let me know",
         "spokenForm": "le-mi nou",
-        "explanationEs": "Una de las frases más usadas en inglés: 'avísame'."
+        "explanationEs": "Una de las frases más usadas en inglés: 'avísame'.",
+        "meaningEs": "avísame / dime"
       },
       "phoneticHint": "le-mi nou"
     },
@@ -1637,7 +1719,8 @@
       "linking": {
         "chunk": "Let me know",
         "spokenForm": "le-mi nou",
-        "explanationEs": "Una de las frases más usadas en inglés: 'avísame'."
+        "explanationEs": "Una de las frases más usadas en inglés: 'avísame'.",
+        "meaningEs": "avísame / dime"
       },
       "phoneticHint": "le-mi nou"
     },
@@ -1657,7 +1740,8 @@
       "linking": {
         "chunk": "Let me know",
         "spokenForm": "le-mi nou",
-        "explanationEs": "Una de las frases más usadas en inglés: 'avísame'."
+        "explanationEs": "Una de las frases más usadas en inglés: 'avísame'.",
+        "meaningEs": "avísame / dime"
       },
       "phoneticHint": "le-mi nou"
     },
@@ -1674,7 +1758,12 @@
       "en": "Let me know",
       "es": "¡Perfecto! Me avisas si necesitas algo más. ¡Ya quedaste listo!",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "Let me know",
+        "spokenForm": "le-mi nou",
+        "explanationEs": "Una de las frases más usadas en inglés: 'avísame'.",
+        "meaningEs": "avísame / dime"
+      },
       "phoneticHint": "le-mi nou"
     },
     {
@@ -1693,7 +1782,8 @@
       "linking": {
         "chunk": "Let me know",
         "spokenForm": "le-mi nou",
-        "explanationEs": "Una de las frases más usadas en inglés: 'avísame'."
+        "explanationEs": "Una de las frases más usadas en inglés: 'avísame'.",
+        "meaningEs": "avísame / dime"
       },
       "phoneticHint": "le-mi nou"
     },
@@ -1713,7 +1803,8 @@
       "linking": {
         "chunk": "You're all set",
         "spokenForm": "yur-ol set",
-        "explanationEs": "You're y all se unen en 'yur-ol'. Significa 'ya está todo listo'."
+        "explanationEs": "You're y all se unen en 'yur-ol'. Significa 'ya está todo listo'.",
+        "meaningEs": "ya quedaste listo"
       },
       "phoneticHint": "yur-ol set"
     },
@@ -1733,7 +1824,8 @@
       "linking": {
         "chunk": "You're all set",
         "spokenForm": "yur-ol set",
-        "explanationEs": "You're y all se unen en 'yur-ol'. Significa 'ya está todo listo'."
+        "explanationEs": "You're y all se unen en 'yur-ol'. Significa 'ya está todo listo'.",
+        "meaningEs": "ya quedaste listo"
       },
       "phoneticHint": "yur-ol set"
     },
@@ -1753,7 +1845,8 @@
       "linking": {
         "chunk": "You're all set",
         "spokenForm": "yur-ol set",
-        "explanationEs": "You're y all se unen en 'yur-ol'. Significa 'ya está todo listo'."
+        "explanationEs": "You're y all se unen en 'yur-ol'. Significa 'ya está todo listo'.",
+        "meaningEs": "ya quedaste listo"
       },
       "phoneticHint": "yur-ol set"
     },
@@ -1770,7 +1863,12 @@
       "en": "You're all set",
       "es": "¡Perfecto! Me avisas si necesitas algo más. ¡Ya quedaste listo!",
       "words": null,
-      "linking": null,
+      "linking": {
+        "chunk": "You're all set",
+        "spokenForm": "yur-ol set",
+        "explanationEs": "You're y all se unen en 'yur-ol'. Significa 'ya está todo listo'.",
+        "meaningEs": "ya quedaste listo"
+      },
       "phoneticHint": "yur-ol set"
     },
     {
@@ -1789,7 +1887,8 @@
       "linking": {
         "chunk": "You're all set",
         "spokenForm": "yur-ol set",
-        "explanationEs": "You're y all se unen en 'yur-ol'. Significa 'ya está todo listo'."
+        "explanationEs": "You're y all se unen en 'yur-ol'. Significa 'ya está todo listo'.",
+        "meaningEs": "ya quedaste listo"
       },
       "phoneticHint": "yur-ol set"
     },
